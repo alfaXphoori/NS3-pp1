@@ -3,7 +3,7 @@
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
-\caption{Summary of the closed-loop comparison in the six main scenarios. Each cell shows \emph{CDR / attack}: CDR is the attack-window collateral damage ratio of the legitimate traffic, $1-\mathrm{legit}_{\mathrm{design}}/\mathrm{legit}_{\mathrm{ref}}$ paired per seed with the reference cell (attacker-free base run for the first four attack columns and the flash-crowd run without attacker for the two crowd columns), and attack is the attack throughput delivered to the victim in Mbps; both are means over the attack window (10, 18]~s. A dagger marks a design evaded in that cell (mean recall $<0.5$ and attack delivered $\ge 0.9\times$ that of None). Bold: lowest CDR among the designs whose attack is at most $1.1\times$ the column minimum; the reference rows (None, None (10240p)) are excluded from this rule. Flash crowd has no attacker, so only CDR is shown. $n=30$ seeds (1401--1430). The full table with confidence intervals is Table~\ref{S-tab:s-r7full} in the supplement.}
+\caption{Summary of the closed-loop comparison in the six main scenarios. Each cell shows \emph{CDR / attack}: CDR is the attack-window collateral damage ratio of the legitimate traffic, $1-\mathrm{legit}_{\mathrm{design}}/\mathrm{legit}_{\mathrm{ref}}$ paired per seed with the reference cell (attacker-free base run for the first three columns and the flash-crowd run without attacker for the three crowd columns), and attack is the attack throughput delivered to the victim in Mbps; both are means over the attack window (10, 18]~s. A dagger marks a design evaded in that cell (mean recall $<0.5$ and attack delivered $\ge 0.9\times$ that of None). Bold: lowest point-mean CDR among the designs whose attack is at most $1.1\times$ the column minimum; the reference rows (None, None (10240p)) are excluded from this rule. Flash crowd has no attacker, so only CDR is shown. Two-level-bytes uses the source-IP key (post-audit addendum, same seeds); Two-level-bytes (IP,port) is the initial run. $n=30$ seeds (1401--1430). The full table with confidence intervals is Table~\ref{S-tab:s-r7full} in the supplement.}
 \label{tab:matrix}
 \begin{tabular}{lrrrrrr}
 \toprule
@@ -29,7 +29,8 @@ Design & Evasion 6$\times$10 & Split 30$\times$2 & Split+mimicry 15$\times$4 & F
 \hspace{0.8em}Hashlimit-1M & 0.00 / 4.6 & 0.08 / 18.7 & 0.00 / 11.5 & 0.48 & 0.48 / 3.0 & 0.48 / 4.6 \\
 \hspace{0.8em}Hashlimit-4M & 0.06 / 15.7 & 0.11 / 18.7 & 0.32 / 16.3 & 0.00 & 0.25 / 5.3 & 0.38 / 7.9 \\
 \hspace{0.8em}Hashlimit-1M (trig.) & 0.04 / 9.5 & 0.09 / 18.7 & 0.02 / 13.7 & 0.41 & 0.48 / 3.2 & 0.47 / 4.6 \\
-\hspace{0.8em}Two-level-bytes & 0.33 / 16.3$^\dagger$ & 0.11 / 18.7$^\dagger$ & 0.32 / 16.3$^\dagger$ & 0.00 & 0.19 / 4.0 & 0.47 / 9.6$^\dagger$ \\
+\hspace{0.8em}Two-level-bytes & 0.09 / 13.7 & 0.11 / 18.7$^\dagger$ & 0.29 / 16.3$^\dagger$ & 0.00 & 0.19 / 4.0 & 0.32 / 6.7 \\
+\hspace{0.8em}Two-level-bytes (IP,port) & 0.33 / 16.3$^\dagger$ & 0.11 / 18.7$^\dagger$ & 0.32 / 16.3$^\dagger$ & 0.00 & 0.19 / 4.0 & 0.47 / 9.6$^\dagger$ \\
 \midrule
 \multicolumn{7}{l}{\textbf{Per-source forest}} \\
 \hspace{0.8em}Forest & 0.02 / 10.8 & \textbf{0.01 / 3.4} & 0.30 / 16.3$^\dagger$ & 0.00 & \textbf{0.07 / 1.4} & 0.23 / 5.0 \\

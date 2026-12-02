@@ -17,9 +17,10 @@
 #   GROUP=victim2 (addendum R7-6, label r7w_) --serverRate=10Mbps: base/flash × none, {evade,split15,finplain} × {sfq,sfqhost,pablip_sfqhost}  11 cells
 #   GROUP=victim3 (addendum R7-7, label r7x_) --serverRate=10Mbps: {evade,split15,finplain} × fqhost_sfqhost      3 cells
 #   GROUP=thr      S6 × {thrbytes,pablip1k}                                              12 cells
+#   GROUP=thrip    S6 × thrbytesip (source-IP key addendum, label r7y_)                    6 cells
 #   GROUP=tcp      split15 + --legitTransport=tcp × {none,fq,b2ip,pablip,fqpablip}        5 cells
 #   GROUP=profile  {finevade80,split15,ood8} × pip + --profile=1                          3 cells
-#   (รวม 276 cells = 8,280 รัน)
+#   (276 primary cells = 8,280 runs; plus victim2/victim3/thrip addenda)
 #
 # env: GROUP (บังคับ), SEEDS=30, SEED_BASE=1400, PREFIX_BASE=results/p1/lab7_round7,
 #      SIMTIME=40, PROG, RESUME=1, LIST=1 (พิมพ์ "<label>\t<args>" และจำนวน cells โดยไม่รัน
@@ -31,10 +32,17 @@
 # =============================================================================
 set -euo pipefail
 
-GROUP=${GROUP:?ต้องระบุ GROUP=refs|agg|queue|combo|ood1|ood2|crowd80|victim|victim2|victim3|thr|tcp|profile}
+GROUP=${GROUP:?ต้องระบุ GROUP=refs|agg|queue|combo|ood1|ood2|crowd80|victim|victim2|victim3|thr|thrip|tcp|profile}
 SEEDS=${SEEDS:-30}
 SEED_BASE=${SEED_BASE:-1400}
-PREFIX_BASE=${PREFIX_BASE:-results/p1/lab7_round7}
+if [[ -z "${PREFIX_BASE:-}" ]]; then
+    case "$GROUP" in
+        victim2) PREFIX_BASE="results/p1/lab7_round7w" ;;
+        victim3) PREFIX_BASE="results/p1/lab7_round7x" ;;
+        thrip)   PREFIX_BASE="results/p1/lab7_round7y" ;;
+        *)       PREFIX_BASE="results/p1/lab7_round7" ;;
+    esac
+fi
 PREFIX="${PREFIX_BASE}_${GROUP}"
 PROG=${PROG:-scratch/labs/lab7_closed_loop_ids}
 SIMTIME=${SIMTIME:-40}
@@ -132,6 +140,7 @@ D_fqb2ip="$D_b2ip $FQC"
 D_fqpablip="$D_pablip $FQC"
 D_fqpip="$D_pip $FQC"
 D_thrbytes="--defense=twolevel_thr --threshold=3000 --level2Feature=byte_rate --bpsLevel2=876054 --bpsLevel2Low=451168"
+D_thrbytesip="--defense=twolevel_thr --threshold=3000 --level2Feature=byte_rate --bpsLevel2=876054 --bpsLevel2Low=451168 --decisionKey=srcip"
 D_pablip1k="--defense=twolevel --threshold=1000 --lambda=1.0 --decisionKey=srcip $A1"
 # pablip กับ forest replicate: แทนที่ --modelFile ใน args ของ pablip
 # round 7 (R7-6): fair queueing ที่ลิงก์ victim (ไม่มี detector; pablip_sfqhost = Two-level บน core + fqhost ที่ victim)
@@ -200,6 +209,9 @@ case "$GROUP" in
         ;;
     thr)
         for s in $SIX; do for d in thrbytes pablip1k; do cell r7 "$s" "$d"; done; done
+        ;;
+    thrip)
+        for s in ${SCEN_FILTER:-$SIX}; do cell r7y "$s" thrbytesip; done
         ;;
     tcp)
         for d in none fq b2ip pablip fqpablip; do cell r7t split15 "$d" --legitTransport=tcp; done

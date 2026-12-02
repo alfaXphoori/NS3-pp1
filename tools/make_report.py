@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
-make_report.py - ประกอบรายงาน HTML ไฟล์เดียวจบจากรูปและตารางที่ผลิตไว้แล้ว
+make_report.py - Assemble a self-contained single-file HTML report from generated figures and tables.
 
-ฝังรูป PNG เป็น data URI ทั้งหมด ไฟล์ผลลัพธ์จึงเปิดได้โดยไม่ต้องมีโฟลเดอร์ results/
-อยู่ข้างๆ ส่งต่อทางอีเมลหรือย้ายเครื่องได้เลย
+Embeds all PNG figures as data URIs so the output file opens standalone without an adjacent
+results/ directory and can be shared or moved cleanly.
 
-ต้องรันสคริปต์รูปให้ครบก่อน:
+Generate figures and tables first:
     python tools/plot_fig1.py ... plot_fig6.py
     python tools/make_tables.py
     python tools/make_report.py
 
-ใช้เฉพาะ standard library
+Standard library only.
 """
 import argparse
 import base64
@@ -38,10 +38,10 @@ def data_uri(path):
 
 
 def table2_rows(path):
-    """แปลง table2_feature_usage.csv เป็นแถว <tr>
+    """Convert table2_feature_usage.csv into <tr> rows.
 
-    แถวที่ split เป็นศูนย์ทั้งสองโมเดลได้คลาส zero - CSS เติมคำว่า 'never used'
-    ต่อท้ายชื่อ feature ให้เอง เพราะนั่นคือประเด็นทั้งหมดของตารางนี้
+    Rows with zero splits in both models receive class 'zero' so CSS appends
+    'never used' after the feature name.
     """
     out = []
     with open(path, newline="", encoding="utf-8") as f:
@@ -87,23 +87,23 @@ def main():
         doc = doc.replace("{{TABLE2}}", table2_rows(t2))
 
     if missing:
-        print("[report] ขาดไฟล์ต้นทาง - รันสคริปต์รูป/ตารางให้ครบก่อน:", file=sys.stderr)
+        print("[report] missing input files - run figure/table scripts first:", file=sys.stderr)
         for m in missing:
             print(f"           {m}", file=sys.stderr)
         return 1
 
     doc = doc.replace("{{DATE}}", datetime.date.today().isoformat())
 
-    # กันพลาด: ถ้ายังเหลือ placeholder แปลว่า template กับสคริปต์ไม่ตรงกัน
+    # Sanity check: unreplaced placeholders indicate template/script mismatch.
     if "{{" in doc:
         leftover = doc[doc.index("{{"):doc.index("{{") + 40]
-        print(f"[report] ยังเหลือ placeholder ที่ไม่ถูกแทนที่: {leftover!r}", file=sys.stderr)
+        print(f"[report] unreplaced placeholder found: {leftover!r}", file=sys.stderr)
         return 1
 
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         f.write(doc)
-    print(f"[report] เขียนแล้ว: {args.out} ({len(doc) / 1024:.0f} KB, ฝังรูปครบ 6 รูป)")
+    print(f"[report] wrote {args.out} ({len(doc) / 1024:.0f} KB, 6 figures embedded)")
     return 0
 
 

@@ -5,6 +5,11 @@
    scenarios counted: 2/3 (need >= 2)
 R7-7 verdict: PASS
 
+== descriptive: paired CDR_10 difference (against 10 Mb/s attacker-free reference)
+   evade     +0.0100 [+0.0007, +0.0192] p=0.036 d_z=+0.40 n=30
+   split15   -0.0545 [-0.0746, -0.0344] p=5.7e-06 d_z=-1.01 n=30
+   finplain  -0.1007 [-0.1149, -0.0865] p=7.7e-15 d_z=-2.65 n=30
+
 == descriptive: mean CDR and delivered attack (aw Mb/s)
    r7v_evade_pablip             CDR 0.0263  attack 4.440
    r7x_evade_fqhost_sfqhost     CDR 0.0163  attack 7.976

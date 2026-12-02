@@ -56,7 +56,7 @@ DESIGN_LABEL = {
     "hl1": "Hashlimit-1M", "hl4": "Hashlimit-4M", "hl1t": "Hashlimit-1M (trig.)",
     "b2ip": "Forest", "pablip": "Two-level", "pablport": "Two-level (IP,port)", "pip": "Two-level+loop",
     "pablipns": "Two-level (no share)", "pablip_rs2": "Two-level (rs2)", "pablip_rs10": "Two-level (rs10)",
-    "pablip1k": "Two-level @1000", "thrbytes": "Two-level-bytes",
+    "pablip1k": "Two-level @1000", "thrbytesip": "Two-level-bytes", "thrbytes": "Two-level-bytes (IP,port)",
     "fqb2ip": "FQ+Forest", "fqpablip": "FQ+Two-level", "fqpip": "FQ+Two-level+loop",
 }
 # ตระกูลของ design ใช้จัดกลุ่มแถวตารางและเลือกสี/marker ในรูป (ลำดับ = ลำดับแถว)
@@ -64,7 +64,7 @@ DESIGN_FAMILY = [
     ("Reference", ["none", "fifo10k"]),
     ("Queueing", ["fq", "fqhost", "fqnoaqm", "codel"]),
     ("Aggregate", ["agg05", "agg1", "aggrl", "aggsig"]),
-    ("Per-source rate", ["hl1", "hl4", "hl1t", "thrbytes"]),
+    ("Per-source rate", ["hl1", "hl4", "hl1t", "thrbytesip", "thrbytes"]),
     ("Per-source forest", ["b2ip", "pablip", "pablport", "pip", "pablipns", "pablip1k", "pablip_rs2",
                            "pablip_rs10"]),
     ("FQ + forest", ["fqb2ip", "fqpablip", "fqpip"]),
@@ -84,7 +84,7 @@ DESIGN_MARKER = {
     "none": "x", "fifo10k": "+",
     "fq": "D", "fqhost": "d", "fqnoaqm": "X", "codel": "p",
     "agg05": "s", "agg1": "h", "aggrl": "8", "aggsig": "*",
-    "hl1": "P", "hl4": "H", "hl1t": "<", "thrbytes": ">",
+    "hl1": "P", "hl4": "H", "hl1t": "<", "thrbytesip": "v", "thrbytes": ">",
     "b2ip": "o", "pablip": "v", "pablport": "^", "pip": "<", "pablipns": ">", "pablip1k": "p",
     "pablip_rs2": "h", "pablip_rs10": "H",
     "fqb2ip": "d", "fqpablip": "^", "fqpip": "s",

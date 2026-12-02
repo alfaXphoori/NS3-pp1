@@ -18,6 +18,7 @@ library ล้วน เพื่อให้ยังทำงานได้�
 """
 import argparse
 import csv
+import math
 import os
 import subprocess
 import sys
@@ -68,10 +69,13 @@ def main():
 
         n_bad = 0
         for i, (g, c) in enumerate(zip(golden_rows, cpp_rows)):
+            if "row" not in c or str(c["row"]) != str(i):
+                print(f"[error] row index mismatch at {i}: got {c.get('row')!r}")
+                return 1
             sklearn_score = float(g["sklearn_score"])
             cpp_score = float(c["score"])
             diff = abs(sklearn_score - cpp_score)
-            if diff > args.tol:
+            if not (math.isfinite(diff) and diff <= args.tol):
                 n_bad += 1
                 print(f"[mismatch] row {i}: sklearn={sklearn_score!r} cpp={cpp_score!r} "
                       f"diff={diff!r} (เกิน tol={args.tol!r})")

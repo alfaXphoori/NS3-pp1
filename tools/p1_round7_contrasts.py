@@ -8,9 +8,10 @@ t-test and d_z = mean / sd of the differences. Metrics (spec section 3 of docs/p
 Cells are r7_<scenario>_<design> (main) or r7v_<scenario>_<design> (victim link 10 Mbps). Loader, references and CDR
 definition are reused from tools/p1_round7_analysis.py.
 
-A final section "bootstrap check" (appended after the contrast lines) re-estimates the headline contrasts with a percentile
-bootstrap (10,000 resamples of seeds, numpy default_rng(1)): users are Pareto on/off with infinite variance, so the
-t-interval is checked against a distribution-free one and the output says whether both exclude 0.
+A final section "bootstrap check" (appended after the contrast lines) re-estimates the headline, R7-6, R7-7, and
+borderline contrasts with a BCa bootstrap (10,000 resamples of seeds, numpy default_rng(1)): finite-horizon 40 s metrics
+are bounded (finite variance) but Pareto on/off periods induce finite-sample skewness at n = 30, so the t-interval is
+checked against a skewness-adjusted distribution-free interval and the output says whether both exclude 0.
 
 Usage (repository root):
     python3 tools/p1_round7_contrasts.py > results/p1/p1_round7_contrasts.txt
@@ -26,6 +27,8 @@ from scipy import stats
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import p1_round7_analysis as A  # noqa: E402
+import p1_round7_r76 as R76  # noqa: E402
+import p1_round7_r77 as R77  # noqa: E402
 
 R = A.R
 
@@ -135,24 +138,47 @@ def contrast(x, y):
         return n, m, math.nan, math.nan, math.nan, math.nan
     sd = st.stdev(d)
     h = stats.t.ppf(0.975, n - 1) * sd / math.sqrt(n)
-    if sd < 1e-5:
+    if sd == 0.0:
         return n, m, m - h, m + h, math.nan, math.nan
     t = m / (sd / math.sqrt(n))
     p = 2 * stats.t.sf(abs(t), n - 1)
     return n, m, m - h, m + h, p, m / sd
 
 
-# headline contrasts re-checked by bootstrap (ids as above)
+def zero_inflated_info(x, y):
+    """Detect zero-inflated drop contrasts (e.g., 29/30 zeros + 1 spike) where Student's t is degenerate."""
+    ks = sorted(x.keys() & y.keys())
+    d = [x[k] - y[k] for k in ks]
+    nz = [v for v in d if v != 0]
+    n = len(d)
+    if 0 < len(nz) <= 3:
+        nx = sum(1 for k in ks if x[k] > 0)
+        ny = sum(1 for k in ks if y[k] > 0)
+        _, fp = stats.fisher_exact([[nx, n - nx], [ny, n - ny]])
+        return len(nz), max(abs(v) for v in nz), float(fp)
+    return None
+
+
+# headline + R7-6 + R7-7 + borderline contrasts re-checked by BCa bootstrap
 HEADLINE = ([f"B.cdr.{s}.fqhost-pablip" for s in ["evade", "dist", "split15", "flash", "finplain", "finevade"]]
             + [f"C.cdr.{s}.pablip-{o}" for s in ["evade", "split15", "finplain"] for o in ("fq", "fqhost")]
-            + ["D.cdr.finplain.b2ip-pablip", "D.cdr.finevade.b2ip-pablip",
-               "B.atk.evade.pablip-fqhost", "B.atk.split15.pablip-fqhost"])
+            + ["D.cdr.finplain.b2ip-pablip", "D.cdr.finevade.b2ip-pablip", "D.cdr.finevade80.pablipns-pablip",
+               "B.atk.evade.pablip-fqhost", "B.atk.split15.pablip-fqhost", "B.atk.evade.hl1-pablip"])
 N_BOOT = 10000
 
 
 def boot_ci(x, y, rng):
-    """percentile 95% bootstrap CI of the mean paired difference (resampling seeds)."""
-    d = np.array([x[k] - y[k] for k in sorted(x.keys() & y.keys())])
+    """BCa 95% bootstrap CI of the mean paired difference (falls back to percentile only if degenerate)."""
+    d = np.array([x[k] - y[k] for k in sorted(x.keys() & y.keys())], dtype=float)
+    if np.all(d == d[0]):
+        return float(d[0]), float(d[0])
+    try:
+        res = stats.bootstrap((d,), np.mean, n_resamples=N_BOOT, method="BCa", random_state=rng)
+        lo, hi = float(res.confidence_interval.low), float(res.confidence_interval.high)
+        if math.isfinite(lo) and math.isfinite(hi):
+            return lo, hi
+    except Exception:
+        pass
     means = d[rng.integers(0, len(d), size=(N_BOOT, len(d)))].mean(axis=1)
     lo, hi = np.percentile(means, [2.5, 97.5])
     return float(lo), float(hi)
@@ -164,14 +190,9 @@ def fmt_p(p):
     return "<1e-12" if p < 1e-12 else f"{p:.2e}" if p < 1e-3 else f"{p:.3f}"
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--prefix", default=R + "lab7_round7")
-    ap.add_argument("--aw", default=R + "lab7_round7_attackwindow.csv")
-    a = ap.parse_args()
-    rows, aw = A.load(a.prefix, a.aw)
-    print("# p1_round7_contrasts: paired by seed (1401-1430); diff = first - second; mean [95% t-CI] p d_z")
-    print("# id | metric | A - B | n | mean diff [lo, hi] | p | d_z   (cdr: ratio; atk: Mbps; drops: packets per run)")
+def compute_all(prefix=R + "lab7_round7", aw_file=R + "lab7_round7_attackwindow.csv"):
+    rows, aw = A.load(prefix, aw_file)
+    out = []
     seen = set()
     for cid, metric, scen, da, db, pfx in CONTRASTS:
         if cid in seen:
@@ -179,30 +200,77 @@ def main():
         seen.add(cid)
         x, y = series(rows, aw, pfx, scen, da, metric), series(rows, aw, pfx, scen, db, metric)
         if x is None or y is None:
-            print(f"{cid} | {metric} | {da} - {db} | MISSING CELL")
+            out.append((cid, metric, da, db, pfx, scen, None))
             continue
         n, m, lo, hi, p, dz = contrast(x, y)
+        zi = zero_inflated_info(x, y) if metric == "drops" else None
+        out.append((cid, metric, da, db, pfx, scen, (n, m, lo, hi, p, dz, zi, x, y)))
+    return rows, aw, out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--prefix", default=R + "lab7_round7")
+    ap.add_argument("--aw", default=R + "lab7_round7_attackwindow.csv")
+    a = ap.parse_args()
+    rows, aw, results = compute_all(a.prefix, a.aw)
+    print("# p1_round7_contrasts: paired by seed (1401-1430); diff = first - second; mean [95% t-CI] p d_z")
+    print("# id | metric | A - B | n | mean diff [lo, hi] | p | d_z   (cdr: ratio; atk: Mbps; drops: packets per run)")
+    for cid, metric, da, db, pfx, scen, info in results:
+        if info is None:
+            print(f"{cid} | {metric} | {da} - {db} | MISSING CELL")
+            continue
+        n, m, lo, hi, p, dz, zi, _, _ = info
+        if zi is not None:
+            k_nz, spike, fp = zi
+            print(f"{cid} | {metric} | {da} - {db} | n={n} | {m:+.5f} [zero-inflated: {k_nz}/{n} nonzero, spike={spike:.0f}] | p=n/a (Fisher={fp:.3f}) | d_z=n/a")
+            continue
         dzs = "n/a" if math.isnan(dz) else f"{dz:+.2f}"
         print(f"{cid} | {metric} | {da} - {db} | n={n} | {m:+.5f} [{lo:+.5f}, {hi:+.5f}] | p={fmt_p(p)} | d_z={dzs}")
 
     print()
-    print("# bootstrap check: percentile 95% CI of the mean paired difference, {N} resamples of seeds, rng seed 1; "
+    print("# bootstrap check: BCa 95% CI of the mean paired difference, {N} resamples of seeds, rng seed 1; "
           "agree = both intervals exclude 0 or both include 0".replace("{N}", str(N_BOOT)))
-    print("# id | n | mean | t-CI | bootstrap CI | agree on excluding 0")
+    print("# id | n | mean | t-CI | BCa bootstrap CI | agree on excluding 0")
     rng = np.random.default_rng(1)
-    spec = {c[0]: c for c in CONTRASTS}
+    by_id = {r[0]: r for r in results}
     for cid in HEADLINE:
-        _, metric, scen, da, db, pfx = spec[cid]
-        x, y = series(rows, aw, pfx, scen, da, metric), series(rows, aw, pfx, scen, db, metric)
-        if x is None or y is None:
+        info = by_id[cid][6]
+        if info is None:
             print(f"{cid} | MISSING CELL")
             continue
-        n, m, lo, hi, _, _ = contrast(x, y)
+        n, m, lo, hi, _, _, _, x, y = info
         blo, bhi = boot_ci(x, y, rng)
         t_ex, b_ex = not (lo <= 0 <= hi), not (blo <= 0 <= bhi)
         verdict = "agree" if t_ex == b_ex else "DISAGREE"
         print(f"{cid} | n={n} | {m:+.5f} | t [{lo:+.5f}, {hi:+.5f}] | boot [{blo:+.5f}, {bhi:+.5f}] | "
               f"{verdict} ({'excludes' if t_ex else 'includes'} 0)")
+
+    # Check R7-6 and R7-7 rule contrasts with BCa bootstrap
+    aw76 = R76.load(R + "lab7_round7_attackwindow.csv")
+    if os.path.exists(R + "lab7_round7w_attackwindow.csv"):
+        aw76.update(R76.load(R + "lab7_round7w_attackwindow.csv"))
+        for s in R76.SCEN:
+            px = R76.cdr(aw76, f"r7v_{s}_pablip", R76.REF[s])
+            for q in ("sfq", "sfqhost"):
+                py = R76.cdr(aw76, f"r7w_{s}_{q}", R76.REF[s])
+                n, m, lo, hi, _, _ = contrast(px, py)
+                blo, bhi = boot_ci(px, py, rng)
+                t_ex, b_ex = not (lo <= 0 <= hi), not (blo <= 0 <= bhi)
+                verdict = "agree" if t_ex == b_ex else "DISAGREE"
+                print(f"R7-6.{s}.pablip-{q} | n={n} | {m:+.5f} | t [{lo:+.5f}, {hi:+.5f}] | boot [{blo:+.5f}, {bhi:+.5f}] | "
+                      f"{verdict} ({'excludes' if t_ex else 'includes'} 0)")
+    if os.path.exists(R + "lab7_round7x_attackwindow.csv"):
+        aw77 = R77.load_aw(R + "lab7_round7_attackwindow.csv", R + "lab7_round7x_attackwindow.csv")
+        for s in R77.SCEN:
+            px = R77.cdr(aw77, f"r7v_{s}_pablip", R77.REF[s])
+            py = R77.cdr(aw77, f"r7x_{s}_fqhost_sfqhost", R77.REF[s])
+            n, m, lo, hi, _, _ = contrast(px, py)
+            blo, bhi = boot_ci(px, py, rng)
+            t_ex, b_ex = not (lo <= 0 <= hi), not (blo <= 0 <= bhi)
+            verdict = "agree" if t_ex == b_ex else "DISAGREE"
+            print(f"R7-7.{s}.pablip-fqhost_both | n={n} | {m:+.5f} | t [{lo:+.5f}, {hi:+.5f}] | boot [{blo:+.5f}, {bhi:+.5f}] | "
+                  f"{verdict} ({'excludes' if t_ex else 'includes'} 0)")
 
 
 if __name__ == "__main__":

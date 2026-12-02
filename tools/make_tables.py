@@ -1,35 +1,36 @@
 #!/usr/bin/env python3
 """
-make_tables.py - สร้าง Table I (สรุปตัวชี้วัดพร้อม 95% CI) และ Table II (การใช้ feature ของโมเดล)
-สำหรับเปเปอร์ Option 4
+make_tables.py - Build Table I (summary metrics with 95% CI) and Table II (model feature usage)
+for Paper 1 (Option 4).
 
-Table I (จัดกลุ่มตาม scenario ป้าย defense ตามเปเปอร์ มี recall/TTD/delay ช่วงโจมตี/CDR)
-มาจาก results/p1/lab7_rq5confirm_summary.csv บล็อก seed ยืนยัน (301-330) เฉพาะสามกลุ่มที่
-เป็นข้อสรุปหลักของเปเปอร์: rq5_evade_* (หลบเลี่ยงด้วย port+shape), rq5_flash_* (flash crowd
-ไม่มีผู้โจมตี) และ rq5_dist_* (กระจายผู้โจมตีไป 30 เครื่อง)
-Legit tput / Attack tput ในตารางเป็นค่าเฉลี่ยเฉพาะช่วงโจมตี (10, 18] s (aw_legit_mbps / aw_attack_mbps จาก
-attack_window_metrics.py) เพราะค่าเฉลี่ยทั้งรัน 40 s เจือจางผลช่วงโจมตีราว 5 เท่า
-คอลัมน์ Delay (aw) = ค่าเฉลี่ยข้ามรันของ aw_legit_delay_bw_ms (delay ถ่วงน้ำหนักด้วย legit_mbps ของแต่ละ
-ตัวอย่าง 0.5 s ไม่ใช่เฉลี่ยทุกช่วงเท่ากัน; รอบ 4 เปลี่ยนจาก aw_legit_delay_ms) CSV เก็บค่าแบบไม่ถ่วงเดิมไว้ที่
-delay_aw_unw_ms_mean ส่วนคอลัมน์ delay_aw_ms_* ใน CSV ตอนนี้หมายถึงค่าที่ถ่วงน้ำหนัก
-คอลัมน์ CDR = ค่าเฉลี่ยข้าม seed ของ CDR_s = 1 - aw_legit_mbps(เซลล์, s) / aw_legit_mbps(อ้างอิง, s) จับคู่ตาม seed
-(common random numbers) พิมพ์เป็น "mean ± CI" (t, n-1 df); scenario อ้างอิง = rq5_base; กลุ่ม flash ใช้
-rq5_flash_none (รอบ 4 เปลี่ยนจากอัตราส่วนของค่าเฉลี่ย; CSV: cdr = mean, cdr_ci95 = ครึ่งความกว้าง CI);
-Loss (%) ยังเป็นค่าระดับรัน และอยู่ติดคอลัมน์ delay ช่วงโจมตี
-CSV เก็บค่าระดับรันเดิมไว้ด้วย (legit_tput_mbps_*, attack_tput_mbps_*, cdr_run_avg) ไม่พิมพ์ delay ระดับรัน
-กติกาทุกตาราง: คอลัมน์ Legit drops / Alerts ที่ไม่ใช่ศูนย์ในรันน้อยกว่าครึ่งพิมพ์เป็น "mean (k/n)"
-แทน mean ± CI (ศูนย์ทุกรันพิมพ์ "0"); แถวในกลุ่มเดียวกันที่ทุกเซลล์ (ยกเว้นป้าย) เหมือนกันจะถูกรวมเป็นแถวเดียว
+Table I (grouped by scenario, paper defense labels, with recall/TTD/attack-window delay/CDR)
+reads results/p1/lab7_rq5confirm_summary.csv from the confirmatory seed block (301-330) across
+three core scenarios: rq5_evade_* (port+shape evasion), rq5_flash_* (flash crowd without
+attacker), and rq5_dist_* (30-host splitting).
+Legit tput / Attack tput in the table are attack-window means over (10, 18] s (aw_legit_mbps /
+aw_attack_mbps from attack_window_metrics.py), because 40 s whole-run averages dilute an 8 s
+attack by ~5x.
+Delay (aw) is the cross-run mean of aw_legit_delay_bw_ms (byte-weighted by legit_mbps per 0.5 s
+sample rather than unweighted across samples; updated from aw_legit_delay_ms in round 4). The
+CSV preserves the unweighted mean as delay_aw_unw_ms_mean while delay_aw_ms_* holds the weighted mean.
+CDR is the cross-seed mean of CDR_s = 1 - aw_legit_mbps(cell, s) / aw_legit_mbps(ref, s), paired
+by seed (common random numbers) and formatted as "mean ± CI" (t, n-1 df); reference scenario =
+rq5_base (rq5_flash_none for the flash group; CSV keeps cdr = mean, cdr_ci95 = half-width).
+Loss (%) remains whole-run and sits adjacent to attack-window delay.
+The CSV preserves whole-run metrics (legit_tput_mbps_*, attack_tput_mbps_*, cdr_run_avg).
+Formatting rules: Legit drops / Alerts nonzero in fewer than half of runs print as "mean (k/n)"
+instead of mean ± CI (all zeros print "0"); rows within the same group with identical cells
+(excluding label) are merged into a single row.
 
-Table II แจงว่าแต่ละ feature ทั้ง 9 ตัวถูกใช้ split จริงกี่ครั้งในโมเดล tree ensemble สองตัว
-(ปกติ vs adversarial-hardened) และกี่ครั้งที่เป็น root ของต้นไม้ - นี่คือหลักฐานของข้อจำกัดที่
-เปเปอร์ต้องยอมรับตรงๆ ว่าโมเดลจับได้แค่ "อัตรา" ไม่เคยเรียนรู้ "รูปทรง" ของทราฟฟิกเลย
+Table II counts splits and root splits per feature across the two tree-ensemble models
+(baseline vs adversarial-hardened), documenting that the trees split on rate rather than shape.
 
-ใช้งาน:
+Usage:
     python tools/make_tables.py
     python tools/make_tables.py --table 2
     python tools/make_tables.py --outdir results/p1
 
-ใช้เฉพาะ standard library
+Standard library only.
 """
 import argparse
 import csv
@@ -42,20 +43,20 @@ import figstyle as fs
 # ---------------------------------------------------------------------------
 # Table I
 # ---------------------------------------------------------------------------
-# (prefix ของ scenario, หัวกลุ่มในตาราง)
+# (scenario prefix, table group title)
 GROUPS = [
     ("rq5_evade_", "Evasion channel (6 hosts, port+shape)"),
     ("rq5_flash_", "Flash crowd (20 users, no attacker)"),
     ("rq5_dist_", "30-host splitting (2 Mbps each)"),
 ]
 
-# suffix ของ scenario -> ป้ายของ defense ในเปเปอร์ (เรียงตามลำดับที่พิมพ์)
+# scenario suffix -> paper defense label (in output order)
 DEFENSE_ORDER = [
     ("none", "B0"), ("mladv", "B2"), ("cladv", "B3-cl"),
     ("aggregate", "B1-agg"), ("twolevel", "P-abl"), ("twolevelcl", "P"),
 ]
 
-ATTACK_START = 10.0   # วินาทีที่การโจมตีเริ่ม (ใช้คิด TTD)
+ATTACK_START = 10.0   # Attack start time in seconds (used for TTD)
 
 METRIC_COLS = [
     ("legit_throughput_mbps", "legit_tput_mbps", 2),
@@ -70,7 +71,7 @@ DASH = "--"
 
 
 def _fmt_mean_ci(values, nd=3):
-    """คืนสตริง 'mean ± half_width' ตาม fs.mean_ci - '--' ถ้าไม่มีข้อมูล"""
+    """Return 'mean ± half_width' using fs.mean_ci, or '--' if empty."""
     if not values:
         return DASH, float("nan"), float("nan")
     m, ci = fs.mean_ci(values)
@@ -78,9 +79,9 @@ def _fmt_mean_ci(values, nd=3):
 
 
 def fmt_count(values, nd=1):
-    """จัดรูปคอลัมน์จำนวนแบบ zero-inflated: ศูนย์ทุกรัน -> '0'; รันที่ไม่ใช่ศูนย์น้อยกว่าครึ่ง ->
-    'mean (k/n)'; นอกนั้น 'mean ± CI' ทั้งสองแบบใช้ทศนิยม nd ตำแหน่ง
-    (ถ้าปัด mean เป็น 0 ตำแหน่ง ค่าอย่าง 0.37 จะกลายเป็น '0 (9/30)' ซึ่งชวนเข้าใจผิด)"""
+    """Format zero-inflated counts: all zeros -> '0'; nonzero in < half of runs ->
+    'mean (k/n)'; otherwise 'mean ± CI'. Both formats use nd decimals so small nonzero
+    means like 0.37 do not collapse to '0 (9/30)'."""
     if not values:
         return DASH
     n = len(values)
@@ -93,15 +94,15 @@ def fmt_count(values, nd=1):
 
 
 def load_attackwindow(path, timeseries_path=None):
-    """คืน {scenario: [dict แถว attack-window]} จาก CSV ของ attack_window_metrics.py
-    ถ้าไม่มีไฟล์และให้ timeseries_path มา จะคำนวณสดจาก timeseries"""
+    """Return {scenario: [attack-window row dicts]} from attack_window_metrics.py CSV,
+    or compute from timeseries_path if path is absent."""
     import attack_window_metrics as aw
     if os.path.exists(path):
         rows = fs.load(path)
     elif timeseries_path:
         rows = aw.compute([timeseries_path])
     else:
-        raise SystemExit(f"[make_tables] ไม่พบ {path} - รัน tools/attack_window_metrics.py ก่อน")
+        raise SystemExit(f"[make_tables] missing {path} - run tools/attack_window_metrics.py first")
     out = {}
     for r in rows:
         out.setdefault(r["scenario"], []).append(r)
@@ -109,43 +110,43 @@ def load_attackwindow(path, timeseries_path=None):
 
 
 def aw_cdr_seeds(aw_by_scn, scn, ref):
-    """CDR ช่วงโจมตีต่อ seed: CDR_s = 1 - aw_legit_mbps(scn, s) / aw_legit_mbps(ref, s) จับคู่ตาม seed
-    (ทุกเซลล์ใน seed block เดียวกันใช้ seed ชุดเดียวกัน = common random numbers)
-    คืนรายการ CDR_s เรียงตาม seed; หยุดถ้า scn มี seed ที่ ref ไม่มี หรือค่าอ้างอิงเป็นศูนย์"""
+    """Per-seed attack-window CDR: CDR_s = 1 - aw_legit_mbps(scn, s) / aw_legit_mbps(ref, s), paired by seed
+    (all cells in a seed block share common random numbers).
+    Return list of CDR_s sorted by seed; fail if seeds differ or ref throughput is zero."""
     def by_seed(name):
         return {int(r["seed"]): float(r["aw_legit_mbps"]) for r in aw_by_scn.get(name, [])
                 if r.get("aw_legit_mbps") not in ("", None)}
     a, b = by_seed(scn), by_seed(ref)
     if not a or not b:
-        raise SystemExit(f"[make_tables] ไม่มีข้อมูล attack-window ของ '{scn}' หรือ '{ref}' สำหรับ CDR")
+        raise SystemExit(f"[make_tables] missing attack-window data for '{scn}' or '{ref}' (needed for CDR)")
     missing = sorted(set(a) - set(b))
     if missing:
-        raise SystemExit(f"[make_tables] CDR ของ '{scn}': ไม่พบ seed {missing[:5]}... ในเซลล์อ้างอิง '{ref}' "
-                         "- จับคู่ตาม seed ไม่ได้")
+        raise SystemExit(f"[make_tables] CDR for '{scn}': missing seeds {missing[:5]}... in reference '{ref}' "
+                         "- cannot pair by seed")
     out = []
     for sd in sorted(a):
         if b[sd] <= 0:
-            raise SystemExit(f"[make_tables] aw_legit_mbps ของ '{ref}' seed {sd} เป็นศูนย์ - คำนวณ CDR ไม่ได้")
+            raise SystemExit(f"[make_tables] aw_legit_mbps of '{ref}' seed {sd} is zero - cannot compute CDR")
         out.append(1.0 - a[sd] / b[sd])
     return out
 
 
 def aw_cdr(aw_by_scn, scn, ref):
-    """CDR ช่วงโจมตี = ค่าเฉลี่ยข้าม seed ของ CDR_s ที่จับคู่ตาม seed (ดู aw_cdr_seeds)"""
+    """Attack-window CDR = mean across seeds of paired CDR_s (see aw_cdr_seeds)."""
     v = aw_cdr_seeds(aw_by_scn, scn, ref)
     return sum(v) / len(v)
 
 
 def aw_cdr_fields(aw_by_scn, scn, ref):
-    """dict ฟิลด์ CDR ของแถวตาราง: cdr (ข้อความ 'mean ± CI'), cdr_raw (mean), cdr_ci95 (ครึ่งความกว้าง), cdr_n"""
+    """Return CDR fields dict: cdr ('mean ± CI'), cdr_raw (mean), cdr_ci95 (half-width), cdr_n."""
     v = aw_cdr_seeds(aw_by_scn, scn, ref)
     txt, m, ci = _fmt_mean_ci(v, 2)
     return {"cdr": txt, "cdr_raw": m, "cdr_ci95": ci, "cdr_n": len(v)}
 
 
 def summarize(scn_rows, aw_rows):
-    """สรุป scenario หนึ่งเป็น dict (ข้อความที่จัดรูปแล้ว + ค่าดิบ)
-    scn_rows = แถว summary CSV, aw_rows = แถว attack-window ของ scenario เดียวกัน"""
+    """Summarize one scenario into formatted strings and raw metrics.
+    scn_rows = summary CSV rows, aw_rows = attack-window rows for the same scenario."""
     n_runs = len(scn_rows)
     has_attacker = any(int(float(r["num_attackers"])) > 0 for r in scn_rows)
     defense = scn_rows[0].get("defense", "")
@@ -159,23 +160,23 @@ def summarize(scn_rows, aw_rows):
     out["delay_run"] = out["legit_delay_ms"]
     out["legit_drops_by_mitig"] = fmt_count(fs.col(scn_rows, "legit_drops_by_mitigation"), 0)
     out["ids_alerts"] = fmt_count(fs.col(scn_rows, "ids_alerts"), 1)
-    # ช่วงโจมตี: delay ถ่วงน้ำหนักด้วย legit_mbps ของแต่ละตัวอย่าง 0.5 s (aw_legit_delay_bw_ms; ว่างถ้าไม่มี
-    # ตัวอย่างที่ legit throughput > 0) แล้วเฉลี่ยข้ามรัน; ค่าแบบไม่ถ่วงเก็บไว้เทียบใน delay_aw_unw_ms_mean
+    # Attack window: delay weighted by legit_mbps per 0.5 s sample (aw_legit_delay_bw_ms; blank if no
+    # sample has legit throughput > 0), then averaged across runs; unweighted mean saved in delay_aw_unw_ms_mean.
     if aw_rows and "aw_legit_delay_bw_ms" not in aw_rows[0]:
-        raise SystemExit("[make_tables] attack-window CSV ไม่มีคอลัมน์ aw_legit_delay_bw_ms - "
-                         "รัน tools/attack_window_metrics.py ใหม่")
+        raise SystemExit("[make_tables] attack-window CSV lacks aw_legit_delay_bw_ms - "
+                         "re-run tools/attack_window_metrics.py")
     d_aw = [float(r["aw_legit_delay_bw_ms"]) for r in aw_rows if r["aw_legit_delay_bw_ms"] not in ("", None)]
     txt, m, ci = _fmt_mean_ci(d_aw, 1)
     out["delay_aw_ms"], out["delay_aw_ms_mean"], out["delay_aw_ms_ci95"] = txt, m, ci
     out["delay_aw_n_runs"] = len(d_aw)
     d_unw = [float(r["aw_legit_delay_ms"]) for r in aw_rows if r["aw_legit_delay_ms"] not in ("", None)]
     out["delay_aw_unw_ms_mean"] = sum(d_unw) / len(d_unw) if d_unw else float("nan")
-    # throughput เฉพาะช่วงโจมตี (ต่อรัน: ค่าเฉลี่ยของตัวอย่าง 0.5 s ในช่วง (10, 18])
+    # Attack-window throughput (per run: mean over 0.5 s samples in (10, 18] s)
     for src, dst in (("aw_legit_mbps", "legit_tput_aw_mbps"), ("aw_attack_mbps", "attack_tput_aw_mbps")):
         v = [float(r[src]) for r in aw_rows if r.get(src) not in ("", None)]
         txt, m, ci = _fmt_mean_ci(v, 2)
         out[dst], out[dst + "_mean"], out[dst + "_ci95"] = txt, m, ci
-    # recall: ไม่นิยามเมื่อไม่มีผู้โจมตี หรือไม่มีตัวตรวจจับ (defense none)
+    # Recall is undefined without attackers or detector (defense == none)
     if has_attacker and defense != "none":
         rec = fs.col(scn_rows, "recall")
         out["recall_mean"] = sum(rec) / len(rec)
@@ -183,7 +184,7 @@ def summarize(scn_rows, aw_rows):
     else:
         out["recall_mean"] = float("nan")
         out["recall"] = DASH
-    # TTD = first_detect_time - 10.0 เฉพาะรันที่ตรวจจับได้ (first_detect_time >= 0)
+    # TTD = first_detect_time - 10.0 across runs that detected (first_detect_time >= 0)
     det_ok = [(float(r["first_detect_time"]), float(r["first_mitigate_time"])) for r in scn_rows
               if float(r["first_detect_time"]) >= 0]
     out["ttd_n"] = len(det_ok)
@@ -210,16 +211,16 @@ def summarize(scn_rows, aw_rows):
 
 
 def build_table1(rows, aw_by_scn):
-    """คืนรายการ (หัวกลุ่ม, [แถว dict]) ตามลำดับกลุ่ม/defense ที่กำหนด"""
+    """Return list of (group_title, [row dicts]) in configured group/defense order."""
     by_scn = fs.by_scenario(rows)
     groups = []
     for prefix, title in GROUPS:
         if not any(s.startswith(prefix) for s in by_scn):
-            raise SystemExit(f"[make_tables] ไม่พบ scenario ที่ขึ้นต้นด้วย '{prefix}' ใน CSV "
-                             "- ตรวจว่าไฟล์ยังเป็นบล็อก seed ยืนยัน (301-330) หรือไม่")
+            raise SystemExit(f"[make_tables] no scenario starting with '{prefix}' in CSV "
+                             "- verify confirmatory seed block (301-330)")
         ref = "rq5_flash_none" if prefix == "rq5_flash_" else "rq5_base"
         if ref not in by_scn:
-            raise SystemExit(f"[make_tables] ไม่พบ scenario อ้างอิง CDR '{ref}' ใน CSV")
+            raise SystemExit(f"[make_tables] reference CDR scenario '{ref}' not found in CSV")
         ref_tput = fs.mean_ci(fs.col(by_scn[ref], "legit_throughput_mbps"))[0]
         grows = []
         for suffix, label in DEFENSE_ORDER:
@@ -259,7 +260,7 @@ TABLE1_CSV_COLS = [
 
 def print_table1(groups):
     print("=" * 100)
-    print("Table I - สรุปตัวชี้วัด บล็อกยืนยัน seed 301-330 (evade / flash / dist)")
+    print("Table I - Summary metrics, confirmatory block seeds 301-330 (evade / flash / dist)")
     print("  columns: Defense | " + " | ".join(TABLE1_COLS))
     for title, grows in groups:
         print("-" * 100)
@@ -275,7 +276,7 @@ def write_csv_rows(rows, cols, path, tag="make_tables"):
         w.writeheader()
         for row in rows:
             w.writerow({k: row.get(k, "") for k in cols})
-    print(f"[{tag}] เขียนแล้ว: {path} ({len(rows)} แถว)")
+    print(f"[{tag}] wrote {path} ({len(rows)} rows)")
 
 
 def write_table1_csv(groups, path):
@@ -297,8 +298,8 @@ def join_labels(labels):
 
 
 def collapse_rows(grows, cols):
-    """รวมแถวในกลุ่มที่เซลล์ (ทุกคอลัมน์ใน cols) เหมือนกันทุกตัวเป็นแถวเดียว (ตำแหน่งตามแถวแรกที่พบ)
-    -> [(รายการป้าย, tuple เซลล์)]; ไม่ได้จำกัดเฉพาะแถวติดกัน เพราะ B1-agg มักคั่นกลางระหว่างแถวที่เหมือนกัน"""
+    """Merge rows within a group whose cells across all cols are identical (ordered by first seen)
+    -> [(label_list, cell_tuple)]; non-adjacent rows can merge (e.g., B1-agg sitting between identical rows)."""
     merged = {}
     for r in grows:
         key = tuple(str(r[c]) for c in cols)
@@ -307,8 +308,8 @@ def collapse_rows(grows, cols):
 
 
 def write_grouped_tex(path, comment, headers, cols, groups, tag="make_tables", label_join=join_labels):
-    """เขียน tabular แบบมีแถวหัวกลุ่ม (\\multicolumn) - แต่ละแถวเป็น dict ที่มี 'label' และค่าข้อความตาม cols
-    คอลัมน์แรก = label (ชิดซ้าย) ที่เหลือชิดขวา"""
+    """Write grouped booktabs tabular with \\multicolumn group headers.
+    First column = label (left-aligned); remaining columns right-aligned."""
     ncol = len(cols) + 1
     lines = [comment, "\\begin{tabular}{%s}" % ("l" + "r" * len(cols)), "\\toprule",
              " & ".join(headers) + " \\\\"]
@@ -324,11 +325,11 @@ def write_grouped_tex(path, comment, headers, cols, groups, tag="make_tables", l
     lines.append("\\end{tabular}")
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
-    print(f"[{tag}] เขียนแล้ว: {path}")
+    print(f"[{tag}] wrote {path}")
 
 
 def write_table1_tex(groups, path):
-    write_grouped_tex(path, "% ตาราง I: สรุปตัวชี้วัด บล็อกยืนยัน seed 301-330 (evade / flash / dist)",
+    write_grouped_tex(path, "% Table I: Summary metrics, confirmatory block seeds 301-330 (evade / flash / dist)",
                       TABLE1_HEADERS, TABLE1_COLS, groups)
 
 
@@ -336,14 +337,14 @@ def write_table1_tex(groups, path):
 # Table II
 # ---------------------------------------------------------------------------
 def parse_model(path):
-    """แกะไฟล์ spec โมเดล tree ensemble ตามไวยากรณ์ที่กำหนด
+    """Parse a tree-ensemble model spec file according to its grammar.
 
-    คืน (features, split_count, root_count):
-      features    - รายชื่อ feature ตามลำดับในบรรทัด 'features:'
-      split_count - {feature_index: จำนวน split ทั้งหมดที่ใช้ feature นี้}
-      root_count  - {feature_index: จำนวน split ที่เป็น node 0 (root) ของต้นไม้}
+    Returns (features, split_count, root_count):
+      features    - ordered list from 'features:' line
+      split_count - {feature_index: total splits on this feature}
+      root_count  - {feature_index: root (node 0) splits on this feature}
 
-    ไม่ข้ามบรรทัดที่ผิดรูปแบบเงียบๆ - นับผิดหนึ่งครั้งกลายเป็นข้อสรุปเท็จในเปเปอร์
+    Fail loudly on malformed lines rather than skipping silently.
     """
     features = None
     split_count = {}
@@ -367,28 +368,28 @@ def parse_model(path):
                 continue
             if line.startswith("node "):
                 if features is None:
-                    raise SystemExit(f"[make_tables] {path}:{lineno}: พบบรรทัด 'node' ก่อนบรรทัด "
-                                     "'features:' - ไม่รู้ว่า feature_index ใดหมายถึงอะไร")
+                    raise SystemExit(f"[make_tables] {path}:{lineno}: encountered 'node' before "
+                                     "'features:' - feature_index mapping unknown")
                 toks = line.split()
                 if len(toks) == 7 and toks[2] == "split":
                     node_id = toks[1]
                     feat_idx = int(toks[3])
                     if feat_idx < 0 or feat_idx >= n_features:
                         raise SystemExit(f"[make_tables] {path}:{lineno}: feature_index {feat_idx} "
-                                         f"อยู่นอกช่วง [0,{n_features-1}]: '{line}'")
+                                         f"out of range [0,{n_features-1}]: '{line}'")
                     split_count[feat_idx] += 1
                     if node_id == "0":
                         root_count[feat_idx] += 1
                 elif len(toks) == 4 and toks[2] == "leaf":
                     pass
                 else:
-                    raise SystemExit(f"[make_tables] {path}:{lineno}: บรรทัด 'node' ไม่ตรงไวยากรณ์ "
-                                     f"ที่คาดไว้ (split: 7 token, leaf: 4 token): '{line}'")
+                    raise SystemExit(f"[make_tables] {path}:{lineno}: malformed 'node' line "
+                                     f"(expected split=7 tokens, leaf=4 tokens): '{line}'")
                 continue
-            raise SystemExit(f"[make_tables] {path}:{lineno}: บรรทัดไม่รู้จัก - ไม่ใช่ header, "
-                             f"'tree', หรือ 'node': '{line}'")
+            raise SystemExit(f"[make_tables] {path}:{lineno}: unrecognized line (not header, "
+                             f"'tree', or 'node'): '{line}'")
     if features is None:
-        raise SystemExit(f"[make_tables] {path}: ไม่พบบรรทัด 'features:'")
+        raise SystemExit(f"[make_tables] {path}: missing 'features:' line")
     return features, split_count, root_count
 
 
@@ -396,7 +397,7 @@ def build_table2(path_a, path_b, label_a="ids_model", label_b="ids_model_adv"):
     feats_a, split_a, root_a = parse_model(path_a)
     feats_b, split_b, root_b = parse_model(path_b)
     if feats_a != feats_b:
-        raise SystemExit("[make_tables] สอง model spec ประกาศ feature list ไม่ตรงกัน:\n"
+        raise SystemExit("[make_tables] model specs declare mismatched feature lists:\n"
                          f"  {path_a}: {feats_a}\n  {path_b}: {feats_b}")
     features = feats_a
     total_a = sum(split_a.values())
@@ -418,8 +419,8 @@ def build_table2(path_a, path_b, label_a="ids_model", label_b="ids_model_adv"):
 def print_table2(rows, total_a, total_b, zero_features, label_a, label_b):
     width = 104
     print("=" * width)
-    print(f"Table II - การใช้ feature ของ tree ensemble ({label_a} vs {label_b})")
-    print(f"รวม split ทั้งหมด: {label_a}={total_a}  {label_b}={total_b}")
+    print(f"Table II - Feature usage of the tree ensemble ({label_a} vs {label_b})")
+    print(f"Total splits: {label_a}={total_a}  {label_b}={total_b}")
     print("-" * width)
     header = (f"{'feature':<20}"
               f"{label_a+' split':>14}{label_a+' %':>9}{label_a+' root':>13} |"
@@ -431,12 +432,12 @@ def print_table2(rows, total_a, total_b, zero_features, label_a, label_b):
               f"{r['split_a']:>14}{r['share_a_pct']:>9.2f}{r['root_a']:>13} |"
               f"{r['split_b']:>14}{r['share_b_pct']:>9.2f}{r['root_b']:>13}")
     print("=" * width)
-    print("\nข้อค้นพบ - feature ที่ได้ split เป็นศูนย์ในโมเดลทั้งสองตัว:")
+    print("\nFindings - features with zero splits in both models:")
     if zero_features:
         for f in zero_features:
-            print(f"  - {f}: 0 splits ใน {label_a} และ 0 splits ใน {label_b}")
+            print(f"  - {f}: 0 splits in {label_a} and 0 splits in {label_b}")
     else:
-        print("  (ไม่มี - ทุก feature ถูกใช้อย่างน้อยหนึ่งครั้งในอย่างน้อยหนึ่งโมเดล)")
+        print("  (none - every feature is used at least once)")
 
 
 def write_table2_csv(rows, path, label_a, label_b):
@@ -453,12 +454,12 @@ def write_table2_csv(rows, path, label_a, label_b):
                 f"{label_b}_split": r["split_b"], f"{label_b}_share_pct": f"{r['share_b_pct']:.4f}",
                 f"{label_b}_root": r["root_b"],
             })
-    print(f"[make_tables] เขียนแล้ว: {path} ({len(rows)} แถว)")
+    print(f"[make_tables] wrote {path} ({len(rows)} rows)")
 
 
 def write_table2_tex(rows, path, label_a, label_b):
     lines = []
-    lines.append(f"% ตาราง II: การใช้ feature ของ tree ensemble ({label_a} vs {label_b})")
+    lines.append(f"% Table II: Feature usage of the tree ensemble ({label_a} vs {label_b})")
     lines.append("\\begin{tabular}{lrrrrrr}")
     lines.append("\\toprule")
     lines.append(f" & \\multicolumn{{3}}{{c}}{{{_tex_escape(label_a)}}} & "
@@ -474,24 +475,24 @@ def write_table2_tex(rows, path, label_a, label_b):
     lines.append("\\end{tabular}")
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
-    print(f"[make_tables] เขียนแล้ว: {path}")
+    print(f"[make_tables] wrote {path}")
 
 
 # ---------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser(
-        description="สร้าง Table I (สรุปตัวชี้วัด+95% CI) และ Table II (การใช้ feature ของโมเดล)")
+        description="Build Table I (summary metrics + 95% CI) and Table II (model feature usage)")
     ap.add_argument("--table", choices=["1", "2", "all"], default="all")
     ap.add_argument("--summary-csv", default="results/p1/lab7_rq5confirm_summary.csv",
-                    help="ไฟล์ summary สำหรับ Table I (ค่าเริ่มต้น: บล็อกยืนยัน seed 301-330)")
+                    help="Summary CSV for Table I (default: confirmatory block seeds 301-330)")
     ap.add_argument("--attackwindow-csv", default="results/p1/lab7_rq5confirm_attackwindow.csv",
-                    help="เมตริกช่วงโจมตีต่อรัน (จาก attack_window_metrics.py)")
+                    help="Per-run attack-window metrics (from attack_window_metrics.py)")
     ap.add_argument("--timeseries-csv", default="results/p1/lab7_rq5confirm_timeseries.csv",
-                    help="ใช้คำนวณ attack-window สดถ้าไม่มี --attackwindow-csv")
+                    help="Fallback timeseries CSV if --attackwindow-csv is absent")
     ap.add_argument("--model", default="results/p1/ids_model.txt",
-                    help="model spec ปกติ สำหรับ Table II")
+                    help="Baseline model spec for Table II")
     ap.add_argument("--model-adv", default="results/p1/ids_model_adv.txt",
-                    help="model spec adversarial-hardened สำหรับ Table II")
+                    help="Adversarially hardened model spec for Table II")
     ap.add_argument("--outdir", default="results/p1")
     args = ap.parse_args()
 

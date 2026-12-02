@@ -1,43 +1,41 @@
 #!/usr/bin/env python3
 """
-make_round3_tables.py - Table V (head-to-head), Table VI (ablations) และตารางภาคผนวก S1 (legit เป็น TCP),
-S2 (โหลดปกติ 10 ผู้ใช้) จากแคมเปญรอบแก้ไขที่ 3 ของ paper 1 (seed 1201-1230) ต่อด้วยเซลล์รอบ 4 (seed ชุดเดียวกัน)
+make_round3_tables.py - Table V (head-to-head), Table VI (ablations), and supplementary tables S1 (TCP legit)
+and S2 (10-user clean load) from round 3 (seeds 1201-1230) plus round-4/5 cells (same seed block).
 
-ทุกตารางใช้ค่าช่วงโจมตี (10, 18] s จาก attack_window_metrics.py (ค่าเฉลี่ยทั้งรัน 40 s เจือจางผลราว 5 เท่า):
-  Legit tput (aw), Attack tput (aw), Delay (aw) และ aw CDR
-  - Delay (aw) = aw_legit_delay_bw_ms: delay ถ่วงน้ำหนักด้วย legit_mbps ของแต่ละตัวอย่าง 0.5 s (รอบ 4 เปลี่ยนจาก
-    ค่าเฉลี่ยไม่ถ่วง aw_legit_delay_ms; ค่าไม่ถ่วงยังอยู่ใน CSV ที่ delay_aw_unw_ms_mean)
-  - aw CDR = ค่าเฉลี่ยข้าม seed ของ CDR_s = 1 - aw_legit_mbps(เซลล์, s) / aw_legit_mbps(อ้างอิง, s) จับคู่ตาม seed
-    (common random numbers) พิมพ์ "mean ± CI" (CSV: cdr = mean, cdr_ci95 = ครึ่งความกว้าง CI) เซลล์อ้างอิง: r3_base;
-    กลุ่ม flash, finplain, finevade ใช้ r3_flash_none; ชุด TCP ใช้ r3t_base / r3t_flash_none (เซลล์รอบ 4 ใช้อ้างอิง
-    รอบ 3 ตัวเดียวกัน เพราะ seed 1201-1230 ชุดเดียวกัน) Loss (%) ยังเป็นค่าระดับรันและอยู่ติดคอลัมน์ delay
-แถว FQ (ไม่มีตัวตรวจจับ) แสดง Recall/ESR เป็น "--" เพราะไม่นิยาม
-กติกาจัดรูป (zero-inflated "m (k/n)", รวมแถวที่เหมือนกัน, ESR เป็น Wilson CI) ใช้ฟังก์ชันของ
-make_tables.py / make_revision_tables.py ผ่านการ import
+All tables use attack-window metrics over (10, 18] s from attack_window_metrics.py (40 s whole-run averages
+dilute the 8 s attack by ~5x): Legit tput (aw), Attack tput (aw), Delay (aw), and aw CDR.
+  - Delay (aw) = aw_legit_delay_bw_ms weighted by legit_mbps per 0.5 s sample (unweighted mean kept in
+    delay_aw_unw_ms_mean in the CSVs).
+  - aw CDR = cross-seed mean of CDR_s = 1 - aw_legit_mbps(cell, s) / aw_legit_mbps(ref, s) paired by seed
+    (common random numbers), printed as "mean ± CI". References: r3_base (r3_flash_none for flash/finplain/
+    finevade; r3t_base / r3t_flash_none for TCP). Loss (%) remains whole-run beside Delay (aw).
+FQ rows (no detector) display "--" for Recall and ESR.
+Zero-inflated formatting ("m (k/n)"), row merging, and Wilson CI for ESR reuse make_tables.py.
 
-เซลล์รอบ 4 (lab7_round4_{noshare,size,fill}; scenario ขึ้นต้น r4ns_, r4nst_, r4sz_, r4f_):
-  - Table V: B2 (λ=1, IP key) และ B2/P-abl (λ=1) ของ split15 จาก r4f_*; กลุ่ม "Split + mimicry + size spoofing"
-    (15x4 และ 30x2 Mbps) จาก r4sz_*; กลุ่ม "30-host split + mimicry, 30x2" รวมเซลล์คีย์ IP ของรอบ 3 (r3_split30_*_ip)
-    กับเซลล์คีย์ port ของรอบ 4 (r4f_split30_*) (ไม่มีแถว B0/FQ/B1-agg-RL ของ split30 ที่ไม่ปลอมขนาด เพราะไม่ได้รันในรอบใด)
-  - Table VI: P / P-abl (λ=1) / B2 (λ=1, IP key) แบบ "(no share)" (โมเดลที่เทรนโดยไม่ใช้ share_of_total) จาก r4ns_*
-    และ P-abl (λ=1, IP key) จาก r4f_*_twolevel_ip_l1
-  - S1: P และ P-abl (λ=1) แบบ "(no share)" บน TCP crowd จาก r4nst_*
-  --no-round4 สร้างตารางเฉพาะเซลล์รอบ 3 (แบบก่อนรอบ 4)
+Round-4 cells (lab7_round4_{noshare,size,fill}; prefixes r4ns_, r4nst_, r4sz_, r4f_):
+  - Table V: B2 (λ=1, IP key) and B2/P-abl (λ=1) on split15 from r4f_*; "Split + mimicry + size spoofing"
+    groups (15x4 and 30x2 Mbps) from r4sz_*; "30-host split + mimicry, 30x2" combining round-3 IP-key cells
+    (r3_split30_*_ip) and round-4 port-key cells (r4f_split30_*).
+  - Table VI: P / P-abl (λ=1) / B2 (λ=1, IP key) "(no share)" models (trained without share_of_total) from
+    r4ns_* plus P-abl (λ=1, IP key) from r4f_*_twolevel_ip_l1.
+  - S1: "(no share)" P and P-abl (λ=1) on the TCP crowd from r4nst_*.
+  --no-round4 builds tables from round-3 cells only.
 
-อินพุต:
-  results/p1/lab7_round3_{refs,agg,key,lam,thr,trig1000}_summary.csv   (Table V, VI)
+Input:
+  results/p1/lab7_round3_{refs,agg,key,lam,thr,trig1000}_summary.csv   (Tables V, VI)
   results/p1/lab7_round3_{tcp,clean10}_summary.csv                      (S1, S2)
-  results/p1/lab7_round4_{noshare,size,fill}_summary.csv                (รอบ 4)
+  results/p1/lab7_round4_{noshare,size,fill}_summary.csv                (round 4)
   results/p1/lab7_round3_attackwindow.csv, results/p1/lab7_round4_attackwindow.csv
-เอาต์พุต (ใน --outdir): table5_head_to_head.{csv,tex}, table6_ablations.{csv,tex},
-  tableS1_tcp.{csv,tex}, tableS2_clean10.{csv,tex}   CSV เก็บค่าดิบไม่ปัดเศษ; .tex เป็น tabular (booktabs)
-สคริปต์ตรวจว่าทุกเซลล์ที่ใช้มีครบ --seeds รัน (ค่าเริ่มต้น 30) ไม่เช่นนั้นหยุดพร้อมข้อความ
+Output (in --outdir): table5_head_to_head.{csv,tex}, table6_ablations.{csv,tex},
+  tableS1_tcp.{csv,tex}, tableS2_clean10.{csv,tex}   CSVs store unrounded values; .tex uses booktabs tabular.
+Stops with an error if any required cell has fewer than --seeds runs (default 30).
 
-ใช้งาน:
+Usage:
     python3 tools/make_round3_tables.py --tables main
-    python3 tools/make_round3_tables.py --tables supp      # S1 + S2 (หรือ s1 / s2 แยก) หลังกลุ่ม tcp, clean10 รันครบ
+    python3 tools/make_round3_tables.py --tables supp
 
-ใช้เฉพาะ standard library
+Standard library only.
 """
 import argparse
 import os
@@ -65,7 +63,7 @@ TITLE_SZ30 = "Split + mimicry + size spoofing, 30$\\times$2 Mbps"
 TITLE_SPLIT30_KEYS = "30-host split + mimicry, 30$\\times$2"
 CROWD = ("flash", "finplain", "finevade")
 
-# suffix ของ scenario -> ป้ายของ defense ในเปเปอร์ (เซลล์รอบ 3; ข้ามถ้าไม่มีในไฟล์)
+# scenario suffix -> paper defense label (round-3 cells; skip if absent)
 V_DEFENSES = [("none", "B0"), ("mladv", "B2"), ("cladv", "B3-cl"), ("aggregate", "B1-agg"),
               ("aggrl", "B1-agg-RL"), ("fq", "FQ"), ("twolevelcl", "P"),
               ("mladv_l1", "B2 ($\\lambda$=1)"), ("twolevel_l1", "P-abl ($\\lambda$=1)")]
@@ -79,7 +77,7 @@ S2_ROWS = [("r3c10_none", "B0"), ("r3c10_twolevelcl_t1000", "P @1000"),
            ("r3c10_twolevelcl_t3000", "P @3000"), ("r3c10_aggregate_t1000", "B1-agg @1000"),
            ("r3c10_aggrl_t1000", "B1-agg-RL @1000")]
 
-# ป้ายของ suffix ทุกแบบที่ใช้ในทั้งสองรอบ (ใช้กับเซลล์รอบ 4 ผ่าน label_for)
+# suffix labels shared across rounds (resolved via label_for for round-4 cells)
 SUFFIX_LABEL = dict(V_DEFENSES + S1_DEFENSES + VI_DEFENSES)
 SUFFIX_LABEL.update({"mladv_ip_l1": "B2 ($\\lambda$=1, IP key)",
                      "twolevel_ip_l1": "P-abl ($\\lambda$=1, IP key)",
@@ -89,8 +87,8 @@ NO_SHARE_PREFIXES = ("r4ns", "r4nst")
 V_STEMS = ["evade", "dist", "split15", "flash", "finplain", "finevade"]
 VI_STEMS = ["evade", "split15", "flash", "finplain", "finevade"]
 S1_STEMS = ["evade", "dist", "flash", "finplain"]
-NS_STEMS = ["evade", "split15", "flash", "finplain", "finevade"]     # สถานการณ์ของ r4ns_*
-NST_STEMS = ["flash", "finplain"]                                   # สถานการณ์ของ r4nst_*
+NS_STEMS = ["evade", "split15", "flash", "finplain", "finevade"]     # scenarios under r4ns_*
+NST_STEMS = ["flash", "finplain"]                                   # scenarios under r4nst_*
 
 V_COLS = ["legit_tput_aw_mbps", "delay_aw_ms", "legit_loss_pct", "attack_tput_aw_mbps", "cdr",
           "legit_drops_by_mitig", "bg_drops", "recall", "esr"]
@@ -113,10 +111,10 @@ CSV_COLS = ["group", "scenario", "label", "n",
 
 def need(by_scn, scn, seeds):
     if scn not in by_scn:
-        raise SystemExit(f"[make_round3_tables] ไม่พบ scenario '{scn}' ในไฟล์ summary")
+        raise SystemExit(f"[make_round3_tables] scenario '{scn}' not found in summary CSVs")
     if len(by_scn[scn]) != seeds:
-        raise SystemExit(f"[make_round3_tables] '{scn}' มี {len(by_scn[scn])} รัน (ต้องการ {seeds}) "
-                         "- แคมเปญยังรันไม่ครบ")
+        raise SystemExit(f"[make_round3_tables] '{scn}' has {len(by_scn[scn])} runs (need {seeds}) "
+                         "- campaign incomplete")
     return by_scn[scn]
 
 
@@ -126,13 +124,13 @@ def add_no_share(label):
 
 
 def label_for(scn):
-    """ป้ายในเปเปอร์ของ scenario แบบ {prefix}_{stem}_{suffix}: suffix _ns หรือ prefix r4ns/r4nst -> '(no share)'"""
+    """Paper label for {prefix}_{stem}_{suffix}: _ns suffix or r4ns/r4nst prefix -> '(no share)'."""
     prefix, _, suffix = scn.split("_", 2)
     no_share = prefix in NO_SHARE_PREFIXES
     if suffix.endswith("_ns"):
         suffix, no_share = suffix[:-3], True
     if suffix not in SUFFIX_LABEL:
-        raise SystemExit(f"[make_round3_tables] ไม่มีป้ายสำหรับ scenario '{scn}' (suffix '{suffix}')")
+        raise SystemExit(f"[make_round3_tables] no label for scenario '{scn}' (suffix '{suffix}')")
     label = SUFFIX_LABEL[suffix]
     return add_no_share(label) if no_share else label
 
@@ -142,7 +140,7 @@ def summarize_row(by_scn, aw, scn, seeds, ref=None):
     r = mt.summarize(rows, aw.get(scn, []))
     bg = fs.col(rows, "bg_drops_by_mitigation")
     if r["defense"] == "fq":
-        # FQ-CoDel ไม่มีตัวตรวจจับ: recall/ESR ไม่นิยาม (ไม่ใช่ 0 / 1.00)
+        # FQ-CoDel has no detector: recall and ESR are undefined (not 0 / 1.00)
         r["recall"], r["recall_mean"] = mt.DASH, float("nan")
         r["esr"] = mt.DASH
         r["esr_val"] = r["esr_lo"] = r["esr_hi"] = float("nan")
@@ -151,23 +149,23 @@ def summarize_row(by_scn, aw, scn, seeds, ref=None):
     r["legit_mean_delay_run_ms"] = r["legit_delay_ms_mean"]
     if ref is not None:
         if ref not in aw or scn not in aw:
-            raise SystemExit(f"[make_round3_tables] ไม่พบ '{scn}' หรือ '{ref}' ใน attack-window CSV")
+            raise SystemExit(f"[make_round3_tables] missing '{scn}' or '{ref}' in attack-window CSV")
         r.update(mt.aw_cdr_fields(aw, scn, ref))
     return r
 
 
 def r3_items(prefix, stem, defenses):
-    """เซลล์รอบ 3: [(scenario, label, optional=True)] - ข้ามถ้าไม่มีในไฟล์ (เหมือนเดิม)"""
+    """Round-3 cells: [(scenario, label, optional=True)] - skip if absent."""
     return [(f"{prefix}_{stem}_{suffix}", label, True) for suffix, label in defenses]
 
 
 def r4_items(scns):
-    """เซลล์รอบ 4: [(scenario, label_for(scenario), optional=False)] - ต้องมีครบ ไม่เช่นนั้นหยุด"""
+    """Round-4 cells: [(scenario, label_for(scenario), optional=False)] - fail if missing."""
     return [(scn, label_for(scn), False) for scn in scns]
 
 
 def build_groups(by_scn, aw, specs, seeds):
-    """specs = [(หัวกลุ่ม, scenario อ้างอิง CDR, [(scenario, label, optional)])] -> [(หัวกลุ่ม, [แถว])]"""
+    """specs = [(group_title, cdr_ref_scenario, [(scenario, label, optional)])] -> [(group_title, [rows])]."""
     groups = []
     for title, ref, items in specs:
         grows = []
@@ -186,7 +184,7 @@ def ref_for(stem, prefix, ref_base):
 
 
 def v_specs(round4):
-    """Table V: กลุ่มรอบ 3 (+ แถวรอบ 4 ที่เติม) และกลุ่มรอบ 4 ใหม่"""
+    """Table V: round-3 groups (plus appended round-4 rows) and round-4 groups."""
     specs = []
     for stem in V_STEMS:
         items = r3_items("r3", stem, V_DEFENSES)
@@ -263,19 +261,19 @@ def load_by_scn(prefix, ids):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="สร้าง Table V, VI และ S1, S2 ของรอบแก้ไขที่ 3 (+ เซลล์รอบ 4)")
+    ap = argparse.ArgumentParser(description="Build Tables V, VI, S1, and S2 from round 3 (+ round 4/5)")
     ap.add_argument("--tables", choices=["main", "supp", "s1", "s2", "all"], default="all")
     ap.add_argument("--summary-prefix", default="results/p1/lab7_round3",
-                    help="ใช้ {prefix}_{group}_summary.csv")
+                    help="Use {prefix}_{group}_summary.csv")
     ap.add_argument("--summary-prefix-r4", default="results/p1/lab7_round4",
-                    help="ใช้ {prefix}_{noshare,size,fill}_summary.csv")
+                    help="Use {prefix}_{noshare,size,fill}_summary.csv")
     ap.add_argument("--summary-prefix-r5", default="results/p1/lab7_round5",
-                    help="ใช้ {prefix}_{cells}_summary.csv")
+                    help="Use {prefix}_{cells}_summary.csv")
     ap.add_argument("--attackwindow-csv", default="results/p1/lab7_round3_attackwindow.csv")
     ap.add_argument("--attackwindow-csv-r4", default="results/p1/lab7_round4_attackwindow.csv")
     ap.add_argument("--attackwindow-csv-r5", default="results/p1/lab7_round5_attackwindow.csv")
-    ap.add_argument("--no-round4", action="store_true", help="ไม่ใส่เซลล์รอบ 4 (ตารางแบบก่อนรอบ 4)")
-    ap.add_argument("--seeds", type=int, default=30, help="จำนวนรันที่ต้องมีต่อเซลล์")
+    ap.add_argument("--no-round4", action="store_true", help="Omit round-4 cells (pre-round-4 tables)")
+    ap.add_argument("--seeds", type=int, default=30, help="Required runs per cell")
     ap.add_argument("--outdir", default="results/p1")
     args = ap.parse_args()
     round4 = not args.no_round4
@@ -295,10 +293,10 @@ def main():
             by_scn.update(load_by_scn(args.summary_prefix_r5, R5_GROUPS))
         t5 = build_groups(by_scn, aw, v_specs(round4), args.seeds)
         write_pair(t5, V_COLS, V_HEADERS, out("table5_head_to_head"),
-                   "% ตาราง V: เทียบหัวต่อหัว (seed 1201-1230, ค่าช่วงโจมตี aw)", tag)
+                   "% Table V: Head-to-head comparison (seeds 1201-1230, attack-window values)", tag)
         t6 = build_groups(by_scn, aw, vi_specs(round4), args.seeds)
         write_pair(t6, VI_COLS, VI_HEADERS, out("table6_ablations"),
-                   "% ตาราง VI: การตัดทอนองค์ประกอบ (seed 1201-1230, ค่าช่วงโจมตี aw)", tag)
+                   "% Table VI: Component ablations (seeds 1201-1230, attack-window values)", tag)
     if args.tables in ("supp", "s1", "all"):
         by_scn = load_by_scn(args.summary_prefix, ["tcp"])
         if round4:
@@ -306,7 +304,7 @@ def main():
             by_scn.update(load_by_scn(args.summary_prefix_r5, R5_GROUPS))
         s1 = build_groups(by_scn, aw, s1_specs(round4), args.seeds)
         write_pair(s1, V_COLS, V_HEADERS, out("tableS1_tcp"),
-                   "% ตาราง S1: legit เป็น TCP (seed 1201-1230, ค่าช่วงโจมตี aw)", tag)
+                   "% Table S1: TCP legitimate users (seeds 1201-1230, attack-window values)", tag)
     if args.tables in ("supp", "s2", "all"):
         by_scn = load_by_scn(args.summary_prefix, ["clean10"])
         title = "10 users, no attacker"
@@ -316,7 +314,7 @@ def main():
             r.update({"group": title, "scenario": scn, "label": label})
             rows.append(r)
         write_pair([(title, rows)], S2_COLS, S2_HEADERS, out("tableS2_clean10"),
-                   "% ตาราง S2: โหลดปกติ 10 ผู้ใช้ ไม่มีผู้โจมตี (seed 1201-1230)", tag)
+                   "% Table S2: Clean 10-user load, no attacker (seeds 1201-1230)", tag)
     return 0
 
 

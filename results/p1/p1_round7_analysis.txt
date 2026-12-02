@@ -1,4 +1,4 @@
-== p1_round7_analysis: 276 cells, prefix results/p1/lab7_round7, n per cell [30]
+== p1_round7_analysis: 282 cells (276 primary + 6 thrip), prefix results/p1/lab7_round7, n per cell [30]
    coverage: evade=near-grid, dist=in-grid, split15=near-grid, flash=in-grid, finplain=near-grid, finevade=near-grid, base=in-grid, ood1=ood, ood2=ood, ood3=ood, ood4=ood, ood5=near-grid, ood6=near-grid, ood7=ood, ood8=ood, ood9=ood, ood10=ood, flash80=ood, finplain80=ood, finevade80=ood
 == per-scenario summary (designs sorted by CDR, ascending = better service); cdr mean +- 95% CI
 -- S6 main/evade (coverage near-grid, ref r7_base_none)
@@ -16,6 +16,7 @@
    hl1t        n=30 CDR 0.045+-0.017 legit 0.731 attack 9.494 atk_ratio 0.583 drops_mit 0.0 ESR 0.00 evaded=0
    pip         n=30 CDR 0.056+-0.014 legit 0.723 attack 9.855 atk_ratio 0.604 drops_mit 0.0 ESR 0.00 evaded=0
    hl4         n=30 CDR 0.064+-0.018 legit 0.718 attack 15.744 atk_ratio 0.964 drops_mit 0.0
+   thrbytesip  n=30 CDR 0.089+-0.017 legit 0.696 attack 13.725 atk_ratio 0.842 drops_mit 0.0 ESR 0.00 evaded=0
    aggrl       n=30 CDR 0.275+-0.028 legit 0.554 attack 16.028 atk_ratio 0.982 drops_mit 166.7 ESR 0.00 evaded=0
    aggsig      n=30 CDR 0.299+-0.035 legit 0.540 attack 16.173 atk_ratio 0.991 drops_mit 108.8 ESR 0.00 evaded=0
    agg05       n=30 CDR 0.300+-0.021 legit 0.533 attack 15.372 atk_ratio 0.941 drops_mit 342.8 ESR 0.00 evaded=0
@@ -41,6 +42,7 @@
    none        n=30 CDR 0.109+-0.013 legit 0.684 attack 18.699 atk_ratio 1.000 drops_mit 0.0
    hl4         n=30 CDR 0.109+-0.013 legit 0.684 attack 18.699 atk_ratio 1.000 drops_mit 0.0
    thrbytes    n=30 CDR 0.109+-0.013 legit 0.684 attack 18.699 atk_ratio 1.000 drops_mit 0.0 ESR 1.00 evaded=1
+   thrbytesip  n=30 CDR 0.109+-0.013 legit 0.684 attack 18.699 atk_ratio 1.000 drops_mit 0.0 ESR 1.00 evaded=1
    fqhost      n=30 CDR 0.113+-0.010 legit 0.678 attack 18.746 atk_ratio 1.003 drops_mit 0.0
    fq          n=30 CDR 0.127+-0.011 legit 0.667 attack 18.744 atk_ratio 1.002 drops_mit 0.0
    codel       n=30 CDR 0.169+-0.012 legit 0.637 attack 18.781 atk_ratio 1.004 drops_mit 0.0
@@ -62,6 +64,7 @@
    fqnoaqm     n=30 CDR 0.229+-0.040 legit 0.585 attack 16.072 atk_ratio 0.985 drops_mit 0.0
    aggrl       n=30 CDR 0.265+-0.026 legit 0.562 attack 15.896 atk_ratio 0.974 drops_mit 183.8 ESR 0.00 evaded=0
    aggsig      n=30 CDR 0.286+-0.033 legit 0.549 attack 16.205 atk_ratio 0.993 drops_mit 130.5 ESR 0.00 evaded=0
+   thrbytesip  n=30 CDR 0.293+-0.022 legit 0.544 attack 16.290 atk_ratio 0.998 drops_mit 0.0 ESR 0.00 evaded=1
    b2ip        n=30 CDR 0.297+-0.024 legit 0.541 attack 16.295 atk_ratio 0.998 drops_mit 0.0 ESR 0.00 evaded=1
    hl4         n=30 CDR 0.316+-0.023 legit 0.526 attack 16.322 atk_ratio 1.000 drops_mit 0.0
    none        n=30 CDR 0.317+-0.023 legit 0.525 attack 16.324 atk_ratio 1.000 drops_mit 0.0
@@ -81,6 +84,7 @@
    pip         n=30 CDR 0.000+-0.000 legit 18.983 attack 0.000 drops_mit 17.4 ESR 0.97
    thrbytes    n=30 CDR 0.000+-0.000 legit 18.983 attack 0.000 drops_mit 0.0 ESR 1.00
    pablip1k    n=30 CDR 0.000+-0.000 legit 18.983 attack 0.000 drops_mit 65.7 ESR 0.97
+   thrbytesip  n=30 CDR 0.000+-0.000 legit 18.983 attack 0.000 drops_mit 0.0 ESR 1.00
    codel       n=30 CDR 0.009+-0.003 legit 18.816 attack 0.000 drops_mit 0.0
    fq          n=30 CDR 0.022+-0.005 legit 18.578 attack 0.000 drops_mit 0.0
    fqb2ip      n=30 CDR 0.022+-0.005 legit 18.578 attack 0.000 drops_mit 0.0 ESR 1.00
@@ -99,6 +103,7 @@
    fqb2ip      n=30 CDR 0.129+-0.006 legit 16.526 attack 2.426 atk_ratio 0.272 drops_mit 0.0 ESR 0.00 evaded=0
    fqnoaqm     n=30 CDR 0.177+-0.009 legit 15.606 attack 3.690 atk_ratio 0.412 drops_mit 0.0
    thrbytes    n=30 CDR 0.194+-0.007 legit 15.297 attack 4.020 atk_ratio 0.449 drops_mit 0.0 ESR 0.00 evaded=0
+   thrbytesip  n=30 CDR 0.194+-0.007 legit 15.297 attack 4.020 atk_ratio 0.449 drops_mit 0.0 ESR 0.00 evaded=0
    fqhost      n=30 CDR 0.230+-0.006 legit 14.618 attack 4.678 atk_ratio 0.522 drops_mit 0.0
    fq          n=30 CDR 0.231+-0.006 legit 14.588 attack 4.708 atk_ratio 0.526 drops_mit 0.0
    hl4         n=30 CDR 0.251+-0.008 legit 14.229 attack 5.298 atk_ratio 0.589 drops_mit 0.0
@@ -124,6 +129,7 @@
    fqb2ip      n=30 CDR 0.290+-0.012 legit 13.470 attack 5.767 atk_ratio 0.607 drops_mit 0.0 ESR 0.00 evaded=0
    fqpablip    n=30 CDR 0.291+-0.028 legit 13.443 attack 3.437 atk_ratio 0.361 drops_mit 9907.3 ESR 0.00 evaded=0
    fqhost      n=30 CDR 0.298+-0.006 legit 13.322 attack 5.914 atk_ratio 0.620 drops_mit 0.0
+   thrbytesip  n=30 CDR 0.324+-0.011 legit 12.833 attack 6.726 atk_ratio 0.705 drops_mit 0.0 ESR 0.00 evaded=0
    pip         n=30 CDR 0.324+-0.023 legit 12.806 attack 5.465 atk_ratio 0.573 drops_mit 7835.3 ESR 0.00 evaded=0
    fqpip       n=30 CDR 0.353+-0.021 legit 12.265 attack 5.805 atk_ratio 0.609 drops_mit 7835.3 ESR 0.00 evaded=0
    hl4         n=30 CDR 0.385+-0.010 legit 11.676 attack 7.915 atk_ratio 0.828 drops_mit 0.0
@@ -291,11 +297,11 @@
    fq          n=30 CDR 0.582+-0.004 legit 7.921 attack 2.048 atk_ratio 0.906 drops_mit 0.0
    none        n=30 CDR 0.594+-0.003 legit 7.696 attack 2.276 atk_ratio 1.000 drops_mit 0.0
 -- tcp variant: no TCP base was run; CDR uses the UDP reference r7_base_none (not comparable to a TCP baseline)
-   none        n=30 CDR 0.567+-0.073 legit 0.308 attack 16.553
-   fq          n=30 CDR -0.045+-0.110 legit 0.770 attack 15.903
-   b2ip        n=30 CDR 0.550+-0.076 legit 0.321 attack 16.527
-   pablip      n=30 CDR -0.053+-0.113 legit 0.777 attack 5.423
-   fqpablip    n=30 CDR -0.057+-0.113 legit 0.779 attack 5.029
+   none        n=30 CDR nan+-nan legit 0.308 attack 16.553
+   fq          n=30 CDR nan+-nan legit 0.770 attack 15.903
+   b2ip        n=30 CDR nan+-nan legit 0.321 attack 16.527
+   pablip      n=30 CDR nan+-nan legit 0.777 attack 5.423
+   fqpablip    n=30 CDR nan+-nan legit 0.779 attack 5.029
 
 ==============================================================================
 DECISION RULES (spec section 4, fixed before the campaign)
@@ -329,5 +335,5 @@ R7-3 verdict: PASS
 R7-4 verdict: FAIL (claim not restricted)
 
 == R7-5 replication: refs cells vs same design on seeds 1301-1330 (Welch across blocks); p < 0.05 listed
-   tests run: 48; significant (p < 0.05): 0
+   tests run: 44 (4 zero-variance attacker-free pairs omitted); significant (p < 0.05): 0
 R7-5 (descriptive; not used to choose hypotheses): significant differences listed above

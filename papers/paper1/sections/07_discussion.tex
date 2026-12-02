@@ -14,19 +14,21 @@ victim-link loss share; each entry is the best simulated design, not a rule.}
 \toprule
 Observable signal & Recommended design & Evidence \\
 \midrule
-Trigger silent & Forest or Two-level (identical) & \S\ref{sec:res-crowd} \\
+Trigger silent & Forest or Two-level (identical) & \S\ref{sec:designs-twolevel} \\
 Trigger firing, link saturated, few keys, light users & FQ-host or a site-calibrated Hashlimit; add Two-level if attack delivery matters & \S\ref{sec:res-link} \\
-Victim link saturated, a substantial share of the loss there ($\ge$22\% observed) & Two-level (if only the core loses packets, FQ-host on both links suffices) & \S\ref{sec:res-victim} \\
+Victim link (10~Mb/s) saturated & 1.4\% downstream loss: FQ-host on both links (CDR parity; passes 8.0 vs.\ 4.4~Mb/s attack); $\ge 21.8\%$ downstream loss (exploratory): Two-level & \S\ref{sec:res-victim} \\
 Crowd present, many keys with high per-user load & Forest; avoid Two-level and an uncalibrated Hashlimit & \S\ref{sec:res-crowd} \\
 Per-key rates above a limit set from the local benign profile & Hashlimit at that limit & \S\ref{sec:res-crowd} \\
 Hundreds of keys, each at a low rate close to the benign profile & No tested design works; FQ worsens users & \S\ref{sec:res-ood} \\
-Benign traffic unlike the training profile & Retrain locally before relying on the forest & \S\ref{sec:res-bccc} \\
+Benign traffic unlike the training profile & Do not deploy directly; redesign features and validate locally & \S\ref{sec:res-bccc} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Per-window cost is modest: at most 204 keys scored in 18 to 33~$\mu$s per window
-(Two-level+loop; Supplementary Table~\ref{S-tab:s-r7profile}).
+(Two-level+loop; Supplementary Table~\ref{S-tab:s-r7profile}). Note that the
+undefended victim-link loss share in Row~3 of Table~\ref{tab:decision} is not
+observable from an edge router alone and would require victim-side telemetry.
 
 The failures are complementary: queueing cannot slow an attacker that respects its
 fair share, and attribution cannot spare a crowd it mislabels. Adversarial retraining covers only
@@ -39,11 +41,12 @@ Eight artefacts changed our conclusions. Each is listed with the check that
 exposes it.
 
 \textbf{(a) The decision key.} A (source IP, port) key produced an apparent
-evasion channel: per-source ESR was 0.93 under that key and 0.00 under the IP key.
+evasion channel: per-source ESR was 0.93 under that key and 0.00 under the IP key
+(round~3, Supplementary Table~\ref{S-tab:h2h}).
 Check: repeat with a second key.
 
-\textbf{(b) Whole-run averages.} A 38~s average dilutes an 8~s attack effect by up
-to $38/8=4.75\times$. Check: report attack-window metrics.
+\textbf{(b) Whole-run averages.} A 38~s active-traffic average (after the 2~s
+startup delay) dilutes an 8~s attack effect by up to $38/8=4.75\times$. Check: report attack-window metrics.
 
 \textbf{(c) Weak fixed baselines.} Baselines at $\lambda=0.5$ understate fixed
 mitigation and made the loop look useful. Check: add $\lambda=1$ baselines.

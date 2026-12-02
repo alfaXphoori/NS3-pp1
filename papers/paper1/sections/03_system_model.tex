@@ -12,9 +12,13 @@ The testbed is a dumbbell (Fig.~\ref{fig:topology}): a bottleneck link connects 
 router that fans out to two servers. Clients, attackers and background nodes
 each sit on their own /24 subnet (\texttt{10.2.x.0}, \texttt{10.3.x.0} and
 \texttt{10.4.x.0}). Edge links run at 100~Mbps with 2~ms delay. The
-bottleneck is 20~Mbps with 1~ms delay and is not swept; in the default configuration server-side links
-match edge capacity, so queueing occurs only at the bottleneck, a drop-tail
-queue of 1000 packets.
+bottleneck is 20~Mb/s with 1~ms delay and is not swept; in the default
+configuration server-side links match edge capacity (100~Mb/s), so queueing
+under FIFO designs occurs at the 1000-packet core queue, while queueing/AQM
+designs replace that root qdisc and non-core links keep ns-3's default flow-fair
+FQ-CoDel (which becomes active in the 10~Mb/s victim-link cells). Legitimate
+clients start over 2.0--2.5~s (background flows over 1.0--1.5~s) and run to 40~s
+(38~s of active traffic).
 
 Each legitimate client runs one of three services, assigned round-robin: port
 80 (536~B packets, 500~kb/s), port 443 (1200~B, 800~kb/s) and port 8080
@@ -110,8 +114,8 @@ online \\
 \end{tabular}
 \end{table}
 
-The attacker is evasion-aware but open-loop: it picks tactics from a fixed
-menu and does not observe the defense.
+The attacker is evasion-aware but open-loop (Table~\ref{tab:threat}): it picks
+tactics from a fixed menu and does not observe the defense.
 
 \subsection{Metrics}
 \label{sec:model-metrics}

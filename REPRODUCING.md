@@ -15,7 +15,7 @@ There are three levels. Each one builds confidence in a different layer:
 | 2. Spot check | seed 1 (or 301) of **every** campaign cell, compared row-by-row | a built Lab 7 binary | about 30 minutes |
 | 3. Full rerun | training data, both models, all 6,630 campaign runs, then level 1 | a built Lab 7 binary | many hours (see §6) |
 
-Paper 2 (feedback-induced shift) has its own campaign and gates; see §8.
+The top summary table covers rounds 1–3; Round 7 main-paper tables, figures, and addenda (the primary dataset for `main.pdf`) are detailed in §14. Paper 2 (feedback-induced shift) has its own campaign and gates; see §8.
 
 Run all commands from the ns-3 root **inside the container**
 (`/workspace/ns-3-allinone/ns-3-dev`), unless a step says otherwise.
@@ -450,7 +450,9 @@ python tools/similarity_check.py 8      # writes results/p1/similarity/report.js
   distributed denial-of-service (DDoS) attacks".
 
 Rebuilding the corpus from the manifest on 2026-10-08 gave the same 0.22% and
-the same 26 sources.
+the same 26 sources. Re-running `python tools/similarity_check.py 8` on the revised
+manuscript (9,970 words, 947 corpus documents) gives a 0.00% similarity index
+(0 matching sources at $N = 8$).
 
 **Drift.** Rebuilding from the manifest reports every document whose text no
 longer matches its recorded hash. On 2026-10-08, 12 of roughly 1,300 abstract
@@ -905,11 +907,11 @@ The runs are done (330 runs). Analysis of the `r7w_` cells (rule R7-6, descripti
 ```bash
 python3 tools/attack_window_metrics.py results/p1/lab7_round7w_victim2_timeseries.csv \
     --out results/p1/lab7_round7w_attackwindow.csv
-python3 tools/p1_round7_r76.py > results/p1/p1_round7_r76.txt   # R7-6: PASS, 3/3
+python3 tools/p1_round7_r76.py --tex-out results/p1/tableS_r76.tex > results/p1/p1_round7_r76.txt   # R7-6: PASS, 3/3
 ```
 
 The victim link runs ns-3's default FQ-CoDel, so `--serverQdisc=fq` equals `none` (the `r7w_*_sfq` cells match
-`r7v_*_none`); only `fqhost` is new.
+`r7v_*_none`); only `fqhost` is new. Copy `results/p1/tableS_r76.tex` to `papers/paper1/supplement/tables/`.
 
 **Addendum R7-7 (group `victim3`, 3 cells = 90 runs, labels `r7x_`).** Host-fair FQ on both the core and the
 10 Mb/s Server1 link. Pre-registered in `docs/plans/2026-10-26-p1-round7-addendum-r7-7.md`; launch only after it
@@ -920,26 +922,44 @@ PREFIX_BASE=results/p1/lab7_round7x GROUP=victim3 bash tools/run_p1_round7.sh
 # -> results/p1/lab7_round7x_victim3_{summary,timeseries}.csv
 python3 tools/attack_window_metrics.py results/p1/lab7_round7x_victim3_timeseries.csv \
     --out results/p1/lab7_round7x_attackwindow.csv
-python3 tools/p1_round7_r77.py > results/p1/p1_round7_r77.txt   # R7-7: PASS, 2/3
+python3 tools/p1_round7_r77.py --tex-out results/p1/tableS_r77.tex > results/p1/p1_round7_r77.txt   # R7-7: PASS, 2/3
 ```
 
-**Attack-window metrics, analysis, contrasts, tables, figure.** Round 6's files
+Copy `results/p1/tableS_r77.tex` to `papers/paper1/supplement/tables/`.
+
+**Post-audit addendum `thrip` (group `thrip`, 6 cells = 180 runs, labels `r7y_`).** Re-runs `Two-level-bytes` across
+the six main scenarios of Table 2 with `--decisionKey=srcip` (default prefix `results/p1/lab7_round7y`):
+
+```bash
+GROUP=thrip bash tools/run_p1_round7.sh
+# -> results/p1/lab7_round7y_thrip_{summary,timeseries}.csv
+python3 tools/attack_window_metrics.py results/p1/lab7_round7y_thrip_timeseries.csv \
+    --out results/p1/lab7_round7y_attackwindow.csv
+```
+
+**Attack-window metrics, analysis, contrasts, tables, figures.** Round 6's files
 (`lab7_round6_*_summary.csv`, `lab7_round6_attackwindow.csv`, §13) must exist: rule R7-5 compares the two blocks.
 
 ```bash
 python3 tools/attack_window_metrics.py results/p1/lab7_round7_*_timeseries.csv \
     --out results/p1/lab7_round7_attackwindow.csv
-python3 tools/p1_round7_analysis.py > results/p1/p1_round7_analysis.txt   # also writes p1_round7_cells.csv, p1_round7_rules.txt
-python3 tools/p1_round7_contrasts.py > results/p1/p1_round7_contrasts.txt # the paired contrasts quoted in Section VI
-python3 tools/p1_round7_holm.py > results/p1/p1_round7_holm.txt             # Holm over the 104 contrasts: 90 survive at 0.05
+python3 tools/p1_round7_analysis.py > results/p1/p1_round7_analysis.txt   # also writes p1_round7_cells.csv (282 cells), p1_round7_rules.txt
+python3 tools/p1_round7_contrasts.py > results/p1/p1_round7_contrasts.txt # paired contrasts & BCa bootstrap checks
+python3 tools/p1_round7_holm.py > results/p1/p1_round7_holm.txt             # Holm over 98 confirmatory contrasts: 86 survive at 0.05
 python3 tools/make_round7_tables.py                                       # results/p1/p1_round7_cells.csv -> results/p1
 python3 tools/plot_fig7.py --outdir results/p1                            # fig7_granularity_map.{pdf,png}
+python3 tools/plot_fig8_victim.py --outdir results/p1
+python3 tools/plot_fig9_loss_location.py --outdir results/p1
+python3 tools/plot_fig10_timeseries.py --from-reduced --outdir results/p1
+python3 tools/plot_fig11_crowd.py --outdir results/p1
+python3 tools/plot_fig12_ood.py --outdir results/p1
+python3 tools/plot_fig13_bccc.py --outdir results/p1
 ```
 
-`plot_fig7.py` writes to `papers/paper1/figs` by default, which the container does not mount, hence
-`--outdir`. Copy `results/p1/table_r7_{matrix,ood,crowd_victim}.tex` to `papers/paper1/tables/`,
-`results/p1/fig7_granularity_map.pdf` to `papers/paper1/figs/`, and
-`results/p1/tableS_r7_{full,profile}.tex` to `papers/paper1/supplement/tables/`.
+`plot_fig7.py` and its companion Round-7 figure scripts write to `papers/paper1/figs` by default, which the container
+does not mount, hence `--outdir`. Copy `results/p1/table_r7_{matrix,ood,crowd_victim}.tex` to `papers/paper1/tables/`,
+the generated `fig7`–`fig13` PDFs to `papers/paper1/figs/`, and `results/p1/tableS_r7_{full,profile}.tex` to
+`papers/paper1/supplement/tables/`.
 
 **T1: real-trace transfer test (BCCC-cPacket-Cloud-DDoS-2024).** The dataset is external and not committed
 (AWS Traffic Mirroring pcaps plus per-flow CSVs; we used Monday 18 and Tuesday 19 December 2023). It is

@@ -22,7 +22,7 @@ itself. Which granularity pays depends on the actuator, the decision key, the
 mitigation strength, the traffic and which resource is the bottleneck, and these
 factors are rarely varied together.
 
-This paper is a controlled closed-loop evaluation of 16 mitigation designs (21 configurations, plus two undefended references) in five
+This paper is a controlled closed-loop evaluation of 16 mitigation designs (22 configurations, plus two undefended references) in five
 actuator families. Outcomes for legitimate users are primary, attack traffic
 delivered is secondary, and detection metrics are tertiary. One design is a
 two-level detector in which an aggregate packet-rate trigger lowers the threshold
@@ -34,9 +34,9 @@ the others, not proposed as a solution. The contributions are as follows.
 \item \textbf{C1.} \emph{Harness and protocol.} A closed-loop ns-3 harness in
   which collateral damage is measured in the loop, with 30 paired seeds per cell
   and seed blocks disjoint from training and from each other. The decisive
-  round-7 campaign (276 cells) used rules R7-1 to R7-5, fixed in a dated plan
+  round-7 campaign (276 primary cells plus 20 addendum cells) used rules R7-1 to R7-5, fixed in a dated plan
   before any run. R7-3 passed, R7-1, R7-2 and R7-4 failed, and the replication
-  check R7-5 is descriptive: 0 of 48 cross-block differences were significant.
+  check R7-5 is descriptive: 0 of 44 non-degenerate cross-block differences were significant.
   Two later addendum rules, post hoc to R7-3, also passed (R7-6, R7-7).
 \item \textbf{C2.} \emph{A conditional map.} Per-source attribution pays where
   much of the undefended user loss occurred at the victim link (split+mimicry
@@ -51,7 +51,7 @@ the others, not proposed as a solution. The contributions are as follows.
   serves users at least as well as the two-level design and best against the plain
   attack (near-grid cells); at 80 users $\times$ 2~Mb/s Two-level is better
   against the evading attack ($-0.134$ against Forest). Attribution does not pay against many low-rate bots,
-  which evade every design, or on real traffic without local retraining.
+  which evade every design, or on real traffic without local feature redesign and validation.
 \item \textbf{C3.} \emph{Mechanisms.} The feature \texttt{share\_of\_total}
   couples a key's score to router-wide load and causes the crowd collateral of
   the two-level design; the collateral follows the per-user load, not the number

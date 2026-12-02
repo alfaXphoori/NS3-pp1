@@ -11,6 +11,14 @@
    scenarios counted: 3/3 (need >= 2)
 R7-6 verdict: PASS
 
+== descriptive: paired CDR_10 difference (against 10 Mb/s attacker-free reference)
+   evade     pablip-sfq      -0.3121 [-0.3425, -0.2817] p=4.4e-19 d_z=-3.83 n=30
+   evade     pablip-sfqhost  -0.3114 [-0.3419, -0.2809] p=5e-19 d_z=-3.82 n=30
+   split15   pablip-sfq      -0.3910 [-0.4214, -0.3606] p=8.7e-22 d_z=-4.80 n=30
+   split15   pablip-sfqhost  -0.2789 [-0.3094, -0.2484] p=1e-17 d_z=-3.41 n=30
+   finplain  pablip-sfq      -0.1261 [-0.1433, -0.1089] p=3.2e-15 d_z=-2.74 n=30
+   finplain  pablip-sfqhost  -0.1253 [-0.1425, -0.1082] p=3.6e-15 d_z=-2.73 n=30
+
 == descriptive: mean CDR per cell (vs unconstrained reference | vs 10 Mb/s reference)
    r7v_evade_none               0.3384 | 0.3384
    r7v_evade_pablip             0.0263 | 0.0263

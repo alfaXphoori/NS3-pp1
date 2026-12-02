@@ -6,8 +6,9 @@ ML intrusion detection is well surveyed
 mostly scored offline on labelled datasets such as
 CICIDS2017~\cite{sharafaldin2018cicids}: Kitsune~\cite{mirsky2018kitsune} uses
 an ensemble of autoencoders and Lucid~\cite{doriguzzi2020lucid} a lightweight
-convolutional network; Whisper~\cite{fu2021whisper} and
-Xatu~\cite{xu2022xatu} target robust detection of malicious traffic and DDoS.
+convolutional network; Whisper~\cite{fu2021whisper} uses frequency-domain features
+for high-throughput, evasion-robust detection, and Xatu~\cite{xu2022xatu}
+accelerates DDoS detection using auxiliary ISP signals.
 The countermeasure a verdict would trigger is never applied. Sommer and
 Paxson~\cite{sommer2010outside} argued that misclassification costs more in
 intrusion detection. Arp
@@ -31,14 +32,15 @@ reports the legitimate traffic it drops. Aggregate-based congestion
 control~\cite{mahajan2002aggregates} rate-limits a congesting \emph{aggregate}
 and already names \emph{collateral damage} as legitimate traffic caught by an
 over-broad signature, and Pushback~\cite{ioannidis2002pushback} implements
-it in routers. Blackholing is a deployed aggregate actuator, refined by
-Stellar~\cite{dietzel2018stellar}; hierarchical
-heavy hitters~\cite{zhang2004hhh} locate the prefixes it targets.
-SDN made the
-loop programmable \cite{giotis2014openflow,yan2016sdnddos};
-Bohatei~\cite{fayaz2015bohatei} deploys defenses elastically and
-Poseidon~\cite{zhang2020poseidon} uses programmable switches. Kumar and
-Agarwal~\cite{kumar2025collateral} note that collateral damage
+it in routers. Blackholing is a deployed aggregate actuator;
+Stellar~\cite{dietzel2018stellar} refines it at exchange points with port- and
+protocol-selective rules (analogous in signature granularity to Policer-sig),
+whereas hierarchical heavy hitters~\cite{zhang2004hhh} locate offending prefixes.
+SDN made the loop programmable \cite{giotis2014openflow,yan2016sdnddos};
+Bohatei~\cite{fayaz2015bohatei} deploys defenses elastically against dynamic
+attackers, and Poseidon~\cite{zhang2020poseidon} uses programmable switches
+under adaptive floods while measuring benign collateral. Kumar and
+Agarwal~\cite{kumar2025collateral} note in cloud microservice isolation that collateral damage
 receives little attention in DDoS mitigation, and
 Excalibur~\cite{chen2024excalibur} generates attack traffic at
 scale for testing defenses. Mirkovic
@@ -48,18 +50,21 @@ benchmarks; this paper shares that position
 but uses network-level metrics (Section~\ref{sec:discussion-threats}).
 
 Fair queueing protects flows without attributing an attack.
-FQ-CoDel~\cite{hoeilandjorgensen2018fqcodel} isolates flows at the bottleneck,
-and core-stateless fair queueing~\cite{stoica1998csfq} approximates fair shares
+FQ-CoDel~\cite{hoeilandjorgensen2018fqcodel} isolates flows (not hosts) at the bottleneck,
+and core-stateless fair queueing~\cite{stoica1998csfq} approximates per-flow shares
 without per-flow state in the core. CAKE~\cite{hoeilandjorgensen2018cake} is
 a deployed queue manager that can also share capacity per host; the
 fair-queueing baselines here are FQ-CoDel and a host-fair variant (FQ-host).
 Learned and in-network mitigation also acts: Simpson
-et~al.~\cite{simpson2020perhost} train reinforcement-learning agents per host,
+et~al.~\cite{simpson2020perhost} train reinforcement-learning agents per host
+and measure benign HTTP/TCP goodput in-loop under non-evasive attacks, whereas
+our study varies evasion tactics, aggregate triggers and bottleneck placement;
 Malialis and Kudenko~\cite{malialis2015multiagent} use multiagent reinforcement
 learning, Hasan et~al.~\cite{hasan2026detection2policy} gate
 mitigation actions to limit benign terminations, and
 PacketScore~\cite{kim2004packetscore,kim2006packetscore} scores
-each packet by its estimated legitimacy. Euclid~\cite{ilha2021euclid},
+each packet by its estimated legitimacy. Euclid~\cite{ilha2021euclid} gates
+sketch-based per-packet filtering behind an entropy anomaly stage, while
 Jaqen~\cite{liu2021jaqen} and ACC-Turbo~\cite{alcoz2022acc} mitigate in the
 data plane.
 
@@ -89,14 +94,16 @@ example needs to be realistic for network traffic. Low-rate
 attacks~\cite{kuzmanovic2003shrew} and link-flooding attacks such as
 Crossfire~\cite{kang2013crossfire} and Coremelt~\cite{studer2009coremelt} evade
 volume-based detection by other routes than splitting;
-SPIFFY~\cite{kang2016spiffy} and CoDef~\cite{lee2013codef} defend against them.
+SPIFFY~\cite{kang2016spiffy} and CoDef~\cite{lee2013codef} defend against link-flooding attacks.
 The tactics here (splitting,
 and port, shape and size mimicry) are constraint-respecting traffic-space
 changes, chosen open-loop from a fixed menu. Realistic threat models must limit what the attacker
 knows~\cite{apruzzese2022modeling}, and real attackers tend to use simple
 tactics~\cite{apruzzese2023real}, as measured here. Splitting a fixed volume across more hosts defeats a per-source
 detector at unchanged aggregate power
-(Supplementary Fig.~\ref{S-fig:esr_rate}; Supplementary Table~\ref{S-tab:features}).
+(Supplementary Fig.~\ref{S-fig:esr_rate}; Supplementary Table~\ref{S-tab:features}),
+while failure against 100--200 low-rate bots underscores why active probing~\cite{kang2016spiffy}
+or multi-AS collaboration~\cite{lee2013codef} is needed outside single-router observation.
 
 \subsection{Detection Granularity}
 
@@ -112,42 +119,47 @@ congestion control~\cite{mahajan2002aggregates} and
 ACC-Turbo~\cite{alcoz2022acc} act on aggregates; Mahajan et~al.\ already
 note that flash crowds and DoS attacks look alike from the network.
 PacketScore~\cite{kim2006packetscore} lets the current overload move its
-discard threshold, and Euclid~\cite{ilha2021euclid} classifies packets only
-after a statistical detection stage; both precede the two-level design. This paper asks where that design pays, not whether it is new.
+discard threshold, and Euclid~\cite{ilha2021euclid} activates per-packet
+filtering only after an entropy anomaly stage; both precede the two-level design. This paper asks where that design pays, not whether it is new.
 
 \subsection{Summary of the Gap}
 
 Closed-loop DDoS defense and measuring damage to legitimate users
 are prior work (Table~\ref{tab:related}). What is missing is their
 combination: a learned per-source detector, in-loop mitigation against
-deployable aggregate and fair-queueing actuators, and an adaptive evader,
+queueing and policer actuators, and an adaptive evader,
 evaluated together with decision rules fixed in advance
 (Section~\ref{sec:protocol}). This paper provides that evaluation and a map of
 where per-source attribution pays.
 
 \begin{table}[t]
 \centering
-\caption{Closed-loop DDoS defenses compared on the properties this paper
-combines. \checkmark: yes; $\circ$: partial or not established from the
-cited work; --: no.}
+\caption{Network-layer closed-loop DDoS defenses compared on the properties
+this paper combines. Queue/policer: compares against fair queueing or token-bucket
+policer baselines; In-loop real traffic: replays captured traffic inside the
+mitigation loop (this paper tests real traffic open-loop only, failing transfer).
+\checkmark: yes; $\circ$: partial or not established from the cited text; --: no.}
 \label{tab:related}
 \footnotesize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{lccccc}
 \toprule
-Work & \shortstack{Closed\\loop} & \shortstack{Collateral\\in loop} & \shortstack{Deployable\\baseline} & \shortstack{Evasive\\attacker} & \shortstack{Real\\traffic} \\
+Work & \shortstack{Closed\\loop} & \shortstack{Collateral\\in loop} & \shortstack{Queue/\\policer} & \shortstack{Evasive\\attacker} & \shortstack{In-loop\\real traffic} \\
 \midrule
 D-WARD~\cite{mirkovic2002dward} & \checkmark & \checkmark & -- & -- & $\circ$ \\
 Aggregate CC~\cite{mahajan2002aggregates} & \checkmark & $\circ$ & -- & -- & $\circ$ \\
 Pushback~\cite{ioannidis2002pushback} & \checkmark & $\circ$ & -- & -- & -- \\
-Bohatei~\cite{fayaz2015bohatei} & \checkmark & $\circ$ & $\circ$ & -- & $\circ$ \\
-Poseidon~\cite{zhang2020poseidon} & \checkmark & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\
-ACC-Turbo~\cite{alcoz2022acc} & \checkmark & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\
-Simpson et~al.~\cite{simpson2020perhost} & \checkmark & $\circ$ & $\circ$ & -- & -- \\
+PacketScore~\cite{kim2006packetscore} & \checkmark & $\circ$ & -- & -- & $\circ$ \\
+Stellar~\cite{dietzel2018stellar} & \checkmark & $\circ$ & -- & -- & $\circ$ \\
+Bohatei~\cite{fayaz2015bohatei} & \checkmark & $\circ$ & $\circ$ & \checkmark & $\circ$ \\
+Poseidon~\cite{zhang2020poseidon} & \checkmark & \checkmark & $\circ$ & \checkmark & $\circ$ \\
+Simpson et~al.~\cite{simpson2020perhost} & \checkmark & \checkmark & $\circ$ & -- & -- \\
+Euclid~\cite{ilha2021euclid} & \checkmark & $\circ$ & -- & -- & $\circ$ \\
+Jaqen~\cite{liu2021jaqen} & \checkmark & $\circ$ & -- & -- & $\circ$ \\
+ACC-Turbo~\cite{alcoz2022acc} & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
 Hasan et~al.~\cite{hasan2026detection2policy} & \checkmark & \checkmark & $\circ$ & -- & $\circ$ \\
-Kumar, Agarwal~\cite{kumar2025collateral} & \checkmark & \checkmark & -- & -- & $\circ$ \\
 \midrule
-This paper & \checkmark & \checkmark & \checkmark & \checkmark & $\circ$ \\
+This paper & \checkmark & \checkmark & \checkmark & \checkmark & -- \\
 \bottomrule
 \end{tabular}
 \end{table}

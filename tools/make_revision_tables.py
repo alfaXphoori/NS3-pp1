@@ -1,29 +1,31 @@
 #!/usr/bin/env python3
 """
-make_revision_tables.py - Table III (กวาดเกณฑ์จุดชนวนของ P) และ Table IV (การโจมตีใหม่)
-จากแคมเปญแก้ไขตามคำวิจารณ์ของ Reviewer (seed 1101-1130)
+make_revision_tables.py - Table III (Two-level trigger threshold sweep) and Table IV (new attacks)
+from the revision campaign (seeds 1101-1130).
 
-Table III มี 4 กลุ่ม: evade / flash / dist + "Clean traffic (3 users, no attacker)" (rev_trig{T}_clean_twolevelcl,
-ref B0 = rev_base) และคอลัมน์ "Trigger windows" = ids_alerts เฉลี่ยของ rev_trig{T}_clean_aggregate (B1-agg ที่ T
-เดียวกันนับหน้าต่างที่ aggregate >= T ซึ่งคือหน้าต่างที่ trigger ของ P ทำงานพอดี) ที่กลุ่มอื่นเป็น "--"
-Legit tput / Attack tput / CDR ในทั้งสองตารางเป็นค่าช่วงโจมตี (10, 18] s (CDR = ค่าเฉลี่ยข้าม seed ของ
-1 - aw_legit_mbps(เซลล์, s) / aw_legit_mbps(อ้างอิง, s) จับคู่ตาม seed พิมพ์ "mean ± CI"; Delay = delay ช่วงโจมตี
-ถ่วงน้ำหนักด้วย legit_mbps ต่อตัวอย่าง ดู make_tables.py); CSV เก็บค่าระดับรันเดิมไว้ด้วย
-Table IV เพิ่มคอลัมน์ TTD (s) (นิยามเดียวกับ Table I) และกลุ่ม "Constant rate under the trigger" 4 กลุ่ม
-(rev_bytes_{R}k_*, 6 โฮสต์ x R Mbps, R = 2.0/2.5/3.0/3.5; แถว B0, B2, B1-agg, P; CDR อ้าง rev_base)
-กติกาจัดรูป Legit drops / Alerts แบบ zero-inflated และการรวมแถวที่เหมือนกันในกลุ่มเดียวกัน อยู่ใน make_tables.py
+Table III has 4 groups: evade / flash / dist + "Clean traffic (3 users, no attacker)"
+(rev_trig{T}_clean_twolevelcl, ref B0 = rev_base) with "Trigger windows" = mean ids_alerts of
+rev_trig{T}_clean_aggregate (B1-agg at threshold T counts windows with aggregate >= T); other
+groups display "--".
+Legit tput / Attack tput / CDR in both tables use attack-window values over (10, 18] s
+(CDR = cross-seed mean of 1 - aw_legit_mbps(cell, s) / aw_legit_mbps(ref, s) paired by seed,
+formatted "mean ± CI"; Delay = byte-weighted attack-window delay, see make_tables.py). CSVs
+also keep whole-run averages.
+Table IV adds TTD (s) (defined as in Table I) and 4 "Constant rate under the trigger" groups
+(rev_bytes_{R}k_*, 6 hosts x R Mbps, R = 2.0/2.5/3.0/3.5; rows B0, B2, B1-agg, P; ref rev_base).
+Zero-inflated formatting for Legit drops / Alerts and identical-row merging reuse make_tables.py.
 
-อินพุต:
-  results/p1/lab7_revision_{base,trig,split,under,fin,clean,bytes}_summary.csv   (อ่านคอลัมน์ตามชื่อหัว)
-  results/p1/lab7_revision_attackwindow.csv                          (จาก attack_window_metrics.py)
-เอาต์พุต (ใน --outdir):
+Input:
+  results/p1/lab7_revision_{base,trig,split,under,fin,clean,bytes}_summary.csv
+  results/p1/lab7_revision_attackwindow.csv
+Output (in --outdir):
   table3_trigger_sweep.{csv,tex}, table4_new_attacks.{csv,tex}
-  CSV เก็บค่าดิบไม่ปัดเศษ; .tex ใช้รูปแบบเดียวกับ Table I (mean ± 95% CI, ESR เป็น Wilson CI)
+  CSVs store unrounded values; .tex uses Table I formatting (mean ± 95% CI, ESR Wilson CI).
 
-ใช้งาน:
+Usage:
     python3 tools/make_revision_tables.py --outdir results/p1
 
-ใช้เฉพาะ standard library (reuse ฟังก์ชันสรุปจาก make_tables.py)
+Standard library only (reuses summary helpers from make_tables.py).
 """
 import argparse
 import os
@@ -33,10 +35,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import figstyle as fs
 import make_tables as mt
 
-GROUP_IDS = ["base", "trig", "split", "under", "fin", "clean", "bytes"]   # bytestrig ไม่อยู่ในตารางนี้
+GROUP_IDS = ["base", "trig", "split", "under", "fin", "clean", "bytes"]   # bytestrig omitted from this table
 TRIGGERS = [500, 1000, 2000, 3000, 4000, 6000]
 
-# Table III: (ชื่อกลุ่มใน scenario, หัวกลุ่ม, scenario ของ B0)
+# Table III: (scenario group name, title, B0 reference scenario)
 T3_GROUPS = [
     ("evade", "Evasion channel (6 hosts, port+shape)", "rev_evade_none"),
     ("flash", "Flash crowd (20 users, no attacker)", "rev_flashbase"),
@@ -45,7 +47,7 @@ T3_GROUPS = [
 CLEAN_TITLE = "Clean traffic (3 users, no attacker)"
 CLEAN_B0 = "rev_base"
 
-# Table IV: (prefix, หัวกลุ่ม, scenario อ้างอิงสำหรับ CDR, รายการ defense)
+# Table IV: (prefix, group title, CDR reference scenario, defense list)
 T4_DEFENSES = [("none", "B0"), ("mladv", "B2"), ("cladv", "B3-cl"),
                ("aggregate", "B1-agg"), ("twolevelcl", "P")]
 T4_DEFENSES_BYTES = [("none", "B0"), ("mladv", "B2"), ("aggregate", "B1-agg"), ("twolevelcl", "P")]
@@ -89,8 +91,8 @@ T4_CSV_COLS = ["group", "scenario", "label", "n", "legit_tput_aw_mbps_mean", "le
 
 def need(by_scn, scn):
     if scn not in by_scn:
-        raise SystemExit(f"[make_revision_tables] ไม่พบ scenario '{scn}' ในไฟล์ summary - "
-                         "ตรวจว่าแคมเปญแก้ไขรันครบทุกกลุ่ม")
+        raise SystemExit(f"[make_revision_tables] scenario '{scn}' missing from summary CSVs - "
+                         "check that all revision groups completed")
     return by_scn[scn]
 
 
@@ -106,7 +108,7 @@ def build_table3(by_scn, aw):
             r.update({"group": title, "scenario": scn, "trigger_pps": trig, "label": label})
             rows.append(r)
         groups.append((title, rows))
-    # กลุ่ม clean: B0 = rev_base, แถวต่อ T จาก clean_twolevelcl, Trigger windows จาก clean_aggregate
+    # clean group: B0 = rev_base, per-T rows from clean_twolevelcl, Trigger windows from clean_aggregate
     rows = []
     r = mt.summarize(need(by_scn, CLEAN_B0), aw.get(CLEAN_B0, []))
     r.update({"group": CLEAN_TITLE, "scenario": CLEAN_B0, "trigger_pps": "", "label": "B0",
@@ -128,7 +130,7 @@ def build_table3(by_scn, aw):
 
 
 def join_trigger_labels(labels):
-    """ป้ายตัวเลขล้วนที่รวมครบหกค่า -> ช่วง 'lo--hi'; ไม่ครบ -> คั่นด้วย ', '"""
+    """Numeric labels covering all six thresholds collapse to 'lo--hi'; otherwise ', '."""
     if len(labels) == len(TRIGGERS) and all(l.isdigit() for l in labels):
         return f"{labels[0]}--{labels[-1]}"
     return ", ".join(labels)
@@ -139,7 +141,7 @@ def build_table4(by_scn, aw):
     for prefix, title, ref, defenses in T4_GROUPS:
         ref_tput = mt.fs.mean_ci(fs.col(need(by_scn, ref), "legit_throughput_mbps"))[0]
         if ref not in aw:
-            raise SystemExit(f"[make_revision_tables] ไม่พบ '{ref}' ใน attack-window CSV")
+            raise SystemExit(f"[make_revision_tables] missing '{ref}' in attack-window CSV")
         rows = []
         for suffix, label in defenses:
             scn = prefix + suffix
@@ -164,9 +166,9 @@ def flatten(groups, csv_cols):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="สร้าง Table III (trigger sweep) และ Table IV (new attacks)")
+    ap = argparse.ArgumentParser(description="Build Table III (trigger sweep) and Table IV (new attacks)")
     ap.add_argument("--summary-prefix", default="results/p1/lab7_revision",
-                    help="ใช้ {prefix}_{base,trig,split,under,fin}_summary.csv")
+                    help="Use {prefix}_{base,trig,split,under,fin}_summary.csv")
     ap.add_argument("--attackwindow-csv", default="results/p1/lab7_revision_attackwindow.csv")
     ap.add_argument("--outdir", default="results/p1")
     args = ap.parse_args()
@@ -183,14 +185,14 @@ def main():
     mt.write_csv_rows(flatten(t3, T3_CSV_COLS), T3_CSV_COLS,
                       os.path.join(args.outdir, "table3_trigger_sweep.csv"), tag)
     mt.write_grouped_tex(os.path.join(args.outdir, "table3_trigger_sweep.tex"),
-                         "% ตาราง III: กวาดเกณฑ์จุดชนวนของ P (seed 1101-1130)",
+                         "% Table III: Trigger threshold sweep of Two-level+loop (seeds 1101-1130)",
                          T3_HEADERS, T3_COLS, t3, tag, label_join=join_trigger_labels)
 
     t4 = build_table4(by_scn, aw)
     mt.write_csv_rows(flatten(t4, T4_CSV_COLS), T4_CSV_COLS,
                       os.path.join(args.outdir, "table4_new_attacks.csv"), tag)
     mt.write_grouped_tex(os.path.join(args.outdir, "table4_new_attacks.tex"),
-                         "% ตาราง IV: การโจมตีใหม่ (seed 1101-1130)",
+                         "% Table IV: New attack variants (seeds 1101-1130)",
                          T4_HEADERS, T4_COLS, t4, tag)
     return 0
 

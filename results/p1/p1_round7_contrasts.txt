@@ -78,7 +78,7 @@ D.drops.finevade80.pablip-b2ip | drops | pablip - b2ip | n=30 | +0.00000 [+0.000
 D.cdr.finevade80.pablip-fq | cdr | pablip - fq | n=30 | -0.14385 [-0.15373, -0.13396] | p=<1e-12 | d_z=-5.43
 D.cdr.finplain80.b2ip-fq | cdr | b2ip - fq | n=30 | -0.02491 [-0.02884, -0.02099] | p=<1e-12 | d_z=-2.37
 D.cdr.flash80.hl1-none | cdr | hl1 - none | n=30 | +0.00000 [+0.00000, +0.00000] | p=n/a | d_z=n/a
-D.drops.flash.pablip-b2ip | drops | pablip - b2ip | n=30 | +65.73333 [-68.70643, +200.17310] | p=0.326 | d_z=+0.18
+D.drops.flash.pablip-b2ip | drops | pablip - b2ip | n=30 | +65.73333 [zero-inflated: 1/30 nonzero, spike=1972] | p=n/a (Fisher=1.000) | d_z=n/a
 D.cdr.flash.hl1-none | cdr | hl1 - none | n=30 | +0.47888 [+0.46423, +0.49354] | p=<1e-12 | d_z=+12.20
 E.atk.ood2.b2ip-none | atk | b2ip - none | n=30 | -0.00919 [-0.01390, -0.00447] | p=4.16e-04 | d_z=-0.73
 E.atk.ood2.pablip-none | atk | pablip - none | n=30 | -8.79023 [-9.35681, -8.22366] | p=<1e-12 | d_z=-5.79
@@ -101,7 +101,7 @@ E.cdr.ood8.pablip-none | cdr | pablip - none | n=30 | +0.00000 [+0.00000, +0.000
 E.cdr.ood8.hl1-none | cdr | hl1 - none | n=30 | +0.00000 [+0.00000, +0.00000] | p=n/a | d_z=n/a
 E.atk.ood8.pablip-none | atk | pablip - none | n=30 | +0.00000 [+0.00000, +0.00000] | p=n/a | d_z=n/a
 E.cdr.ood9.pablip-none | cdr | pablip - none | n=30 | +0.00000 [+0.00000, +0.00000] | p=n/a | d_z=n/a
-E.atk.ood9.hl1-none | atk | hl1 - none | n=30 | -9.32281 [-9.32282, -9.32281] | p=n/a | d_z=n/a
+E.atk.ood9.hl1-none | atk | hl1 - none | n=30 | -9.32281 [-9.32282, -9.32281] | p=<1e-12 | d_z=-3170615.66
 E.cdr.ood10.pablip-none | cdr | pablip - none | n=30 | +0.00000 [+0.00000, +0.00000] | p=n/a | d_z=n/a
 E.atk.ood10.hl1-none | atk | hl1 - none | n=30 | -12.28630 [-12.33160, -12.24101] | p=<1e-12 | d_z=-101.28
 E.atk.evade.thrbytes-none | atk | thrbytes - none | n=30 | +0.00000 [+0.00000, +0.00000] | p=n/a | d_z=n/a
@@ -110,21 +110,32 @@ E.atk.split15.thrbytes-none | atk | thrbytes - none | n=30 | +0.00000 [+0.00000,
 E.atk.finevade.thrbytes-none | atk | thrbytes - none | n=30 | +0.00000 [+0.00000, +0.00000] | p=n/a | d_z=n/a
 E.atk.finplain.thrbytes-none | atk | thrbytes - none | n=30 | -4.93265 [-5.12903, -4.73627] | p=<1e-12 | d_z=-9.38
 
-# bootstrap check: percentile 95% CI of the mean paired difference, 10000 resamples of seeds, rng seed 1; agree = both intervals exclude 0 or both include 0
-# id | n | mean | t-CI | bootstrap CI | agree on excluding 0
-B.cdr.evade.fqhost-pablip | n=30 | -0.00680 | t [-0.01261, -0.00100] | boot [-0.01260, -0.00157] | agree (excludes 0)
-B.cdr.dist.fqhost-pablip | n=30 | +0.10768 | t [+0.09798, +0.11738] | boot [+0.09843, +0.11667] | agree (excludes 0)
-B.cdr.split15.fqhost-pablip | n=30 | -0.01033 | t [-0.01887, -0.00178] | boot [-0.01896, -0.00301] | agree (excludes 0)
-B.cdr.flash.fqhost-pablip | n=30 | +0.02174 | t [+0.01676, +0.02672] | boot [+0.01708, +0.02640] | agree (excludes 0)
-B.cdr.finplain.fqhost-pablip | n=30 | -0.10156 | t [-0.12948, -0.07363] | boot [-0.12861, -0.07546] | agree (excludes 0)
-B.cdr.finevade.fqhost-pablip | n=30 | +0.03401 | t [+0.00243, +0.06560] | boot [+0.00394, +0.06446] | agree (excludes 0)
-C.cdr.evade.pablip-fq | n=30 | -0.04390 | t [-0.05642, -0.03137] | boot [-0.05564, -0.03202] | agree (excludes 0)
-C.cdr.evade.pablip-fqhost | n=30 | -0.03835 | t [-0.05109, -0.02560] | boot [-0.05079, -0.02685] | agree (excludes 0)
-C.cdr.split15.pablip-fq | n=30 | -0.32737 | t [-0.36221, -0.29252] | boot [-0.36077, -0.29507] | agree (excludes 0)
-C.cdr.split15.pablip-fqhost | n=30 | -0.33898 | t [-0.37286, -0.30510] | boot [-0.37147, -0.30751] | agree (excludes 0)
-C.cdr.finplain.pablip-fq | n=30 | -0.05461 | t [-0.06220, -0.04702] | boot [-0.06112, -0.04700] | agree (excludes 0)
-C.cdr.finplain.pablip-fqhost | n=30 | -0.05450 | t [-0.06210, -0.04691] | boot [-0.06100, -0.04687] | agree (excludes 0)
-D.cdr.finplain.b2ip-pablip | n=30 | -0.26387 | t [-0.29150, -0.23624] | boot [-0.28993, -0.23770] | agree (excludes 0)
-D.cdr.finevade.b2ip-pablip | n=30 | -0.02948 | t [-0.07030, +0.01135] | boot [-0.06761, +0.00861] | agree (includes 0)
-B.atk.evade.pablip-fqhost | n=30 | -9.98562 | t [-10.74479, -9.22645] | boot [-10.69723, -9.27291] | agree (excludes 0)
-B.atk.split15.pablip-fqhost | n=30 | -10.56811 | t [-11.33722, -9.79900] | boot [-11.24932, -9.80436] | agree (excludes 0)
+# bootstrap check: BCa 95% CI of the mean paired difference, 10000 resamples of seeds, rng seed 1; agree = both intervals exclude 0 or both include 0
+# id | n | mean | t-CI | BCa bootstrap CI | agree on excluding 0
+B.cdr.evade.fqhost-pablip | n=30 | -0.00680 | t [-0.01261, -0.00100] | boot [-0.01340, -0.00209] | agree (excludes 0)
+B.cdr.dist.fqhost-pablip | n=30 | +0.10768 | t [+0.09798, +0.11738] | boot [+0.09796, +0.11633] | agree (excludes 0)
+B.cdr.split15.fqhost-pablip | n=30 | -0.01033 | t [-0.01887, -0.00178] | boot [-0.02044, -0.00380] | agree (excludes 0)
+B.cdr.flash.fqhost-pablip | n=30 | +0.02174 | t [+0.01676, +0.02672] | boot [+0.01725, +0.02657] | agree (excludes 0)
+B.cdr.finplain.fqhost-pablip | n=30 | -0.10156 | t [-0.12948, -0.07363] | boot [-0.12733, -0.07430] | agree (excludes 0)
+B.cdr.finevade.fqhost-pablip | n=30 | +0.03401 | t [+0.00243, +0.06560] | boot [+0.00357, +0.06387] | agree (excludes 0)
+C.cdr.evade.pablip-fq | n=30 | -0.04390 | t [-0.05642, -0.03137] | boot [-0.05593, -0.03222] | agree (excludes 0)
+C.cdr.evade.pablip-fqhost | n=30 | -0.03835 | t [-0.05109, -0.02560] | boot [-0.05196, -0.02758] | agree (excludes 0)
+C.cdr.split15.pablip-fq | n=30 | -0.32737 | t [-0.36221, -0.29252] | boot [-0.36129, -0.29566] | agree (excludes 0)
+C.cdr.split15.pablip-fqhost | n=30 | -0.33898 | t [-0.37286, -0.30510] | boot [-0.37099, -0.30709] | agree (excludes 0)
+C.cdr.finplain.pablip-fq | n=30 | -0.05461 | t [-0.06220, -0.04702] | boot [-0.06031, -0.04548] | agree (excludes 0)
+C.cdr.finplain.pablip-fqhost | n=30 | -0.05450 | t [-0.06210, -0.04691] | boot [-0.06013, -0.04524] | agree (excludes 0)
+D.cdr.finplain.b2ip-pablip | n=30 | -0.26387 | t [-0.29150, -0.23624] | boot [-0.28880, -0.23655] | agree (excludes 0)
+D.cdr.finevade.b2ip-pablip | n=30 | -0.02948 | t [-0.07030, +0.01135] | boot [-0.06835, +0.00805] | agree (includes 0)
+D.cdr.finevade80.pablipns-pablip | n=30 | -0.00327 | t [-0.00826, +0.00173] | boot [-0.00731, +0.00226] | agree (includes 0)
+B.atk.evade.pablip-fqhost | n=30 | -9.98562 | t [-10.74479, -9.22645] | boot [-10.67653, -9.26335] | agree (excludes 0)
+B.atk.split15.pablip-fqhost | n=30 | -10.56811 | t [-11.33722, -9.79900] | boot [-11.19432, -9.74052] | agree (excludes 0)
+B.atk.evade.hl1-pablip | n=30 | -1.28589 | t [-2.05393, -0.51786] | boot [-2.03903, -0.57773] | agree (excludes 0)
+R7-6.evade.pablip-sfq | n=30 | -0.31211 | t [-0.34252, -0.28170] | boot [-0.34108, -0.28322] | agree (excludes 0)
+R7-6.evade.pablip-sfqhost | n=30 | -0.31139 | t [-0.34185, -0.28092] | boot [-0.34065, -0.28300] | agree (excludes 0)
+R7-6.split15.pablip-sfq | n=30 | -0.39101 | t [-0.42141, -0.36060] | boot [-0.42122, -0.36293] | agree (excludes 0)
+R7-6.split15.pablip-sfqhost | n=30 | -0.27888 | t [-0.30941, -0.24836] | boot [-0.30994, -0.25261] | agree (excludes 0)
+R7-6.finplain.pablip-sfq | n=30 | -0.06670 | t [-0.07617, -0.05723] | boot [-0.07410, -0.05581] | agree (excludes 0)
+R7-6.finplain.pablip-sfqhost | n=30 | -0.06629 | t [-0.07573, -0.05685] | boot [-0.07343, -0.05514] | agree (excludes 0)
+R7-7.evade.pablip-fqhost_both | n=30 | +0.00997 | t [+0.00072, +0.01922] | boot [+0.00135, +0.01876] | agree (excludes 0)
+R7-7.split15.pablip-fqhost_both | n=30 | -0.05450 | t [-0.07462, -0.03438] | boot [-0.07019, -0.03036] | agree (excludes 0)
+R7-7.finplain.pablip-fqhost_both | n=30 | -0.05310 | t [-0.06067, -0.04553] | boot [-0.05866, -0.04352] | agree (excludes 0)
