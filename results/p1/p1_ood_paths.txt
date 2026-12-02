@@ -1,0 +1,134 @@
+P1 OOD PATHS: why 6 x 2.0 Mbps is detected but 6 x 2.5/3.0/3.5 Mbps are missed
+model: results/p1/ids_model_adv.txt (50 trees, threshold 0.5); features: results/p1/p1_ood_paths_features.csv
+rows: 2556 (attacker rows with label=1: 960, legit reference rows: 1596); seeds 1401..1405
+
+== 0. Python vs C++ scorer ==
+rows compared: 2556; max |python - C++| = 0.000e+00 (OK < 1e-9; the C++ tool prints 10 significant digits)
+
+== 1. Scores of attacker rows (label=1, 6 hosts, windows inside the attack) ==
+ rate/host     n  mean score     min     max  frac>=thr
+  2.0 Mbps   240      0.5015   0.500   0.520      1.000
+  2.5 Mbps   240      0.3020   0.300   0.320      0.000
+  3.0 Mbps   240      0.4435   0.440   0.460      0.000
+  3.5 Mbps   240      0.4035   0.400   0.420      0.000
+     legit  1596      0.0000   0.000   0.000      0.000   (reference; legit rows of the same runs)
+
+== 2. Per-feature means of attacker rows by rate ==
+           feature     2.0 Mbps     2.5 Mbps     3.0 Mbps     3.5 Mbps
+          pkt_rate      244.125      305.125      366.125       427.25
+         byte_rate       256820       320992       385164       449467
+     mean_pkt_size         1052         1052         1052         1052
+      std_pkt_size            0            0            0            0
+          iat_mean     0.004096    0.0032768   0.00273067   0.00234057
+            iat_cv            0  6.41122e-08  1.84604e-08  2.76965e-08
+        burstiness      1.02407      1.01598      1.01058      1.00644
+  dst_port_entropy            0            0            0            0
+    share_of_total     0.139966     0.144499     0.147714     0.150119
+
+== 3. Training rungs (label=1 rows of results/p1/lab7_train_features_adv.csv) ==
+        scenario   rows in150-500    pkt_rate   byte_rate    iat_mean share_of_to
+     train_ddos3    720         0      1220.5   1.284e+06   0.0008192     0.30994
+     train_ddos6   1440         0      1220.5   1.284e+06   0.0008192     0.16058
+  train_dist_n12   1440         0      610.25  6.4198e+05   0.0016384    0.080074
+  train_dist_n15   1800      1800      488.25  5.1364e+05    0.002048     0.06406
+  train_dist_n20   2400      2400      366.12  3.8516e+05   0.0027307    0.048044
+  train_dist_n30   3600      3600      244.12  2.5682e+05    0.004096     0.03203
+      train_dos1    240         0      610.25  6.4198e+05   0.0016384     0.69404
+rungs with pkt_rate within 150-500 pps (attack class): train_dist_n15 (488 pps, share 0.062-0.066), train_dist_n20 (366 pps, share 0.047-0.049), train_dist_n30 (244 pps, share 0.031-0.033)
+label=0 training rows within 150-500 pps (legit/flash-crowd): train_flash10: 5777 rows, share_of_total 0.050-0.636, train_flash20: 11660 rows, share_of_total 0.026-0.326
+
+Training-script lines that define the rungs (to cite):
+  tools/collect_lab7_training.sh:65: collect train_clean      --numAttackers=0 --numClients=3  --legitRate=2Mbps
+  tools/collect_lab7_training.sh:66: collect train_dos1       --numAttackers=1 --numClients=3  --legitRate=2Mbps --attackRate=5Mbps
+  tools/collect_lab7_training.sh:67: collect train_ddos3      --numAttackers=3 --numClients=3  --legitRate=2Mbps --attackRate=10Mbps
+  tools/collect_lab7_training.sh:68: collect train_ddos6      --numAttackers=6 --numClients=3  --legitRate=2Mbps --attackRate=10Mbps
+  tools/collect_lab7_training.sh:69: collect train_flash10    --numAttackers=0 --numClients=10 --legitRate=8Mbps
+  tools/collect_lab7_training.sh:70: collect train_flash20    --numAttackers=0 --numClients=20 --legitRate=8Mbps
+  tools/collect_lab7_adv_training.sh:58: for cfg in "15:4Mbps" "20:3Mbps" "30:2Mbps" "12:5Mbps"; do
+
+== 4. Decision-path divergence vs the typical 2.0 Mbps row ==
+typical row = per-feature median over attacker rows of that rate (see section 2).
+-- 2.0 vs 2.5 Mbps: 12/50 trees end in a different leaf; 14 trees take a different path
+   by feature (trees with a different leaf): iat_mean=6, pkt_rate=4, burstiness=1, byte_rate=1
+     split iat_mean <= 0.003548000008: 6 trees (2.0 value 0.004096, 2.5 value 0.0032768)
+     split pkt_rate <= 288.5: 3 trees (2.0 value 244, 2.5 value 305)
+     split burstiness <= 1.016854703: 1 trees (2.0 value 1.02459, 2.5 value 1.01639)
+     split pkt_rate <= 245.5: 1 trees (2.0 value 244, 2.5 value 305)
+     split byte_rate <= 257744: 1 trees (2.0 value 256688, 2.5 value 320860)
+-- 2.0 vs 3.0 Mbps: 7/50 trees end in a different leaf; 17 trees take a different path
+   by feature (trees with a different leaf): pkt_rate=3, iat_mean=3, burstiness=1
+     split iat_mean <= 0.003548000008: 3 trees (2.0 value 0.004096, 3.0 value 0.00273067)
+     split pkt_rate <= 288.5: 2 trees (2.0 value 244, 3.0 value 366)
+     split burstiness <= 1.016854703: 1 trees (2.0 value 1.02459, 3.0 value 1.01093)
+     split pkt_rate <= 350: 1 trees (2.0 value 244, 3.0 value 366)
+-- 2.0 vs 3.5 Mbps: 9/50 trees end in a different leaf; 18 trees take a different path
+   by feature (trees with a different leaf): iat_mean=4, pkt_rate=3, burstiness=1, byte_rate=1
+     split iat_mean <= 0.003548000008: 4 trees (2.0 value 0.004096, 3.5 value 0.00234057)
+     split pkt_rate <= 288.5: 2 trees (2.0 value 244, 3.5 value 427)
+     split burstiness <= 1.016854703: 1 trees (2.0 value 1.02459, 3.5 value 1.00703)
+     split pkt_rate <= 350: 1 trees (2.0 value 244, 3.5 value 427)
+     split byte_rate <= 396890: 1 trees (2.0 value 256688, 3.5 value 449204)
+
+== 4b. Tree votes (leaf values are 0/1, so score = votes/50) ==
+ rate/host  votes (typical row)   trees with a share_of_total split on path  ...of which vote attack
+  2.0 Mbps                   25                                          27                        2
+  2.5 Mbps                   15                                          32                        3
+  3.0 Mbps                   22                                          32                        4
+  3.5 Mbps                   20                                          32                        4
+
+== 5. Counterfactuals on attacker rows ==
+(a) Missed rates: replace ONE feature by the typical 2.0 Mbps value; rows >= thr after / total (mean score).
+                                replaced         2.5 Mbps         3.0 Mbps         3.5 Mbps
+                                pkt_rate    0/240  (0.382)    0/240  (0.464)    0/240  (0.444)
+                               byte_rate    0/240  (0.322)    0/240  (0.401)    0/240  (0.363)
+                           mean_pkt_size    0/240  (0.302)    0/240  (0.444)    0/240  (0.404)
+                            std_pkt_size    0/240  (0.302)    0/240  (0.444)    0/240  (0.404)
+                                iat_mean    0/240  (0.422)   42/240  (0.483)    0/240  (0.464)
+                                  iat_cv    0/240  (0.302)    0/240  (0.444)    0/240  (0.404)
+                              burstiness    0/240  (0.282)    0/240  (0.384)    0/240  (0.363)
+                        dst_port_entropy    0/240  (0.302)    0/240  (0.444)    0/240  (0.404)
+                          share_of_total    0/240  (0.300)    0/240  (0.440)    0/240  (0.400)
+             pkt_rate+byte_rate+iat_mean  240/240  (0.522)  240/240  (0.521)  240/240  (0.504)
+pkt_rate+byte_rate+iat_mean+share_of_total  240/240  (0.520)  240/240  (0.518)  240/240  (0.500)
+
+(b) Detected rate (2.0 Mbps): replace ONE feature by the typical value of a missed rate; rows still >= thr / total (mean score).
+                                replaced         2.5 Mbps         3.0 Mbps         3.5 Mbps
+                                pkt_rate    0/240  (0.421)    0/240  (0.462)    0/240  (0.461)
+                               byte_rate   18/240  (0.481)   18/240  (0.481)    0/240  (0.462)
+                           mean_pkt_size  240/240  (0.502)  240/240  (0.502)  240/240  (0.502)
+                            std_pkt_size  240/240  (0.502)  240/240  (0.502)  240/240  (0.502)
+                                iat_mean    0/240  (0.382)    0/240  (0.402)    0/240  (0.402)
+                                  iat_cv  240/240  (0.502)  240/240  (0.502)  240/240  (0.502)
+                              burstiness  240/240  (0.522)  240/240  (0.522)  240/240  (0.502)
+                        dst_port_entropy  240/240  (0.502)  240/240  (0.502)  240/240  (0.502)
+                          share_of_total  240/240  (0.500)  240/240  (0.500)  240/240  (0.500)
+             pkt_rate+byte_rate+iat_mean    0/240  (0.282)    0/240  (0.382)    0/240  (0.361)
+pkt_rate+byte_rate+iat_mean+share_of_total    0/240  (0.280)    0/240  (0.380)    0/240  (0.360)
+
+(c) Missed rates: set share_of_total to a training-rung value (other features untouched); rows >= thr / total (mean score).
+                   share_of_total set to         2.5 Mbps         3.0 Mbps         3.5 Mbps
+                  train_dist_n30 (0.032)  240/240  (0.800)  240/240  (1.000)  240/240  (0.940)
+                  train_dist_n20 (0.048)  240/240  (0.760)  240/240  (1.000)  240/240  (0.940)
+                  train_dist_n15 (0.064)    0/240  (0.480)  240/240  (0.720)  240/240  (0.680)
+                  train_dist_n12 (0.080)    0/240  (0.340)  240/240  (0.500)    0/240  (0.440)
+                     train_ddos6 (0.161)    0/240  (0.320)    0/240  (0.460)    0/240  (0.420)
+
+== 6. Where the score changes: typical 2.5 Mbps row, sweeping share_of_total and pkt_rate ==
+  share_of_total -> score  0.02:0.76  0.04:0.80  0.06:0.50  0.08:0.34  0.1:0.30  0.12:0.30  0.13:0.30  0.14:0.30  0.15:0.30  0.2:0.32  0.3:0.32
+  pkt_rate -> score  200:0.38  244:0.38  260:0.36  280:0.36  300:0.30  305:0.30  320:0.30  366:0.34  400:0.34  427:0.34  488:0.54  610:0.60
+
+== 7. Conclusion (computed from the numbers above) ==
+Attacker rows flagged (score >= 0.5): 2.0 Mbps 1.00 (mean 0.502), 2.5 Mbps 0.00 (mean 0.302), 3.0 Mbps 0.00 (mean 0.444), 3.5 Mbps 0.00 (mean 0.404)
+2.0 vs 2.5: paths end in a different leaf mainly through iat_mean (6 trees), pkt_rate (4 trees)
+2.0 vs 3.0: paths end in a different leaf mainly through pkt_rate (3 trees), iat_mean (3 trees)
+2.0 vs 3.5: paths end in a different leaf mainly through iat_mean (4 trees), pkt_rate (3 trees)
+2.5 Mbps: single-feature swaps to the 2.0 value that make rows cross 0.5: none
+3.0 Mbps: single-feature swaps to the 2.0 value that make rows cross 0.5: iat_mean (42/240)
+3.5 Mbps: single-feature swaps to the 2.0 value that make rows cross 0.5: none
+
+Margin: the typical row of each rate gets 2.0 Mbps 25/50, 2.5 Mbps 15/50, 3.0 Mbps 22/50, 3.5 Mbps 20/50 attack votes; threshold 0.5 needs 25/50. The detected 2.0 Mbps rate is therefore a tie at the threshold, not a confident detection.
+Features: byte_rate, iat_mean and pkt_rate are the same quantity (rate) up to a constant (packet size is fixed), so no single swap undoes the miss; swapping the whole rate group to the 2.0 value restores 240/240 (2.5), 240/240 (3.0), 240/240 (3.5) rows to detection.
+Training attacker rungs in the 150-500 pps band all have share_of_total <= 0.07 (train_dist_n15 488 pps / share 0.064, train_dist_n20 366 pps / share 0.048, train_dist_n30 244 pps / share 0.032); the 6-host floods have share_of_total 0.14-0.15, a region where the training attacker class only exists at >= 610 pps (train_dos1, train_dist_n12) and the label-0 flash-crowd rows cover 150-467 pps.
+share_of_total set to a training-rung value (c): train_dist_n30 -> 240/240/240 of 240 rows crossing 0.5; train_dist_n20 -> 240/240/240 of 240 rows crossing 0.5; train_dist_n15 -> 0/240/240 of 240 rows crossing 0.5; train_dist_n12 -> 0/240/0 of 240 rows crossing 0.5; train_ddos6 -> 0/0/0 of 240 rows crossing 0.5 (2.5/3.0/3.5 Mbps).
+
+Mechanism: (1) in the 244-427 pps band the forest only calls a source an attacker through narrow pockets: pkt_rate <= 245.5 / iat_mean > 0.003548 (the 30x2 Mbps rung at 244 pps, iat 0.004096) and, when share_of_total <= ~0.065, the pkt_rate/byte_rate splits learned from the 15x4, 20x3 and 30x2 rungs; (2) the 6-host floods have share_of_total ~0.14-0.15 (6 of the sources carry ~15% of the packets, versus 3-6% for 15-30 hosts), outside the share range of every training attacker rung below 610 pps, so the share_of_total > ~0.0825 branches send the rows to the benign side (flash-crowd rows occupy that region); (3) 2.0 Mbps is flagged only because it still falls into the iat_mean/pkt_rate pocket of the 30x2 rung (25/50 trees = exactly the threshold), while 2.5-3.5 Mbps leave the pocket (15-22 votes). The non-monotone order of scores (2.0 > 3.0 > 3.5 > 2.5) is the pattern of the pkt_rate splits at 245.5, 288.5, 350 and the iat_mean split at 0.003548, not a property of the attack. The 20x3 rung does sit at 3.0 Mbps/366 pps, but with share ~0.048: moving the share of the 6 x 3.0 rows to that value alone gives full detection (c).

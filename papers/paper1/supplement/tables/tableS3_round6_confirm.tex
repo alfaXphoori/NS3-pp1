@@ -1,0 +1,38 @@
+% Table S3: round 6 confirmation, seeds 1201-1230 vs 1301-1330 (primary forests); tools/p1_round6_analysis.py
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Seeds 1201--1230} & \multicolumn{3}{c}{Seeds 1301--1330} \\
+Defense & Attack (aw) & Legit (aw) & Drops & Attack (aw) & Legit (aw) & Drops \\
+\midrule
+\multicolumn{7}{l}{\textit{Evasion channel}} \\
+Two-level ($\lambda$=1) & 6.60 & 0.74 & 0 & 5.75 & 0.76 & 0 \\
+Two-level ($\lambda$=1, IP key) & 5.84 & 0.76 & 0 & 5.16 & 0.78 & 0 \\
+Forest ($\lambda$=1, IP key) & 10.51 & 0.75 & 0 & 10.04 & 0.77 & 0 \\
+\midrule
+\multicolumn{7}{l}{\textit{Split+mimicry 15$\times$4}} \\
+FQ-CoDel & 16.06 & 0.62 & 0 & 15.98 & 0.66 & 0 \\
+Two-level ($\lambda$=1) & 5.72 & 0.75 & 0 & 4.86 & 0.77 & 0 \\
+Two-level ($\lambda$=1, no share) & 16.36 & 0.51 & 0 & 16.31 & 0.53 & 0 \\
+Two-level ($\lambda$=1, IP key, no share) & 10.46 & 0.75 & 0 & 9.98 & 0.77 & 0 \\
+Two-level ($\lambda$=1), size spoofing & 10.21 & 0.74 & 0 & 9.87 & 0.76 & 0 \\
+\midrule
+\multicolumn{7}{l}{\textit{Attack in crowd, 3$\times$10}} \\
+Two-level+loop & 4.52 & 11.68 & 11{,}566 & 4.53 & 12.03 & 10{,}758 \\
+Two-level+loop (no share) & 4.02 & 15.37 & 0 & 4.11 & 15.27 & 0 \\
+Forest ($\lambda$=1) & 1.48 & 17.68 & 0 & 1.49 & 17.65 & 0 \\
+\midrule
+\multicolumn{7}{l}{\textit{Evading attack in crowd, 6$\times$10}} \\
+Two-level+loop & 5.48 & 12.59 & 8{,}822 & 5.55 & 12.59 & 8{,}051 \\
+Two-level+loop (no share) & 4.73 & 14.68 & 0 & 4.82 & 14.54 & 0 \\
+\midrule
+\multicolumn{7}{l}{\textit{Flash crowd, no attacker}} \\
+Two-level+loop & 0.00 & 18.92 & 0 & 0.00 & 18.91 & 12 \\
+Two-level+loop, TCP users & 0.00 & 18.54 & 1{,}263 & 0.00 & 18.45 & 1{,}193 \\
+Two-level+loop (no share), TCP users & 0.00 & 18.47 & 1{,}319 & 0.00 & 18.44 & 1{,}363 \\
+Forest ($\lambda$=1), TCP users & 0.00 & 18.84 & 0 & 0.00 & 18.83 & 0 \\
+\midrule
+\multicolumn{7}{l}{\textit{Attack in crowd, 3$\times$10}} \\
+FQ-CoDel, TCP users & 4.47 & 14.84 & 0 & 4.51 & 14.81 & 0 \\
+Forest ($\lambda$=1), TCP users & 1.97 & 17.05 & 0 & 1.90 & 17.12 & 2 \\
+\bottomrule
+\end{tabular}

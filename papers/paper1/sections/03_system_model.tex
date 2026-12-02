@@ -1,0 +1,161 @@
+\subsection{Network and Traffic}
+\label{sec:model-network}
+
+\begin{figure}[t]
+\centering
+\input{figs/diag_topology}
+\caption{The ns-3 dumbbell testbed. Every host has its own 100~Mb/s, 2~ms access link to the edge router, which runs the IDS and enforces mitigation in a \texttt{MitigationQueueDisc} on its egress into the 20~Mb/s, 1~ms bottleneck. The site router feeds Server1 (the victim) and Server2 (the background sink) over 1~ms links.}
+\label{fig:topology}
+\end{figure}
+
+The testbed is a dumbbell (Fig.~\ref{fig:topology}): a bottleneck link connects an edge router to a site
+router that fans out to two servers. Clients, attackers and background nodes
+each sit on their own /24 subnet (\texttt{10.2.x.0}, \texttt{10.3.x.0} and
+\texttt{10.4.x.0}). Edge links run at 100~Mbps with 2~ms delay. The
+bottleneck is 20~Mbps with 1~ms delay and is not swept; in the default configuration server-side links
+match edge capacity, so queueing occurs only at the bottleneck, a drop-tail
+queue of 1000 packets.
+
+Each legitimate client runs one of three services, assigned round-robin: port
+80 (536~B packets, 500~kb/s), port 443 (1200~B, 800~kb/s) and port 8080
+(300~B, 200~kb/s), which the attacker also targets. Background nodes send to a
+second server at 300~kb/s as a load floor. Legitimate and background sources
+are UDP \texttt{OnOffApplication}s with Pareto on- and off-times (shape 1.5,
+scale 1~s), so the mean on-time and off-time are each 3~s. The rates above hold at the
+2~Mbps reference value of \texttt{legitRate}, which is a scale factor rather
+than a per-user rate: rates are multiplied by \texttt{legitRate}$/$2~Mbps.
+With a 50\% duty cycle, three users offer about 0.75~Mbps in total, and the
+20-user crowd at \texttt{legitRate} = 8~Mbps about 20~Mbps. UDP sources do not
+back off under congestion. The option \texttt{--legitTransport=tcp} runs the
+port-80 and port-443 users over TCP and leaves port 8080 on UDP; it is the
+transport factor of Section~\ref{sec:res-crowd}.
+
+\subsection{Observation Point and Decision Key}
+\label{sec:model-observation}
+
+Decisions are made at the router, which sees every edge flow before the
+bottleneck. Packets are counted once, at the \texttt{Ipv4L3Protocol::Rx} trace of edge-facing interfaces.
+Evidence is accumulated per \emph{decision key} over a window $W = 1$~s. The
+decision key is an experimental factor. From round~7 the default key is the
+source IP alone, with all ports merged; (source IP, destination port) is kept
+only for continuity with earlier rounds. Neither is the full 5-tuple, which source-port randomisation would make unbounded. Mitigation is always enforced per
+source IP, whichever key detects.
+
+\subsection{Feature Vector}
+\label{sec:model-features}
+
+Each window closes into a 9-dimensional feature vector $\mathbf{x} \in
+\mathbb{R}^9$ per key (Table~\ref{tab:features_def}); two features need totals
+across keys, so each window closes in two passes. Because \texttt{share\_of\_total} divides a key's packets by the router-wide
+total, it couples each key's features to the aggregate load;
+Section~\ref{sec:res-crowd} tests this by retraining without it. Three
+features (\texttt{iat\_cv}, \texttt{std\_pkt\_size},
+\texttt{dst\_port\_entropy}) are never split on by the trained forest
+(Supplementary Table~\ref{S-tab:features}).
+
+\begin{table}[t]
+\centering
+\caption{The 9-feature vector $\mathbf{x}$ extracted per key and window $W$.}
+\label{tab:features_def}
+\begin{tabular}{@{}clp{5.1cm}@{}}
+\toprule
+\# & Feature & Definition \\
+\midrule
+0 & \texttt{pkt\_rate} & $n / W$ \\
+1 & \texttt{byte\_rate} & bytes$/W$ \\
+2 & \texttt{mean\_pkt\_size} & bytes$/n$ \\
+3 & \texttt{std\_pkt\_size} & population standard deviation of packet sizes
+in the window ($0$ if $n<2$) \\
+4 & \texttt{iat\_mean} & $(t_{\text{last}} - t_{\text{first}})/(n-1)$ if
+$n \geq 2$, else $W$ \\
+5 & \texttt{iat\_cv} & $\mathrm{sd}(\text{iat})/\mathrm{mean}(\text{iat})$ if
+$n \geq 3$, else $0$ \\
+6 & \texttt{burstiness} & $\max(\text{sub-window count}) \cdot S / n$, with
+$S=10$ sub-windows of 100~ms each ($1.0$ = uniform, $S$ = all traffic in one
+sub-window) \\
+7 & \texttt{dst\_port\_entropy} & Shannon entropy (base 2) of the
+destination-port distribution of this source across the whole window \\
+8 & \texttt{share\_of\_total} & $n$ / total incoming packets across all keys
+in this window \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Threat Model}
+\label{sec:model-threat}
+
+\begin{table}[t]
+\centering
+\caption{Threat model.}
+\label{tab:threat}
+\footnotesize
+\begin{tabular}{@{}lp{6.3cm}@{}}
+\toprule
+Knowledge & Detector family (random forest on per-key features) and that a
+router-wide packet-rate trigger exists; not $\tau_{\text{low}}$ or the tree
+structure; it knows the users' on/off model and copies the Pareto parameters
+(a strong mimicry assumption) \\
+Capabilities & Up to 200 attacking hosts (100 and 200 in the out-of-grid cells; at most 250 by addressing); UDP
+flood with genuine source addresses (ingress filtering assumed); fixed nominal
+total rate; packet-size, port and on/off shaping options; constant-rate
+low-rate and pulse options \\
+Tactics & Splitting ladder; port, shape and size mimicry ($2^3$ ablation);
+split plus mimicry, with and without size spoofing (the 15$\times$4 split was
+chosen on the discovery block); constant rate under the
+trigger; attack inside a flash crowd; pulse waves \\
+Out of scope & Source-address spoofing or randomisation; reflection and
+amplification; TCP floods; attackers that observe the defense and optimise
+online \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The attacker is evasion-aware but open-loop: it picks tactics from a fixed
+menu and does not observe the defense.
+
+\subsection{Metrics}
+\label{sec:model-metrics}
+
+The primary metrics concern legitimate users
+and are computed over the attack window, $10 < t \leq 18$~s.
+\textbf{Legitimate throughput} is the mean of the 0.5~s legitimate throughput
+samples at the victim in the window. \textbf{Attack-window delay} is the mean
+of the 0.5~s one-way delay samples, weighted by the legitimate throughput of
+each sample (bytes, because no per-sample packet counts are logged). \textbf{Loss} is the run-level
+legitimate loss rate. \texttt{legit\_drops\_by\_mitigation} counts legitimate
+packets dropped by the defense's own enforcement, separately from congestion
+loss; drops of background traffic (\texttt{10.4.0.0/16}) are counted
+separately. \textbf{Queue drops by subnet} count packets the bottleneck queue
+disc drops for any reason other than mitigation (overflow, CoDel, FQ), per
+client, background and attacker subnet, so FQ-family designs are charged for
+their own drops. Only the core bottleneck's root queue disc is traced: drops at the victim-link queue are not in these columns but enter $\Delta$Loss through end-to-end loss. \textbf{Incremental legitimate loss} is a design's legitimate
+loss minus that of None on the same seed. Delay is read together with loss, because dropped packets leave the delay average.
+
+\textbf{CDR (collateral damage ratio)} is legitimate throughput lost relative
+to the undisturbed baseline:
+\begin{equation}
+\mathrm{CDR} = \frac{R_{\text{base}} - R_{\text{observed}}}{R_{\text{base}}},
+\end{equation}
+where $R_{\text{base}}$ is attack-window legitimate throughput with no defense
+and no attack at the same legitimate load, and $R_{\text{observed}}$ is that
+under the defense and attack. CDR is computed per seed against the same
+seed's baseline, so it is paired.
+
+The secondary metric is \textbf{attack traffic delivered} at the victim during
+the attack window. The tertiary metrics describe detection.
+\textbf{ESR (evasion success rate)} is the fraction of attacker-present runs
+in which the attacker raises zero alerts; an ESR of 0/30 has a Wilson 95\%
+upper bound of 0.11. \textbf{Recall} is $tp/(tp+fn)$ per run, averaged over
+runs, and \textbf{time to detect} (TTD) is \texttt{first\_detect\_time}$-10$~s,
+quantised to the 1~s window close. A cell is \textbf{evaded} if its mean
+recall is below 0.5 and its mean attack traffic delivered is at least 0.9 times
+that of None on the same seeds. Per key and window, $\mathrm{DR}=tp/(tp+fn)$, $\mathrm{FPR}=fp/(fp+tn)$ and precision is $tp/(tp+fp)$. The aggregate trigger (3000~pps) is 123\% of the 2441~pps that the 20~Mb/s
+bottleneck carries at 1024~B (24.6~Mb/s at that size), so it fires only on
+offered load above link capacity. In the 10~Mb/s victim-link variant the Server1
+link is 10~Mb/s, below the 20~Mb/s core link, and both links are congested:
+attack traffic displaces legitimate traffic at the victim link while the core
+queue still drops much of it (Section~\ref{sec:res-victim}). Flags take effect when a window closes; the logged 1.0~s detection-to-mitigation
+latency is per-window polling, not actuation delay.
+
+Main-text metrics are attack-window metrics except loss and drop counts
+(whole-run averages: Supplementary Section~\ref{S-sec:s-discovery}).

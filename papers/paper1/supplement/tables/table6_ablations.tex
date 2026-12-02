@@ -1,0 +1,58 @@
+% ตาราง VI: การตัดทอนองค์ประกอบ (seed 1201-1230, ค่าช่วงโจมตี aw)
+\begin{tabular}{lrrrrrr}
+\toprule
+Defense & Recall & ESR [95\% CI] & Attack tput (aw, Mbps) & Delay (aw, ms) & aw CDR & Legit drops \\
+\midrule
+\multicolumn{7}{l}{\textit{Evasion channel (6 hosts, port+shape)}} \\
+Forest & 0.007 & 0.93 [0.79, 0.98] & 16.30 $\pm$ 0.11 & 315.7 $\pm$ 22.3 & 0.33 $\pm$ 0.04 & 0 \\
+Forest+loop & 0.007 & 0.93 [0.79, 0.98] & 16.31 $\pm$ 0.11 & 316.3 $\pm$ 22.1 & 0.33 $\pm$ 0.04 & 0 \\
+Two-level+loop & 0.783 & 0.00 [0.00, 0.11] & 11.15 $\pm$ 0.67 & 158.7 $\pm$ 19.5 & 0.07 $\pm$ 0.02 & 0 \\
+Forest (IP key) & 0.629 & 0.00 [0.00, 0.11] & 15.93 $\pm$ 0.12 & 254.1 $\pm$ 27.0 & 0.11 $\pm$ 0.02 & 0 \\
+Forest+loop (IP key) & 0.629 & 0.00 [0.00, 0.11] & 12.94 $\pm$ 0.35 & 138.1 $\pm$ 19.4 & 0.06 $\pm$ 0.01 & 0 \\
+Two-level+loop (IP key) & 0.885 & 0.00 [0.00, 0.11] & 9.58 $\pm$ 0.36 & 111.2 $\pm$ 17.4 & 0.05 $\pm$ 0.01 & 0 \\
+Two-level-pps & 0.000 & 1.00 [0.89, 1.00] & 16.31 $\pm$ 0.11 & 316.2 $\pm$ 22.1 & 0.33 $\pm$ 0.04 & 0 \\
+Two-level+loop @1000 & 0.896 & 0.00 [0.00, 0.11] & 8.50 $\pm$ 0.28 & 105.0 $\pm$ 17.8 & 0.04 $\pm$ 0.01 & 0 \\
+Policer @1000 & 1.000 & 0.00 [0.00, 0.11] & 15.60 $\pm$ 0.18 & 103.4 $\pm$ 18.8 & 0.30 $\pm$ 0.04 & 216 $\pm$ 34 \\
+Two-level ($\lambda$=1, IP key) & 0.885 & 0.00 [0.00, 0.11] & 5.84 $\pm$ 0.57 & 44.1 $\pm$ 10.3 & 0.01 $\pm$ 0.01 & 0 \\
+Two-level+loop (no share) & 0.767 & 0.00 [0.00, 0.11] & 10.07 $\pm$ 0.40 & 126.0 $\pm$ 16.0 & 0.05 $\pm$ 0.02 & 0 \\
+Two-level ($\lambda$=1, no share) & 0.767 & 0.00 [0.00, 0.11] & 5.80 $\pm$ 0.52 & 41.6 $\pm$ 9.2 & 0.02 $\pm$ 0.01 & 0 \\
+Forest ($\lambda$=1, IP key, no share) & 0.744 & 0.00 [0.00, 0.11] & 8.49 $\pm$ 0.56 & 51.7 $\pm$ 13.7 & 0.01 $\pm$ 0.01 & 0 \\
+\midrule
+\multicolumn{7}{l}{\textit{Split + mimicry, 15$\times$4 Mbps}} \\
+Forest, Forest+loop, Two-level-pps, Two-level+loop (no share), Two-level ($\lambda$=1, no share) & 0.000 & 1.00 [0.89, 1.00] & 16.36 $\pm$ 0.08 & 320.2 $\pm$ 22.5 & 0.34 $\pm$ 0.03 & 0 \\
+Two-level+loop & 0.844 & 0.00 [0.00, 0.11] & 10.43 $\pm$ 0.59 & 142.5 $\pm$ 20.6 & 0.06 $\pm$ 0.02 & 0 \\
+Forest (IP key) & 0.026 & 0.17 [0.07, 0.34] & 16.35 $\pm$ 0.08 & 322.0 $\pm$ 22.0 & 0.33 $\pm$ 0.03 & 0 \\
+Forest+loop (IP key) & 0.026 & 0.17 [0.07, 0.34] & 16.35 $\pm$ 0.08 & 321.8 $\pm$ 22.1 & 0.33 $\pm$ 0.03 & 0 \\
+Two-level+loop (IP key) & 0.877 & 0.00 [0.00, 0.11] & 10.55 $\pm$ 0.57 & 143.0 $\pm$ 20.7 & 0.06 $\pm$ 0.02 & 0 \\
+Two-level+loop @1000 & 0.906 & 0.00 [0.00, 0.11] & 8.73 $\pm$ 0.18 & 110.1 $\pm$ 17.9 & 0.04 $\pm$ 0.01 & 0 \\
+Policer @1000 & 1.000 & 0.00 [0.00, 0.11] & 15.71 $\pm$ 0.15 & 110.0 $\pm$ 16.8 & 0.30 $\pm$ 0.03 & 219 $\pm$ 33 \\
+Two-level ($\lambda$=1, IP key) & 0.877 & 0.00 [0.00, 0.11] & 5.86 $\pm$ 0.63 & 55.9 $\pm$ 13.1 & 0.02 $\pm$ 0.01 & 0 \\
+Forest ($\lambda$=1, IP key, no share) & 0.058 & 0.00 [0.00, 0.11] & 16.31 $\pm$ 0.08 & 324.4 $\pm$ 21.4 & 0.30 $\pm$ 0.03 & 0 \\
+Two-level+loop (IP key, no share) & 0.629 & 0.00 [0.00, 0.11] & 13.29 $\pm$ 0.36 & 170.0 $\pm$ 22.7 & 0.07 $\pm$ 0.02 & 0 \\
+Two-level ($\lambda$=1, IP key, no share) & 0.629 & 0.00 [0.00, 0.11] & 10.46 $\pm$ 0.50 & 79.2 $\pm$ 16.2 & 0.02 $\pm$ 0.01 & 0 \\
+\midrule
+\multicolumn{7}{l}{\textit{Flash crowd (20 users, no attacker)}} \\
+Forest, Forest+loop, Two-level+loop, Two-level-pps, Two-level+loop @1000, Two-level+loop (no share), Two-level ($\lambda$=1, no share), Forest ($\lambda$=1, IP key, no share) & -- & -- & 0.00 $\pm$ 0.00 & 218.2 $\pm$ 33.2 & 0.00 $\pm$ 0.00 & 0 \\
+Policer @1000 & -- & -- & 0.00 $\pm$ 0.00 & 4.6 $\pm$ 0.0 & 0.11 $\pm$ 0.01 & 20578 $\pm$ 2023 \\
+\midrule
+\multicolumn{7}{l}{\textit{Attack in flash crowd, 3$\times$10 Mbps}} \\
+Forest & 1.000 & 0.00 [0.00, 0.11] & 7.52 $\pm$ 0.28 & 352.5 $\pm$ 4.5 & 0.36 $\pm$ 0.01 & 0 \\
+Forest+loop, Two-level-pps, Two-level+loop (no share) & 1.000 & 0.00 [0.00, 0.11] & 4.02 $\pm$ 0.19 & 301.3 $\pm$ 13.2 & 0.19 $\pm$ 0.01 & 0 \\
+Two-level+loop, Two-level+loop @1000 & 1.000 & 0.00 [0.00, 0.11] & 4.52 $\pm$ 0.14 & 198.1 $\pm$ 8.1 & 0.38 $\pm$ 0.02 & 11566 $\pm$ 1386 \\
+Policer @1000 & 1.000 & 0.00 [0.00, 0.11] & 6.29 $\pm$ 0.32 & 4.6 $\pm$ 0.0 & 0.41 $\pm$ 0.01 & 26391 $\pm$ 1994 \\
+Two-level ($\lambda$=1, no share), Forest ($\lambda$=1, IP key, no share) & 1.000 & 0.00 [0.00, 0.11] & 1.48 $\pm$ 0.10 & 255.6 $\pm$ 25.6 & 0.07 $\pm$ 0.00 & 0 \\
+\midrule
+\multicolumn{7}{l}{\textit{Evading attack in flash crowd, 6$\times$10 Mbps port+shape}} \\
+Forest & 0.378 & 0.00 [0.00, 0.11] & 8.05 $\pm$ 0.28 & 321.5 $\pm$ 10.4 & 0.39 $\pm$ 0.01 & 0 \\
+Forest+loop & 0.378 & 0.00 [0.00, 0.11] & 7.03 $\pm$ 0.39 & 316.1 $\pm$ 10.4 & 0.34 $\pm$ 0.02 & 0 \\
+Two-level+loop, Two-level+loop @1000 & 0.771 & 0.00 [0.00, 0.11] & 5.48 $\pm$ 0.27 & 237.5 $\pm$ 11.7 & 0.33 $\pm$ 0.02 & 8822 $\pm$ 1239 \\
+Forest (IP key) & 0.733 & 0.00 [0.00, 0.11] & 7.73 $\pm$ 0.29 & 321.0 $\pm$ 10.0 & 0.38 $\pm$ 0.01 & 0 \\
+Forest+loop (IP key) & 0.733 & 0.00 [0.00, 0.11] & 6.19 $\pm$ 0.31 & 308.7 $\pm$ 10.8 & 0.30 $\pm$ 0.01 & 0 \\
+Two-level+loop (IP key) & 0.948 & 0.00 [0.00, 0.11] & 5.35 $\pm$ 0.26 & 235.2 $\pm$ 12.9 & 0.33 $\pm$ 0.02 & 8818 $\pm$ 1238 \\
+Two-level-pps & 0.000 & 1.00 [0.89, 1.00] & 9.38 $\pm$ 0.32 & 323.3 $\pm$ 11.6 & 0.46 $\pm$ 0.01 & 0 \\
+Policer @1000 & 1.000 & 0.00 [0.00, 0.11] & 6.88 $\pm$ 0.31 & 4.5 $\pm$ 0.0 & 0.44 $\pm$ 0.01 & 27364 $\pm$ 2016 \\
+Two-level+loop (no share) & 0.840 & 0.00 [0.00, 0.11] & 4.73 $\pm$ 0.24 & 296.0 $\pm$ 13.4 & 0.22 $\pm$ 0.01 & 0 \\
+Two-level ($\lambda$=1, no share) & 0.840 & 0.00 [0.00, 0.11] & 2.26 $\pm$ 0.23 & 266.1 $\pm$ 19.0 & 0.10 $\pm$ 0.01 & 0 \\
+Forest ($\lambda$=1, IP key, no share) & 0.744 & 0.00 [0.00, 0.11] & 4.56 $\pm$ 0.32 & 299.3 $\pm$ 10.7 & 0.21 $\pm$ 0.01 & 0 \\
+\bottomrule
+\end{tabular}

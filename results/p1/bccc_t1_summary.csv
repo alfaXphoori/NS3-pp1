@@ -1,0 +1,7 @@
+day,model,tau,tau_low,n_rows,n_windows,keys_per_window_mean,keys_per_window_median,keys_per_window_p95,keys_per_window_max,benign_rows,benign_rows_frac_ge_tau_low,benign_rows_frac_ge_tau,benign_windows,benign_windows_frac_flag_tau_low,benign_windows_frac_flag_tau,attack_windows,attack_windows_frac_flag_tau,attack_windows_frac_flag_tau_low,suspicious_rows,unmatched_rows
+monday,adv,0.5,0.04,391431,27937,14.01,11,19,980,145739,0.07007,0.01237,27376,0.2536,0.05045,21975,0.002002,0.0481,33001,42785
+tuesday,adv,0.5,0.04,127945,28429,4.501,4,9,100,58481,0.05976,0.0269,23860,0.1056,0.0407,7544,0.001193,0.235,32181,25041
+both_days,adv,0.5,0.04,519376,56366,9.214,7,17,980,204220,0.06712,0.01653,51236,0.1847,0.04591,29519,0.001795,0.09587,65182,67826
+monday,adv_noshare,0.5,0.03985,391431,27937,14.01,11,19,980,145739,0.0491,0.0126,27376,0.2072,0.05074,21975,0.002048,0.06148,33001,42785
+tuesday,adv_noshare,0.5,0.03985,127945,28429,4.501,4,9,100,58481,0.03606,0.02722,23860,0.05624,0.04095,7544,0.001723,0.1125,32181,25041
+both_days,adv_noshare,0.5,0.03985,519376,56366,9.214,7,17,980,204220,0.04537,0.01679,51236,0.1369,0.04618,29519,0.001965,0.07453,65182,67826

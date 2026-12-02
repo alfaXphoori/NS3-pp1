@@ -1,0 +1,95 @@
+== 1. confirmation: seeds 1201-1230 (old) vs 1301-1330 (new); mean +- 95% CI, n = 30 each
+  r6_evade_none                  ESR 1.00->1.00 | attack_mbps 16.31+-0.11 -> 16.27+-0.12 | legit_mbps 0.52+-0.08 -> 0.52+-0.06 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_evade_fq                    ESR 1.00->1.00 | attack_mbps 15.87+-0.13 -> 15.81+-0.12 | legit_mbps 0.76+-0.11 -> 0.78+-0.09 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_evade_aggrl                 ESR 0.00->0.00 | attack_mbps 16.06+-0.11 -> 15.90+-0.12 | legit_mbps 0.54+-0.09 -> 0.58+-0.06 | drops 179.03+-33.68 -> 185.23+-35.12
+  r6_evade_mladv_l1              ESR 0.93->0.87 | attack_mbps 16.24+-0.15 -> 16.11+-0.17 | legit_mbps 0.52+-0.09 -> 0.53+-0.06 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_evade_mladv_ip_l1           ESR 0.00->0.00 | attack_mbps 10.51+-0.49 -> 10.04+-0.56 | legit_mbps 0.75+-0.11 -> 0.77+-0.09 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_evade_twolevelcl            ESR 0.00->0.00 | attack_mbps 11.15+-0.67 -> 10.67+-0.76 | legit_mbps 0.71+-0.10 -> 0.73+-0.09 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_evade_twolevel_l1           ESR 0.00->0.00 | attack_mbps 6.60+-0.77 -> 5.75+-0.89 | legit_mbps 0.74+-0.11 -> 0.76+-0.09 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_evade_twolevel_ip_l1        ESR 0.00->0.00 | attack_mbps 5.84+-0.57 -> 5.16+-0.67 | legit_mbps 0.76+-0.11 -> 0.78+-0.09 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_evade_twolevel_l1_ns        ESR 0.00->0.00 | attack_mbps 5.80+-0.52 -> 5.65+-0.69 | legit_mbps 0.75+-0.11 -> 0.77+-0.09 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_split15_none                ESR 1.00->1.00 | attack_mbps 16.36+-0.08 -> 16.31+-0.08 | legit_mbps 0.51+-0.08 -> 0.53+-0.06 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_split15_fq                  ESR 1.00->1.00 | attack_mbps 16.06+-0.10 -> 15.98+-0.09 | legit_mbps 0.62+-0.09 -> 0.66+-0.07 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_split15_aggrl               ESR 0.00->0.00 | attack_mbps 16.04+-0.09 -> 15.87+-0.11 | legit_mbps 0.54+-0.08 -> 0.58+-0.06 | drops 192.90+-33.09 -> 189.17+-34.48
+  r6_split15_mladv_l1            ESR 1.00->1.00 | attack_mbps 16.36+-0.08 -> 16.31+-0.08 | legit_mbps 0.51+-0.08 -> 0.53+-0.06 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_split15_mladv_ip_l1         ESR 0.17->0.03 | attack_mbps 16.33+-0.08 -> 16.28+-0.08 | legit_mbps 0.53+-0.08 -> 0.55+-0.06 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_split15_twolevelcl          ESR 0.00->0.00 | attack_mbps 10.43+-0.59 -> 9.67+-0.59 | legit_mbps 0.72+-0.10 -> 0.74+-0.09 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_split15_twolevel_l1         ESR 0.00->0.00 | attack_mbps 5.72+-0.66 -> 4.86+-0.64 | legit_mbps 0.75+-0.11 -> 0.77+-0.09 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_split15_twolevel_ip_l1      ESR 0.00->0.00 | attack_mbps 5.86+-0.63 -> 5.04+-0.61 | legit_mbps 0.75+-0.11 -> 0.77+-0.09 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_split15_twolevel_l1_ns      ESR 1.00->1.00 | attack_mbps 16.36+-0.08 -> 16.31+-0.08 | legit_mbps 0.51+-0.08 -> 0.53+-0.06 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_split15_twolevel_ip_l1_ns   ESR 0.00->0.00 | attack_mbps 10.46+-0.50 -> 9.98+-0.51 | legit_mbps 0.75+-0.11 -> 0.77+-0.09 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6sz_split15_fq                ESR 1.00->1.00 | attack_mbps 16.06+-0.10 -> 15.98+-0.08 | legit_mbps 0.60+-0.09 -> 0.65+-0.07 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6sz_split15_twolevelcl        ESR 0.00->0.00 | attack_mbps 12.36+-0.26 -> 12.26+-0.35 | legit_mbps 0.71+-0.10 -> 0.72+-0.08 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6sz_split15_twolevel_l1       ESR 0.00->0.00 | attack_mbps 10.21+-0.33 -> 9.87+-0.42 | legit_mbps 0.74+-0.11 -> 0.76+-0.09 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6sz_split15_twolevelcl_ns     ESR 0.00->0.00 | attack_mbps 10.53+-0.24 -> 9.97+-0.26 | legit_mbps 0.71+-0.10 -> 0.73+-0.08 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_flash_none                  ESR 1.00->1.00 | attack_mbps 0.00+-0.00 -> 0.00+-0.00 | legit_mbps 18.92+-0.29 -> 18.91+-0.31 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_flash_aggregate             ESR 0.00->0.00 | attack_mbps 0.00+-0.00 -> 0.00+-0.00 | legit_mbps 12.88+-0.37 -> 13.12+-0.47 | drops 52609.57+-3165.31 -> 51974.67+-3865.99
+  r6_flash_aggrl                 ESR 0.00->0.00 | attack_mbps 0.00+-0.00 -> 0.00+-0.00 | legit_mbps 17.09+-0.21 -> 17.14+-0.26 | drops 18291.47+-2153.03 -> 19227.37+-3040.34
+  r6_flash_fq                    ESR 1.00->1.00 | attack_mbps 0.00+-0.00 -> 0.00+-0.00 | legit_mbps 18.55+-0.33 -> 18.55+-0.33 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_flash_twolevelcl            ESR 1.00->0.97 | attack_mbps 0.00+-0.00 -> 0.00+-0.00 | legit_mbps 18.92+-0.29 -> 18.91+-0.31 | drops 0.00+-0.00 -> 12.33+-25.22
+  r6_finplain_none               ESR 1.00->1.00 | attack_mbps 8.86+-0.32 -> 9.04+-0.34 | legit_mbps 10.78+-0.33 -> 10.60+-0.34 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_finplain_fq                 ESR 1.00->1.00 | attack_mbps 4.80+-0.22 -> 4.81+-0.21 | legit_mbps 14.49+-0.22 -> 14.50+-0.22 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_finplain_aggrl              ESR 0.00->0.00 | attack_mbps 6.45+-0.38 -> 6.77+-0.37 | legit_mbps 11.26+-0.31 -> 11.07+-0.31 | drops 24214.47+-2082.78 -> 25369.07+-3020.31
+  r6_finplain_mladv_l1           ESR 0.00->0.00 | attack_mbps 1.48+-0.10 -> 1.49+-0.13 | legit_mbps 17.68+-0.25 -> 17.65+-0.28 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_finplain_twolevelcl         ESR 0.00->0.00 | attack_mbps 4.52+-0.14 -> 4.53+-0.18 | legit_mbps 11.68+-0.34 -> 12.03+-0.39 | drops 11565.83+-1386.19 -> 10758.33+-1224.43
+  r6_finplain_twolevel_l1        ESR 0.00->0.00 | attack_mbps 1.48+-0.10 -> 1.49+-0.13 | legit_mbps 12.02+-0.45 -> 12.55+-0.54 | drops 14052.93+-1740.73 -> 13039.73+-1456.13
+  r6_finplain_twolevelcl_ns      ESR 0.00->0.00 | attack_mbps 4.02+-0.19 -> 4.11+-0.18 | legit_mbps 15.37+-0.24 -> 15.27+-0.25 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_finplain_twolevel_l1_ns     ESR 0.00->0.00 | attack_mbps 1.48+-0.10 -> 1.49+-0.13 | legit_mbps 17.68+-0.25 -> 17.65+-0.28 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_finevade_none               ESR 1.00->1.00 | attack_mbps 9.38+-0.32 -> 9.59+-0.31 | legit_mbps 10.21+-0.34 -> 9.96+-0.37 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_finevade_fq                 ESR 1.00->1.00 | attack_mbps 8.65+-0.19 -> 8.64+-0.21 | legit_mbps 10.49+-0.26 -> 10.53+-0.25 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_finevade_aggrl              ESR 0.00->0.00 | attack_mbps 7.01+-0.36 -> 7.27+-0.30 | legit_mbps 10.66+-0.32 -> 10.35+-0.32 | drops 25125.17+-2174.81 -> 26493.37+-3051.91
+  r6_finevade_mladv_l1           ESR 0.00->0.00 | attack_mbps 5.74+-0.35 -> 5.68+-0.40 | legit_mbps 13.73+-0.36 -> 13.74+-0.44 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_finevade_twolevelcl         ESR 0.00->0.00 | attack_mbps 5.48+-0.27 -> 5.55+-0.29 | legit_mbps 12.59+-0.35 -> 12.59+-0.39 | drops 8822.00+-1239.39 -> 8050.70+-1065.88
+  r6_finevade_twolevel_l1        ESR 0.00->0.00 | attack_mbps 2.86+-0.34 -> 2.75+-0.33 | legit_mbps 13.35+-0.43 -> 13.62+-0.52 | drops 11026.97+-1569.84 -> 10125.97+-1370.26
+  r6_finevade_twolevelcl_ns      ESR 0.00->0.00 | attack_mbps 4.73+-0.24 -> 4.82+-0.24 | legit_mbps 14.68+-0.29 -> 14.54+-0.31 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6_finevade_twolevel_l1_ns     ESR 0.00->0.00 | attack_mbps 2.26+-0.23 -> 2.22+-0.25 | legit_mbps 17.03+-0.27 -> 16.96+-0.33 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6t_flash_twolevelcl           ESR 0.00->0.00 | attack_mbps 0.00+-0.00 -> 0.00+-0.00 | legit_mbps 18.54+-0.34 -> 18.45+-0.34 | drops 1263.33+-176.13 -> 1193.40+-196.56
+  r6t_flash_twolevelcl_ns        ESR 0.00->0.00 | attack_mbps 0.00+-0.00 -> 0.00+-0.00 | legit_mbps 18.47+-0.42 -> 18.44+-0.35 | drops 1318.97+-185.99 -> 1362.87+-246.35
+  r6t_flash_mladv_l1             ESR 1.00->1.00 | attack_mbps 0.00+-0.00 -> 0.00+-0.00 | legit_mbps 18.84+-0.30 -> 18.83+-0.31 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6t_finplain_none              ESR 1.00->1.00 | attack_mbps 15.81+-0.16 -> 15.76+-0.15 | legit_mbps 3.73+-0.15 -> 3.78+-0.15 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6t_finplain_fq                ESR 1.00->1.00 | attack_mbps 4.47+-0.23 -> 4.51+-0.24 | legit_mbps 14.84+-0.22 -> 14.81+-0.24 | drops 0.00+-0.00 -> 0.00+-0.00
+  r6t_finplain_twolevelcl        ESR 0.00->0.00 | attack_mbps 2.99+-0.45 -> 3.09+-0.36 | legit_mbps 14.47+-0.49 -> 14.40+-0.44 | drops 4746.60+-609.54 -> 4098.63+-580.01
+  r6t_finplain_twolevelcl_ns     ESR 0.00->0.00 | attack_mbps 2.94+-0.50 -> 2.75+-0.33 | legit_mbps 15.58+-0.62 -> 15.76+-0.51 | drops 1362.63+-163.91 -> 1404.40+-191.03
+  r6t_finplain_mladv_l1          ESR 0.00->0.00 | attack_mbps 1.97+-0.11 -> 1.90+-0.10 | legit_mbps 17.05+-0.25 -> 17.12+-0.27 | drops 0.00+-0.00 -> 2.07+-4.23
+== paired contrasts on seeds 1301-1330 (A - B)
+  r6_split15_twolevel_l1 vs r6_split15_fq aw_attack_mbps: diff -11.122 CI [-11.751, -10.493] p=1.13e-25 d_z=-6.60 n=30
+  r6_split15_twolevel_l1 vs r6_split15_fq aw_legit_mbps: diff 0.105 CI [0.066, 0.144] p=5.62e-06 d_z=1.01 n=30
+  r6_split15_twolevel_l1 vs r6_split15_mladv_l1 aw_attack_mbps: diff -11.451 CI [-12.101, -10.802] p=1.23e-25 d_z=-6.58 n=30
+  r6_split15_twolevel_l1_ns vs r6_split15_twolevel_l1 aw_attack_mbps: diff 11.451 CI [10.802, 12.101] p=1.23e-25 d_z=6.58 n=30
+  r6_split15_twolevel_ip_l1_ns vs r6_split15_twolevel_ip_l1 aw_attack_mbps: diff 4.940 CI [4.563, 5.316] p=4.88e-22 d_z=4.90 n=30
+  r6_split15_twolevel_ip_l1_ns vs r6_split15_mladv_ip_l1 aw_attack_mbps: diff -6.307 CI [-6.836, -5.779] p=6.99e-21 d_z=-4.46 n=30
+  r6_evade_twolevel_ip_l1 vs r6_evade_mladv_ip_l1 aw_attack_mbps: diff -4.878 CI [-5.465, -4.290] p=1.3e-16 d_z=-3.10 n=30
+  r6_evade_fq vs r6_evade_twolevelcl aw_legit_mbps: diff 0.051 CI [0.039, 0.062] p=7.96e-10 d_z=1.63 n=30
+  r6_finplain_twolevelcl_ns vs r6_finplain_twolevelcl legit_drops_by_mitigation: diff -10758.333 CI [-11982.767, -9533.900] p=2.92e-17 d_z=-3.28 n=30
+  r6_finplain_twolevelcl_ns vs r6_finplain_twolevelcl aw_legit_mbps: diff 3.240 CI [2.812, 3.668] p=1.49e-15 d_z=2.83 n=30
+  r6_finevade_twolevelcl_ns vs r6_finevade_twolevelcl legit_drops_by_mitigation: diff -8050.700 CI [-9116.585, -6984.815] p=1.57e-15 d_z=-2.82 n=30
+  r6_finevade_twolevelcl_ns vs r6_finevade_twolevelcl aw_legit_mbps: diff 1.952 CI [1.526, 2.377] p=2.73e-10 d_z=1.71 n=30
+  r6_finplain_mladv_l1 vs r6_finplain_twolevel_l1 aw_legit_mbps: diff 5.107 CI [4.517, 5.698] p=4.43e-17 d_z=3.23 n=30
+  r6_finplain_mladv_l1 vs r6_finplain_twolevel_l1 legit_drops_by_mitigation: diff -13039.733 CI [-14495.864, -11583.602] p=1.76e-17 d_z=-3.34 n=30
+  r6sz_split15_twolevel_l1 vs r6sz_split15_fq aw_attack_mbps: diff -6.107 CI [-6.524, -5.690] p=2.3e-23 d_z=-5.47 n=30
+  r6t_flash_twolevelcl_ns vs r6t_flash_twolevelcl legit_drops_by_mitigation: diff 169.467 CI [8.963, 329.970] p=0.0392 d_z=0.39 n=30
+  r6t_flash_mladv_l1 vs r6t_flash_twolevelcl legit_drops_by_mitigation: diff -1193.400 CI [-1389.955, -996.845] p=3.93e-13 d_z=-2.27 n=30
+  r6t_finplain_mladv_l1 vs r6t_finplain_fq aw_legit_mbps: diff 2.308 CI [2.179, 2.436] p=7.25e-26 d_z=6.70 n=30
+  r6t_finplain_mladv_l1 vs r6t_finplain_fq aw_attack_mbps: diff -2.605 CI [-2.799, -2.410] p=2.98e-22 d_z=-4.99 n=30
+== 2. forest replicates (random_state 1-11), P-abl lambda=1, seeds 1301-1330
+   per model: mean over 30 seeds; across models: mean, SD, min, max (11 models)
+  flash_twolevel_l1            (with share) attack_mbps 0.00 sd 0.00 [0.00, 0.00] | legit_mbps 18.91 sd 0.00 [18.91, 18.91] | drops 34.61 sd 11.35 [25.53, 52.17] | esr 0.90 sd 0.04 [0.87, 0.97]
+      per model attack: k1=0.00 k2=0.00 k3=0.00 k4=0.00 k5=0.00 k6=0.00 k7=0.00 k8=0.00 k9=0.00 k10=0.00 k11=0.00 | drops: k1=26 k2=26 k3=26 k4=26 k5=26 k6=30 k7=48 k8=52 k9=52 k10=41 k11=30
+  flash_twolevel_l1_ns         (no share  ) attack_mbps 0.00 sd 0.00 [0.00, 0.00] | legit_mbps 18.91 sd 0.00 [18.91, 18.91] | drops 0.00 sd 0.00 [0.00, 0.00] | esr 1.00 sd 0.00 [1.00, 1.00]
+      per model attack: k1=0.00 k2=0.00 k3=0.00 k4=0.00 k5=0.00 k6=0.00 k7=0.00 k8=0.00 k9=0.00 k10=0.00 k11=0.00 | drops: k1=0 k2=0 k3=0 k4=0 k5=0 k6=0 k7=0 k8=0 k9=0 k10=0 k11=0
+  finplain_twolevel_l1         (with share) attack_mbps 1.49 sd 0.00 [1.49, 1.49] | legit_mbps 11.94 sd 0.49 [11.14, 12.59] | drops 13745.92 sd 704.28 [12962.30, 15304.27] | esr 0.00 sd 0.00 [0.00, 0.00]
+      per model attack: k1=1.49 k2=1.49 k3=1.49 k4=1.49 k5=1.49 k6=1.49 k7=1.49 k8=1.49 k9=1.49 k10=1.49 k11=1.49 | drops: k1=13040 k2=14242 k3=12962 k4=13336 k5=13127 k6=13470 k7=13486 k8=14175 k9=14288 k10=13772 k11=15304
+  finplain_twolevel_l1_ns      (no share  ) attack_mbps 1.49 sd 0.00 [1.49, 1.49] | legit_mbps 17.65 sd 0.00 [17.65, 17.65] | drops 0.00 sd 0.00 [0.00, 0.00] | esr 0.00 sd 0.00 [0.00, 0.00]
+      per model attack: k1=1.49 k2=1.49 k3=1.49 k4=1.49 k5=1.49 k6=1.49 k7=1.49 k8=1.49 k9=1.49 k10=1.49 k11=1.49 | drops: k1=0 k2=0 k3=0 k4=0 k5=0 k6=0 k7=0 k8=0 k9=0 k10=0 k11=0
+  finevade_twolevel_l1         (with share) attack_mbps 2.43 sd 0.65 [1.66, 4.20] | legit_mbps 13.21 sd 0.37 [12.54, 13.65] | drops 10760.41 sd 629.68 [10106.80, 12270.53] | esr 0.00 sd 0.00 [0.00, 0.00]
+      per model attack: k1=2.75 k2=2.46 k3=2.45 k4=2.44 k5=2.43 k6=2.08 k7=2.08 k8=1.66 k9=2.09 k10=4.20 k11=2.09 | drops: k1=10126 k2=11123 k3=10107 k4=10415 k5=10257 k6=10502 k7=10583 k8=11091 k9=11139 k10=10751 k11=12271
+  finevade_twolevel_l1_ns      (no share  ) attack_mbps 2.20 sd 0.53 [1.62, 3.47] | legit_mbps 16.98 sd 0.47 [15.85, 17.49] | drops 0.00 sd 0.00 [0.00, 0.00] | esr 0.00 sd 0.00 [0.00, 0.00]
+      per model attack: k1=2.22 k2=2.22 k3=1.62 k4=1.94 k5=1.62 k6=1.94 k7=2.22 k8=3.47 k9=2.22 k10=2.80 k11=1.94 | drops: k1=0 k2=0 k3=0 k4=0 k5=0 k6=0 k7=0 k8=0 k9=0 k10=0 k11=0
+  split15_twolevel_l1          (with share) attack_mbps 7.83 sd 4.02 [4.45, 16.31] | legit_mbps 0.74 sd 0.07 [0.53, 0.77] | drops 6.22 sd 20.61 [0.00, 68.37] | esr 0.09 sd 0.30 [0.00, 1.00]
+      per model attack: k1=4.86 k2=6.32 k3=8.74 k4=8.74 k5=8.74 k6=4.86 k7=4.45 k8=13.82 k9=4.45 k10=16.31 k11=4.86 | drops: k1=0 k2=68 k3=0 k4=0 k5=0 k6=0 k7=0 k8=0 k9=0 k10=0 k11=0
+  split15_twolevel_l1_ns       (no share  ) attack_mbps 9.35 sd 4.81 [4.45, 16.31] | legit_mbps 0.70 sd 0.11 [0.53, 0.77] | drops 0.00 sd 0.00 [0.00, 0.00] | esr 0.27 sd 0.47 [0.00, 1.00]
+      per model attack: k1=16.31 k2=8.74 k3=4.86 k4=16.31 k5=4.45 k6=4.86 k7=8.74 k8=16.31 k9=8.74 k10=8.64 k11=4.86 | drops: k1=0 k2=0 k3=0 k4=0 k5=0 k6=0 k7=0 k8=0 k9=0 k10=0 k11=0
+  split15_twolevel_ip_l1       (with share) attack_mbps 6.93 sd 3.28 [4.49, 13.73] | legit_mbps 0.76 sd 0.01 [0.74, 0.77] | drops 6.22 sd 20.61 [0.00, 68.37] | esr 0.00 sd 0.00 [0.00, 0.00]
+      per model attack: k1=5.04 k2=5.60 k3=6.77 k4=6.76 k5=6.76 k6=4.85 k7=4.49 k8=12.90 k9=4.49 k10=13.73 k11=4.85 | drops: k1=0 k2=68 k3=0 k4=0 k5=0 k6=0 k7=0 k8=0 k9=0 k10=0 k11=0
+  split15_twolevel_ip_l1_ns    (no share  ) attack_mbps 7.35 sd 2.77 [4.82, 13.66] | legit_mbps 0.77 sd 0.00 [0.76, 0.77] | drops 0.00 sd 0.00 [0.00, 0.00] | esr 0.00 sd 0.00 [0.00, 0.00]
+      per model attack: k1=9.98 k2=6.77 k3=4.83 k4=13.66 k5=5.25 k6=4.82 k7=6.77 k8=9.72 k9=7.51 k10=6.73 k11=4.85 | drops: k1=0 k2=0 k3=0 k4=0 k5=0 k6=0 k7=0 k8=0 k9=0 k10=0 k11=0

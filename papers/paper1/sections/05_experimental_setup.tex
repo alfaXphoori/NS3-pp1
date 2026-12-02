@@ -1,0 +1,106 @@
+\subsection{Software and Models}
+\label{sec:setup-env}
+\label{sec:setup-repro}
+
+All experiments run in a containerised ns-3 build on Ubuntu~24.04: the
+\texttt{ns-3-dev} commit \texttt{a16f74383} (\texttt{ns-3.48-184-ga16f74383})
+fetched through \texttt{ns-3-allinone} commit \texttt{a5438371}, built with
+GCC~13.3.0 and CMake~3.28.3. Models are trained with scikit-learn~1.4.1
+(NumPy~1.26.4, Python~3.12.3). Code and campaign scripts are in the public repository (see Data Availability). Supplementary
+Table~\ref{S-tab:params} lists every parameter.
+
+The detector is a 50-tree random forest \cite{breiman2001random} trained
+offline with scikit-learn \cite{pedregosa2011sklearn}, exported as a text
+specification and scored natively in C++. Settings: maximum depth 6,
+\texttt{random\_state}~1, no class weights. The base model
+trains on seeds 101--120 (35{,}389 rows, 4.5\% attack, 54.5\% from the two crowd
+scenarios without attackers); the adversarially retrained model adds seeds
+201--212 of plain constant-rate splits at 15$\times$4, 20$\times$3, 30$\times$2
+and 12$\times$5~Mb/s (Supplementary Table~\ref{S-tab:s-traincomp}). Its held-out test confusion matrix
+(seeds 121--130 and 213--215) is $[[19411, 0], [0, 2648]]$. The no-share
+model uses the same data and settings without \texttt{share\_of\_total}.
+Ten further forests per feature set differ from these only in
+\texttt{random\_state} (2--11); the same rule sets their $\tau_{\text{low}}$,
+which ranges from 0.020 to 0.069 across the 22 forests.
+Two checks gate every result: the C++ scorer matches
+\texttt{predict\_proba} row by row (22{,}059 of 22{,}059 rows for the no-share
+model), and the 30 invariant checks of \texttt{tools/verify\_lab7.sh} pass (\texttt{results/p1/verify\_lab7\_round7.log}), e.g., that an oracle at $\lambda=0$ equals no defense.
+
+\subsection{Scenarios}
+\label{sec:setup-scen}
+
+\begin{itemize}
+\item \emph{Evasion channel}: 6 hosts $\times$ 10~Mbps with port spreading and
+on/off shaping (port+shape mimicry).
+\item \emph{Plain splitting}: 30 hosts $\times$ 2~Mbps, constant rate.
+\item \emph{Split+mimicry 15$\times$4} and \emph{30$\times$2}: 15 hosts at
+4~Mbps or 30 hosts at 2~Mbps with port+shape mimicry.
+\item \emph{Size spoofing}: the same two splits with \texttt{--evadeSize=1}.
+\item \emph{Flash crowd}: 20 users at \texttt{legitRate} 8~Mbps (about
+20~Mbps offered), no attacker.
+\item \emph{Attack in crowd}: 3 hosts $\times$ 10~Mbps constant rate inside
+the crowd; \emph{evading attack in crowd}: 6 hosts $\times$ 10~Mbps with
+port+shape mimicry inside the crowd.
+\item \emph{Normal load}: 3 users at \texttt{legitRate} 2~Mbps (about
+0.75~Mbps offered).
+\end{itemize}
+The evasion flags are independent: \texttt{--evadeSize} samples packet size
+from the service mix instead of a fixed 1024~B, \texttt{--evadePort} spreads
+the flood over all three service ports, and \texttt{--evadeShape} replaces
+the constant rate with Pareto on/off shaping. Runs last 40~s; attacks start at 10~s and run 8~s (Fig.~\ref{fig:protocol}a). Each scenario is labelled
+\emph{in-grid} if its hosts $\times$ rate and evasion flags appear in training,
+\emph{near-grid} if only hosts $\times$ rate do (training has no evasion
+flags), and \emph{out-of-grid} otherwise.
+
+\subsection{Seed Blocks and Pairing}
+\label{sec:setup-seeds}
+
+\begin{figure*}[t]
+\centering
+\input{figs/diag_protocol}
+\caption{Evaluation protocol. (a) One run: 40~s with the attack from 10 to 18~s; attack-window metrics use $(10, 18]$~s, whole-run metrics the whole run, and flags take effect when a 1~s IDS window closes. (b) Disjoint seed blocks (widths not to scale) and, for round~7, the order of commits: each rule set (diamond) was committed before the runs it governs.}
+\label{fig:protocol}
+\end{figure*}
+
+Seed blocks are disjoint: 1--30 discovery, 101--130 training, 201--215
+adversarial retraining, 301--330 confirmatory, 1101--1130 revision and
+1201--1230 decisive, 1301--1330 for confirming the exploratory cells and
+1401--1430 for round~7 (seeds 401--1030 belong to another study; Fig.~\ref{fig:protocol}b). Evaluation
+seeds are disjoint from training seeds 101--120 and 201--212, and every cell
+uses $n = 30$ seeds.
+Random streams are fixed per role (1000, 2000, 3000 and 4000 for clients,
+attackers, background nodes and mitigation), so every defense sees the same
+legitimate and attack traffic for a given seed. These are common random
+numbers, exact for UDP sources, which do not react to drops. For TCP users, seed pairing matches the random streams that schedule the applications but not the offered load, because TCP reacts to drops.
+
+\subsection{Statistics}
+\label{sec:setup-stats}
+
+Cells are reported as the mean with a 95\% $t$ interval at $n-1$ degrees of
+freedom. Contrasts between cells of one block are paired by seed: a paired
+$t$-test on per-seed differences, with the mean difference, its 95\% interval
+and the effect size $d_z$. Welch's test is used across blocks and in the
+supplement's analyses of earlier blocks, as they were originally run.
+Equivalence is claimed only by TOST at a 10\% margin; the frozen round-3 script tests Rule~3 by one-sided non-inferiority within 10\%. The per-test $p$ values are not corrected for multiplicity, and about 100 paired contrasts are reported. A Holm adjustment over all 104 (round~7, R7-6 and R7-7; \texttt{results/p1/p1\_round7\_holm.txt}) leaves 90 below 0.05. The quoted differences that do not survive are read as descriptive or as parity: the R7-1 evasion-channel and split+mimicry differences ($p=0.023$, $0.020$), the R7-1 evading-crowd difference ($+0.034$), the R7-7 evasion-channel difference ($+0.010$), Forest $-$ Two-level in the evading crowd ($p=0.15$), and Two-level (no share) at 80 users ($p=0.19$). Parity claims (``as well as'', ``at least as well'') are read from 95\% CI bounds within 0.02 CDR. Pareto on/off sources (shape 1.5) have infinite variance, so the $t$ intervals of the headline contrasts were checked with a seed bootstrap (10{,}000 resamples), which agrees on every exclusion of zero (Supplementary material, round-7 section).
+
+\subsection{Decision Rules and Exploratory Cells}
+\label{sec:setup-rules}
+
+Four decision rules and their script (\texttt{tools/p1\_round3\_decision.py}) were
+written before the decisive round-3 campaign, without third-party deposit.
+Section~\ref{sec:res-rules} states them with their outcomes and two analysis flaws. The round-4 and round-5 cells were designed after the round-3 results and run on the
+same seed block, so they are exploratory; their key cells are repeated on a
+fresh block in Section~\ref{sec:res-confirm}.
+
+Round~7 uses seeds 1401--1430: 276 cells $\times$ 30 = 8{,}280 runs. Its cells
+and rules R7-1 to R7-5, rule R7-6 (11 cells, 330 runs, post hoc to R7-3) and rule R7-7 (3 cells, 90 runs, a second addendum), were
+committed to the project repository before the runs they govern, not deposited
+with a third party (see supplement).
+All main-paper numbers come from this block, except Section~\ref{sec:res-rules} (earlier
+rules, rounds 3--4), the training-derived thresholds and the real-trace test (no seeds); earlier blocks otherwise serve only for
+confirmation in the supplement. The decision-path analysis uses seeds 1401--1405, a subset of this block.
+
+\subsection{Run Accounting}
+\label{sec:setup-runs}
+
+Round 7 (1401--1430): 8{,}280 runs (276 cells $\times$ 30), plus 420 addendum runs on the same seeds (R7-6: 11 cells; R7-7: 3 cells). Earlier rounds (seeds 1--30, 301--330, 1101--1130, 1201--1230 and 1301--1330), sensitivity runs and the full list: Supplementary Section~\ref{S-sec:s-runs}.

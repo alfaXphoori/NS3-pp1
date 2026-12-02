@@ -1,0 +1,24 @@
+# ผลลัพธ์จากการรันการจำลอง (Simulation outputs)
+results/
+*.pcap
+*.csv
+*.png
+*.pdf
+
+# ไฟล์ที่ ns-3 สร้างระหว่าง Build
+build/
+cmake-cache/
+*.o
+
+# NetAnim
+*.xml
+
+# ระบบปฏิบัติการและ Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ไฟล์ Bytecode ของ Python (เกิดจากการ import โมดูลใน tools/)
+__pycache__/
+*.pyc

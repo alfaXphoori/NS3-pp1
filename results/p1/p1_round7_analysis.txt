@@ -1,0 +1,333 @@
+== p1_round7_analysis: 276 cells, prefix results/p1/lab7_round7, n per cell [30]
+   coverage: evade=near-grid, dist=in-grid, split15=near-grid, flash=in-grid, finplain=near-grid, finevade=near-grid, base=in-grid, ood1=ood, ood2=ood, ood3=ood, ood4=ood, ood5=near-grid, ood6=near-grid, ood7=ood, ood8=ood, ood9=ood, ood10=ood, flash80=ood, finplain80=ood, finevade80=ood
+== per-scenario summary (designs sorted by CDR, ascending = better service); cdr mean +- 95% CI
+-- S6 main/evade (coverage near-grid, ref r7_base_none)
+   hl1         n=30 CDR 0.000+-0.000 legit 0.765 attack 4.614 atk_ratio 0.283 drops_mit 0.0
+   fqpablip    n=30 CDR 0.001+-0.001 legit 0.765 attack 5.798 atk_ratio 0.356 drops_mit 0.0 ESR 0.00 evaded=0
+   fqpip       n=30 CDR 0.001+-0.001 legit 0.765 attack 9.546 atk_ratio 0.585 drops_mit 0.0 ESR 0.00 evaded=0
+   fqb2ip      n=30 CDR 0.001+-0.001 legit 0.764 attack 10.570 atk_ratio 0.648 drops_mit 0.0 ESR 0.00 evaded=0
+   pablip1k    n=30 CDR 0.005+-0.003 legit 0.762 attack 3.791 atk_ratio 0.232 drops_mit 0.0 ESR 0.00 evaded=0
+   fqhost      n=30 CDR 0.005+-0.001 legit 0.761 attack 15.886 atk_ratio 0.973 drops_mit 0.0
+   fq          n=30 CDR 0.005+-0.001 legit 0.761 attack 15.871 atk_ratio 0.972 drops_mit 0.0
+   fqnoaqm     n=30 CDR 0.005+-0.001 legit 0.761 attack 15.886 atk_ratio 0.973 drops_mit 0.0
+   pablip      n=30 CDR 0.012+-0.006 legit 0.756 attack 5.900 atk_ratio 0.363 drops_mit 0.0 ESR 0.00 evaded=0
+   b2ip        n=30 CDR 0.016+-0.009 legit 0.753 attack 10.790 atk_ratio 0.662 drops_mit 0.0 ESR 0.00 evaded=0
+   pablport    n=30 CDR 0.044+-0.017 legit 0.732 attack 6.740 atk_ratio 0.415 drops_mit 0.0 ESR 0.00 evaded=0
+   hl1t        n=30 CDR 0.045+-0.017 legit 0.731 attack 9.494 atk_ratio 0.583 drops_mit 0.0 ESR 0.00 evaded=0
+   pip         n=30 CDR 0.056+-0.014 legit 0.723 attack 9.855 atk_ratio 0.604 drops_mit 0.0 ESR 0.00 evaded=0
+   hl4         n=30 CDR 0.064+-0.018 legit 0.718 attack 15.744 atk_ratio 0.964 drops_mit 0.0
+   aggrl       n=30 CDR 0.275+-0.028 legit 0.554 attack 16.028 atk_ratio 0.982 drops_mit 166.7 ESR 0.00 evaded=0
+   aggsig      n=30 CDR 0.299+-0.035 legit 0.540 attack 16.173 atk_ratio 0.991 drops_mit 108.8 ESR 0.00 evaded=0
+   agg05       n=30 CDR 0.300+-0.021 legit 0.533 attack 15.372 atk_ratio 0.941 drops_mit 342.8 ESR 0.00 evaded=0
+   codel       n=30 CDR 0.328+-0.025 legit 0.516 attack 16.320 atk_ratio 1.000 drops_mit 0.0
+   fifo10k     n=30 CDR 0.330+-0.041 legit 0.511 attack 16.338 atk_ratio 1.001 drops_mit 0.0
+   none        n=30 CDR 0.331+-0.028 legit 0.514 attack 16.327 atk_ratio 1.000 drops_mit 0.0
+   thrbytes    n=30 CDR 0.331+-0.028 legit 0.514 attack 16.327 atk_ratio 1.000 drops_mit 0.0 ESR 1.00 evaded=1
+   agg1        n=30 CDR 0.550+-0.045 legit 0.339 attack 6.420 atk_ratio 0.395 drops_mit 692.6 ESR 0.00 evaded=0
+-- S6 main/dist (coverage in-grid, ref r7_base_none)
+   b2ip        n=30 CDR 0.006+-0.001 legit 0.761 attack 3.422 atk_ratio 0.183 drops_mit 0.0 ESR 0.00 evaded=0
+   pablip      n=30 CDR 0.006+-0.001 legit 0.761 attack 3.422 atk_ratio 0.183 drops_mit 0.0 ESR 0.00 evaded=0
+   pablport    n=30 CDR 0.006+-0.001 legit 0.761 attack 3.422 atk_ratio 0.183 drops_mit 0.0 ESR 0.00 evaded=0
+   pablip1k    n=30 CDR 0.006+-0.001 legit 0.761 attack 3.422 atk_ratio 0.183 drops_mit 0.0 ESR 0.00 evaded=0
+   aggsig      n=30 CDR 0.006+-0.001 legit 0.760 attack 17.938 atk_ratio 0.959 drops_mit 1.4 ESR 0.00 evaded=0
+   pip         n=30 CDR 0.020+-0.003 legit 0.751 attack 10.003 atk_ratio 0.535 drops_mit 0.0 ESR 0.00 evaded=0
+   fqb2ip      n=30 CDR 0.026+-0.008 legit 0.746 attack 4.708 atk_ratio 0.252 drops_mit 0.0 ESR 0.00 evaded=0
+   fqpablip    n=30 CDR 0.026+-0.008 legit 0.746 attack 4.708 atk_ratio 0.252 drops_mit 0.0 ESR 0.00 evaded=0
+   fqnoaqm     n=30 CDR 0.042+-0.015 legit 0.731 attack 18.681 atk_ratio 0.999 drops_mit 0.0
+   aggrl       n=30 CDR 0.048+-0.004 legit 0.728 attack 17.976 atk_ratio 0.961 drops_mit 31.8 ESR 0.00 evaded=0
+   fqpip       n=30 CDR 0.050+-0.011 legit 0.728 attack 9.372 atk_ratio 0.501 drops_mit 0.0 ESR 0.00 evaded=0
+   hl1         n=30 CDR 0.082+-0.013 legit 0.705 attack 18.655 atk_ratio 0.998 drops_mit 0.0
+   hl1t        n=30 CDR 0.087+-0.013 legit 0.701 attack 18.663 atk_ratio 0.998 drops_mit 0.0 ESR 0.00 evaded=0
+   none        n=30 CDR 0.109+-0.013 legit 0.684 attack 18.699 atk_ratio 1.000 drops_mit 0.0
+   hl4         n=30 CDR 0.109+-0.013 legit 0.684 attack 18.699 atk_ratio 1.000 drops_mit 0.0
+   thrbytes    n=30 CDR 0.109+-0.013 legit 0.684 attack 18.699 atk_ratio 1.000 drops_mit 0.0 ESR 1.00 evaded=1
+   fqhost      n=30 CDR 0.113+-0.010 legit 0.678 attack 18.746 atk_ratio 1.003 drops_mit 0.0
+   fq          n=30 CDR 0.127+-0.011 legit 0.667 attack 18.744 atk_ratio 1.002 drops_mit 0.0
+   codel       n=30 CDR 0.169+-0.012 legit 0.637 attack 18.781 atk_ratio 1.004 drops_mit 0.0
+   agg05       n=30 CDR 0.441+-0.015 legit 0.424 attack 19.170 atk_ratio 1.025 drops_mit 488.9 ESR 0.00 evaded=0
+   fifo10k     n=30 CDR 0.558+-0.045 legit 0.334 attack 19.317 atk_ratio 1.033 drops_mit 0.0
+   agg1        n=30 CDR 0.757+-0.035 legit 0.174 attack 3.422 atk_ratio 0.183 drops_mit 973.8 ESR 0.00 evaded=0
+-- S6 main/split15 (coverage near-grid, ref r7_base_none)
+   hl1         n=30 CDR 0.000+-0.000 legit 0.765 attack 11.480 atk_ratio 0.703 drops_mit 0.0
+   pablip1k    n=30 CDR 0.005+-0.004 legit 0.762 attack 4.072 atk_ratio 0.249 drops_mit 0.0 ESR 0.00 evaded=0
+   fqhost      n=30 CDR 0.005+-0.001 legit 0.761 attack 15.951 atk_ratio 0.977 drops_mit 0.0
+   fqpablip    n=30 CDR 0.010+-0.005 legit 0.757 attack 5.012 atk_ratio 0.308 drops_mit 0.0 ESR 0.00 evaded=0
+   pablport    n=30 CDR 0.016+-0.008 legit 0.753 attack 5.159 atk_ratio 0.317 drops_mit 0.0 ESR 0.00 evaded=0
+   pablip      n=30 CDR 0.016+-0.008 legit 0.753 attack 5.383 atk_ratio 0.330 drops_mit 0.0 ESR 0.00 evaded=0
+   hl1t        n=30 CDR 0.022+-0.010 legit 0.748 attack 13.661 atk_ratio 0.837 drops_mit 0.0 ESR 0.00 evaded=0
+   fqpip       n=30 CDR 0.049+-0.018 legit 0.730 attack 9.133 atk_ratio 0.560 drops_mit 0.0 ESR 0.00 evaded=0
+   pip         n=30 CDR 0.051+-0.015 legit 0.727 attack 10.052 atk_ratio 0.616 drops_mit 0.0 ESR 0.00 evaded=0
+   fqb2ip      n=30 CDR 0.158+-0.029 legit 0.642 attack 16.012 atk_ratio 0.981 drops_mit 0.0 ESR 0.00 evaded=1
+   fq          n=30 CDR 0.170+-0.031 legit 0.633 attack 16.024 atk_ratio 0.982 drops_mit 0.0
+   fqnoaqm     n=30 CDR 0.229+-0.040 legit 0.585 attack 16.072 atk_ratio 0.985 drops_mit 0.0
+   aggrl       n=30 CDR 0.265+-0.026 legit 0.562 attack 15.896 atk_ratio 0.974 drops_mit 183.8 ESR 0.00 evaded=0
+   aggsig      n=30 CDR 0.286+-0.033 legit 0.549 attack 16.205 atk_ratio 0.993 drops_mit 130.5 ESR 0.00 evaded=0
+   b2ip        n=30 CDR 0.297+-0.024 legit 0.541 attack 16.295 atk_ratio 0.998 drops_mit 0.0 ESR 0.00 evaded=1
+   hl4         n=30 CDR 0.316+-0.023 legit 0.526 attack 16.322 atk_ratio 1.000 drops_mit 0.0
+   none        n=30 CDR 0.317+-0.023 legit 0.525 attack 16.324 atk_ratio 1.000 drops_mit 0.0
+   thrbytes    n=30 CDR 0.317+-0.023 legit 0.525 attack 16.324 atk_ratio 1.000 drops_mit 0.0 ESR 1.00 evaded=1
+   codel       n=30 CDR 0.317+-0.021 legit 0.525 attack 16.327 atk_ratio 1.000 drops_mit 0.0
+   agg05       n=30 CDR 0.322+-0.022 legit 0.515 attack 14.993 atk_ratio 0.918 drops_mit 395.3 ESR 0.00 evaded=0
+   fifo10k     n=30 CDR 0.330+-0.036 legit 0.510 attack 16.354 atk_ratio 1.002 drops_mit 0.0
+   agg1        n=30 CDR 0.617+-0.042 legit 0.285 attack 4.757 atk_ratio 0.292 drops_mit 791.5 ESR 0.00 evaded=0
+-- S6 main/flash (coverage in-grid, ref r7_flash_none)
+   fifo10k     n=30 CDR -0.012+-0.009 legit 19.206 attack 0.000 drops_mit 0.0
+   fqnoaqm     n=30 CDR -0.008+-0.010 legit 19.123 attack 0.000 drops_mit 0.0
+   none        n=30 CDR 0.000+-0.000 legit 18.983 attack 0.000 drops_mit 0.0
+   hl4         n=30 CDR 0.000+-0.000 legit 18.983 attack 0.000 drops_mit 0.0
+   b2ip        n=30 CDR 0.000+-0.000 legit 18.983 attack 0.000 drops_mit 0.0 ESR 1.00
+   pablip      n=30 CDR 0.000+-0.000 legit 18.983 attack 0.000 drops_mit 65.7 ESR 0.97
+   pablport    n=30 CDR 0.000+-0.000 legit 18.983 attack 0.000 drops_mit 65.7 ESR 0.97
+   pip         n=30 CDR 0.000+-0.000 legit 18.983 attack 0.000 drops_mit 17.4 ESR 0.97
+   thrbytes    n=30 CDR 0.000+-0.000 legit 18.983 attack 0.000 drops_mit 0.0 ESR 1.00
+   pablip1k    n=30 CDR 0.000+-0.000 legit 18.983 attack 0.000 drops_mit 65.7 ESR 0.97
+   codel       n=30 CDR 0.009+-0.003 legit 18.816 attack 0.000 drops_mit 0.0
+   fq          n=30 CDR 0.022+-0.005 legit 18.578 attack 0.000 drops_mit 0.0
+   fqb2ip      n=30 CDR 0.022+-0.005 legit 18.578 attack 0.000 drops_mit 0.0 ESR 1.00
+   fqpablip    n=30 CDR 0.022+-0.005 legit 18.578 attack 0.000 drops_mit 65.7 ESR 0.97
+   fqpip       n=30 CDR 0.022+-0.005 legit 18.578 attack 0.000 drops_mit 17.4 ESR 0.97
+   fqhost      n=30 CDR 0.022+-0.005 legit 18.576 attack 0.000 drops_mit 0.0
+   aggsig      n=30 CDR 0.081+-0.013 legit 17.450 attack 0.000 drops_mit 14675.5 ESR 0.00
+   aggrl       n=30 CDR 0.098+-0.008 legit 17.120 attack 0.000 drops_mit 17525.7 ESR 0.00
+   agg05       n=30 CDR 0.307+-0.018 legit 13.158 attack 0.000 drops_mit 51704.7 ESR 0.00
+   hl1t        n=30 CDR 0.410+-0.023 legit 11.188 attack 0.000 drops_mit 50020.5 ESR 0.00
+   hl1         n=30 CDR 0.479+-0.015 legit 9.907 attack 0.000 drops_mit 58479.2
+   agg1        n=30 CDR 0.751+-0.047 legit 4.686 attack 0.000 drops_mit 103446.8 ESR 0.00
+-- S6 main/finplain (coverage near-grid, ref r7_flash_none)
+   b2ip        n=30 CDR 0.067+-0.006 legit 17.706 attack 1.377 atk_ratio 0.153 drops_mit 0.0 ESR 0.00 evaded=0
+   aggsig      n=30 CDR 0.111+-0.008 legit 16.887 attack 2.397 atk_ratio 0.264 drops_mit 13236.2 ESR 0.00 evaded=0
+   fqb2ip      n=30 CDR 0.129+-0.006 legit 16.526 attack 2.426 atk_ratio 0.272 drops_mit 0.0 ESR 0.00 evaded=0
+   fqnoaqm     n=30 CDR 0.177+-0.009 legit 15.606 attack 3.690 atk_ratio 0.412 drops_mit 0.0
+   thrbytes    n=30 CDR 0.194+-0.007 legit 15.297 attack 4.020 atk_ratio 0.449 drops_mit 0.0 ESR 0.00 evaded=0
+   fqhost      n=30 CDR 0.230+-0.006 legit 14.618 attack 4.678 atk_ratio 0.522 drops_mit 0.0
+   fq          n=30 CDR 0.231+-0.006 legit 14.588 attack 4.708 atk_ratio 0.526 drops_mit 0.0
+   hl4         n=30 CDR 0.251+-0.008 legit 14.229 attack 5.298 atk_ratio 0.589 drops_mit 0.0
+   fqpip       n=30 CDR 0.325+-0.017 legit 12.807 attack 5.716 atk_ratio 0.643 drops_mit 10472.5 ESR 0.00 evaded=0
+   pablip      n=30 CDR 0.331+-0.027 legit 12.679 attack 1.377 atk_ratio 0.153 drops_mit 12908.5 ESR 0.00 evaded=0
+   pablport    n=30 CDR 0.331+-0.027 legit 12.679 attack 1.377 atk_ratio 0.153 drops_mit 12908.5 ESR 0.00 evaded=0
+   pablip1k    n=30 CDR 0.331+-0.027 legit 12.679 attack 1.377 atk_ratio 0.153 drops_mit 12908.5 ESR 0.00 evaded=0
+   fqpablip    n=30 CDR 0.337+-0.024 legit 12.568 attack 2.871 atk_ratio 0.323 drops_mit 12908.5 ESR 0.00 evaded=0
+   pip         n=30 CDR 0.359+-0.020 legit 12.149 attack 4.452 atk_ratio 0.499 drops_mit 10472.5 ESR 0.00 evaded=0
+   aggrl       n=30 CDR 0.417+-0.010 legit 11.063 attack 6.567 atk_ratio 0.732 drops_mit 23714.3 ESR 0.00 evaded=0
+   none        n=30 CDR 0.438+-0.011 legit 10.685 attack 8.953 atk_ratio 1.000 drops_mit 0.0
+   fifo10k     n=30 CDR 0.465+-0.023 legit 10.161 attack 9.496 atk_ratio 1.059 drops_mit 0.0
+   hl1t        n=30 CDR 0.475+-0.014 legit 9.978 attack 3.174 atk_ratio 0.356 drops_mit 51451.4 ESR 0.00 evaded=0
+   codel       n=30 CDR 0.476+-0.010 legit 9.952 attack 9.706 atk_ratio 1.086 drops_mit 0.0
+   hl1         n=30 CDR 0.479+-0.015 legit 9.906 attack 3.042 atk_ratio 0.343 drops_mit 58479.2
+   agg05       n=30 CDR 0.549+-0.006 legit 8.572 attack 11.122 atk_ratio 1.248 drops_mit 52930.4 ESR 0.00 evaded=0
+   agg1        n=30 CDR 0.840+-0.015 legit 3.032 attack 3.074 atk_ratio 0.348 drops_mit 105864.2 ESR 0.00 evaded=0
+-- S6 main/finevade (coverage near-grid, ref r7_flash_none)
+   b2ip        n=30 CDR 0.235+-0.014 legit 14.531 attack 4.968 atk_ratio 0.523 drops_mit 0.0 ESR 0.00 evaded=0
+   pablip      n=30 CDR 0.264+-0.030 legit 13.944 attack 2.664 atk_ratio 0.280 drops_mit 9907.3 ESR 0.00 evaded=0
+   pablip1k    n=30 CDR 0.264+-0.030 legit 13.944 attack 2.664 atk_ratio 0.280 drops_mit 9907.3 ESR 0.00 evaded=0
+   pablport    n=30 CDR 0.268+-0.031 legit 13.869 attack 3.176 atk_ratio 0.332 drops_mit 9907.3 ESR 0.00 evaded=0
+   fqb2ip      n=30 CDR 0.290+-0.012 legit 13.470 attack 5.767 atk_ratio 0.607 drops_mit 0.0 ESR 0.00 evaded=0
+   fqpablip    n=30 CDR 0.291+-0.028 legit 13.443 attack 3.437 atk_ratio 0.361 drops_mit 9907.3 ESR 0.00 evaded=0
+   fqhost      n=30 CDR 0.298+-0.006 legit 13.322 attack 5.914 atk_ratio 0.620 drops_mit 0.0
+   pip         n=30 CDR 0.324+-0.023 legit 12.806 attack 5.465 atk_ratio 0.573 drops_mit 7835.3 ESR 0.00 evaded=0
+   fqpip       n=30 CDR 0.353+-0.021 legit 12.265 attack 5.805 atk_ratio 0.609 drops_mit 7835.3 ESR 0.00 evaded=0
+   hl4         n=30 CDR 0.385+-0.010 legit 11.676 attack 7.915 atk_ratio 0.828 drops_mit 0.0
+   fqnoaqm     n=30 CDR 0.416+-0.009 legit 11.077 attack 8.219 atk_ratio 0.862 drops_mit 0.0
+   fifo10k     n=30 CDR 0.423+-0.026 legit 10.961 attack 8.664 atk_ratio 0.904 drops_mit 0.0
+   fq          n=30 CDR 0.440+-0.009 legit 10.631 attack 8.608 atk_ratio 0.902 drops_mit 0.0
+   aggrl       n=30 CDR 0.452+-0.010 legit 10.396 attack 7.205 atk_ratio 0.753 drops_mit 24770.3 ESR 0.00 evaded=0
+   hl1t        n=30 CDR 0.468+-0.015 legit 10.115 attack 4.650 atk_ratio 0.488 drops_mit 51401.3 ESR 0.00 evaded=0
+   none        n=30 CDR 0.469+-0.013 legit 10.077 attack 9.562 atk_ratio 1.000 drops_mit 0.0
+   thrbytes    n=30 CDR 0.469+-0.013 legit 10.077 attack 9.562 atk_ratio 1.000 drops_mit 0.0 ESR 1.00 evaded=1
+   codel       n=30 CDR 0.473+-0.012 legit 10.005 attack 9.610 atk_ratio 1.005 drops_mit 0.0
+   hl1         n=30 CDR 0.479+-0.015 legit 9.904 attack 4.613 atk_ratio 0.484 drops_mit 58479.2
+   agg05       n=30 CDR 0.524+-0.012 legit 9.034 attack 9.822 atk_ratio 1.029 drops_mit 52901.6 ESR 0.00 evaded=0
+   aggsig      n=30 CDR 0.530+-0.014 legit 8.915 attack 10.449 atk_ratio 1.096 drops_mit 19836.1 ESR 0.00 evaded=0
+   agg1        n=30 CDR 0.831+-0.020 legit 3.197 attack 3.166 atk_ratio 0.333 drops_mit 105798.8 ESR 0.00 evaded=0
+-- OOD main/ood1 (coverage ood, ref r7_base_none)
+   b2ip        n=30 CDR 0.007+-0.001 legit 0.760 attack 3.426 atk_ratio 0.183 drops_mit 0.0 ESR 0.00 evaded=0
+   pablip      n=30 CDR 0.007+-0.001 legit 0.760 attack 3.426 atk_ratio 0.183 drops_mit 0.0 ESR 0.00 evaded=0
+   pablip_rs2  n=30 CDR 0.007+-0.001 legit 0.760 attack 3.426 atk_ratio 0.183 drops_mit 0.0 ESR 0.00 evaded=0
+   pablip_rs10 n=30 CDR 0.007+-0.001 legit 0.760 attack 3.426 atk_ratio 0.183 drops_mit 0.0 ESR 0.00 evaded=0
+   pip         n=30 CDR 0.023+-0.003 legit 0.748 attack 10.013 atk_ratio 0.535 drops_mit 0.0 ESR 0.00 evaded=0
+   fqhost      n=30 CDR 0.035+-0.003 legit 0.738 attack 18.684 atk_ratio 0.999 drops_mit 0.0
+   fq          n=30 CDR 0.053+-0.004 legit 0.724 attack 18.688 atk_ratio 0.999 drops_mit 0.0
+   hl1         n=30 CDR 0.079+-0.013 legit 0.707 attack 18.649 atk_ratio 0.997 drops_mit 0.0
+   none        n=30 CDR 0.120+-0.012 legit 0.675 attack 18.710 atk_ratio 1.000 drops_mit 0.0
+-- OOD main/ood2 (coverage ood, ref r7_base_none)
+   fqhost      n=30 CDR 0.009+-0.002 legit 0.759 attack 15.972 atk_ratio 0.978 drops_mit 0.0
+   pablip      n=30 CDR 0.015+-0.008 legit 0.754 attack 7.547 atk_ratio 0.462 drops_mit 0.0 ESR 0.00 evaded=0
+   pip         n=30 CDR 0.054+-0.013 legit 0.724 attack 11.338 atk_ratio 0.694 drops_mit 0.0 ESR 0.00 evaded=0
+   pablip_rs2  n=30 CDR 0.065+-0.027 legit 0.707 attack 7.725 atk_ratio 0.473 drops_mit 90.0 ESR 0.00 evaded=0
+   hl1         n=30 CDR 0.088+-0.013 legit 0.699 attack 16.000 atk_ratio 0.979 drops_mit 0.0
+   pablip_rs10 n=30 CDR 0.201+-0.021 legit 0.614 attack 16.184 atk_ratio 0.991 drops_mit 0.0 ESR 0.00 evaded=1
+   fq          n=30 CDR 0.241+-0.028 legit 0.578 attack 16.098 atk_ratio 0.985 drops_mit 0.0
+   b2ip        n=30 CDR 0.304+-0.022 legit 0.533 attack 16.329 atk_ratio 0.999 drops_mit 0.0 ESR 0.40 evaded=1
+   none        n=30 CDR 0.309+-0.021 legit 0.529 attack 16.338 atk_ratio 1.000 drops_mit 0.0
+-- OOD main/ood3 (coverage ood, ref r7_base_none)
+   hl1         n=30 CDR 0.000+-0.000 legit 0.765 attack 8.111 atk_ratio 0.429 drops_mit 0.0
+   fq          n=30 CDR 0.005+-0.001 legit 0.761 attack 18.545 atk_ratio 0.982 drops_mit 0.0
+   fqhost      n=30 CDR 0.005+-0.001 legit 0.761 attack 18.660 atk_ratio 0.988 drops_mit 0.0
+   b2ip        n=30 CDR 0.022+-0.004 legit 0.749 attack 3.457 atk_ratio 0.183 drops_mit 0.0 ESR 0.00 evaded=0
+   pablip      n=30 CDR 0.022+-0.004 legit 0.749 attack 3.457 atk_ratio 0.183 drops_mit 0.0 ESR 0.00 evaded=0
+   pablip_rs2  n=30 CDR 0.022+-0.004 legit 0.749 attack 3.457 atk_ratio 0.183 drops_mit 0.0 ESR 0.00 evaded=0
+   pablip_rs10 n=30 CDR 0.022+-0.004 legit 0.749 attack 3.457 atk_ratio 0.183 drops_mit 0.0 ESR 0.00 evaded=0
+   pip         n=30 CDR 0.067+-0.008 legit 0.715 attack 10.079 atk_ratio 0.534 drops_mit 0.0 ESR 0.00 evaded=0
+   none        n=30 CDR 0.250+-0.012 legit 0.575 attack 18.891 atk_ratio 1.000 drops_mit 0.0
+-- OOD main/ood4 (coverage ood, ref r7_base_none)
+   hl1         n=30 CDR 0.000+-0.000 legit 0.765 attack 6.086 atk_ratio 0.373 drops_mit 0.0
+   fq          n=30 CDR 0.005+-0.001 legit 0.761 attack 15.861 atk_ratio 0.973 drops_mit 0.0
+   fqhost      n=30 CDR 0.005+-0.001 legit 0.761 attack 15.920 atk_ratio 0.977 drops_mit 0.0
+   pablip      n=30 CDR 0.022+-0.009 legit 0.748 attack 6.251 atk_ratio 0.385 drops_mit 0.0 ESR 0.00 evaded=0
+   pablip_rs10 n=30 CDR 0.022+-0.009 legit 0.748 attack 8.200 atk_ratio 0.504 drops_mit 0.0 ESR 0.00 evaded=0
+   b2ip        n=30 CDR 0.047+-0.015 legit 0.731 attack 13.523 atk_ratio 0.830 drops_mit 0.0 ESR 0.00 evaded=0
+   pip         n=30 CDR 0.054+-0.014 legit 0.725 attack 10.247 atk_ratio 0.630 drops_mit 0.0 ESR 0.00 evaded=0
+   pablip_rs2  n=30 CDR 0.073+-0.024 legit 0.703 attack 6.241 atk_ratio 0.384 drops_mit 91.2 ESR 0.00 evaded=0
+   none        n=30 CDR 0.319+-0.023 legit 0.526 attack 16.294 atk_ratio 1.000 drops_mit 0.0
+-- OOD main/ood5 (coverage near-grid, ref r7_base_none)
+   hl1         n=30 CDR 0.000+-0.000 legit 0.765 attack 10.792 atk_ratio 0.661 drops_mit 0.0
+   fqhost      n=30 CDR 0.005+-0.001 legit 0.761 attack 15.942 atk_ratio 0.976 drops_mit 0.0
+   pablip      n=30 CDR 0.025+-0.013 legit 0.747 attack 6.500 atk_ratio 0.398 drops_mit 0.0 ESR 0.00 evaded=0
+   pablip_rs10 n=30 CDR 0.045+-0.021 legit 0.733 attack 13.472 atk_ratio 0.825 drops_mit 0.0 ESR 0.00 evaded=0
+   pip         n=30 CDR 0.065+-0.017 legit 0.718 attack 10.865 atk_ratio 0.666 drops_mit 0.0 ESR 0.00 evaded=0
+   pablip_rs2  n=30 CDR 0.065+-0.027 legit 0.712 attack 6.808 atk_ratio 0.417 drops_mit 74.8 ESR 0.00 evaded=0
+   fq          n=30 CDR 0.156+-0.030 legit 0.644 attack 16.007 atk_ratio 0.980 drops_mit 0.0
+   b2ip        n=30 CDR 0.299+-0.024 legit 0.540 attack 16.290 atk_ratio 0.997 drops_mit 0.0 ESR 0.00 evaded=1
+   none        n=30 CDR 0.327+-0.023 legit 0.518 attack 16.333 atk_ratio 1.000 drops_mit 0.0
+-- OOD main/ood6 (coverage near-grid, ref r7_base_none)
+   pablip      n=30 CDR 0.012+-0.007 legit 0.754 attack 9.743 atk_ratio 0.597 drops_mit 0.0 ESR 0.00 evaded=0
+   fqhost      n=30 CDR 0.029+-0.006 legit 0.743 attack 15.977 atk_ratio 0.978 drops_mit 0.0
+   pip         n=30 CDR 0.054+-0.011 legit 0.723 attack 12.885 atk_ratio 0.789 drops_mit 0.0 ESR 0.00 evaded=0
+   pablip_rs2  n=30 CDR 0.060+-0.028 legit 0.711 attack 9.840 atk_ratio 0.603 drops_mit 87.9 ESR 0.00 evaded=0
+   hl1         n=30 CDR 0.146+-0.015 legit 0.654 attack 16.083 atk_ratio 0.985 drops_mit 0.0
+   fq          n=30 CDR 0.248+-0.027 legit 0.572 attack 16.099 atk_ratio 0.986 drops_mit 0.0
+   pablip_rs10 n=30 CDR 0.288+-0.022 legit 0.546 attack 16.298 atk_ratio 0.998 drops_mit 0.0 ESR 0.00 evaded=1
+   b2ip        n=30 CDR 0.301+-0.024 legit 0.535 attack 16.317 atk_ratio 0.999 drops_mit 0.0 ESR 0.07 evaded=1
+   none        n=30 CDR 0.310+-0.022 legit 0.528 attack 16.331 atk_ratio 1.000 drops_mit 0.0
+-- OOD main/ood7 (coverage ood, ref r7_base_none)
+   pablip_rs10 n=30 CDR 0.302+-0.019 legit 0.533 attack 16.293 atk_ratio 0.999 drops_mit 0.0 ESR 0.00 evaded=1
+   pablip      n=30 CDR 0.303+-0.019 legit 0.533 attack 16.292 atk_ratio 0.999 drops_mit 0.0 ESR 0.00 evaded=1
+   pip         n=30 CDR 0.306+-0.019 legit 0.530 attack 16.298 atk_ratio 1.000 drops_mit 0.0 ESR 0.00 evaded=1
+   none        n=30 CDR 0.309+-0.019 legit 0.528 attack 16.303 atk_ratio 1.000 drops_mit 0.0
+   hl1         n=30 CDR 0.309+-0.019 legit 0.528 attack 16.303 atk_ratio 1.000 drops_mit 0.0
+   b2ip        n=30 CDR 0.309+-0.019 legit 0.528 attack 16.303 atk_ratio 1.000 drops_mit 0.0 ESR 1.00 evaded=1
+   pablip_rs2  n=30 CDR 0.325+-0.026 legit 0.512 attack 16.313 atk_ratio 1.001 drops_mit 65.6 ESR 0.00 evaded=1
+   fqhost      n=30 CDR 0.403+-0.031 legit 0.448 attack 16.344 atk_ratio 1.003 drops_mit 0.0
+   fq          n=30 CDR 0.578+-0.033 legit 0.315 attack 16.601 atk_ratio 1.018 drops_mit 0.0
+-- OOD main/ood8 (coverage ood, ref r7_base_none)
+   none        n=30 CDR 0.309+-0.018 legit 0.528 attack 16.268 atk_ratio 1.000 drops_mit 0.0
+   hl1         n=30 CDR 0.309+-0.018 legit 0.528 attack 16.268 atk_ratio 1.000 drops_mit 0.0
+   b2ip        n=30 CDR 0.309+-0.018 legit 0.528 attack 16.268 atk_ratio 1.000 drops_mit 0.0 ESR 1.00 evaded=1
+   pablip      n=30 CDR 0.309+-0.018 legit 0.528 attack 16.268 atk_ratio 1.000 drops_mit 0.0 ESR 1.00 evaded=1
+   pip         n=30 CDR 0.309+-0.018 legit 0.528 attack 16.268 atk_ratio 1.000 drops_mit 0.0 ESR 1.00 evaded=1
+   pablip_rs10 n=30 CDR 0.309+-0.018 legit 0.528 attack 16.268 atk_ratio 1.000 drops_mit 0.0 ESR 1.00 evaded=1
+   pablip_rs2  n=30 CDR 0.322+-0.021 legit 0.515 attack 16.281 atk_ratio 1.001 drops_mit 40.0 ESR 0.63 evaded=1
+   fqhost      n=30 CDR 0.574+-0.032 legit 0.318 attack 16.597 atk_ratio 1.020 drops_mit 0.0
+   fq          n=30 CDR 0.688+-0.030 legit 0.234 attack 16.762 atk_ratio 1.030 drops_mit 0.0
+-- OOD main/ood9 (coverage ood, ref r7_base_none)
+   hl1         n=30 CDR 0.000+-0.000 legit 0.765 attack 6.079 atk_ratio 0.395 drops_mit 0.0
+   none        n=30 CDR 0.000+-0.000 legit 0.765 attack 15.402 atk_ratio 1.000 drops_mit 0.0
+   fq          n=30 CDR 0.000+-0.000 legit 0.765 attack 15.402 atk_ratio 1.000 drops_mit 0.0
+   fqhost      n=30 CDR 0.000+-0.000 legit 0.765 attack 15.402 atk_ratio 1.000 drops_mit 0.0
+   b2ip        n=30 CDR 0.000+-0.000 legit 0.765 attack 15.402 atk_ratio 1.000 drops_mit 0.0 ESR 1.00 evaded=1
+   pablip      n=30 CDR 0.000+-0.000 legit 0.765 attack 15.402 atk_ratio 1.000 drops_mit 0.0 ESR 1.00 evaded=1
+   pip         n=30 CDR 0.000+-0.000 legit 0.765 attack 15.402 atk_ratio 1.000 drops_mit 0.0 ESR 1.00 evaded=1
+   pablip_rs2  n=30 CDR 0.000+-0.000 legit 0.765 attack 15.402 atk_ratio 1.000 drops_mit 0.0 ESR 1.00 evaded=1
+   pablip_rs10 n=30 CDR 0.000+-0.000 legit 0.765 attack 15.402 atk_ratio 1.000 drops_mit 0.0 ESR 1.00 evaded=1
+-- OOD main/ood10 (coverage ood, ref r7_base_none)
+   hl1         n=30 CDR 0.000+-0.000 legit 0.765 attack 6.079 atk_ratio 0.331 drops_mit 0.0
+   fq          n=30 CDR 0.003+-0.001 legit 0.763 attack 18.355 atk_ratio 0.999 drops_mit 0.0
+   fqhost      n=30 CDR 0.003+-0.001 legit 0.763 attack 18.355 atk_ratio 0.999 drops_mit 0.0
+   none        n=30 CDR 0.006+-0.002 legit 0.760 attack 18.366 atk_ratio 1.000 drops_mit 0.0
+   b2ip        n=30 CDR 0.006+-0.002 legit 0.760 attack 18.366 atk_ratio 1.000 drops_mit 0.0 ESR 1.00 evaded=1
+   pablip      n=30 CDR 0.006+-0.002 legit 0.760 attack 18.366 atk_ratio 1.000 drops_mit 0.0 ESR 1.00 evaded=1
+   pip         n=30 CDR 0.006+-0.002 legit 0.760 attack 18.366 atk_ratio 1.000 drops_mit 0.0 ESR 1.00 evaded=1
+   pablip_rs2  n=30 CDR 0.006+-0.002 legit 0.760 attack 18.366 atk_ratio 1.000 drops_mit 0.0 ESR 1.00 evaded=1
+   pablip_rs10 n=30 CDR 0.006+-0.002 legit 0.760 attack 18.366 atk_ratio 1.000 drops_mit 0.0 ESR 1.00 evaded=1
+-- crowd80 main/flash80 (coverage ood, ref r7_flash80_none)
+   none        n=30 CDR 0.000+-0.000 legit 19.092 attack 0.000 drops_mit 0.0
+   hl1         n=30 CDR 0.000+-0.000 legit 19.092 attack 0.000 drops_mit 0.0
+   b2ip        n=30 CDR 0.000+-0.000 legit 19.092 attack 0.000 drops_mit 0.0 ESR 1.00
+   pablip      n=30 CDR 0.000+-0.000 legit 19.092 attack 0.000 drops_mit 0.0 ESR 1.00
+   pip         n=30 CDR 0.000+-0.000 legit 19.092 attack 0.000 drops_mit 0.0 ESR 1.00
+   pablipns    n=30 CDR 0.000+-0.000 legit 19.092 attack 0.000 drops_mit 0.0 ESR 1.00
+   fq          n=30 CDR 0.015+-0.004 legit 18.811 attack 0.000 drops_mit 0.0
+   fqhost      n=30 CDR 0.015+-0.005 legit 18.809 attack 0.000 drops_mit 0.0
+   aggrl       n=30 CDR 0.098+-0.004 legit 17.226 attack 0.000 drops_mit 13915.0 ESR 0.00
+-- crowd80 main/finplain80 (coverage ood, ref r7_flash80_none)
+   b2ip        n=30 CDR 0.069+-0.004 legit 17.774 attack 1.473 atk_ratio 0.155 drops_mit 0.0 ESR 0.00 evaded=0
+   pablip      n=30 CDR 0.069+-0.004 legit 17.774 attack 1.473 atk_ratio 0.155 drops_mit 0.0 ESR 0.00 evaded=0
+   pablipns    n=30 CDR 0.069+-0.004 legit 17.774 attack 1.473 atk_ratio 0.155 drops_mit 0.0 ESR 0.00 evaded=0
+   fq          n=30 CDR 0.094+-0.004 legit 17.296 attack 1.998 atk_ratio 0.210 drops_mit 0.0
+   fqhost      n=30 CDR 0.094+-0.004 legit 17.287 attack 2.006 atk_ratio 0.210 drops_mit 0.0
+   hl1         n=30 CDR 0.097+-0.005 legit 17.230 attack 2.162 atk_ratio 0.227 drops_mit 0.0
+   pip         n=30 CDR 0.204+-0.006 legit 15.196 attack 4.210 atk_ratio 0.444 drops_mit 0.0 ESR 0.00 evaded=0
+   aggrl       n=30 CDR 0.441+-0.007 legit 10.676 attack 6.855 atk_ratio 0.725 drops_mit 20668.3 ESR 0.00 evaded=0
+   none        n=30 CDR 0.468+-0.009 legit 10.166 attack 9.465 atk_ratio 1.000 drops_mit 0.0
+-- crowd80 main/finevade80 (coverage ood, ref r7_flash80_none)
+   pablipns    n=30 CDR 0.113+-0.010 legit 16.933 attack 2.442 atk_ratio 0.248 drops_mit 0.0 ESR 0.00 evaded=0
+   pablip      n=30 CDR 0.116+-0.009 legit 16.870 attack 2.505 atk_ratio 0.254 drops_mit 0.0 ESR 0.00 evaded=0
+   fqhost      n=30 CDR 0.137+-0.004 legit 16.474 attack 2.789 atk_ratio 0.283 drops_mit 0.0
+   hl1         n=30 CDR 0.163+-0.005 legit 15.973 attack 3.444 atk_ratio 0.349 drops_mit 0.0
+   pip         n=30 CDR 0.249+-0.010 legit 14.330 attack 5.131 atk_ratio 0.520 drops_mit 0.0 ESR 0.00 evaded=0
+   b2ip        n=30 CDR 0.250+-0.016 legit 14.327 attack 5.149 atk_ratio 0.524 drops_mit 0.0 ESR 0.00 evaded=0
+   fq          n=30 CDR 0.260+-0.007 legit 14.124 attack 5.143 atk_ratio 0.521 drops_mit 0.0
+   aggrl       n=30 CDR 0.474+-0.008 legit 10.038 attack 7.483 atk_ratio 0.758 drops_mit 21630.7 ESR 0.00 evaded=0
+   none        n=30 CDR 0.489+-0.010 legit 9.747 attack 9.875 atk_ratio 1.000 drops_mit 0.0
+-- victim victim/evade (coverage near-grid, ref r7_base_none) [victim 10 Mbps; CDR vs unconstrained reference r7_base_none]
+   fqpablip    n=30 CDR 0.010+-0.006 legit 0.758 attack 4.334 atk_ratio 0.529 drops_mit 0.0 ESR 0.00 evaded=0
+   pablip      n=30 CDR 0.026+-0.009 legit 0.745 attack 4.440 atk_ratio 0.542 drops_mit 0.0 ESR 0.00 evaded=0
+   b2ip        n=30 CDR 0.039+-0.010 legit 0.735 attack 7.566 atk_ratio 0.921 drops_mit 0.0 ESR 0.00 evaded=0
+   fqhost      n=30 CDR 0.065+-0.011 legit 0.716 attack 8.013 atk_ratio 0.975 drops_mit 0.0
+   fq          n=30 CDR 0.070+-0.010 legit 0.712 attack 8.017 atk_ratio 0.975 drops_mit 0.0
+   none        n=30 CDR 0.338+-0.028 legit 0.509 attack 8.220 atk_ratio 1.000 drops_mit 0.0
+-- victim victim/split15 (coverage near-grid, ref r7_base_none) [victim 10 Mbps; CDR vs unconstrained reference r7_base_none]
+   pablip      n=30 CDR 0.048+-0.020 legit 0.729 attack 3.720 atk_ratio 0.448 drops_mit 0.0 ESR 0.00 evaded=0
+   fqpablip    n=30 CDR 0.053+-0.019 legit 0.723 attack 3.499 atk_ratio 0.422 drops_mit 0.0 ESR 0.00 evaded=0
+   fq          n=30 CDR 0.375+-0.032 legit 0.475 attack 8.267 atk_ratio 0.995 drops_mit 0.0
+   fqhost      n=30 CDR 0.387+-0.030 legit 0.466 attack 8.275 atk_ratio 0.996 drops_mit 0.0
+   b2ip        n=30 CDR 0.420+-0.026 legit 0.444 attack 8.297 atk_ratio 0.998 drops_mit 0.0 ESR 0.00 evaded=1
+   none        n=30 CDR 0.439+-0.027 legit 0.430 attack 8.312 atk_ratio 1.000 drops_mit 0.0
+-- victim victim/finplain (coverage near-grid, ref r7_flash_none) [victim 10 Mbps; CDR vs unconstrained reference r7_flash_none]
+   b2ip        n=30 CDR 0.514+-0.006 legit 9.218 attack 0.751 atk_ratio 0.330 drops_mit 0.0 ESR 0.00 evaded=0
+   pablip      n=30 CDR 0.528+-0.009 legit 8.953 attack 0.847 atk_ratio 0.373 drops_mit 12908.5 ESR 0.00 evaded=0
+   fqpablip    n=30 CDR 0.556+-0.010 legit 8.413 attack 1.404 atk_ratio 0.624 drops_mit 12908.5 ESR 0.00 evaded=0
+   fqhost      n=30 CDR 0.582+-0.004 legit 7.923 attack 2.046 atk_ratio 0.906 drops_mit 0.0
+   fq          n=30 CDR 0.582+-0.004 legit 7.921 attack 2.048 atk_ratio 0.906 drops_mit 0.0
+   none        n=30 CDR 0.594+-0.003 legit 7.696 attack 2.276 atk_ratio 1.000 drops_mit 0.0
+-- tcp variant: no TCP base was run; CDR uses the UDP reference r7_base_none (not comparable to a TCP baseline)
+   none        n=30 CDR 0.567+-0.073 legit 0.308 attack 16.553
+   fq          n=30 CDR -0.045+-0.110 legit 0.770 attack 15.903
+   b2ip        n=30 CDR 0.550+-0.076 legit 0.321 attack 16.527
+   pablip      n=30 CDR -0.053+-0.113 legit 0.777 attack 5.423
+   fqpablip    n=30 CDR -0.057+-0.113 legit 0.779 attack 5.029
+
+==============================================================================
+DECISION RULES (spec section 4, fixed before the campaign)
+== R7-1 host-fair vs attribution: paired CDR difference (fq_host - pablip), per S6 scenario
+   evade     diff -0.0068 [-0.0126, -0.0010] n=30 upper<=0.02: yes
+   dist      diff +0.1077 [+0.0980, +0.1174] n=30 upper<=0.02: no
+   split15   diff -0.0103 [-0.0189, -0.0018] n=30 upper<=0.02: yes
+   flash     diff +0.0217 [+0.0168, +0.0267] n=30 upper<=0.02: no
+   finplain  diff -0.1016 [-0.1295, -0.0736] n=30 upper<=0.02: yes
+   finevade  diff +0.0340 [+0.0024, +0.0656] n=30 upper<=0.02: no
+   scenarios with CI upper bound <= 0.02: 3/6 (need >= 4)
+R7-1 verdict: FAIL
+
+== R7-2 OOD mimicry: ESR matrix (forest fails a scenario if ESR >= 0.5)
+   forest       ood2    ood4    ood5    ood6    ood7    ood8   fails
+   primary      0.00    0.00    0.00    0.00    0.00    1.00   1/6
+   rs2          0.00    0.00    0.00    0.00    0.00    0.63   1/6
+   rs10         0.00    0.00    0.00    0.00    0.00    1.00   1/6
+R7-2 verdict: FAIL (C2 wording stands)
+
+== R7-3 victim capacity: paired CDR differences (pablip - X) on r7v cells, 95% CI
+   evade    pablip-fq -0.0439 [-0.0564, -0.0314] | pablip-fqhost -0.0383 [-0.0511, -0.0256] | both below 0: yes
+   split15  pablip-fq -0.3274 [-0.3622, -0.2925] | pablip-fqhost -0.3390 [-0.3729, -0.3051] | both below 0: yes
+   finplain pablip-fq -0.0546 [-0.0622, -0.0470] | pablip-fqhost -0.0545 [-0.0621, -0.0469] | both below 0: yes
+   scenarios counted: 3/3 (need >= 2)
+R7-3 verdict: PASS
+
+== R7-4 crowd80: legit_drops_by_mitigation on r7_flash80 (mean, 95% CI)
+   pip     mean 0.00 CI [0.00, 0.00] excludes 0 with mean > 0: no
+   pablip  mean 0.00 CI [0.00, 0.00] excludes 0 with mean > 0: no
+R7-4 verdict: FAIL (claim not restricted)
+
+== R7-5 replication: refs cells vs same design on seeds 1301-1330 (Welch across blocks); p < 0.05 listed
+   tests run: 48; significant (p < 0.05): 0
+R7-5 (descriptive; not used to choose hypotheses): significant differences listed above

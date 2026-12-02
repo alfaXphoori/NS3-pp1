@@ -1,0 +1,49 @@
+== confirmatory block 301-330
+  aw_attack_mbps             rq5_evade_twolevelcl 11.43+-0.81 vs rq5_evade_aggregate 15.25+-0.32  p=6.78e-11 d=-2.31
+  aw_legit_mbps              rq5_evade_twolevelcl 0.70+-0.07 vs rq5_evade_aggregate 0.52+-0.05  p=0.000206 d=1.03
+  aw_legit_delay_ms          rq5_evade_twolevelcl 175.89+-15.20 vs rq5_evade_aggregate 172.35+-25.91  p=0.811 d=0.06
+  aw_legit_delay_bw_ms       rq5_evade_twolevelcl 159.82+-16.84 vs rq5_evade_aggregate 154.07+-27.40  p=0.716 d=0.09
+  legit_drops_by_mitigation  rq5_evade_twolevelcl 0.00+-0.00 vs rq5_evade_aggregate 332.00+-53.22  one arm constant: no p/d
+  aw_attack_mbps             rq5_evade_twolevelcl 11.43+-0.81 vs rq5_evade_twolevel 15.23+-0.28  p=8.07e-11 d=-2.34
+  aw_legit_mbps              rq5_evade_twolevelcl 0.70+-0.07 vs rq5_evade_twolevel 0.70+-0.07  p=0.907 d=-0.03
+  aw_legit_delay_ms          rq5_evade_twolevelcl 175.89+-15.20 vs rq5_evade_twolevel 183.61+-25.77  p=0.6 d=-0.14
+  aw_legit_delay_bw_ms       rq5_evade_twolevelcl 159.82+-16.84 vs rq5_evade_twolevel 177.05+-30.55  p=0.318 d=-0.26
+  legit_drops_by_mitigation  rq5_evade_twolevelcl 0.00+-0.00 vs rq5_evade_twolevel 0.00+-0.00  one arm constant: no p/d
+  aw_attack_mbps             rq5_evade_twolevelcl 11.43+-0.81 vs rq5_evade_mladv 16.32+-0.09  p=3.7e-13 d=-3.16
+  aw_legit_mbps              rq5_evade_twolevelcl 0.70+-0.07 vs rq5_evade_mladv 0.51+-0.06  p=0.000135 d=1.06
+  aw_legit_delay_ms          rq5_evade_twolevelcl 175.89+-15.20 vs rq5_evade_mladv 334.73+-8.79  p=4.65e-23 d=-4.78
+  aw_legit_delay_bw_ms       rq5_evade_twolevelcl 159.82+-16.84 vs rq5_evade_mladv 311.10+-21.61  p=6.45e-16 d=-2.92
+  legit_drops_by_mitigation  rq5_evade_twolevelcl 0.00+-0.00 vs rq5_evade_mladv 0.00+-0.00  one arm constant: no p/d
+  aw_attack_mbps             rq5_dist_twolevelcl 10.04+-0.05 vs rq5_dist_aggregate 19.18+-0.05  p=3.18e-90 d=-67.25
+  aw_legit_mbps              rq5_dist_twolevelcl 0.74+-0.08 vs rq5_dist_aggregate 0.43+-0.04  p=1.22e-08 d=1.82
+  aw_legit_delay_ms          rq5_dist_twolevelcl 214.40+-6.15 vs rq5_dist_aggregate 435.47+-2.63  p=3.03e-42 d=-17.45
+  aw_legit_delay_bw_ms       rq5_dist_twolevelcl 202.28+-16.96 vs rq5_dist_aggregate 443.04+-2.49  p=1.64e-23 d=-7.41
+  legit_drops_by_mitigation  rq5_dist_twolevelcl 0.00+-0.00 vs rq5_dist_aggregate 455.40+-63.11  one arm constant: no p/d
+  aw_attack_mbps             rq5_flash_twolevelcl 0.00+-0.00 vs rq5_flash_aggregate 0.00+-0.00  one arm constant: no p/d
+  aw_legit_mbps              rq5_flash_twolevelcl 18.86+-0.33 vs rq5_flash_aggregate 12.85+-0.43  p=1.77e-29 d=5.87
+  aw_legit_delay_ms          rq5_flash_twolevelcl 224.81+-34.72 vs rq5_flash_aggregate 13.38+-7.35  p=1.77e-13 d=3.15
+  aw_legit_delay_bw_ms       rq5_flash_twolevelcl 227.30+-33.77 vs rq5_flash_aggregate 16.22+-9.19  p=5.81e-14 d=3.19
+  legit_drops_by_mitigation  rq5_flash_twolevelcl 0.00+-0.00 vs rq5_flash_aggregate 52092.17+-3514.55  one arm constant: no p/d
+  rq5_agg1000_attack: aw delay 105.0  aw attack 16.92
+  rq5_agg3000_attack: aw delay 105.0  aw attack 16.92
+  rq5_agg6000_attack: aw delay 419.0  aw attack 18.98
+== revision block 1101-1130
+  aw_attack_mbps             rev_trig1000_evade_twolevelcl 8.74+-0.28 vs rev_trig3000_evade_twolevelcl 10.82+-0.56  p=2.71e-08 d=-1.75
+  aw_legit_delay_ms          rev_trig1000_evade_twolevelcl 122.54+-9.14 vs rev_trig3000_evade_twolevelcl 159.61+-10.12  p=7.34e-07 d=-1.44
+  paired aw_attack_mbps      rev_trig1000_evade_twolevelcl vs rev_trig3000_evade_twolevelcl: diff -2.09 CI [-2.77, -1.40] p=8.78e-07 d_z=-1.14 n=30
+  paired aw_legit_delay_bw_ms rev_trig1000_evade_twolevelcl vs rev_trig3000_evade_twolevelcl: diff -31.81 CI [-44.85, -18.78] p=2.59e-05 d_z=-0.91 n=30
+  aw_attack_mbps             rev_fin_evade_twolevelcl 5.75+-0.26 vs rev_fin_evade_cladv 7.40+-0.34  p=1.83e-10 d=-2.02
+  aw_legit_delay_ms          rev_fin_evade_twolevelcl 258.10+-13.61 vs rev_fin_evade_cladv 339.23+-9.28  p=9.67e-14 d=-2.60
+  paired aw_attack_mbps      rev_fin_evade_twolevelcl vs rev_fin_evade_cladv: diff -1.65 CI [-1.97, -1.34] p=1.3e-11 d_z=-1.96 n=30
+  paired aw_legit_delay_bw_ms rev_fin_evade_twolevelcl vs rev_fin_evade_cladv: diff -74.58 CI [-86.91, -62.25] p=4.33e-13 d_z=-2.26 n=30
+  aw_attack_mbps             rev_fin_plain_twolevelcl 4.48+-0.19 vs rev_fin_plain_cladv 4.07+-0.22  p=0.0047 d=0.76
+  aw_legit_delay_ms          rev_fin_plain_twolevelcl 208.34+-8.09 vs rev_fin_plain_cladv 308.78+-15.38  p=3.13e-15 d=-3.05
+  paired aw_attack_mbps      rev_fin_plain_twolevelcl vs rev_fin_plain_cladv: diff 0.42 CI [0.30, 0.53] p=3.31e-08 d_z=1.36 n=30
+  paired aw_legit_delay_bw_ms rev_fin_plain_twolevelcl vs rev_fin_plain_cladv: diff -93.41 CI [-107.09, -79.74] p=2.07e-14 d_z=-2.55 n=30
+  aw_attack_mbps             rev_bytes_3500k_trig1000_twolevelcl 6.74+-0.01 vs rev_bytes_3500k_twolevelcl 18.63+-0.06  p=8.92e-60 d=-98.54
+  aw_legit_delay_ms          rev_bytes_3500k_trig1000_twolevelcl 26.10+-3.07 vs rev_bytes_3500k_twolevelcl 348.37+-12.91  p=4.58e-32 d=-12.83
+  paired aw_attack_mbps      rev_bytes_3500k_trig1000_twolevelcl vs rev_bytes_3500k_twolevelcl: diff -11.89 CI [-11.96, -11.83] p=4.54e-55 d_z=-68.83 n=30
+  paired aw_legit_delay_bw_ms rev_bytes_3500k_trig1000_twolevelcl vs rev_bytes_3500k_twolevelcl: diff -328.89 CI [-346.76, -311.01] p=3.6e-26 d_z=-6.87 n=30
+  rev_base: aw delay 4.4  aw attack 0.00
+  rev_bytes_3500k_none: aw delay 357.9  aw attack 18.64
+  rev_bytes_3500k_trig2000_twolevelcl: aw delay 26.1  aw attack 6.74

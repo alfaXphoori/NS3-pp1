@@ -1,0 +1,61 @@
+\begin{tikzpicture}[x=1pt,y=1pt,font=\scriptsize,
+  >=Stealth,
+  hd/.style={font=\scriptsize\bfseries,align=center,text=dgInk,text width=46pt,inner sep=0pt},
+  rl/.style={font=\scriptsize\bfseries,align=right,text=dgInk,text width=34pt,inner sep=0pt,anchor=east},
+  d/.style={rounded corners=2pt,draw=#1,fill=#1!14,line width=0.7pt,text=dgInk,
+    minimum width=44pt,minimum height=10.5pt,inner sep=1pt,align=center,font=\scriptsize}]
+\definecolor{dgInk}{HTML}{1a1a1a}
+\definecolor{dgRef}{HTML}{6b6b6b}
+\definecolor{dgQue}{HTML}{8A6100}
+\definecolor{dgAgg}{HTML}{C0392B}
+\definecolor{dgPs}{HTML}{B03A6E}
+\definecolor{dgFor}{HTML}{1F5FA9}
+\definecolor{dgFq}{HTML}{0F7B5F}
+\useasboundingbox (-60,-151) rectangle (184,34);
+% grid geometry: column centres and row centres
+\def\xa{0}\def\xb{48}\def\xc{96}\def\xd{153}
+\def\ya{-4}\def\yb{-34}\def\yc{-64}\def\yd{-94}
+% cell background (empty cells stay light grey)
+\begin{scope}[on background layer]
+  \foreach \x/\w in {\xa/24,\xb/24,\xc/24,\xd/33}{\foreach \y in {\ya,\yb,\yc,\yd}{
+    \draw[draw=black!25,fill=black!5,line width=0.3pt] (\x-\w,\y+14.5) rectangle (\x+\w,\y-14.5);}}
+\end{scope}
+% column headers
+\node[hd] at (\xa,25) {Flow};
+\node[hd] at (\xb,25) {Host\\(source IP)};
+\node[hd] at (\xc,25) {Aggregate\\(router-wide)};
+\node[hd] at (\xd,25) {Aggregate\,+\\per source};
+% row labels
+\node[rl] at (-25,\ya) {Schedule\\(fair\\queueing)};
+\node[rl] at (-25,\yb) {Rate limit\\or threshold};
+\node[rl] at (-25,\yc) {Drop flagged\\sources ($\lambda$)};
+\node[rl] at (-25,\yd) {FQ + drop};
+% Schedule
+\node[d=dgQue] at (\xa,\ya+6.5) {FQ-CoDel};
+\node[d=dgQue] at (\xa,\ya-6.5) {FQ (no AQM)};
+\node[d=dgQue] at (\xb,\ya) {FQ-host};
+\node[d=dgQue,minimum height=18pt] at (\xc,\ya) {CoDel\\[-1pt]{\scriptsize single queue}};
+% Rate-limit
+\node[d=dgPs] at (\xb,\yb) {Hashlimit};
+\node[d=dgAgg] at (\xc,\yb+6.5) {Policer};
+\node[d=dgAgg] at (\xc,\yb-6.5) {Policer-sig};
+\node[d=dgPs,minimum width=58pt] at (\xd,\yb) {Two-level-bytes};
+% Drop
+\node[d=dgFor] at (\xb,\yc) {Forest};
+\node[d=dgAgg] at (\xc,\yc+6.5) {Flag-all};
+\node[d=dgAgg] at (\xc,\yc-6.5) {Blackhole};
+\node[d=dgFor,minimum width=58pt] at (\xd,\yc+6.5) {Two-level};
+\node[d=dgFor,minimum width=58pt] at (\xd,\yc-6.5) {Two-level+loop};
+% FQ + drop
+\node[d=dgFq] at (\xb,\yd) {FQ+Forest};
+\node[d=dgFq,minimum width=58pt] at (\xd,\yd+6.5) {FQ+Two-level};
+\node[d=dgFq,minimum width=58pt] at (\xd,\yd-6.5) {FQ+Two-level+loop};
+% reference (outside grid)
+\node[anchor=east,font=\scriptsize\bfseries,text=dgInk,inner sep=0pt] at (-20,-122) {Reference};
+\node[d=dgRef,minimum width=66pt] at (14,-122) {None (FIFO 1000\,p)};
+\node[d=dgRef,dashed,minimum width=66pt] at (84,-122) {None (10240\,p)};
+% legend
+\foreach \c/\n/\x/\y in {dgRef/Reference/-59/-140,dgQue/Queueing/-5/-140,dgAgg/Aggregate/50/-140,dgPs/Per-source rate/-59/-149,dgFor/Forest/20/-149,dgFq/FQ+forest/62/-149}{
+  \draw[fill=\c!14,draw=\c,line width=0.7pt,rounded corners=1pt] (\x,\y) rectangle ++(6,5);
+  \node[anchor=west,inner sep=1pt,text=dgInk,font=\scriptsize] at (\x+6,\y+2.5) {\n};}
+\end{tikzpicture}

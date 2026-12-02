@@ -1,0 +1,34 @@
+==============================================================================
+DECISION RULES (spec section 4, fixed before the campaign)
+== R7-1 host-fair vs attribution: paired CDR difference (fq_host - pablip), per S6 scenario
+   evade     diff -0.0068 [-0.0126, -0.0010] n=30 upper<=0.02: yes
+   dist      diff +0.1077 [+0.0980, +0.1174] n=30 upper<=0.02: no
+   split15   diff -0.0103 [-0.0189, -0.0018] n=30 upper<=0.02: yes
+   flash     diff +0.0217 [+0.0168, +0.0267] n=30 upper<=0.02: no
+   finplain  diff -0.1016 [-0.1295, -0.0736] n=30 upper<=0.02: yes
+   finevade  diff +0.0340 [+0.0024, +0.0656] n=30 upper<=0.02: no
+   scenarios with CI upper bound <= 0.02: 3/6 (need >= 4)
+R7-1 verdict: FAIL
+
+== R7-2 OOD mimicry: ESR matrix (forest fails a scenario if ESR >= 0.5)
+   forest       ood2    ood4    ood5    ood6    ood7    ood8   fails
+   primary      0.00    0.00    0.00    0.00    0.00    1.00   1/6
+   rs2          0.00    0.00    0.00    0.00    0.00    0.63   1/6
+   rs10         0.00    0.00    0.00    0.00    0.00    1.00   1/6
+R7-2 verdict: FAIL (C2 wording stands)
+
+== R7-3 victim capacity: paired CDR differences (pablip - X) on r7v cells, 95% CI
+   evade    pablip-fq -0.0439 [-0.0564, -0.0314] | pablip-fqhost -0.0383 [-0.0511, -0.0256] | both below 0: yes
+   split15  pablip-fq -0.3274 [-0.3622, -0.2925] | pablip-fqhost -0.3390 [-0.3729, -0.3051] | both below 0: yes
+   finplain pablip-fq -0.0546 [-0.0622, -0.0470] | pablip-fqhost -0.0545 [-0.0621, -0.0469] | both below 0: yes
+   scenarios counted: 3/3 (need >= 2)
+R7-3 verdict: PASS
+
+== R7-4 crowd80: legit_drops_by_mitigation on r7_flash80 (mean, 95% CI)
+   pip     mean 0.00 CI [0.00, 0.00] excludes 0 with mean > 0: no
+   pablip  mean 0.00 CI [0.00, 0.00] excludes 0 with mean > 0: no
+R7-4 verdict: FAIL (claim not restricted)
+
+== R7-5 replication: refs cells vs same design on seeds 1301-1330 (Welch across blocks); p < 0.05 listed
+   tests run: 48; significant (p < 0.05): 0
+R7-5 (descriptive; not used to choose hypotheses): significant differences listed above

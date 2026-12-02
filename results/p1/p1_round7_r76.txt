@@ -1,0 +1,39 @@
+== R7-6: paired CDR difference (Two-level on core - fair queueing on victim link), 95% CI
+   evade     pablip-sfq      -0.3121 [-0.3425, -0.2817] p=4.4e-19 d_z=-3.83 n=30
+   evade     pablip-sfqhost  -0.3114 [-0.3419, -0.2809] p=4.9e-19 d_z=-3.82 n=30
+   evade     both below 0: yes
+   split15   pablip-sfq      -0.3910 [-0.4214, -0.3606] p=8.7e-22 d_z=-4.80 n=30
+   split15   pablip-sfqhost  -0.2789 [-0.3094, -0.2484] p=1e-17 d_z=-3.41 n=30
+   split15   both below 0: yes
+   finplain  pablip-sfq      -0.0667 [-0.0762, -0.0572] p=9.4e-15 d_z=-2.63 n=30
+   finplain  pablip-sfqhost  -0.0663 [-0.0757, -0.0569] p=1e-14 d_z=-2.62 n=30
+   finplain  both below 0: yes
+   scenarios counted: 3/3 (need >= 2)
+R7-6 verdict: PASS
+
+== descriptive: mean CDR per cell (vs unconstrained reference | vs 10 Mb/s reference)
+   r7v_evade_none               0.3384 | 0.3384
+   r7v_evade_pablip             0.0263 | 0.0263
+   r7w_evade_sfq                0.3384 | 0.3384
+   r7w_evade_sfqhost            0.3377 | 0.3377
+   r7w_evade_pablip_sfqhost     0.0177 | 0.0177
+   r7v_split15_none             0.4390 | 0.4390
+   r7v_split15_pablip           0.0480 | 0.0479
+   r7w_split15_sfq              0.4390 | 0.4390
+   r7w_split15_sfqhost          0.3269 | 0.3268
+   r7w_split15_pablip_sfqhost   0.0282 | 0.0282
+   r7v_finplain_none            0.5945 | 0.2279
+   r7v_finplain_pablip          0.5278 | 0.1018
+   r7w_finplain_sfq             0.5945 | 0.2279
+   r7w_finplain_sfqhost         0.5941 | 0.2271
+   r7w_finplain_pablip_sfqhost  0.5282 | 0.1025
+
+== descriptive: attribution on top of host-fair FQ at the victim (pablip_sfqhost - sfqhost)
+   evade     -0.3199 [-0.3503, -0.2895] p=2.2e-19 d_z=-3.93
+   split15   -0.2986 [-0.3235, -0.2737] p=6.1e-21 d_z=-4.48
+   finplain  -0.0659 [-0.0756, -0.0563] p=2.1e-14 d_z=-2.55
+
+== structural check: r7w_<s>_sfq vs r7v_<s>_none (expected identical: default qdisc is FQ-CoDel)
+   evade     max |aw_legit difference| = 0 Mb/s
+   split15   max |aw_legit difference| = 0 Mb/s
+   finplain  max |aw_legit difference| = 0 Mb/s

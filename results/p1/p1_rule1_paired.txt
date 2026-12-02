@@ -1,0 +1,6 @@
+comparator=better-of cdr=frozen -> 2/5 pass: ['split15', 'finevade']
+comparator=better-of cdr=paired -> 3/5 pass: ['dist', 'split15', 'finevade']
+comparator=aggrl     cdr=frozen -> 4/5 pass: ['evade', 'split15', 'finplain', 'finevade']
+comparator=aggrl     cdr=paired -> 5/5 pass: ['evade', 'dist', 'split15', 'finplain', 'finevade']
+comparator=fq        cdr=frozen -> 1/5 pass: ['split15']
+comparator=fq        cdr=paired -> 2/5 pass: ['dist', 'split15']

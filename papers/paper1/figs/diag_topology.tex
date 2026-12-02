@@ -1,0 +1,49 @@
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >={Stealth[length=4pt]},
+  host/.style={draw=#1, fill=#1!8, rounded corners=1pt, minimum width=1.5cm, minimum height=0.8cm, align=center, inner sep=2pt, font=\scriptsize},
+  rtr/.style={draw=dgInk, fill=white, thick, minimum width=1.2cm, minimum height=0.8cm, align=center, inner sep=2pt, font=\scriptsize},
+  srv/.style={draw=dgInk, fill=dgGrey!10, minimum width=1.6cm, minimum height=0.7cm, align=center, inner sep=2pt, font=\scriptsize},
+  note/.style={font=\scriptsize, align=center, text=dgInk, inner sep=1pt}
+]
+\definecolor{dgBlue}{HTML}{1F5FA9}
+\definecolor{dgRed}{HTML}{C0392B}
+\definecolor{dgGreen}{HTML}{0F7B5F}
+\definecolor{dgPurple}{HTML}{7D3C98}
+\definecolor{dgOchre}{HTML}{8A6100}
+\definecolor{dgGrey}{HTML}{6B6B6B}
+\definecolor{dgInk}{HTML}{1A1A1A}
+% hosts
+\node[host=dgGreen] (cl) at (0,2.2) {\textbf{Clients}\\10.2.$x$.0/24\\3 users (20/80)};
+\node[host=dgRed] (at) at (0,1.1) {\textbf{Attackers}\\10.3.$x$.0/24\\3--200 hosts};
+\node[host=dgPurple] (bg) at (0,0) {\textbf{Background}\\10.4.$x$.0/24\\4 nodes};
+% routers and servers
+\node[rtr] (er) at (2.35,1.1) {\textbf{Edge}\\\textbf{router}\\(IDS)};
+\node[rtr] (sr) at (4.95,1.1) {\textbf{Site}\\\textbf{router}};
+\node[srv] (s1) at (6.7,2.7) {\textbf{Server1}\\(victim)};
+\node[srv] (s2) at (6.7,-0.3) {\textbf{Server2}\\(background sink)};
+% access links
+\foreach \h in {cl,at,bg}{\draw[->, dgInk] (\h.east) -- (er.west);}
+% queue icon on egress
+\node[draw=dgOchre, fill=dgOchre!10, minimum width=0.8cm, minimum height=0.45cm, inner sep=0pt] (q) at (3.65,1.1) {};
+\foreach \i in {0.25,0.5,0.75}{\draw[dgOchre] ($(q.south west)+(\i*0.8cm,0)$) -- ($(q.north west)+(\i*0.8cm,0)$);}
+\draw[->, dgInk] (er.east) -- (q.west);
+\draw[->, dgInk, line width=2pt] (q.east) -- (sr.west);
+% server links
+\draw[->, dgInk] (sr.north) |- (s1.west);
+\draw[->, dgInk] (sr.south) |- (s2.west);
+% mitigation point label with leader
+\node[note, text=dgOchre] (mq) at (3.65,2.05) {\textbf{MitigationQueueDisc}\\(mitigation point)};
+\draw[dgOchre, densely dotted] (mq.south) -- (q.north);
+% IDS annotation with leader
+\node[note, text=dgBlue] (ids) at (3.2,3.4) {IDS observes at \texttt{Ipv4L3Protocol::Rx}\\(edge-facing ifaces); $W{=}1$\,s, key = src IP};
+\draw[dgBlue, densely dashed] (2.2,3.1) -- (2.2,1.5);
+% link labels
+\node[note] at (3.65,0.42) {\textbf{bottleneck}\\20 Mb/s, 1 ms};
+\node[note] at (5.4,2.92) {1 ms};
+\node[note] at (5.4,-0.08) {1 ms};
+\node[note] at (6.7,3.6) {100 Mb/s\\(10 Mb/s in\\victim-link cells)};
+\node[note, below=2pt of s2.south] {100 Mb/s};
+\node[note, draw=dgGrey, densely dashed, inner sep=1.5pt, anchor=west] at (5.57,1.2) {victim-link qdisc:\\FQ-CoDel (default);\\FQ-host (R7-6,\\R7-7)};
+\node[note] at (0.3,-0.85) {access link per host:\\100 Mb/s, 2 ms};
+\end{tikzpicture}

@@ -1,0 +1,104 @@
+%% ---------------------------------------------------------------------------
+%% Closed-loop evaluation of DDoS mitigation designs -- manuscript skeleton
+%%
+%% Build:  latexmk -pdf main.tex        (or: pdflatex; bibtex; pdflatex x2)
+%%
+%% Structure is fixed here; prose lives in sections/*.tex. Do not move a
+%% \section out of this file -- the section files are \input fragments and
+%% deliberately contain no \section command of their own.
+%% ---------------------------------------------------------------------------
+\documentclass[journal]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{siunitx}
+\usepackage{xr}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc,shapes.geometric,shapes.misc,decorations.pathreplacing}
+
+\graphicspath{{figs/}}
+\raggedbottom
+
+% Labels of the supplementary PDF, prefixed S-.
+\externaldocument[S-]{supplement/supplement}
+
+% Gaps that must be filled before submission render in red and are easy to grep.
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+\begin{document}
+
+\title{Where Per-Source Attribution Pays: A Closed-Loop Evaluation of\\
+DDoS Mitigation Designs}
+
+% Author block: single author, no funding.
+\author{Phoori Chantima%
+\thanks{Phoori Chantima is with the Department of Computer
+Engineering, Faculty of Engineering and Industrial Technology, Kalasin
+University, Kalasin, Thailand
+(e-mail: phoori.ch@ksu.ac.th; ORCID: 0009-0003-0676-9988).}}
+
+\maketitle
+
+\begin{abstract}
+\input{sections/00_abstract}
+\end{abstract}
+
+\begin{IEEEkeywords}
+Intrusion detection, distributed denial of service, DDoS mitigation, collateral damage, fair queueing,
+adversarial machine learning, evaluation methodology, network simulation, ns-3.
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+\input{sections/01_introduction}
+
+\section{Related Work}\label{sec:related}
+\input{sections/02_related_work}
+
+\section{Closed-Loop Testbed and Threat Model}\label{sec:model}
+\input{sections/03_system_model}
+
+\section{Evaluated Designs}\label{sec:designs}
+\input{sections/04_proposed_method}
+
+\section{Evaluation Protocol}\label{sec:protocol}
+\input{sections/05_experimental_setup}
+
+\section{Results by Factor}\label{sec:results}
+\input{sections/06_results}
+
+\section{Discussion and Threats to Validity}\label{sec:discussion}
+\input{sections/07_discussion}
+
+\section{Conclusion}\label{sec:conclusion}
+\input{sections/08_conclusion}
+
+\section*{Acknowledgment}
+\textbf{Declaration of AI-Assisted Technologies:}
+During the preparation of this work, the author used Claude (Anthropic) as an
+AI assistant to draft and edit the prose across all sections of the manuscript
+and its supplementary material, to assist in writing and refactoring the
+simulation, model-training, analysis, and visualization code, and to search
+for and verify references against Crossref and OpenAlex. All reported numbers
+were produced by the simulation and analysis code in the accompanying
+repository and verified against its committed data. The author directed the
+research design, reviewed and edited all AI-assisted text and code, and takes
+full responsibility for the accuracy, reproducibility, and integrity of the
+published article.
+
+\section*{Data Availability}
+The simulation code, campaign scripts, committed result summaries, and the
+generators for every figure and table are available at
+\url{https://github.com/alfaXphoori/NS3-pp1}. \texttt{REPRODUCING.md} in that
+repository lists the steps that regenerate each reported number.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

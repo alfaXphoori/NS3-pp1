@@ -1,0 +1,128 @@
+Table~\ref{tab:designs} lists the evaluated designs and Fig.~\ref{fig:designs} places them on two axes: where
+evidence is summed (detection granularity) and what is done once something
+is flagged (actuator). Fig.~\ref{fig:pipeline} shows the closed loop that the forest designs run every window.
+
+\begin{figure}[t]
+\centering
+\input{figs/diag_designs}
+\caption{The 16 round-7 designs by detection granularity (columns) and actuator (rows); colour marks the family of Table~\ref{tab:designs}. None (10240p) is a reference variant, not a design. CoDel is a single-queue AQM without flow isolation; Hashlimit has 1 and 4~Mb/s configurations, always on or trigger-gated.}
+\label{fig:designs}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\input{figs/diag_pipeline}
+\caption{The closed detection--mitigation loop at the edge router. The aggregate trigger (level~1) only selects the threshold that the per-source forest score (level~2) is compared with; it never scores or drops. \texttt{share\_of\_total} couples each key's features to the aggregate load, the mechanism of the crowd collateral (Section~\ref{sec:res-crowd}). The adaptive-$\lambda$ loop is active only in the +loop designs.}
+\label{fig:pipeline}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{The evaluated designs. Forest designs use the source-IP key
+(Two-level (IP,port) is kept for continuity); ``(no share)'' drops
+\texttt{share\_of\_total}. $^\dagger$Used only in earlier rounds, not in round~7. The 16 round-7 designs are the rows without a dagger or a reference label; with five variants they give 21 configurations: Hashlimit-1M, -4M and -1M (trig.; trigger-gated) are three configurations of Hashlimit (+2), and Two-level (IP,port), Two-level (no share) and Two-level @1000 (trigger at 1000 instead of 3000~pps) are three more of Two-level (+3).}
+\label{tab:designs}
+\footnotesize
+\begin{tabular}{@{}p{2.2cm}p{5.8cm}@{}}
+\toprule
+Name & What it does \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Reference}} \\
+None & FIFO, 1000 packets; no mitigation \\
+None (10240p) & FIFO, 10240 packets \\
+\multicolumn{2}{@{}l}{\emph{Queueing}} \\
+FQ-CoDel & \texttt{FqCoDelQueueDisc} root queue; flow-isolating \\
+FQ-host & FQ-CoDel hashing on source IP (host-fair) \\
+FQ (no AQM) & FQ-CoDel with CoDel disabled \\
+CoDel & Single-queue CoDel, 1000 packets \\
+\multicolumn{2}{@{}l}{\emph{Aggregate}} \\
+Flag-all & While the trigger fires, flags every active source ($\lambda=0.5$) \\
+Blackhole & Flag-all at $\lambda=1$ \\
+Policer & While the trigger fires, token bucket on all traffic (18~Mb/s, 15{,}000~B) \\
+Policer-sig & While the trigger fires, polices only the victim address and its busiest port \\
+\multicolumn{2}{@{}l}{\emph{Per-source rate}} \\
+Per-source pps$^\dagger$ & Per-source pps threshold, drop at $\lambda=0.5$ \\
+Hashlimit & Per-source-IP token bucket (1 or 4~Mb/s, 15{,}000~B); always on or trigger-gated \\
+Two-level-pps$^\dagger$ & pps $1000 \to 515$ while the trigger fires \\
+Two-level-bytes & Byte rate $876{,}054 \to 451{,}168$~B/s while the trigger fires \\
+\multicolumn{2}{@{}l}{\emph{Per-source forest}} \\
+Forest & Forest score vs.\ $\tau=0.5$; per-source drop, $\lambda=1$ \\
+Forest+loop$^\dagger$ & Forest with adaptive $\lambda$ \\
+Two-level & Trigger lowers $\tau$ to $\tau_{\text{low}}$; $\lambda=1$ \\
+Two-level+loop & Two-level with adaptive $\lambda$ \\
+\multicolumn{2}{@{}l}{\emph{FQ + forest}} \\
+FQ+Forest, FQ+Two-level, FQ+Two-level+loop & The detector's drop policy in front of an FQ-CoDel scheduler \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Actuators}
+\label{sec:designs-actuators}
+
+\texttt{MitigationQueueDisc}, a single-band FIFO at the bottleneck-facing
+egress, is installed in every condition, including None with $\lambda = 0$ and
+no source flagged. Otherwise None would keep ns-3's default root queue disc
+(FQ-CoDel), and a measured difference could reflect queue discipline rather
+than mitigation. Every other link, including the link to the victim, keeps
+that default FQ-CoDel. For a flagged source the queue disc drops
+each packet with probability $\lambda$. Flag-all flags every active source while
+its aggregate trigger fires. Policer uses the same trigger (3000~pps) but
+flags no source: while the trigger fires, a token bucket polices all traffic
+through the bottleneck queue at 18~Mbps (90\% of the bottleneck) with a
+15{,}000~B burst. Policer-sig, in the style of aggregate congestion control, polices instead the
+victim address and its port with the largest byte rate in the window, at
+$\max(0.1\,C,\, 18~\text{Mb/s} - \text{other traffic})$ for bottleneck rate $C$. FQ-CoDel installs ns-3's
+\texttt{FqCoDelQueueDisc} with default attributes as the root queue
+\cite{hoeilandjorgensen2018fqcodel}; it isolates flows and identifies no one.
+FQ-host resembles CAKE's per-host mode without dual isolation.
+
+\subsection{The Two-Level Detector}
+\label{sec:designs-twolevel}
+
+The two-level detector keeps the aggregate trigger (3000~pps) but never lets
+it score or order a drop. The trigger only switches the threshold against
+which the per-source forest score $f(\mathbf{x})$ is compared:
+
+\begin{center}
+\begin{tabular}{@{}lp{4.9cm}@{}}
+\toprule
+Aggregate trigger state & Per-source threshold used \\
+\midrule
+Silent & $\tau = 0.5$ (identical to Forest and Forest+loop) \\
+Firing & $\tau_{\text{low}} = 0.04$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Splitting an attack cannot evade level~1,
+because it does not reduce the sum that level~1 watches; an attacker can
+stay under the trigger by keeping its total packet rate low. Level-2
+decisions are made key by key, but \texttt{share\_of\_total} couples them to
+the aggregate (Section~\ref{sec:res-crowd}). Two-level-pps is the non-ML ablation: the same
+trigger, with a per-source packet-rate threshold of 1000~pps lowered to
+515~pps while the trigger fires. The value 515~pps is the maximum benign
+per-key rate on training seeds 101--120 (467~pps) plus 10\%,
+rounded up to a multiple of 5, and was fixed before evaluation. Two-level-bytes uses the byte rate:
+its low value, 451{,}168~B/s, is the maximum benign per-key rate on the same
+seeds (410{,}152~B/s) plus 10\%, rounded up; its normal value, 876{,}054~B/s,
+keeps the 1000/515 ratio.
+
+\subsection{Setting $\tau_{\text{low}}$}
+\label{sec:designs-taulow}
+
+$\tau_{\text{low}}$ is computed from the score distribution of non-attack rows
+in the training set only: the maximum such score (0.020) plus a fixed margin
+(0.020), giving 0.040, which with 50 trees is 2 of 50 votes. The margin is a
+design constant chosen before evaluation. The no-share model applies the same
+rule and gets 0.0398. Details and the design-time score margin are in
+Supplementary Section~\ref{S-sec:s-method}.
+
+\subsection{The Adaptive $\lambda$ Loop}
+\label{sec:designs-loop}
+
+Forest+loop, Two-level+loop, Two-level-pps and Two-level-bytes adapt $\lambda$ every window inside ns-3
+(Supplementary Algorithm~\ref{S-alg:controller}): $\lambda$ rises by
+$\Delta\lambda = 0.25$ while the detector flags a source, is released after
+$K = 3$ quiet windows, and is capped at $\lambda_{\max} = 1$. The fixed-$\lambda$
+forest designs run at $\lambda = 1$ in round~7 ($0.5$ also in earlier rounds). Comparing Two-level with Two-level+loop isolates
+the loop; comparing Forest with Forest+loop does so for the single-level forest.

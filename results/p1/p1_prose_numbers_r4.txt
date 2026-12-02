@@ -1,0 +1,52 @@
+== paired contrasts, seeds 1201-1230 (A - B, paired by seed)
+r3_split15_twolevelcl vs r3_split15_fq
+  aw_attack_mbps             r3_split15_twolevelcl 10.428+-0.592 | r3_split15_fq 16.058+-0.102 | diff -5.631 CI [-6.252, -5.010] p=1.26e-17 d_z=-3.39 n=30
+  aw_legit_mbps              r3_split15_twolevelcl 0.721+-0.104 | r3_split15_fq 0.618+-0.090 | diff 0.103 CI [0.069, 0.136] p=7.58e-07 d_z=1.15 n=30
+r3_split15_twolevelcl vs r3_split15_aggrl
+  aw_attack_mbps             r3_split15_twolevelcl 10.428+-0.592 | r3_split15_aggrl 16.037+-0.089 | diff -5.609 CI [-6.171, -5.048] p=9.32e-19 d_z=-3.73 n=30
+  aw_legit_mbps              r3_split15_twolevelcl 0.721+-0.104 | r3_split15_aggrl 0.541+-0.080 | diff 0.180 CI [0.149, 0.212] p=1.29e-12 d_z=2.16 n=30
+r4f_split15_twolevel_l1 vs r3_split15_twolevelcl
+  aw_attack_mbps             r4f_split15_twolevel_l1 5.717+-0.657 | r3_split15_twolevelcl 10.428+-0.592 | diff -4.711 CI [-4.845, -4.577] p=3.14e-34 d_z=-13.12 n=30
+  aw_legit_delay_bw_ms       r4f_split15_twolevel_l1 55.989+-13.104 | r3_split15_twolevelcl 142.451+-20.558 | diff -86.462 CI [-99.056, -73.868] p=1.82e-14 d_z=-2.56 n=30
+r3_evade_fq vs r3_evade_twolevelcl
+  aw_legit_mbps              r3_evade_fq 0.761+-0.109 | r3_evade_twolevelcl 0.710+-0.101 | diff 0.050 CI [0.036, 0.065] p=7.61e-08 d_z=1.30 n=30
+  aw_legit_delay_bw_ms       r3_evade_fq 38.206+-1.675 | r3_evade_twolevelcl 158.691+-19.507 | diff -120.484 CI [-139.059, -101.909] p=7.63e-14 d_z=-2.42 n=30
+r3_evade_twolevel_l1 vs r3_evade_twolevelcl
+  aw_attack_mbps             r3_evade_twolevel_l1 6.602+-0.765 | r3_evade_twolevelcl 11.154+-0.666 | diff -4.552 CI [-4.763, -4.341] p=3.82e-28 d_z=-8.06 n=30
+  aw_legit_delay_bw_ms       r3_evade_twolevel_l1 65.235+-13.604 | r3_evade_twolevelcl 158.691+-19.507 | diff -93.456 CI [-106.350, -80.562] p=4.55e-15 d_z=-2.71 n=30
+r4f_evade_twolevel_ip_l1 vs r4f_evade_mladv_ip_l1
+  aw_attack_mbps             r4f_evade_twolevel_ip_l1 5.838+-0.567 | r4f_evade_mladv_ip_l1 10.512+-0.492 | diff -4.674 CI [-5.133, -4.214] p=5.67e-19 d_z=-3.80 n=30
+r3_evade_aggregate_l1 vs r3_evade_aggregate
+  aw_attack_mbps             r3_evade_aggregate_l1 6.259+-0.795 | r3_evade_aggregate 15.310+-0.263 | diff -9.051 CI [-9.813, -8.289] p=7.88e-21 d_z=-4.44 n=30
+  aw_legit_mbps              r3_evade_aggregate_l1 0.322+-0.052 | r3_evade_aggregate 0.521+-0.074 | diff -0.199 CI [-0.237, -0.161] p=1.44e-11 d_z=-1.95 n=30
+r3_finplain_mladv_l1 vs r3_finplain_twolevel_l1
+  aw_legit_mbps              r3_finplain_mladv_l1 17.681+-0.245 | r3_finplain_twolevel_l1 12.022+-0.452 | diff 5.658 CI [5.058, 6.258] p=4.37e-18 d_z=3.52 n=30
+  legit_drops_by_mitigation  r3_finplain_mladv_l1 0.000+-0.000 | r3_finplain_twolevel_l1 14052.933+-1740.728 | diff -14052.933 CI [-15793.662, -12312.205] p=2.75e-16 d_z=-3.01 n=30
+r4ns_finplain_twolevelcl vs r3_finplain_twolevelcl
+  legit_drops_by_mitigation  r4ns_finplain_twolevelcl 0.000+-0.000 | r3_finplain_twolevelcl 11565.833+-1386.188 | diff -11565.833 CI [-12952.021, -10179.646] p=1.15e-16 d_z=-3.12 n=30
+  aw_legit_mbps              r4ns_finplain_twolevelcl 15.375+-0.241 | r3_finplain_twolevelcl 11.682+-0.341 | diff 3.692 CI [3.228, 4.157] p=4.18e-16 d_z=2.97 n=30
+r4ns_finevade_twolevelcl vs r3_finevade_twolevelcl
+  legit_drops_by_mitigation  r4ns_finevade_twolevelcl 0.000+-0.000 | r3_finevade_twolevelcl 8822.000+-1239.388 | diff -8822.000 CI [-10061.388, -7582.612] p=7.25e-15 d_z=-2.66 n=30
+  aw_legit_mbps              r4ns_finevade_twolevelcl 14.676+-0.293 | r3_finevade_twolevelcl 12.593+-0.354 | diff 2.084 CI [1.711, 2.456] p=2.95e-12 d_z=2.09 n=30
+  aw_attack_mbps             r4ns_finevade_twolevelcl 4.730+-0.245 | r3_finevade_twolevelcl 5.479+-0.273 | diff -0.750 CI [-0.925, -0.574] p=1.31e-09 d_z=-1.59 n=30
+r4ns_evade_twolevelcl vs r3_evade_twolevelcl
+  aw_attack_mbps             r4ns_evade_twolevelcl 10.066+-0.404 | r3_evade_twolevelcl 11.154+-0.666 | diff -1.088 CI [-1.623, -0.553] p=0.00026 d_z=-0.76 n=30
+r4ns_split15_twolevel_l1 vs r4f_split15_twolevel_l1
+  aw_attack_mbps             r4ns_split15_twolevel_l1 16.362+-0.079 | r4f_split15_twolevel_l1 5.717+-0.657 | diff 10.645 CI [9.958, 11.333] p=4.84e-24 d_z=5.78 n=30
+r4sz_split15_twolevel_l1 vs r4sz_split15_fq
+  aw_attack_mbps             r4sz_split15_twolevel_l1 10.209+-0.335 | r4sz_split15_fq 16.058+-0.100 | diff -5.849 CI [-6.205, -5.494] p=8.52e-25 d_z=-6.15 n=30
+r4sz_split15_twolevelcl vs r4sz_split15_twolevelthr
+  aw_attack_mbps             r4sz_split15_twolevelcl 12.362+-0.257 | r4sz_split15_twolevelthr 15.975+-0.160 | diff -3.613 CI [-3.894, -3.332] p=9.08e-22 d_z=-4.80 n=30
+r4nst_flash_twolevelcl vs r3t_flash_twolevelcl
+  legit_drops_by_mitigation  r4nst_flash_twolevelcl 1318.967+-185.985 | r3t_flash_twolevelcl 1263.333+-176.129 | diff 55.633 CI [-64.932, 176.198] p=0.353 d_z=0.17 n=30
+r3_evade_aggregate_l1 vs r3_evade_none
+  aw_legit_mbps              r3_evade_aggregate_l1 0.322+-0.052 | r3_evade_none 0.518+-0.084 | diff -0.196 CI [-0.248, -0.143] p=1.85e-08 d_z=-1.40 n=30
+r5_split15_twolevel_ip_l1_ns vs r4f_split15_twolevel_ip_l1
+  aw_attack_mbps             r5_split15_twolevel_ip_l1_ns 10.457+-0.504 | r4f_split15_twolevel_ip_l1 5.864+-0.635 | diff 4.594 CI [4.067, 5.120] p=3.54e-17 d_z=3.26 n=30
+r5_split15_twolevelcl_ip_ns vs r3_split15_twolevelcl_ip
+  aw_attack_mbps             r5_split15_twolevelcl_ip_ns 13.291+-0.365 | r3_split15_twolevelcl_ip 10.547+-0.574 | diff 2.744 CI [2.313, 3.175] p=1.2e-13 d_z=2.38 n=30
+r5t_finplain_mladv_l1 vs r3t_finplain_fq
+  aw_legit_mbps              r5t_finplain_mladv_l1 17.051+-0.252 | r3t_finplain_fq 14.839+-0.224 | diff 2.212 CI [2.076, 2.349] p=1.42e-24 d_z=6.04 n=30
+  aw_attack_mbps             r5t_finplain_mladv_l1 1.965+-0.109 | r3t_finplain_fq 4.466+-0.225 | diff -2.500 CI [-2.683, -2.318] p=1.4e-22 d_z=-5.13 n=30
+r5t_flash_mladv_l1 vs r3t_flash_twolevelcl
+  legit_drops_by_mitigation  r5t_flash_mladv_l1 0.000+-0.000 | r3t_flash_twolevelcl 1263.333+-176.129 | diff -1263.333 CI [-1439.462, -1087.205] p=5.95e-15 d_z=-2.68 n=30

@@ -1,0 +1,23 @@
+== Rule 1: P vs better of {aggrl, fq} on attack-window attack throughput
+evade     best=fq    atk P=11.154+-0.666 B=15.871+-0.126 p=3.72e-15 d=-3.67 nonoverlap=True | aw-CDR P=0.071 B=0.006 ok=False | drops P=0 B=0 ok=True -> fail
+dist      best=aggrl atk P=9.999+-0.068 B=17.972+-0.120 p=9.94e-59 d=-30.47 nonoverlap=True | aw-CDR P=0.018 B=0.051 ok=False | drops P=0 B=34 ok=True -> fail
+split15   best=aggrl atk P=10.428+-0.592 B=16.037+-0.089 p=1.69e-18 d=-4.95 nonoverlap=True | aw-CDR P=0.057 B=0.293 ok=True | drops P=0 B=193 ok=True -> PASS
+finplain  best=fq    atk P=4.523+-0.139 B=4.803+-0.218 p=3.17e-02 d=-0.57 nonoverlap=False | aw-CDR P=0.383 B=0.234 ok=False | drops P=11566 B=0 ok=False -> fail
+finevade  best=aggrl atk P=5.479+-0.273 B=7.006+-0.359 p=5.50e-09 d=-1.79 nonoverlap=True | aw-CDR P=0.335 B=0.437 ok=True | drops P=8822 B=25125 ok=True -> PASS
+Rule 1: 2 of 5 scenarios pass -> FRAMING A
+== Rule 2: per-IP decision key
+B2 per-IP ESR evade=0.00 (srcport key: 0.93); split15=0.17 (srcport: 1.00)
+Rule 2: retire 'closes the surviving channel' = True; split15 method claim allowed = False
+== Rule 3: fixed lambda = 1.0 (P-abl) vs P
+evade  aw_attack_mbps     P-abl@1.0=6.602+-0.765 P=11.154+-0.666 P-abl@1.0 within margin or better=True
+evade  aw_legit_delay_ms  P-abl@1.0=62.571+-11.515 P=166.208+-13.158 P-abl@1.0 within margin or better=True
+dist   aw_attack_mbps     P-abl@1.0=3.426+-0.024 P=9.999+-0.068 P-abl@1.0 within margin or better=True
+dist   aw_legit_delay_ms  P-abl@1.0=61.450+-6.624 P=204.460+-13.801 P-abl@1.0 within margin or better=True
+Rule 3: loop is NOT a performance contribution = True
+== Rule 4: non-ML two-level (twolevelthr) vs P
+evade     atk thr=16.309+-0.105 P=11.154+-0.666 TOST-equivalent=False | ESR thr=1.00 P=0.00 | drops thr=0 P=0
+dist      atk thr=18.696+-0.109 P=9.999+-0.068 TOST-equivalent=False | ESR thr=1.00 P=0.00 | drops thr=0 P=0
+split15   atk thr=16.362+-0.079 P=10.428+-0.592 TOST-equivalent=False | ESR thr=1.00 P=0.00 | drops thr=0 P=0
+finplain  atk thr=4.015+-0.188 P=4.523+-0.139 TOST-equivalent=False | ESR thr=0.00 P=0.00 | drops thr=0 P=11566
+finevade  atk thr=9.375+-0.318 P=5.479+-0.273 TOST-equivalent=False | ESR thr=1.00 P=0.00 | drops thr=0 P=8822
+Rule 4: forest is NOT a contribution = False

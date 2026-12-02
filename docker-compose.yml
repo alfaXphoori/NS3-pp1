@@ -1,0 +1,21 @@
+services:
+  ns3:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ns3-simulator:latest
+    container_name: ns3_container
+    stdin_open: true
+    tty: true
+    working_dir: /workspace/ns-3-allinone/ns-3-dev
+    volumes:
+      # Mount โฟลเดอร์จาก Host เข้าไปใน Container เพื่อให้เขียนโค้ดและแก้ไขได้แบบ Real-time
+      # หมายเหตุ: labs/ ต้องอยู่ใต้ scratch/ เพราะ ns-3 คอมไพล์เฉพาะไฟล์ในโฟลเดอร์ scratch/ เท่านั้น
+      - ./scratch:/workspace/ns-3-allinone/ns-3-dev/scratch
+      - ./labs:/workspace/ns-3-allinone/ns-3-dev/scratch/labs
+      - ./tools:/workspace/ns-3-allinone/ns-3-dev/tools
+      - ./results:/workspace/ns-3-allinone/ns-3-dev/results
+      - ./docs:/workspace/ns-3-allinone/ns-3-dev/docs
+    environment:
+      # รองรับการส่งภาพ GUI (Wireshark / NetAnim) ไปยัง Host (เช่น VcXsrv หรือ WSLg)
+      - DISPLAY=${DISPLAY:-host.docker.internal:0}

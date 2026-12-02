@@ -1,0 +1,6 @@
+.git
+.gitignore
+*.pcap
+*.xml
+*.png
+*.csv

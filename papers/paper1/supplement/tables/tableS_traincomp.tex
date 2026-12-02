@@ -1,0 +1,25 @@
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Scenario & Hosts $\times$ rate & Seeds & Benign & Attack & Total & Share (\%) \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Base training set (seeds 101--120)}} \\
+train\_clean   & 0 attackers, 3 users (2~Mb/s)  & 101--120 & 3{,}578 & 0 & 3{,}578 & 6.8 \\
+train\_dos1    & $1 \times 5$~Mb/s              & 101--120 & 3{,}598 & 160 & 3{,}758 & 7.1 \\
+train\_ddos3   & $3 \times 10$~Mb/s             & 101--120 & 3{,}638 & 480 & 4{,}118 & 7.8 \\
+train\_ddos6   & $6 \times 10$~Mb/s             & 101--120 & 3{,}698 & 960 & 4{,}658 & 8.8 \\
+train\_flash10 & 0 attackers, 10 users (8~Mb/s) & 101--120 & 7{,}031 & 0 & 7{,}031 & 13.3 \\
+train\_flash20 & 0 attackers, 20 users (8~Mb/s) & 101--120 & 12{,}246 & 0 & 12{,}246 & 23.2 \\
+\midrule
+Base subtotal & & & 33{,}789 & 1{,}600 & 35{,}389 & 67.0 \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Adversarial-retraining block (seeds 201--212, 3 users at 2~Mb/s)}} \\
+train\_dist\_n15 & $15 \times 4$~Mb/s & 201--212 & 2{,}456 & 1{,}440 & 3{,}896 & 7.4 \\
+train\_dist\_n20 & $20 \times 3$~Mb/s & 201--212 & 2{,}516 & 1{,}920 & 4{,}436 & 8.4 \\
+train\_dist\_n30 & $30 \times 2$~Mb/s & 201--212 & 2{,}636 & 2{,}880 & 5{,}516 & 10.4 \\
+train\_dist\_n12 & $12 \times 5$~Mb/s & 201--212 & 2{,}420 & 1{,}152 & 3{,}572 & 6.8 \\
+\midrule
+Adversarial subtotal & & & 10{,}028 & 7{,}392 & 17{,}420 & 33.0 \\
+\midrule
+Total & & & 43{,}817 & 8{,}992 & 52{,}809 & 100.0 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,412 @@
+<title>Option 4 Figure Set</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+:root{
+  --ground:#f6f8fa; --surface:#ffffff; --sunken:#eef2f6;
+  --ink:#16202b; --body:#2c3945; --muted:#5f6e7c; --line:#dbe3ea;
+  --accent:#1f5fa9; --accent-soft:#e8f0f9;
+  --warn:#c0392b; --warn-soft:#fbeae8;
+  --good:#0f7b5f; --good-soft:#e6f2ee;
+  --amber:#8a6100; --amber-soft:#f7efdf;
+  --shadow:0 1px 2px rgba(22,32,43,.05),0 8px 24px -16px rgba(22,32,43,.28);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#11161b; --surface:#171e25; --sunken:#1e262e;
+    --ink:#eaf0f5; --body:#c3ced8; --muted:#8d9aa7; --line:#2a343e;
+    --accent:#6ba6e8; --accent-soft:#16293d;
+    --warn:#e8827a; --warn-soft:#31201e;
+    --good:#5cc0a2; --good-soft:#142b25;
+    --amber:#d0a04a; --amber-soft:#2b2418;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -16px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#11161b; --surface:#171e25; --sunken:#1e262e;
+  --ink:#eaf0f5; --body:#c3ced8; --muted:#8d9aa7; --line:#2a343e;
+  --accent:#6ba6e8; --accent-soft:#16293d;
+  --warn:#e8827a; --warn-soft:#31201e;
+  --good:#5cc0a2; --good-soft:#142b25;
+  --amber:#d0a04a; --amber-soft:#2b2418;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -16px rgba(0,0,0,.7);
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--ground); color:var(--body);
+  font-family:"IBM Plex Serif",Georgia,serif; font-size:16px; line-height:1.7;
+  margin:0; padding:0 20px 96px;
+}
+.wrap{max-width:1080px;margin:0 auto}
+.col{max-width:68ch}
+
+h1,h2,h3,.ui{font-family:"IBM Plex Sans",system-ui,sans-serif}
+h1{font-size:2.1rem;line-height:1.18;font-weight:700;color:var(--ink);margin:0;text-wrap:balance;letter-spacing:-.015em}
+h2{font-size:1.32rem;font-weight:600;color:var(--ink);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h3{font-size:1rem;font-weight:600;color:var(--ink);margin:0;text-wrap:balance}
+p{margin:0}
+code,.mono,.num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+code{font-size:.86em;background:var(--sunken);padding:.1em .38em;border-radius:3px;color:var(--ink)}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+.eyebrow{
+  font-family:"IBM Plex Sans",sans-serif;font-size:.68rem;font-weight:600;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--muted)
+}
+
+/* ---- masthead ---- */
+header{border-bottom:2px solid var(--ink);padding:56px 0 22px;margin-bottom:34px}
+.sub{font-size:1.06rem;color:var(--muted);margin-top:12px;max-width:64ch}
+.meta{
+  display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:22px;
+  font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--muted)
+}
+.meta b{color:var(--ink);font-weight:500}
+
+/* ---- counters: the figures ARE the point, so these stay small ---- */
+.counts{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:6px;background:var(--surface);overflow:hidden;margin:0 0 44px}
+.counts div{flex:1 1 132px;padding:14px 18px;border-right:1px solid var(--line)}
+.counts div:last-child{border-right:0}
+.counts .n{font-family:"IBM Plex Mono",monospace;font-size:1.28rem;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;display:block;line-height:1.2}
+.counts .k{font-family:"IBM Plex Sans",sans-serif;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-top:3px;display:block}
+
+section{margin:0 0 58px}
+.head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.head .eyebrow{flex:0 0 auto}
+
+/* ---- figure blocks ---- */
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);overflow:hidden;margin:0 0 26px}
+.fig-top{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:0}
+@media(max-width:760px){.fig-top{grid-template-columns:1fr}}
+.fig-img{padding:20px;background:var(--sunken);display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line)}
+@media(max-width:760px){.fig-img{border-right:0;border-bottom:1px solid var(--line)}}
+.fig-img img{max-width:100%;height:auto;display:block;border-radius:2px}
+.fig-body{padding:20px 22px;display:flex;flex-direction:column;gap:11px;min-width:0}
+.fig-body .tag{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.fig-body p{font-size:.94rem}
+.src{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--muted);word-break:break-all}
+
+.rq{
+  font-family:"IBM Plex Sans",sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.06em;
+  background:var(--accent-soft);color:var(--accent);padding:.18em .5em;border-radius:3px;white-space:nowrap
+}
+
+/* a caveat is not a card — it is a marked-up aside inside its figure */
+.caveat{
+  border-left:3px solid var(--amber);background:var(--amber-soft);
+  padding:9px 13px;font-size:.87rem;color:var(--body);border-radius:0 4px 4px 0
+}
+.caveat b{font-family:"IBM Plex Sans",sans-serif;color:var(--amber);font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;display:block;margin-bottom:2px}
+
+/* ---- findings: severity is encoded in form, not only in words ---- */
+.finds{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.find{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0;border-bottom:1px solid var(--line)}
+.find:last-child{border-bottom:0}
+@media(max-width:640px){.find{grid-template-columns:1fr}}
+.find .sev{padding:16px 14px;font-family:"IBM Plex Sans",sans-serif;font-size:.66rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-right:1px solid var(--line)}
+@media(max-width:640px){.find .sev{border-right:0;padding-bottom:0}}
+.find .txt{padding:16px 20px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.find .txt p{font-size:.93rem}
+.sev-stop{background:var(--warn-soft);color:var(--warn)}
+.sev-check{background:var(--amber-soft);color:var(--amber)}
+.sev-ok{background:var(--good-soft);color:var(--good)}
+.stat{font-family:"IBM Plex Mono",monospace;font-size:.79rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* ---- tables ---- */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-family:"IBM Plex Mono",monospace;font-size:.79rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{font-family:"IBM Plex Sans",sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right;background:var(--sunken)}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+tr.zero td{color:var(--warn);font-weight:500}
+tr.zero td:first-child::after{content:" ← never used";font-family:"IBM Plex Sans",sans-serif;font-size:.68rem;letter-spacing:.03em;text-transform:none}
+
+ul{margin:0;padding-left:1.15em}
+li{margin:.34em 0}
+li::marker{color:var(--muted)}
+
+.next{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;background:var(--surface);padding:20px 24px;display:flex;flex-direction:column;gap:11px}
+
+footer{border-top:1px solid var(--line);margin-top:12px;padding-top:20px;font-size:.8rem;color:var(--muted);font-family:"IBM Plex Sans",sans-serif}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Option&nbsp;4 · Closed-loop adversarially-resilient ML-IDS</p>
+  <h1>Figure set for the Q1 manuscript</h1>
+  <p class="sub">Every campaign is collected and every figure and table in the plan is now built from it.
+     What follows is each artefact, what it actually shows, and the places where the numbers
+     do not say what the plan assumed they would.</p>
+  <div class="meta">
+    <span><b>Branch</b> feat/labs-4-6-and-q1-research-toolkit</span>
+    <span><b>Confirmatory block</b> seeds 301–330</span>
+    <span><b>Generated</b> {{DATE}}</span>
+  </div>
+</header>
+
+<div class="counts">
+  <div><span class="n">7,290</span><span class="k">simulation runs</span></div>
+  <div><span class="n">30</span><span class="k">seeds per cell</span></div>
+  <div><span class="n">6</span><span class="k">figures, vector</span></div>
+  <div><span class="n">2</span><span class="k">tables</span></div>
+  <div><span class="n">4</span><span class="k">seed blocks, disjoint</span></div>
+</div>
+
+<section>
+  <div class="head"><span class="eyebrow">01</span><h2>The figures</h2></div>
+
+  <div class="fig">
+    <div class="fig-top">
+      <div class="fig-img"><img src="{{FIG1}}" alt="Two stacked time-series panels showing legitimate throughput and delay for five defenses under a six-machine DDoS."></div>
+      <div class="fig-body">
+        <div class="tag"><h3>Fig. 1 — What the attack does over time</h3><span class="rq">context</span></div>
+        <p>Legitimate throughput and delay across the whole run, six defenses, heaviest attack
+           (6 × 10 Mbps). Mean of 30 seeds with a shaded 95% CI band; the attack window
+           <span class="mono">t ∈ [10, 18] s</span> is shaded.
+           B1-agg is visibly the worst on throughput during the attack — it is fighting the attacker
+           by throwing away the victim's traffic too.</p>
+        <p>The proposed method was missing from this figure until the two-level cells were filled in
+           by re-running <code>run_lab7_sweep.sh</code> with <code>RESUME=1</code>, which skipped every
+           existing (scenario, seed) pair. The five original series are byte-identical to the
+           published ones — verified against a checksum taken before the run.</p>
+        <div class="caveat"><b>P's line sits exactly on P1's</b>
+           Not approximately — identically, every seed and every metric. With no evasion present the
+           per-source model already sees the attackers, so the aggregate trigger never changes an
+           outcome. Both are drawn, with their markers offset along the shared curve so neither is
+           hidden.</div>
+        <p class="src">results/p1/lab7_timeseries.csv → fig1_legit_timeseries.pdf</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="fig">
+    <div class="fig-top">
+      <div class="fig-img"><img src="{{FIG2}}" alt="Evasion success rate against per-source attack rate for five defenses; two curves fall off a cliff, three stay flat at zero."></div>
+      <div class="fig-body">
+        <div class="tag"><h3>Fig. 2 — Escaping by spreading out</h3><span class="rq">RQ3a</span></div>
+        <p>Hold total attack power constant, cut the rate per machine, and a per-source detector goes
+           blind. B1 evades all the way up to 6 Mbps per source; B2 holds until 4 Mbps; the proposed
+           method never lets a run through at any rung. Error bars are Wilson intervals — ESR sits on
+           0 and 1, where a normal approximation reports zero width and lies.</p>
+        <p>The evasion is <em>free</em>: with no defense running, total attack power stays flat at
+           <span class="mono">4.16–4.22 Mbps</span> across the entire ladder, so the attacker gives up
+           nothing to hide.</p>
+        <p class="src">results/p1/lab7_evasion_summary.csv (distA_*) → fig2_esr_vs_rate.pdf</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="fig">
+    <div class="fig-top">
+      <div class="fig-img"><img src="{{FIG3}}" alt="ROC-style plot of detection rate against false-positive rate, above a panel showing legitimate packets dropped during a flash crowd."></div>
+      <div class="fig-body">
+        <div class="tag"><h3>Fig. 3 — Two detectors, opposite failures</h3><span class="rq">RQ4a</span><span class="rq">RQ4b</span></div>
+        <p>The upper panel is the conventional ROC view and it flatters both detectors: on clean
+           traffic the false-positive rate is essentially zero for most thresholds. The lower panel is
+           the one that matters — the same aggregate detector, measured on a flash crowd with
+           <em>zero attackers</em>, converting its false positives into tens of thousands of discarded
+           legitimate packets.</p>
+        <div class="caveat"><b>Deliberate deviation from the plan</b>
+           §4 of the experiment plan defines DR and FPR as alert counts over window counts. This
+           figure uses the per-window classification counters <code>tp/fp/tn/fn</code> instead, because
+           those are the standard ROC quantities. Both versions are printed side by side in the
+           script's stdout so the two definitions can be compared.</div>
+        <p class="src">results/p1/lab7_summary.csv (th_*, agg_*) → fig3_dr_vs_fpr.pdf</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="fig">
+    <div class="fig-top">
+      <div class="fig-img"><img src="{{FIG4}}" alt="Upper panel: collateral damage ratio against lambda, flat with wide error bars. Lower panel: log-scale bars showing only the aggregate detector drops packets."></div>
+      <div class="fig-body">
+        <div class="tag"><h3>Fig. 4 — The knob nobody needed to turn</h3><span class="rq">RQ1</span></div>
+        <p>Panel (a) is a <strong>null result</strong>, and it is reported as one. Sweeping mitigation
+           aggressiveness λ from 0 to 1.0 moves collateral damage from
+           <span class="mono">0.053</span> to <span class="mono">0.002</span> — monotonically
+           <em>downward</em> — and every confidence interval (±0.08) is wider than the whole effect.
+           No λ ever costs legitimate users more than leaving the attack undefended.</p>
+        <p>Panel (b) is where RQ1's evidence actually lives. Exactly one defense discards legitimate
+           traffic, and it does so in every condition: <span class="mono">462</span> packets under
+           DDoS-3, <span class="mono">467</span> under DDoS-6, <span class="mono">58,394</span> during
+           a flash crowd. B0, B1, B2 and P1 all drop <span class="mono">0.0</span>, every seed.</p>
+        <div class="caveat"><b>Panel (b) replaced the planned one</b>
+           As specified, panel (b) plotted dropped packets against λ — a flat line of exact zeros. The
+           damage is caused by detector <em>granularity</em>, not by aggressiveness, so the panel now
+           compares defenses instead of λ values.</div>
+        <p class="src">results/p1/lab7_summary.csv (lam_*, ddos*, flash20_*) → fig4_cdr_vs_lambda.pdf</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="fig">
+    <div class="fig-top">
+      <div class="fig-img"><img src="{{FIG5}}" alt="Heatmap of evasion success rate, six defenses by eight evasion flag combinations; only one column is dark."></div>
+      <div class="fig-body">
+        <div class="tag"><h3>Fig. 5 — Which evasion switches actually work</h3><span class="rq">RQ3b</span></div>
+        <p>The full 2³ ablation of the attacker's three shaping switches. One column is dark and the
+           rest are empty: spreading destination ports <em>and</em> shaping the on/off pattern, with
+           packet size left alone. Turning the size switch on as well
+           (<span class="mono">SPH</span>) collapses evasion back to <span class="mono">0.00</span> —
+           at fixed bandwidth, smaller packets mean a higher packet rate, which is the one thing the
+           model reliably sees.</p>
+        <p>The proposed detector and its ablation hold <span class="mono">0.00</span> in all eight
+           cells, and the proposed method does it while suppressing attack throughput to
+           <span class="mono">2.27 Mbps</span> against <span class="mono">3.66</span> for B2.</p>
+        <div class="caveat"><b>Form changed from the plan</b>
+           Specified as a grouped bar chart. Six of the eight combinations are zero for every defense,
+           so zero-height bars made six of eight groups invisible and consumed a full double-column
+           slot to display emptiness. A heatmap carries the same matrix in one column with a number
+           printed in every cell.</div>
+        <p class="src">results/p1/lab7_evasion_summary.csv (shapeB_*) → fig5_evasion_ablation.pdf</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="fig">
+    <div class="fig-top">
+      <div class="fig-img"><img src="{{FIG6}}" alt="Two panels plotting evasion success rate against legitimate packets dropped; the proposed method occupies the empty lower-left corner."></div>
+      <div class="fig-body">
+        <div class="tag"><h3>Fig. 6 — The corner that was supposed to be empty</h3><span class="rq">RQ5</span></div>
+        <p>The paper's central claim, on the confirmatory seed block. Panel (a) walks the aggregate
+           detector's own threshold and shows the trade it forces: thresholds that catch the attack
+           discard <span class="mono">52,092–58,516</span> legitimate packets during a flash crowd,
+           and the one threshold that spares users
+           (<span class="mono">6000 pps</span>) catches nothing at all.</p>
+        <p>Panel (b) puts the architectures on the same two axes. B2 and P1 are harmless but evadable;
+           B1-agg is unevadable but destructive; the two-level detector sits in the lower-left corner
+           at ESR <span class="mono">0.00</span> and <span class="mono">0.0</span> dropped packets.</p>
+        <div class="caveat"><b>Two panels, not one</b>
+           The two scenario families use different attacker models — panel (a) a non-evading 3-machine
+           DDoS, panel (b) a 6-machine port+shape evader. Putting both on one y axis would compare
+           across attacker models without saying so. The script refuses to run if a matched
+           evade/flash pair disagrees on threshold.</div>
+        <p class="src">results/p1/lab7_rq5confirm_summary.csv → fig6_esr_vs_collateral.pdf</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="head"><span class="eyebrow">02</span><h2>Table II — what the model actually learned</h2></div>
+  <div class="col" style="margin-bottom:18px">
+    <p>Split counts per input feature across both trained ensembles. Three of the nine features are
+       never consulted — not once, in either model. Those three are exactly the ones that encode
+       traffic <em>shape</em>. The classifier is a rate detector wearing a classifier's clothes, which
+       is why B2 reproduces B1's numbers digit for digit and why port+shape evasion works at all.</p>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr>
+        <th>Feature</th><th>Splits</th><th>Share</th><th>Roots</th>
+        <th>Splits (adv.)</th><th>Share (adv.)</th><th>Roots (adv.)</th>
+      </tr></thead>
+      <tbody>{{TABLE2}}</tbody>
+    </table>
+  </div>
+  <p class="stat" style="margin-top:10px">Totals 87 and 241 splits, cross-checked against an independent count of <code>split</code> lines in each model file.</p>
+</section>
+
+<section>
+  <div class="head"><span class="eyebrow">03</span><h2>Where the statistics disagree with the draft</h2></div>
+  <div class="col" style="margin-bottom:18px">
+    <p>Welch's t-test with Cohen's d, run over the confirmatory block. Four results change what the
+       manuscript is allowed to claim.</p>
+  </div>
+  <div class="finds">
+    <div class="find">
+      <div class="sev sev-stop">Rewrite</div>
+      <div class="txt">
+        <h3>The feedback loop's delay advantage is not significant under evasion</h3>
+        <p>On the port+shape cell, P against its own ablation is 36.5 ms versus 40.8 ms —
+           <span class="stat">p = 0.23</span>. The loop cannot be credited with reducing delay there.
+           Under a distributed attack the same comparison is decisive
+           (96.8 → 46.4 ms, <span class="stat">p &lt; 1e-12</span>), so the claim has to name its condition.</p>
+      </div>
+    </div>
+    <div class="find">
+      <div class="sev sev-ok">Use instead</div>
+      <div class="txt">
+        <h3>What the loop does do under evasion is suppress attack power</h3>
+        <p>Attack throughput 3.266 → 2.430 Mbps against the ablation,
+           <span class="stat">d = −2.23 · p = 1.5e-10</span>. This is the claim that survives scrutiny.</p>
+      </div>
+    </div>
+    <div class="find">
+      <div class="sev sev-stop">Rewrite</div>
+      <div class="txt">
+        <h3>Flash-crowd safety is not an advantage of P over B2</h3>
+        <p>Every metric is identical to three decimals, <span class="stat">p = 1.000</span> — neither
+           detector fires, so neither drops anything. P's advantage is entirely on the evasion axis,
+           which is exactly what Fig. 6(b) shows and what the text should say.</p>
+      </div>
+    </div>
+    <div class="find">
+      <div class="sev sev-check">Do not report</div>
+      <div class="txt">
+        <h3>Throughput differences in the evade family are all noise</h3>
+        <p><span class="stat">p &gt; 0.11</span> for every pairing. Also: Cohen's d values of −46 and −72
+           in the distributed family are artefacts of near-zero variance — report the raw difference
+           with its CI there, not d.</p>
+      </div>
+    </div>
+    <div class="find">
+      <div class="sev sev-check">Trap</div>
+      <div class="txt">
+        <h3>CDR is meaningless against a mismatched baseline</h3>
+        <p>Computing flash-crowd CDR against <code>noattack_none</code> yields
+           <span class="stat">−23.06</span>, because 20 users push more traffic than the 3-user
+           baseline. CDR is only interpretable against a baseline at matching load.</p>
+      </div>
+    </div>
+    <div class="find">
+      <div class="sev sev-ok">Use it</div>
+      <div class="txt">
+        <h3>The two-level detector costs nothing on the ordinary case</h3>
+        <p>Across every Stage B scenario — DoS, DDoS-3, DDoS-6, both flash crowds — P is
+           <em>bit-for-bit identical</em> to P1, and the ablation is bit-for-bit identical to B2.
+           A reviewer will ask whether the extra machinery degrades the common case. The answer is
+           measured, not argued: it changes nothing until an evader is present, and then it changes
+           everything (Fig. 5, Fig. 6).</p>
+      </div>
+    </div>
+    <div class="find">
+      <div class="sev sev-ok">Verified</div>
+      <div class="txt">
+        <h3>The statistics code agrees with scipy</h3>
+        <p>400 randomised cases, worst divergence <span class="stat">8.9e-16</span> on the t statistic
+           and <span class="stat">1.3e-13</span> on p. Zero-variance groups return an explicit
+           degenerate status rather than a fabricated <span class="stat">p = 0</span> or
+           <span class="stat">d = ∞</span> — which matters, because several metrics here are constant
+           across all 30 seeds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="head"><span class="eyebrow">04</span><h2>Still open</h2></div>
+  <div class="next col">
+    <p><strong>One decision left, and it is editorial rather than technical.</strong></p>
+    <ul>
+      <li><strong>Fig. 4(a) is a published null result.</strong> Worth keeping — it argues that
+          granularity, not aggressiveness, is the axis that matters — but the manuscript has to frame
+          it that way deliberately rather than present it as a trade-off curve.</li>
+    </ul>
+    <p>Every figure now fits the 3.5 in IEEE column, carries no raster content, and embeds its fonts.
+       The manuscript itself has not been started — there is no <code>.tex</code> in the repository
+       yet, and that is the whole of Phase 6.</p>
+  </div>
+</section>
+
+<footer>
+  Generated from <code>tools/make_report.py</code>. Every number on this page traces to a CSV in
+  <code>results/p1/</code>; every figure regenerates from its script in <code>tools/</code>.
+  Figures are embedded here as PNG for reading — the manuscript uses the vector PDFs.
+</footer>
+
+</div>

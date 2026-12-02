@@ -1,0 +1,101 @@
+\subsection{Reading the Map}
+\label{sec:disc-map}
+
+Table~\ref{tab:decision} turns the results into choices keyed to signals an
+operator can observe. The designs are those of Table~\ref{tab:designs}.
+
+\begin{table}[t]
+\centering
+\caption{Operator decision table. Signals are router-observable except the
+victim-link loss share; each entry is the best simulated design, not a rule.}
+\label{tab:decision}
+\footnotesize
+\begin{tabular}{@{}p{2.55cm}p{3.35cm}p{1.1cm}@{}}
+\toprule
+Observable signal & Recommended design & Evidence \\
+\midrule
+Trigger silent & Forest or Two-level (identical) & \S\ref{sec:res-crowd} \\
+Trigger firing, link saturated, few keys, light users & FQ-host or a site-calibrated Hashlimit; add Two-level if attack delivery matters & \S\ref{sec:res-link} \\
+Victim link saturated, a substantial share of the loss there ($\ge$22\% observed) & Two-level (if only the core loses packets, FQ-host on both links suffices) & \S\ref{sec:res-victim} \\
+Crowd present, many keys with high per-user load & Forest; avoid Two-level and an uncalibrated Hashlimit & \S\ref{sec:res-crowd} \\
+Per-key rates above a limit set from the local benign profile & Hashlimit at that limit & \S\ref{sec:res-crowd} \\
+Hundreds of keys, each at a low rate close to the benign profile & No tested design works; FQ worsens users & \S\ref{sec:res-ood} \\
+Benign traffic unlike the training profile & Retrain locally before relying on the forest & \S\ref{sec:res-bccc} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Per-window cost is modest: at most 204 keys scored in 18 to 33~$\mu$s per window
+(Two-level+loop; Supplementary Table~\ref{S-tab:s-r7profile}).
+
+The failures are complementary: queueing cannot slow an attacker that respects its
+fair share, and attribution cannot spare a crowd it mislabels. Adversarial retraining covers only
+the tactics in its training data, the arms race of the adversarial-learning literature \cite{corona2013adversarial,biggio2018wild}.
+
+\subsection{Evaluation Artefacts}
+\label{sec:disc-artefacts}
+
+Eight artefacts changed our conclusions. Each is listed with the check that
+exposes it.
+
+\textbf{(a) The decision key.} A (source IP, port) key produced an apparent
+evasion channel: per-source ESR was 0.93 under that key and 0.00 under the IP key.
+Check: repeat with a second key.
+
+\textbf{(b) Whole-run averages.} A 38~s average dilutes an 8~s attack effect by up
+to $38/8=4.75\times$. Check: report attack-window metrics.
+
+\textbf{(c) Weak fixed baselines.} Baselines at $\lambda=0.5$ understate fixed
+mitigation and made the loop look useful. Check: add $\lambda=1$ baselines.
+
+\textbf{(d) ESR alone.} A design can alert in every run and still deliver the
+attack almost in full (Two-level on ood7). Check: report delivered attack traffic
+next to ESR.
+
+\textbf{(e) A margin measured on a crowd alone.} The design-time score margin was
+safe on a flash crowd alone (maximum benign score 0.019 on the discovery-block
+crowd and 0.020 on the training set, below $\tau_{\text{low}}=0.04$) and failed once an attack was inside it. Check: add an attack.
+
+\textbf{(f) One trained model.} The effect of removing \texttt{share\_of\_total}
+on split+mimicry depended on the forest. Check: train several models per
+feature set (eleven here).
+
+\textbf{(g) The weakest member of a family.} Policer-sig stops single-port
+attacks that Policer does not; Hashlimit-4M passes what Hashlimit-1M stops; FQ-host
+beats FQ-CoDel on split+mimicry. A conclusion about a family needs its strongest
+member. Check: include several members.
+
+\textbf{(h) Memorisation of the training grid.} A forest missed 6$\times$2.5 and
+6$\times$3.0 floods but flagged 6$\times$2.0, a pocket traced to the narrow
+training rungs. Check: probe off-grid points between rungs.
+
+\subsection{Threats to Validity}
+\label{sec:discussion-threats}
+
+\textbf{Topology and traffic.} All results come from one 20~Mb/s dumbbell, one
+victim (a link rate only), and synthetic Pareto on/off users, not
+real traces or application-level quality-of-service thresholds
+\cite{mirkovic2006measuring}. Attacks are UDP; TCP users are tested only in
+the TCP-users block of Supplementary Table~\ref{S-tab:s-r7full}
+and in round~3 (Supplementary Table~\ref{S-tab:tcp}).
+
+\textbf{Detector.} One detector family, with eleven forests per feature set
+(Supplementary Table~\ref{S-tab:forests}). Training data contain no TCP users and
+no attack inside a crowd (Section~\ref{sec:res-ood}).
+
+\textbf{Addressing.} The simulation has one user per IP. Behind NAT or CGNAT,
+per-IP enforcement punishes every user who shares the address. Spoofed or
+randomised sources blind every per-source attributor.
+
+\textbf{Not modelled.} ACC-Turbo-style pulse mitigation needs a programmable
+P4 pipeline \cite{alcoz2022acc}, and we did not model pushback
+\cite{mahajan2002aggregates}. The attacker is open-loop and does not optimise. All attackers share one /16, so prefix (HHH) aggregation would act as an
+oracle and was not evaluated. No design run on pulse-wave attacks (round~3, Supplementary
+Section~\ref{S-sec:s-sens}) mitigated them.
+
+\textbf{Ground truth and reproducibility.} Attacker identity is defined by source
+subnet outside feature computation, whereas a production IDS has no such oracle.
+The training features and the per-run time series are not committed (only summaries and attack-window files are) but are
+regenerated deterministically from recorded seeds, short of the practice urged
+for simulation studies
+\cite{pawlikowski2002credibility,kurkowski2005manet,bajpai2019dagstuhl}.

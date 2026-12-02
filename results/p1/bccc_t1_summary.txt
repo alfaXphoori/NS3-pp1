@@ -1,0 +1,134 @@
+BCCC-cPacket-Cloud-DDoS-2024 feature/model transfer test (T1)
+
+Rows dropped for non-finite features: monday=0, tuesday=0, training=0
+
+Sanity (training benign scored with the C++ tool):
+  adv: training benign rows (seeds 101-120) n=33789, frac >= tau_low 0.0000, frac >= tau 0.0000
+  adv_noshare: training benign rows (seeds 101-120) n=33789, frac >= tau_low 0.0000, frac >= tau 0.0000
+
+[monday | adv] tau=0.5 tau_low=0.04
+  n_rows: 391431
+  n_windows: 27937
+  keys_per_window_mean: 14.01
+  keys_per_window_median: 11
+  keys_per_window_p95: 19
+  keys_per_window_max: 980
+  benign_rows: 145739
+  benign_rows_frac_ge_tau_low: 0.07007
+  benign_rows_frac_ge_tau: 0.01237
+  benign_windows: 27376
+  benign_windows_frac_flag_tau_low: 0.2536
+  benign_windows_frac_flag_tau: 0.05045
+  attack_windows: 21975
+  attack_windows_frac_flag_tau: 0.002002
+  attack_windows_frac_flag_tau_low: 0.0481
+  suspicious_rows: 33001
+  unmatched_rows: 42785
+
+[tuesday | adv] tau=0.5 tau_low=0.04
+  n_rows: 127945
+  n_windows: 28429
+  keys_per_window_mean: 4.501
+  keys_per_window_median: 4
+  keys_per_window_p95: 9
+  keys_per_window_max: 100
+  benign_rows: 58481
+  benign_rows_frac_ge_tau_low: 0.05976
+  benign_rows_frac_ge_tau: 0.0269
+  benign_windows: 23860
+  benign_windows_frac_flag_tau_low: 0.1056
+  benign_windows_frac_flag_tau: 0.0407
+  attack_windows: 7544
+  attack_windows_frac_flag_tau: 0.001193
+  attack_windows_frac_flag_tau_low: 0.235
+  suspicious_rows: 32181
+  unmatched_rows: 25041
+
+[both_days | adv] tau=0.5 tau_low=0.04
+  n_rows: 519376
+  n_windows: 56366
+  keys_per_window_mean: 9.214
+  keys_per_window_median: 7
+  keys_per_window_p95: 17
+  keys_per_window_max: 980
+  benign_rows: 204220
+  benign_rows_frac_ge_tau_low: 0.06712
+  benign_rows_frac_ge_tau: 0.01653
+  benign_windows: 51236
+  benign_windows_frac_flag_tau_low: 0.1847
+  benign_windows_frac_flag_tau: 0.04591
+  attack_windows: 29519
+  attack_windows_frac_flag_tau: 0.001795
+  attack_windows_frac_flag_tau_low: 0.09587
+  suspicious_rows: 65182
+  unmatched_rows: 67826
+
+[monday | adv_noshare] tau=0.5 tau_low=0.03985
+  n_rows: 391431
+  n_windows: 27937
+  keys_per_window_mean: 14.01
+  keys_per_window_median: 11
+  keys_per_window_p95: 19
+  keys_per_window_max: 980
+  benign_rows: 145739
+  benign_rows_frac_ge_tau_low: 0.0491
+  benign_rows_frac_ge_tau: 0.0126
+  benign_windows: 27376
+  benign_windows_frac_flag_tau_low: 0.2072
+  benign_windows_frac_flag_tau: 0.05074
+  attack_windows: 21975
+  attack_windows_frac_flag_tau: 0.002048
+  attack_windows_frac_flag_tau_low: 0.06148
+  suspicious_rows: 33001
+  unmatched_rows: 42785
+
+[tuesday | adv_noshare] tau=0.5 tau_low=0.03985
+  n_rows: 127945
+  n_windows: 28429
+  keys_per_window_mean: 4.501
+  keys_per_window_median: 4
+  keys_per_window_p95: 9
+  keys_per_window_max: 100
+  benign_rows: 58481
+  benign_rows_frac_ge_tau_low: 0.03606
+  benign_rows_frac_ge_tau: 0.02722
+  benign_windows: 23860
+  benign_windows_frac_flag_tau_low: 0.05624
+  benign_windows_frac_flag_tau: 0.04095
+  attack_windows: 7544
+  attack_windows_frac_flag_tau: 0.001723
+  attack_windows_frac_flag_tau_low: 0.1125
+  suspicious_rows: 32181
+  unmatched_rows: 25041
+
+[both_days | adv_noshare] tau=0.5 tau_low=0.03985
+  n_rows: 519376
+  n_windows: 56366
+  keys_per_window_mean: 9.214
+  keys_per_window_median: 7
+  keys_per_window_p95: 17
+  keys_per_window_max: 980
+  benign_rows: 204220
+  benign_rows_frac_ge_tau_low: 0.04537
+  benign_rows_frac_ge_tau: 0.01679
+  benign_windows: 51236
+  benign_windows_frac_flag_tau_low: 0.1369
+  benign_windows_frac_flag_tau: 0.04618
+  attack_windows: 29519
+  attack_windows_frac_flag_tau: 0.001965
+  attack_windows_frac_flag_tau_low: 0.07453
+  suspicious_rows: 65182
+  unmatched_rows: 67826
+
+Feature transfer, real Benign (both days) vs training benign:
+  pkt_rate: real median 4 [p5 1, p95 63], train median 74 [p5 10, p95 466], outside train range 0.01809, KS 0.8187
+  byte_rate: real median 463 [p5 40, p95 8.651e+04], train median 3.996e+04 [p5 5076, p95 4.089e+05], outside train range 0.4807, KS 0.8603
+  mean_pkt_size: real median 92.14 [p5 40, p95 1372], train median 540 [p5 328, p95 1228], outside train range 0.8988, KS 0.8365
+  std_pkt_size: real median 34.54 [p5 0, p95 572.5], train median 0 [p5 0, p95 0], outside train range 0.5654, KS 0.5654
+  iat_mean: real median 0.1024 [p5 0.0001119, p95 1], train median 0.008576 [p5 0.002144, p95 0.01365], outside train range 0.08738, KS 0.6394
+  iat_cv: real median 0.5882 [p5 0, p95 3.851], train median 0 [p5 0, p95 7.515e-08], outside train range 0.5424, KS 0.5424
+  burstiness: real median 10 [p5 3.333, p95 10], train median 1.185 [p5 1.009, p95 10], outside train range 9.793e-06, KS 0.7726
+  dst_port_entropy: real median 0 [p5 0, p95 1.291], train median 0 [p5 0, p95 0], outside train range 0.239, KS 0.239
+  share_of_total: real median 0.0315 [p5 0.001592, p95 0.4916], train median 0.09059 [p5 0.006551, p95 0.341], outside train range 0.01493, KS 0.3061
+
+Scope: this is a transfer test of the 9 features and the trained forest on real ingress traffic. It makes no closed-loop claim (no mitigation outcomes, no legitimate-throughput effects) and no per-host recall, because BCCC labels are assigned by time interval, not by host, so attack results are reported as windows containing at least one Attack-labelled key. BCCC traffic is mostly TCP whereas the forest was trained on simulated UDP traffic, and link rates differ between the capture and the simulator, so rate and size features are not expected to match; a high benign flag rate would indicate feature/model shift, not a detector failure in the closed loop.

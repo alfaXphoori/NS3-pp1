@@ -1,0 +1,626 @@
+version: 1
+features: pkt_rate,byte_rate,mean_pkt_size,std_pkt_size,iat_mean,iat_cv,burstiness,dst_port_entropy,share_of_total
+type: tree_ensemble
+threshold: 0.5
+threshold_low: 0.02
+ntrees: 50
+tree 0
+node 0 split 6 1.02511560917 1 6
+node 1 split 0 477.5 2 5
+node 2 split 8 0.0524259936064 3 4
+node 3 leaf 1
+node 4 leaf 0
+node 5 leaf 1
+node 6 leaf 0
+tree 1
+node 0 split 4 0.00209600001108 1 4
+node 1 split 1 257740 2 3
+node 2 leaf 0
+node 3 leaf 1
+node 4 split 6 1.02511560917 5 12
+node 5 split 4 0.00354800000787 6 11
+node 6 split 1 324210 7 8
+node 7 leaf 0
+node 8 split 4 0.00286533345934 9 10
+node 9 leaf 1
+node 10 leaf 0
+node 11 leaf 1
+node 12 leaf 0
+tree 2
+node 0 split 4 0.00209600001108 1 4
+node 1 split 1 257740 2 3
+node 2 leaf 0
+node 3 leaf 1
+node 4 split 0 243.5 5 6
+node 5 leaf 0
+node 6 split 8 0.0495661552995 7 10
+node 7 split 6 1.13273304701 8 9
+node 8 leaf 1
+node 9 leaf 0
+node 10 leaf 0
+tree 3
+node 0 split 0 477.5 1 8
+node 1 split 2 808 2 3
+node 2 leaf 0
+node 3 split 2 1140 4 7
+node 4 split 6 5.51229506731 5 6
+node 5 leaf 1
+node 6 leaf 0
+node 7 leaf 0
+node 8 leaf 1
+tree 4
+node 0 split 6 1.02511560917 1 8
+node 1 split 2 808 2 3
+node 2 leaf 0
+node 3 split 6 1.01717877388 4 5
+node 4 leaf 1
+node 5 split 0 288.5 6 7
+node 6 leaf 1
+node 7 leaf 0
+node 8 leaf 0
+tree 5
+node 0 split 6 1.02511560917 1 10
+node 1 split 0 477.5 2 9
+node 2 split 4 0.00354800000787 3 8
+node 3 split 2 808 4 5
+node 4 leaf 0
+node 5 split 1 396890 6 7
+node 6 leaf 1
+node 7 leaf 0
+node 8 leaf 1
+node 9 leaf 1
+node 10 leaf 0
+tree 6
+node 0 split 1 256670 1 2
+node 1 leaf 0
+node 2 split 4 0.00209600001108 3 4
+node 3 leaf 1
+node 4 split 1 257744 5 8
+node 5 split 6 1.02764594555 6 7
+node 6 leaf 1
+node 7 leaf 0
+node 8 split 6 1.01192998886 9 12
+node 9 split 8 0.063479848206 10 11
+node 10 leaf 1
+node 11 leaf 0
+node 12 leaf 0
+tree 7
+node 0 split 1 256670 1 2
+node 1 leaf 0
+node 2 split 2 1140 3 12
+node 3 split 8 0.0826130583882 4 9
+node 4 split 0 415 5 6
+node 5 leaf 1
+node 6 split 2 808 7 8
+node 7 leaf 0
+node 8 leaf 1
+node 9 split 1 452554 10 11
+node 10 leaf 0
+node 11 leaf 1
+node 12 leaf 0
+tree 8
+node 0 split 6 1.02511560917 1 10
+node 1 split 8 0.0656559281051 2 7
+node 2 split 6 1.01444655657 3 4
+node 3 leaf 1
+node 4 split 4 0.00354800000787 5 6
+node 5 leaf 0
+node 6 leaf 1
+node 7 split 0 477.5 8 9
+node 8 leaf 0
+node 9 leaf 1
+node 10 leaf 0
+tree 9
+node 0 split 1 256670 1 2
+node 1 leaf 0
+node 2 split 1 461764 3 8
+node 3 split 2 1140 4 7
+node 4 split 0 411.5 5 6
+node 5 leaf 1
+node 6 leaf 0
+node 7 leaf 0
+node 8 leaf 1
+tree 10
+node 0 split 0 477.5 1 10
+node 1 split 0 243.5 2 3
+node 2 leaf 0
+node 3 split 2 808 4 5
+node 4 leaf 0
+node 5 split 1 386452 6 9
+node 6 split 6 1.05369633436 7 8
+node 7 leaf 1
+node 8 leaf 0
+node 9 leaf 0
+node 10 leaf 1
+tree 11
+node 0 split 0 477.5 1 8
+node 1 split 2 808 2 3
+node 2 leaf 0
+node 3 split 2 1140 4 7
+node 4 split 1 129396 5 6
+node 5 leaf 0
+node 6 leaf 1
+node 7 leaf 0
+node 8 leaf 1
+tree 12
+node 0 split 1 256670 1 2
+node 1 leaf 0
+node 2 split 0 477.5 3 8
+node 3 split 2 1140 4 7
+node 4 split 8 0.063479848206 5 6
+node 5 leaf 1
+node 6 leaf 0
+node 7 leaf 0
+node 8 leaf 1
+tree 13
+node 0 split 2 808 1 2
+node 1 leaf 0
+node 2 split 0 350 3 10
+node 3 split 8 0.0330719407648 4 9
+node 4 split 8 0.0311898970976 5 6
+node 5 leaf 0
+node 6 split 2 1140 7 8
+node 7 leaf 1
+node 8 leaf 0
+node 9 leaf 0
+node 10 leaf 1
+tree 14
+node 0 split 0 477.5 1 8
+node 1 split 2 808 2 3
+node 2 leaf 0
+node 3 split 2 1140 4 7
+node 4 split 6 5.51229506731 5 6
+node 5 leaf 1
+node 6 leaf 0
+node 7 leaf 0
+node 8 leaf 1
+tree 15
+node 0 split 1 256670 1 2
+node 1 leaf 0
+node 2 split 1 461764 3 12
+node 3 split 0 245.5 4 7
+node 4 split 4 0.00354800000787 5 6
+node 5 leaf 0
+node 6 leaf 1
+node 7 split 0 350 8 9
+node 8 leaf 0
+node 9 split 2 808 10 11
+node 10 leaf 0
+node 11 leaf 1
+node 12 leaf 1
+tree 16
+node 0 split 6 1.02511560917 1 10
+node 1 split 2 808 2 3
+node 2 leaf 0
+node 3 split 8 0.0656559281051 4 7
+node 4 split 2 1140 5 6
+node 5 leaf 1
+node 6 leaf 0
+node 7 split 4 0.00252400001045 8 9
+node 8 leaf 1
+node 9 leaf 0
+node 10 leaf 0
+tree 17
+node 0 split 4 0.00209600001108 1 4
+node 1 split 6 5.50819671154 2 3
+node 2 leaf 1
+node 3 leaf 0
+node 4 split 1 256670 5 6
+node 5 leaf 0
+node 6 split 1 257744 7 10
+node 7 split 2 808 8 9
+node 8 leaf 0
+node 9 leaf 1
+node 10 split 1 384698 11 12
+node 11 leaf 0
+node 12 split 8 0.0522597711533 13 14
+node 13 leaf 1
+node 14 leaf 0
+tree 18
+node 0 split 1 256670 1 2
+node 1 leaf 0
+node 2 split 4 0.00209600001108 3 4
+node 3 leaf 1
+node 4 split 8 0.0495661552995 5 8
+node 5 split 6 1.13273304701 6 7
+node 6 leaf 1
+node 7 leaf 0
+node 8 leaf 0
+tree 19
+node 0 split 0 477.5 1 12
+node 1 split 8 0.0495139472187 2 11
+node 2 split 0 243 3 4
+node 3 leaf 0
+node 4 split 4 0.00243733345997 5 6
+node 5 leaf 0
+node 6 split 2 1140 7 10
+node 7 split 2 690 8 9
+node 8 leaf 0
+node 9 leaf 1
+node 10 leaf 0
+node 11 leaf 0
+node 12 leaf 1
+tree 20
+node 0 split 0 477.5 1 10
+node 1 split 0 243.5 2 3
+node 2 leaf 0
+node 3 split 6 1.02539551258 4 9
+node 4 split 1 396890 5 8
+node 5 split 8 0.0524259936064 6 7
+node 6 leaf 1
+node 7 leaf 0
+node 8 leaf 0
+node 9 leaf 0
+node 10 leaf 1
+tree 21
+node 0 split 0 477.5 1 12
+node 1 split 0 243.5 2 3
+node 2 leaf 0
+node 3 split 4 0.00354800000787 4 11
+node 4 split 8 0.0495661552995 5 10
+node 5 split 4 0.00286533345934 6 9
+node 6 split 0 321 7 8
+node 7 leaf 0
+node 8 leaf 1
+node 9 leaf 0
+node 10 leaf 0
+node 11 leaf 1
+node 12 leaf 1
+tree 22
+node 0 split 1 256670 1 2
+node 1 leaf 0
+node 2 split 1 461764 3 16
+node 3 split 1 257744 4 7
+node 4 split 2 808 5 6
+node 5 leaf 0
+node 6 leaf 1
+node 7 split 4 0.00286533345934 8 15
+node 8 split 6 1.01084083319 9 12
+node 9 split 2 808 10 11
+node 10 leaf 0
+node 11 leaf 1
+node 12 split 4 0.00243733345997 13 14
+node 13 leaf 0
+node 14 leaf 1
+node 15 leaf 0
+node 16 leaf 1
+tree 23
+node 0 split 4 0.00209600001108 1 4
+node 1 split 6 5.50819671154 2 3
+node 2 leaf 1
+node 3 leaf 0
+node 4 split 1 256670 5 6
+node 5 leaf 0
+node 6 split 8 0.0495661552995 7 14
+node 7 split 0 242.5 8 9
+node 8 leaf 0
+node 9 split 8 0.0377033501863 10 11
+node 10 leaf 1
+node 11 split 0 318 12 13
+node 12 leaf 0
+node 13 leaf 1
+node 14 leaf 0
+tree 24
+node 0 split 6 1.02511560917 1 10
+node 1 split 2 808 2 3
+node 2 leaf 0
+node 3 split 8 0.0656559281051 4 7
+node 4 split 2 1140 5 6
+node 5 leaf 1
+node 6 leaf 0
+node 7 split 1 461764 8 9
+node 8 leaf 0
+node 9 leaf 1
+node 10 leaf 0
+tree 25
+node 0 split 6 1.02511560917 1 6
+node 1 split 2 808 2 3
+node 2 leaf 0
+node 3 split 2 1140 4 5
+node 4 leaf 1
+node 5 leaf 0
+node 6 leaf 0
+tree 26
+node 0 split 0 477.5 1 14
+node 1 split 1 256670 2 3
+node 2 leaf 0
+node 3 split 6 1.01084083319 4 7
+node 4 split 4 0.00243733345997 5 6
+node 5 leaf 0
+node 6 leaf 1
+node 7 split 2 1140 8 13
+node 8 split 6 1.02539551258 9 12
+node 9 split 4 0.00243733345997 10 11
+node 10 leaf 0
+node 11 leaf 1
+node 12 leaf 0
+node 13 leaf 0
+node 14 leaf 1
+tree 27
+node 0 split 4 0.00209600001108 1 4
+node 1 split 8 0.0375193087384 2 3
+node 2 leaf 0
+node 3 leaf 1
+node 4 split 0 243.5 5 6
+node 5 leaf 0
+node 6 split 0 245.5 7 10
+node 7 split 4 0.00354800000787 8 9
+node 8 leaf 0
+node 9 leaf 1
+node 10 split 6 1.01192998886 11 16
+node 11 split 6 1.01084083319 12 15
+node 12 split 4 0.00243733345997 13 14
+node 13 leaf 0
+node 14 leaf 1
+node 15 leaf 1
+node 16 leaf 0
+tree 28
+node 0 split 8 0.0825249962509 1 14
+node 1 split 1 256670 2 3
+node 2 leaf 0
+node 3 split 6 1.02589023113 4 13
+node 4 split 4 0.00286533345934 5 10
+node 5 split 8 0.0717297792435 6 7
+node 6 leaf 1
+node 7 split 0 538.5 8 9
+node 8 leaf 0
+node 9 leaf 1
+node 10 split 8 0.0441760607064 11 12
+node 11 leaf 1
+node 12 leaf 0
+node 13 leaf 0
+node 14 split 6 1.00797730684 15 18
+node 15 split 2 808 16 17
+node 16 leaf 0
+node 17 leaf 1
+node 18 split 6 1.01685470343 19 22
+node 19 split 4 0.00189120002324 20 21
+node 20 leaf 1
+node 21 leaf 0
+node 22 leaf 0
+tree 29
+node 0 split 1 256670 1 2
+node 1 leaf 0
+node 2 split 1 461764 3 10
+node 3 split 8 0.049523146823 4 9
+node 4 split 0 243 5 6
+node 5 leaf 0
+node 6 split 6 1.14192467928 7 8
+node 7 leaf 1
+node 8 leaf 0
+node 9 leaf 0
+node 10 leaf 1
+tree 30
+node 0 split 0 477.5 1 8
+node 1 split 2 808 2 3
+node 2 leaf 0
+node 3 split 6 1.02589023113 4 7
+node 4 split 1 396890 5 6
+node 5 leaf 1
+node 6 leaf 0
+node 7 leaf 0
+node 8 leaf 1
+tree 31
+node 0 split 6 1.02511560917 1 12
+node 1 split 8 0.0656559281051 2 9
+node 2 split 1 183120 3 4
+node 3 leaf 0
+node 4 split 6 1.01444655657 5 6
+node 5 leaf 1
+node 6 split 8 0.0441760607064 7 8
+node 7 leaf 1
+node 8 leaf 0
+node 9 split 4 0.00209600001108 10 11
+node 10 leaf 1
+node 11 leaf 0
+node 12 leaf 0
+tree 32
+node 0 split 6 1.02511560917 1 12
+node 1 split 8 0.0654784105718 2 9
+node 2 split 1 183120 3 4
+node 3 leaf 0
+node 4 split 8 0.0524259936064 5 6
+node 5 leaf 1
+node 6 split 2 1140 7 8
+node 7 leaf 1
+node 8 leaf 0
+node 9 split 0 477.5 10 11
+node 10 leaf 0
+node 11 leaf 1
+node 12 leaf 0
+tree 33
+node 0 split 1 256670 1 2
+node 1 leaf 0
+node 2 split 0 477.5 3 8
+node 3 split 8 0.049523146823 4 7
+node 4 split 2 1140 5 6
+node 5 leaf 1
+node 6 leaf 0
+node 7 leaf 0
+node 8 leaf 1
+tree 34
+node 0 split 1 256670 1 2
+node 1 leaf 0
+node 2 split 8 0.0656559281051 3 8
+node 3 split 6 1.02901238203 4 7
+node 4 split 2 1140 5 6
+node 5 leaf 1
+node 6 leaf 0
+node 7 leaf 0
+node 8 split 1 461764 9 10
+node 9 leaf 0
+node 10 leaf 1
+tree 35
+node 0 split 6 1.02511560917 1 8
+node 1 split 2 808 2 3
+node 2 leaf 0
+node 3 split 4 0.00286533345934 4 5
+node 4 leaf 1
+node 5 split 2 1140 6 7
+node 6 leaf 1
+node 7 leaf 0
+node 8 leaf 0
+tree 36
+node 0 split 1 256670 1 2
+node 1 leaf 0
+node 2 split 0 477.5 3 12
+node 3 split 2 1140 4 11
+node 4 split 6 1.01084083319 5 8
+node 5 split 4 0.00243733345997 6 7
+node 6 leaf 0
+node 7 leaf 1
+node 8 split 8 0.067433860153 9 10
+node 9 leaf 1
+node 10 leaf 0
+node 11 leaf 0
+node 12 leaf 1
+tree 37
+node 0 split 1 256670 1 2
+node 1 leaf 0
+node 2 split 2 1140 3 8
+node 3 split 1 324210 4 7
+node 4 split 4 0.00312000000849 5 6
+node 5 leaf 0
+node 6 leaf 1
+node 7 leaf 1
+node 8 leaf 0
+tree 38
+node 0 split 0 477.5 1 10
+node 1 split 1 256670 2 3
+node 2 leaf 0
+node 3 split 4 0.00354800000787 4 9
+node 4 split 1 384698 5 6
+node 5 leaf 0
+node 6 split 6 1.01444655657 7 8
+node 7 leaf 1
+node 8 leaf 0
+node 9 leaf 1
+node 10 leaf 1
+tree 39
+node 0 split 6 1.02511560917 1 10
+node 1 split 4 0.00209600001108 2 3
+node 2 leaf 1
+node 3 split 0 288.5 4 5
+node 4 leaf 1
+node 5 split 6 1.01192998886 6 9
+node 6 split 0 416 7 8
+node 7 leaf 1
+node 8 leaf 0
+node 9 leaf 0
+node 10 leaf 0
+tree 40
+node 0 split 6 1.02511560917 1 8
+node 1 split 2 808 2 3
+node 2 leaf 0
+node 3 split 1 396890 4 5
+node 4 leaf 1
+node 5 split 2 1140 6 7
+node 6 leaf 1
+node 7 leaf 0
+node 8 leaf 0
+tree 41
+node 0 split 0 477.5 1 10
+node 1 split 6 1.02511560917 2 9
+node 2 split 0 288.5 3 4
+node 3 leaf 1
+node 4 split 6 1.01192998886 5 8
+node 5 split 8 0.063479848206 6 7
+node 6 leaf 1
+node 7 leaf 0
+node 8 leaf 0
+node 9 leaf 0
+node 10 leaf 1
+tree 42
+node 0 split 4 0.00209600001108 1 4
+node 1 split 8 0.0375193087384 2 3
+node 2 leaf 0
+node 3 leaf 1
+node 4 split 2 808 5 6
+node 5 leaf 0
+node 6 split 1 256670 7 8
+node 7 leaf 0
+node 8 split 2 1140 9 10
+node 9 leaf 1
+node 10 leaf 0
+tree 43
+node 0 split 6 1.02511560917 1 8
+node 1 split 1 461764 2 7
+node 2 split 2 808 3 4
+node 3 leaf 0
+node 4 split 1 396890 5 6
+node 5 leaf 1
+node 6 leaf 0
+node 7 leaf 1
+node 8 leaf 0
+tree 44
+node 0 split 6 1.02511560917 1 6
+node 1 split 2 808 2 3
+node 2 leaf 0
+node 3 split 2 1140 4 5
+node 4 leaf 1
+node 5 leaf 0
+node 6 leaf 0
+tree 45
+node 0 split 8 0.0825249962509 1 12
+node 1 split 1 256670 2 3
+node 2 leaf 0
+node 3 split 6 1.02589023113 4 11
+node 4 split 4 0.00286533345934 5 8
+node 5 split 2 808 6 7
+node 6 leaf 0
+node 7 leaf 1
+node 8 split 0 288.5 9 10
+node 9 leaf 1
+node 10 leaf 0
+node 11 leaf 0
+node 12 split 6 1.00797730684 13 16
+node 13 split 0 538.5 14 15
+node 14 leaf 0
+node 15 leaf 1
+node 16 split 4 0.00189120002324 17 18
+node 17 leaf 1
+node 18 leaf 0
+tree 46
+node 0 split 6 1.02511560917 1 6
+node 1 split 0 477.5 2 5
+node 2 split 8 0.0524259936064 3 4
+node 3 leaf 1
+node 4 leaf 0
+node 5 leaf 1
+node 6 leaf 0
+tree 47
+node 0 split 0 477.5 1 12
+node 1 split 4 0.00633600004949 2 11
+node 2 split 8 0.0495048258454 3 10
+node 3 split 1 256670 4 5
+node 4 leaf 0
+node 5 split 4 0.00354800000787 6 9
+node 6 split 1 355840 7 8
+node 7 leaf 0
+node 8 leaf 1
+node 9 leaf 1
+node 10 leaf 0
+node 11 leaf 0
+node 12 leaf 1
+tree 48
+node 0 split 1 256670 1 2
+node 1 leaf 0
+node 2 split 1 461764 3 8
+node 3 split 8 0.0495661552995 4 7
+node 4 split 2 1140 5 6
+node 5 leaf 1
+node 6 leaf 0
+node 7 leaf 0
+node 8 leaf 1
+tree 49
+node 0 split 1 256670 1 2
+node 1 leaf 0
+node 2 split 0 477.5 3 10
+node 3 split 4 0.00354800000787 4 9
+node 4 split 6 1.01192998886 5 8
+node 5 split 0 416 6 7
+node 6 leaf 1
+node 7 leaf 0
+node 8 leaf 0
+node 9 leaf 1
+node 10 leaf 1

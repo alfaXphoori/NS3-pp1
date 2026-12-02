@@ -1,0 +1,22 @@
+== R7-7: paired CDR difference (Two-level on core - host-fair FQ on core and victim link), 95% CI
+   evade     +0.0100 [+0.0007, +0.0192] p=0.036 d_z=+0.40 n=30 below 0: no
+   split15   -0.0545 [-0.0746, -0.0344] p=5.7e-06 d_z=-1.01 n=30 below 0: yes
+   finplain  -0.0531 [-0.0607, -0.0455] p=1.1e-14 d_z=-2.62 n=30 below 0: yes
+   scenarios counted: 2/3 (need >= 2)
+R7-7 verdict: PASS
+
+== descriptive: mean CDR and delivered attack (aw Mb/s)
+   r7v_evade_pablip             CDR 0.0263  attack 4.440
+   r7x_evade_fqhost_sfqhost     CDR 0.0163  attack 7.976
+   r7v_evade_fqhost             CDR 0.0646  attack 8.013
+   r7v_split15_pablip           CDR 0.0480  attack 3.720
+   r7x_split15_fqhost_sfqhost   CDR 0.1025  attack 8.055
+   r7v_split15_fqhost           CDR 0.3870  attack 8.275
+   r7v_finplain_pablip          CDR 0.5278  attack 0.847
+   r7x_finplain_fqhost_sfqhost  CDR 0.5809  attack 2.019
+   r7v_finplain_fqhost          CDR 0.5823  attack 2.046
+
+== descriptive: where None loses legitimate packets in the victim cells (whole run)
+   r7v_evade_none: lost 334.4 pkts/run, at core queue 329.8 (98.6%), downstream 1.4%
+   r7v_split15_none: lost 394.2 pkts/run, at core queue 308.2 (78.2%), downstream 21.8%
+   r7v_finplain_none: lost 65890.0 pkts/run, at core queue 26001.3 (39.5%), downstream 60.5%

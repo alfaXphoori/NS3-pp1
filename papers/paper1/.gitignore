@@ -1,0 +1,17 @@
+# ของที่ LaTeX สร้างระหว่าง build — ไม่ต้องเก็บ
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+main.pdf
+
+# รูปใน figs/ เป็นสำเนาของไฟล์ที่ tools/plot_fig*.py สร้างไว้ใน results/
+# ต้องเดินทางไปกับต้นฉบับ มิฉะนั้น main.tex คอมไพล์ไม่ได้บน Overleaf
+# (ยกเว้นกฎ *.pdf ของ .gitignore ที่ราก)
+!figs/*.pdf
+*.xdv

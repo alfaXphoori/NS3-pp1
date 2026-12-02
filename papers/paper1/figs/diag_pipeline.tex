@@ -1,0 +1,57 @@
+\begin{tikzpicture}[
+  x=1pt, y=1pt, font=\footnotesize,
+  >={Stealth[length=4pt]},
+  bx/.style={draw=dgInk, rounded corners=2pt, fill=white, text=dgInk, align=center,
+             minimum width=62pt, minimum height=38pt, inner sep=2pt, text width=58pt, line width=0.6pt},
+  tb/.style={draw=dgInk, rounded corners=2pt, fill=white, text=dgInk, align=center,
+             inner sep=2pt, line width=0.6pt},
+  ann/.style={font=\scriptsize, text=dgInk, align=center},
+  flow/.style={->, draw=dgInk, line width=0.7pt}
+]
+\definecolor{dgBlue}{HTML}{1F5FA9}
+\definecolor{dgRed}{HTML}{C0392B}
+\definecolor{dgGreen}{HTML}{0F7B5F}
+\definecolor{dgPurple}{HTML}{7D3C98}
+\definecolor{dgOchre}{HTML}{8A6100}
+\definecolor{dgGrey}{HTML}{6b6b6b}
+\definecolor{dgInk}{HTML}{1a1a1a}
+
+% main row
+\node[bx] (n1) at (0,0)   {Packets at edge router};
+\node[bx] (n2) at (70,0)  {Per-key window\\[-1pt]{\scriptsize key = source IP,}\\[-2pt]{\scriptsize $W=1$~s}};
+\node[bx, fill=dgBlue!8, draw=dgBlue] (n3) at (140,0) {$9$ features $\mathbf{x}$\\[-1pt]{\scriptsize pkt\_rate, byte\_rate, \dots, share\_of\_total}};
+\node[bx, fill=dgBlue!8, draw=dgBlue] (n4) at (210,0) {Random forest $f(\mathbf{x})$\\[-1pt]{\scriptsize 50 trees}};
+\node[bx, fill=dgBlue!8, draw=dgBlue] (n5) at (280,0) {$f(\mathbf{x})\ge\tau$ ?\\[-1pt]{\scriptsize $\tau=0.5$ silent}\\[-2pt]{\scriptsize $\tau_{\text{low}}=0.04$ firing}};
+\node[bx] (n6) at (350,0) {Flagged sources};
+\node[bx, fill=dgRed!8, draw=dgRed] (n7) at (420,0) {Actuator at core queue\\[-1pt]{\scriptsize drop each packet w.p.\ $\lambda$}};
+
+\foreach \a/\b in {n1/n2,n2/n3,n3/n4,n4/n5,n5/n6,n6/n7} \draw[flow] (\a) -- (\b);
+
+
+\node[ann, anchor=north west, inner sep=1pt] at ([yshift=-2pt]n1.south west) {(\texttt{Ipv4L3Protocol::Rx})};
+
+% level 2 frame
+\begin{scope}[on background layer]
+  \node[draw=dgBlue, dashed, rounded corners=3pt, fit=(n3)(n4)(n5), inner sep=3pt, inner ysep=5pt, line width=0.5pt] (l2) {};
+\end{scope}
+\node[ann, text=dgBlue, fill=white, inner sep=1pt] at (l2.south) {level 2 (per source)};
+
+% router-wide total and aggregate trigger
+\node[tb, fill=dgGrey!10, draw=dgGrey, text width=70pt] (tot) at (140,54) {Router-wide total\\[-1pt]{\scriptsize packets per window}};
+\node[tb, fill=dgOchre!10, draw=dgOchre, text width=120pt] (trg) at (280,54) {Aggregate trigger\\[-1pt]{\scriptsize level 1 (aggregate): router-wide rate $>3000$~pps}};
+\draw[flow, draw=dgGrey] (tot) -- (trg);
+\draw[flow, draw=dgOchre, line width=0.9pt] (trg.south) -- (n5.north|-l2.north) node[ann, midway, anchor=west, xshift=1pt, text=dgOchre] {selects $\tau$ or $\tau_{\text{low}}$};
+\draw[->, dashed, draw=dgGrey, line width=0.8pt] (tot.south) -- (n3.north|-l2.north) node[ann, midway, anchor=east, xshift=-1pt, text width=160pt, align=right, text=dgGrey] {\texttt{share\_of\_total} couples keys to aggregate load};
+
+% other actuators
+\node[tb, draw=dgGrey, text=dgGrey, dashed, text width=104pt, font=\scriptsize] (oth) at (420,54) {Other actuators: Policer, Hashlimit token buckets; FQ-CoDel, FQ-host scheduling};
+\draw[dashed, draw=dgGrey] (oth.south) -- (n7.north);
+
+% feedback loop
+\node[tb, fill=dgGreen!8, draw=dgGreen, text width=170pt, font=\scriptsize] (lam) at (385,-52) {Adaptive $\lambda$ (+loop designs): $\lambda \mathrel{+}= 0.25$ while flagged; release after $K=3$ quiet windows; $\lambda_{\max}=1$};
+\draw[flow, draw=dgGreen, line width=0.9pt] (n6.south) -- node[ann, anchor=east, xshift=-1pt, text=dgGreen] {flags} (n6.south |- lam.north);
+\draw[flow, draw=dgGreen, line width=0.9pt] (n7.south |- lam.north) -- node[ann, anchor=west, xshift=1pt, text=dgGreen] {$\lambda$} (n7.south);
+
+% time note
+\node[ann, text=dgGrey, align=left, anchor=west] at (-31,-52) {Flags take effect when a window closes\\(1~s polling).};
+\end{tikzpicture}

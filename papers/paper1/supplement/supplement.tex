@@ -1,0 +1,900 @@
+\documentclass[journal,onecolumn]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{siunitx}
+\usepackage{xr}
+\usepackage{placeins}
+\usepackage{longtable,pdflscape}
+
+\graphicspath{{../figs/}}
+
+% Labels of the main paper, prefixed M-.
+\externaldocument[M-]{../main}
+
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thealgorithm}{S\arabic{algorithm}}
+
+\begin{document}
+
+\title{Supplementary Material for: Where Per-Source Attribution Pays: A
+Closed-Loop Evaluation of DDoS Mitigation Designs}
+
+\maketitle
+
+This supplement holds the material moved out of the main paper: the discovery
+campaigns (seeds 1--30), the confirmatory block (seeds 301--330), the
+revision-block tables (seeds 1101--1130), method details, the clean-load,
+sensitivity and ablation tables of rounds 3 to 5 (seeds 1201--1230), the
+round-6 confirmation (seeds 1301--1330), the real-trace and decision-path
+analyses, the round-7 cells (seeds 1401--1430) and the full run accounting.
+The main-paper results come from round 7 (seeds 1401--1430), except the
+earlier decision rules of rounds 3 and 4 (seeds 1201--1230,
+Section~\ref{M-sec:res-rules}). Seed blocks by section: discovery, seeds
+1--30 (Section~\ref{sec:s-discovery}); confirmatory, 301--330
+(Section~\ref{sec:s-confirm}); revision tables, 1101--1130
+(Section~\ref{sec:s-revision}); clean-load, sensitivity and ablation tables,
+1201--1230 (Sections~\ref{sec:s-tcp}--\ref{sec:s-ablations}); round-6
+confirmation and forest replicates, 1301--1330 (Section~\ref{sec:s-confirm6} and
+Table~\ref{tab:forests}); decision-path analysis, 1401--1405, a subset of the
+round-7 block (Section~\ref{sec:s-ood}); round-7 cells, 1401--1430 (Section~\ref{sec:s-r7});
+the real-trace test uses no simulator seeds (Section~\ref{sec:s-bccc}).
+\FloatBarrier
+
+\section{Discovery Campaigns}\label{sec:s-discovery}\label{sec:s-stageb}
+
+The results in this section are run-level averages (whole 38~s runs, see
+Section~\ref{M-sec:model-metrics}) on seeds 1--30: the base campaign
+(2{,}550 runs) and the evasion campaign (3{,}240 runs, cumulative).
+Later blocks, and every result of the main paper, use attack-window
+values. The discovery results motivate the designs evaluated in the main paper
+(Section~\ref{M-sec:designs}).
+
+\subsection{Actuator Cost: What Countermeasures Cost Legitimate Traffic}
+\label{sec:rq1}
+
+Fig.~\ref{fig:timeseries} plots legitimate throughput and delay under a
+6-attacker DDoS (ddos6). None (no defense) reaches 79.5~ms of queueing delay.
+Per-source pps/Forest (per-source threshold and ML, both precision and recall 1.000 here)
+recover most throughput at 82.5~ms delay, because a fixed $\lambda=0.5$
+throttles flagged sources only partially. Flag-all has the lowest run-mean delay
+of the fixed-$\lambda$ defenses (57.6~ms at ddos6), but only by discarding
+traffic indiscriminately. The closed-loop Forest+loop and Two-level+loop cut delay fastest within
+the attack window (Fig.~\ref{fig:timeseries}).
+
+The collateral-damage numbers make this explicit. At ddos3, Flag-all reaches CDR
+0.095, worse than no defense (CDR 0.053), while Per-source pps/Forest hold CDR to 0.002 and
+Forest+loop to 0.006; at ddos6 the CDR of Flag-all rises to 0.122. The
+failure is starkest on a 20-user flash crowd with zero attackers, where Flag-all,
+at its default 1000~pps threshold, raises 37 alerts at precision 0.000 and
+discards 58{,}394 legitimate packets, a legitimate packet loss of 42\%. This
+motivates the designs evaluated in the main paper
+(Section~\ref{M-sec:designs}).
+
+Fig.~\ref{fig:lambda} sweeps CDR and \texttt{legit\_drops\_by\_mitigation}
+against the mitigation aggressiveness $\lambda$ at ddos3. Mean delay moves 78.1
+($\lambda$=0) $\to$ 84.3 ($\lambda$=0.25) $\to$ 27.3 ($\lambda$=0.5) $\to$ 15.0
+($\lambda$=0.75) $\to$ 12.9~ms ($\lambda$=1.0), while loss falls monotonically
+(5.20\% $\to$ 3.48\% $\to$ 0.18\%). The rise between $\lambda$=0 and
+$\lambda$=0.25 lies within overlapping 95\% confidence intervals
+($\pm$8.2~ms and $\pm$8.7~ms) and is not a real effect; the useful regime
+begins at $\lambda$=0.5, and $\lambda$=1.0 gives the lowest delay. With a
+precise per-source detector a high fixed $\lambda$ costs nothing here; false
+positives would be punished fully by a fixed $\lambda$ = 1.0
+(crowd collateral, Section~\ref{M-sec:res-crowd}).
+
+\subsection{Feedback Loop: Adaptive versus Fixed $\lambda$}
+\label{sec:rq2}
+
+This subsection asks whether adapting $\lambda$ in closed loop recovers legitimate service
+faster than a fixed $\lambda$. On the splitting staircase of
+Section~\ref{sec:rq3a}, the closed loop of Forest+loop roughly halves legitimate mean
+delay relative to Forest at $\lambda = 0.5$ (82.5 to 40.0~ms at 6 hosts, 95.0 to
+45.2~ms at 30 hosts), with no legitimate drops, because a fixed
+$\lambda = 0.5$ throttles each flagged source by the same fraction however many
+are flagged. A fixed $\lambda = 1.0$ does better still
+(round-3 rule~3, Section~\ref{M-sec:res-rules}).
+
+\subsection{Evasion by Splitting the Attack}
+\label{sec:rq3a}
+
+Fig.~\ref{fig:esr_rate} sweeps six (host count, per-source rate) pairs at
+roughly fixed aggregate attack power: (6, 10), (10, 6), (12, 5), (15, 4), (20,
+3) and (30, 2)~Mbps. ESR is a step function: 0.00 at 6, 10 and 12 hosts, then
+1.00 from 15 hosts on, at the 5~$\to$~4 Mbps per-source step (between the
+12-host and 15-host cells), matching the root split of the trained tree
+($\text{byte\_rate} \le 525{,}936$~B/s $\approx 4.2$~Mbps per source). This
+evasion is free. With no defense (None), the attack power delivered to the victim
+is essentially unchanged (4.22~Mbps at 6 hosts vs.\ 4.16~Mbps at 30 hosts), and
+the victim is hurt more (undefended delay rises 79.5~ms $\to$ 94.9~ms from the
+6-host to the 30-host rung). Splitting therefore costs the attacker no power:
+delivered power is set by the network bottleneck.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_esr_vs_rate}
+\caption{Evasion success rate against per-source attack rate as roughly the
+same offered attack load (about 60~Mbps) is spread over 6 to 30 hosts. Forest is
+shown with the original model and with the adversarially retrained model. The
+evasion cliff at the 5~$\to$~4~Mbps per-source step disappears once the model is
+retrained.}
+\label{fig:esr_rate}
+\end{figure}
+
+Flag-all is immune by construction (ESR 0.00 at every rung). Adversarial
+retraining on low-rate splitting data (seeds 201--212; test 213--215) closes this channel
+completely: the retrained model holds ESR at 0.00 at every rung, including the 30-host cell
+that evaded the original model at ESR 1.00.
+
+\subsection{Evasion by Traffic-Shape Mimicry}
+\label{sec:rq3b}
+
+This subsection holds the attacker at 6 hosts $\times$ 10~Mbps and varies three evasion
+flags---packet-size spoofing, port spreading and Pareto on/off shaping---against
+the adversarially retrained model (Fig.~\ref{fig:ablation}, full $2^3$
+ablation). Port spreading with on/off shaping reaches ESR 1.00 against the
+original model and still 0.97 against the retrained one: retraining
+closes the splitting channel (Section~\ref{sec:rq3a}) but defends only against tactics present in
+its training data. Unlike splitting, this evasion is not free: delivered attack
+power falls 13\% (4.21~Mbps $\to$ 3.66~Mbps) and the victim is hurt
+\emph{less} once the attack evades (delay 82.5~ms $\to$ 57.4~ms against the
+retrained model). The mechanism is volume dilution, not defeated shape features
+(\texttt{dst\_port\_entropy} is never used by either model,
+Table~\ref{tab:features}). The decision key is (source IP, destination port), so
+spreading a fixed rate over three ports divides the per-key rate by three, and
+Pareto shaping lowers the mean rate further. Round~3 shows that this
+dilution is a property of the (IP, port) key (Table~\ref{tab:h2h}; artefact~(a) of
+Section~\ref{M-sec:disc-artefacts}).
+
+Packet-size spoofing backfires. At fixed bandwidth, smaller packets mean a
+higher packet rate, so spoofing the 1024-byte attack packet to the 536/1200/300-byte
+mix of real services makes the rate-sensitive detector fire more readily. Adding
+size spoofing to the winning port+shape combination raises recall from 0.004 to
+0.233 against the retrained model (from 0.000 to 0.367 against the original
+model) and pushes ESR back to 0.00. A queueing artifact must be read alongside
+this: the drop-tail queue (\texttt{MaxSize}) holds 1000 \emph{packets}, not
+bytes, so smaller packets let more bytes queue and delay falls independent of
+detection. Size spoofing alone cuts delay from 82.5~ms to 30.0~ms while the
+attack is still caught (ESR 0.00); the drop reflects the queue, not the attack
+weakening.
+
+\subsection{Detection Granularity on a Flash Crowd}
+\label{sec:rq4}
+
+This subsection asks how each detector granularity responds to a flash crowd: 20 legitimate
+users and zero attackers (Fig.~\ref{fig:roc}). With no defense the crowd drives
+mean delay to 212.9~ms, the highest delay in the campaign, and loss to 10.4\%,
+the highest of any undefended cell. Every per-source defense at its default
+operating point (Per-source pps at 1000~pps, Forest and Forest+loop at $\tau = 0.5$) raises exactly
+zero alerts on all 30 seeds, so FPR $= 0$. This is blindness, not accuracy: no
+single user's rate crosses the per-source threshold, so the detector cannot see
+a crowd of individually unremarkable sources.
+
+Flag-all is the mirror image: the crowd's combined rate crosses its threshold
+easily, and every alert it raises is a false positive
+(Section~\ref{sec:rq1}). FPR understates the packets each false alarm destroys,
+so \texttt{legit\_drops\_by\_mitigation} is the primary axis of
+Fig.~\ref{fig:roc} and Fig.~\ref{fig:tradeoff}.
+
+\subsection{Why the Detector Degenerates into a Volume Detector}
+\label{sec:features}
+
+Table~\ref{tab:features} audits which of the nine designed features are used in
+any split of either tree ensemble. Three shape-sensitive features---\texttt{iat\_cv},
+\texttt{std\_pkt\_size} and \texttt{dst\_port\_entropy}---are used in \emph{zero}
+splits of either model. Both models rely on volume: \texttt{pkt\_rate} (27.59\%
+of splits in the original model), \texttt{byte\_rate} (22.99\%),
+\texttt{iat\_mean} (19.54\%, close to the reciprocal of \texttt{pkt\_rate}) and
+\texttt{share\_of\_total} (10.34\%). This is why Forest (ML, fixed $\lambda$)
+reproduces Per-source pps (threshold)'s numbers to the digit at every operating point in
+Section~\ref{sec:rq1}: when traffic is separable on rate alone, a random forest
+and a rate threshold draw the same boundary. Adversarial retraining shifts the
+split budget toward \texttt{mean\_pkt\_size} (9.20\%~$\to$~21.58\% of splits,
+the most-used feature), because the retraining attacker's fixed 1024-byte
+packets are a stronger tell than its diluted rate. This is also the most easily
+spoofed feature (Section~\ref{sec:rq3b}), and the three shape-sensitive features
+stay at zero splits. Trained on constant-rate floods, the model never learned
+traffic \emph{shape}. This describes its training data, not a limit of random
+forests as such.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth,height=0.72\textheight,keepaspectratio]{fig1_legit_timeseries}
+\caption{Legitimate throughput and delay over time under a 6-attacker DDoS
+(ddos6), one trace per defense (None, Per-source pps, Flag-all, Forest, Forest+loop, Two-level+loop). The Two-level+loop trace lies
+exactly on the Forest+loop trace and is not visible separately. In this base
+campaign the two are identical by construction, because the original model has
+no $\tau_{\text{low}}$; the cost of the second level with $\tau_{\text{low}}$
+in force is examined in the main paper (Section~\ref{M-sec:res-crowd}).}
+\label{fig:timeseries}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig4_cdr_vs_lambda}
+\caption{Per-source defense at ddos3 swept over mitigation aggressiveness
+$\lambda$. Top: collateral damage ratio. Bottom: legitimate packets dropped by
+the mitigation actuator itself. The panels share the $\lambda$ axis but not the
+y-axis, because a throughput ratio and a packet count are not comparable.}
+\label{fig:lambda}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig3_dr_vs_fpr}
+\caption{Detection rate and legitimate packets dropped against false-positive
+rate for per-source and aggregate detectors over their threshold
+grids. Top: per-source FPR is measured on clean 3-user traffic and aggregate FPR
+on clean traffic. Bottom: aggregate thresholds on the 20-user flash crowd show a
+high FPR that costs tens of thousands of legitimate packets. The per-source
+threshold sweep was not run on the flash crowd; at its default threshold the
+per-source detector raises no alert there because it never sees the crowd, not
+because it classifies it correctly.}
+\label{fig:roc}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig5_evasion_ablation}
+\caption{Full $2^3$ ablation of the three evasion flags (packet-size spoofing,
+port spreading, on/off shaping) for a 6-host, 10~Mbps/host attack, against Forest
+with the original and the adversarially retrained model, Forest+loop, Flag-all, Two-level and Two-level+loop.
+Port spreading evades the original model with or without shaping (ESR 1.00); only
+port plus shaping evades the retrained model (ESR 0.97). Adding size spoofing
+restores detection (ESR 0.00), because smaller packets raise the packet rate.
+Flag-all, Two-level and Two-level+loop hold ESR 0.00 in every cell.}
+\label{fig:ablation}
+\end{figure}
+
+\begin{table}[!htbp]
+\caption{Feature usage (number and share of splits) in the original random
+forest and the adversarially retrained random forest.}
+\label{tab:features}
+\centering
+\small
+\input{../tables/table2_feature_usage}
+\end{table}
+
+\FloatBarrier
+\section{Confirmatory Block, Seeds 301--330}\label{sec:s-confirm}\label{sec:rq5}
+
+This block (840 runs) re-runs the decisive discovery scenarios on seeds
+301--330, which neither the model (trained on seeds 101--120 and 201--212, tested on 121--130 and 213--215) nor the
+discovery analysis had seen. It tests whether the tension exposed by the
+discovery campaigns (per-source detection is evadable for free; aggregate
+detection punishes any crowd) can be escaped by splitting the trigger from the
+attribution (Two-level+loop, one of the designs evaluated in the main paper). Because the
+question was formulated only after inspecting the discovery data
+(seeds 1--30), reporting it there would be HARKing; it is confirmed on a
+disjoint block instead. The confirmatory block draws new seeds from the same
+scenario generator. It guards against choosing the hypothesis on the data that
+suggested it, not against a different traffic model.
+
+Table~\ref{tab:summary} reports the confirmatory-block summary; values below are
+attack-window values unless stated otherwise. First, no single aggregate
+threshold serves both jobs (Fig.~\ref{fig:tradeoff}(a)). On a non-evading
+3-host attack, thresholds of 1000 and 3000~pps both raise 8 alerts and hold
+delay to 105.0~ms, but on the flash crowd they destroy 58{,}516 and 52{,}092
+legitimate packets. A threshold of 6000~pps spares the flash crowd (86.1
+packets dropped) but detects nothing: it raises no alert and leaves delay at
+419.0~ms.
+
+Second, on this block Two-level+loop avoids the trade, although the evasion channel
+depends on the (IP, port) decision key (artefact~(a) of
+Section~\ref{M-sec:disc-artefacts}); the result that survives a change of key
+is splitting combined with mimicry (round~3, Table~\ref{tab:h2h}). On the evasion channel (port+shape mimicry
+against the adversarially retrained model) Two-level+loop takes ESR from 0.97 (Forest and Forest+loop,
+each alerting on 1 of 30 seeds) to 0.00 at precision 1.000. It cuts the attack
+traffic delivered during the attack to 11.43~$\pm$~0.81~Mbps, against
+15.25~$\pm$~0.32~Mbps for the aggregate defense ($p = 6.78\times10^{-11}$,
+Cohen's $d = -2.31$), raises legitimate throughput from 0.52 to 0.70~Mbps
+($p = 2.1\times10^{-4}$, $d = 1.03$), and drops no legitimate packet on any
+run, against 332~$\pm$~53 per run for the aggregate defense (nonzero on all
+30). Delay does not separate: 159.8~$\pm$~16.8 against 154.1~$\pm$~27.4~ms, a
+difference of 5.8~ms with a 95\% CI of $[-26, 37]$~ms; over the whole run Two-level+loop's
+delay is higher (36.5 against 29.2~ms, $p = 0.014$). Both roughly halve the
+311.1~$\pm$~21.6~ms of Forest ($p = 6.45\times10^{-16}$, $d = -2.92$, for Two-level+loop against
+Forest). The (IP, port) evasion channel shown here was later found to be an
+artefact of the decision key (round~3, Table~\ref{tab:h2h}).
+
+The ablation between Two-level (\texttt{twolevel}, with a \emph{fixed}
+$\lambda = 0.5$) and Two-level+loop (\texttt{twolevel\_cl}, plus the feedback loop)
+separates the components. Both close the evasion channel to ESR 0.00 at
+precision 1.000, so the two-level detector alone makes the surviving evasion
+detectable. Against Two-level at $\lambda = 0.5$ the loop cuts attack throughput
+from 15.23~$\pm$~0.28 to 11.43~$\pm$~0.81~Mbps ($p = 8.07\times10^{-11}$,
+$d = -2.34$), while delay and legitimate throughput do not separate (177.0
+against 159.8~ms, $p = 0.32$). A fixed $\lambda = 1.0$ removes more attack
+traffic than the loop (round-3 rule~3, Section~\ref{M-sec:res-rules}). The confirmatory block
+also reproduces the splitting result of Section~\ref{sec:rq3a} at 30 hosts: Two-level+loop
+holds delay to 202.3~$\pm$~17.0~ms and attack throughput to
+10.04~$\pm$~0.05~Mbps, against 443.0~$\pm$~2.5~ms and 19.18~$\pm$~0.05~Mbps for
+the aggregate defense ($p = 1.64\times10^{-23}$ for delay; the throughput
+intervals do not overlap), and drops no legitimate packet against 455~$\pm$~63
+per run.
+
+\begin{table*}[!htbp]
+\caption{Confirmatory-block summary (seeds 301--330, 840 runs, $n=30$ per row):
+evasion channel (port+shape against the adversarially retrained model), flash
+crowd, and 30-host splitting. Values are means $\pm$ 95\% CI; a count printed as
+``$m$ ($k$/30)'' is nonzero on only $k$ runs. Defenses with identical rows share
+one. ``Delay, attack window'' is the byte-weighted mean of the 0.5~s delay
+samples in $(10, 18]$~s (Section~\ref{M-sec:model-metrics}); run-level delays are
+given in the text. CDR is the mean $\pm$ CI of the seed-matched per-seed CDR,
+relative to no defense and no attack at the same legitimate load. Fixed-$\lambda$
+defenses use $\lambda = 0.5$. Recall is the mean per-run recall. TTD is the time from attack start to the first window with a true
+positive, with the number of detecting runs in parentheses when fewer than 30.
+ESR intervals are Wilson 95\% CI.}
+\label{tab:summary}
+\centering
+\resizebox{\textwidth}{!}{\input{tables/table1_summary}}
+\end{table*}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\columnwidth,height=0.62\textheight,keepaspectratio]{fig6_esr_vs_collateral}
+\caption{Evasion success rate (miss rate under real attack) against legitimate
+packets dropped on a flash crowd with zero attackers, the two axes that define the
+granularity dilemma. (a) Three aggregate thresholds against a non-evading 3-host
+attack: every threshold that detects also destroys tens of thousands of legitimate
+packets, and the one that does not destroy them detects nothing. (b) Cross-architecture
+comparison at the evading 6-host port+shape attack: Flag-all sits at zero ESR but
+nonzero collateral damage; Forest/Forest+loop sit at zero collateral damage but high ESR; Two-level+loop
+sits near the origin on both axes in this block under the (IP, port) key. The two panels use different
+attacker models and are not plotted on a shared axis.}
+\label{fig:tradeoff}
+\end{figure}
+
+\FloatBarrier
+\section{Revision-Block Tables}\label{sec:s-revision}
+
+\begin{table}[!htbp]
+\caption{Trigger-threshold sweep for Two-level+loop (seeds 1101--1130, $n=30$ per row), with None,
+Forest and Flag-all at 3000~pps on the same seeds for reference, and clean traffic (3
+users, no attacker). ``Trigger windows'' counts the windows per run in which the
+aggregate rate reaches the trigger. Means $\pm$ 95\% CI; ``$m$ ($k$/30)'' marks a
+count that is nonzero on only $k$ runs; identical rows are merged. ESR intervals
+are Wilson 95\% CI.}
+\label{tab:trigger}
+\centering
+\resizebox{\columnwidth}{!}{\input{tables/table3_trigger_sweep}}
+\end{table}
+
+\begin{table*}[!htbp]
+\caption{Attacks designed against Two-level+loop (seeds 1101--1130, $n=30$ per row), with Flag-all
+and Two-level+loop at 3000~pps. Means $\pm$ 95\% CI; ``$m$ ($k$/30)'' marks a count that is
+nonzero on only $k$ runs; identical rows are merged. ESR intervals are Wilson 95\%
+CI. CDR is relative to no attack and no defense at the same legitimate load.
+Fixed-$\lambda$ defenses use $\lambda = 0.5$. The 1000 and 2000~pps reruns of the
+constant-rate 3.5~Mbps cell are reported in the text.}
+\label{tab:newattacks}
+\centering
+\resizebox{\textwidth}{!}{\input{tables/table4_new_attacks}}
+\end{table*}
+
+\FloatBarrier
+\section{Method Details}\label{sec:s-method}
+
+\subsection{Design-Time Score Margin}
+\label{sec:method-evidence}
+
+The two-level split helps only if the evaded per-source model still separates
+attackers from everyone else. We scored rows from the port-and-shape evasion
+tactic (ESR 0.97 against the adversarially-retrained per-source model) with that
+model and split them by ground-truth label. The numbers below are a
+design-time measurement on discovery-block runs (seeds 1--30) of the evading
+scenario. The margin was later re-measured with an attack inside a crowd
+(Section~\ref{M-sec:res-crowd}; artefact~(e) of Section~\ref{M-sec:disc-artefacts}).
+Attacker rows (n = 263) score min 0.000, p25 0.060, median 0.200, p75 0.420,
+max 0.480; non-attacker rows (n = 139) score 0.000 at every percentile; the
+AUC is 0.9582. On a flash crowd of 20 legitimate users with no attacker
+(n = 1{,}780 rows), the maximum score observed is 0.019. Evasion pushes scores
+under the operating threshold of 0.5 but leaves attackers ranked above
+non-attackers.
+
+The gap between the flash crowd's ceiling (0.019) and the evading attacker's
+25th percentile (0.060) is the margin the two-level detector exploits: a
+threshold inside it catches the evading attacker and spares heavy legitimate
+load. The margin is empirical rather than guaranteed, and it was measured on
+a crowd alone, and it fails when an attack is inside the crowd, where benign
+keys score above $\tau_{\text{low}}$ and the second level drops their packets
+(Section~\ref{M-sec:res-crowd}).
+
+\subsection{Setting $\tau_{\text{low}}$}
+\label{sec:method-taulow}
+
+The model training script computes $\tau_{\text{low}}$ from the score
+distribution of non-attack rows \emph{in the training set only}. It takes the
+maximum score of any non-attack training row (0.020) and adds a fixed margin
+(0.020), giving $\tau_{\text{low}} = 0.040$. With 50 trees, $\tau_{\text{low}}$
+equals 2 of 50 tree votes and the 0.020 margin equals one vote (1/50). The
+margin is a fixed design constant chosen before evaluation, not fitted to test data. The script prints this
+maximum and the attacker-side percentiles (5th, median, max), so the choice is
+auditable. Deriving $\tau_{\text{low}}$ from the \emph{test} set would
+contaminate the evaluation. The value is an optional line in the model spec
+file; the C++ loader treats a missing line as equal to $\tau$, so older spec
+files still load as an ordinary single-level detector. The forest retrained
+without \texttt{share\_of\_total} uses the same rule, giving
+$\tau_{\text{low}} = 0.0398$.
+
+\subsection{Feedback Controller Pseudocode}
+\label{sec:method-controller}
+
+The mitigation aggressiveness $\lambda$ is adapted every window by a
+controller that runs entirely inside ns-3. Algorithm~\ref{alg:controller} gives
+the per-window procedure as implemented.
+
+Separately from this control law, the simulator scores each window against
+ground truth ($tp$, $fp$, $tn$, $fn$) and records \texttt{first\_detect\_time}
+(first window with $tp>0$) and \texttt{first\_mitigate\_time} (first window in
+which a packet is actually dropped). This instrumentation does not influence
+$\lambda$.
+
+The defaults are $\Delta\lambda = 0.25$, $K = 3$ consecutive quiet windows,
+and $\lambda_{\max} = 1.0$. A false positive that raises $\lambda$ is not
+permanent: the release rule lowers it after $K$ quiet windows.
+
+\begin{algorithm}[!htbp]
+\caption{Per-window feedback controller. Two-level-pps and Two-level-bytes (\texttt{twolevel\_thr}) take the closed-loop branch like \texttt{twolevel\_cl}. For Policer (\texttt{aggregate\_rl}) the judged-attack rows are not flagged; the window's trigger state instead switches the aggregate token-bucket limiter on or off. FQ-CoDel has no detector and no controller.}
+\label{alg:controller}
+\begin{algorithmic}[1]
+\STATE Score every row $w$ in the window with the active detector.
+\STATE Clear all flags on the mitigation policy.
+\FOR{each row $w$ judged an attack}
+  \STATE Flag $w$'s source IP as attacking.
+\ENDFOR
+\IF{closed-loop condition (\texttt{closedloop}, \texttt{twolevel\_cl} or \texttt{twolevel\_thr})}
+  \IF{at least one row was flagged this window}
+    \STATE $\lambda \leftarrow \min(\lambda_{\max}, \lambda + \Delta\lambda)$
+    \STATE reset the no-detection streak to 0
+  \ELSE
+    \STATE increment the no-detection streak
+    \IF{streak $\geq K$}
+      \STATE $\lambda \leftarrow \max(0, \lambda - \Delta\lambda)$
+      \STATE reset the streak to 0
+    \ENDIF
+  \ENDIF
+\ENDIF
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Ablation Contract: \texttt{twolevel} versus \texttt{twolevel\_cl}}
+\label{sec:method-ablation}
+
+Two conditions use the two-level detector. \textbf{Two-level} (the \path{--defense=twolevel} option of the simulator) pairs the
+detector with a \emph{fixed} $\lambda$. \textbf{Two-level+loop} (\path{--defense=twolevel_cl}) pairs the same detector with the feedback loop of
+Section~\ref{sec:method-controller}. Keeping
+\texttt{twolevel} as its own condition lets the paper attribute gains to the
+detector and to the feedback loop separately.
+
+\subsection{Training Set Composition}
+\label{sec:s-traincomp}
+
+Table~\ref{tab:s-traincomp} lists the rows of the training set of the
+adversarially retrained forest by scenario and label: 52{,}809 rows, of which
+43{,}817 are labelled benign and 8{,}992 attack (17.0\%). The base block alone
+has 35{,}389 rows, 1{,}600 of them attack.
+
+\begin{table}[!htbp]
+\caption{Training set composition by scenario (rows of the per-key feature
+files \texttt{lab7\_train\_features*.csv}, restricted to the model-training
+seeds). Hosts $\times$ rate are the attackers and the per-attacker rate; all
+runs use no defense.}
+\label{tab:s-traincomp}
+\centering
+\scriptsize
+\resizebox{\columnwidth}{!}{\input{tables/tableS_traincomp}}
+\end{table}
+
+\subsection{Label Leakage Prevention}
+\label{sec:model-leakage}
+
+The ground-truth label (source address in \texttt{10.3.0.0/16}, restricted to
+windows that overlap the true attack interval) is scored against the
+detector's decision but stored outside the feature vector, whose array has
+exactly \texttt{kNumFeatures} = 9 slots. A second guard in the model loader
+accepts only compiled-in feature names in compiled order and aborts on any
+other name (including a label column) or a reordering. An invariant test
+feeds a reordered \texttt{features:} line and asserts a non-zero exit status.
+
+\subsection{Topology and Traffic Parameters}
+\label{sec:s-params}
+
+\begin{table}[!htbp]
+\centering
+\caption{Topology and traffic parameters (simulator defaults).}
+\label{tab:params}
+\footnotesize
+\begin{tabular}{@{}llp{2.3cm}@{}}
+\toprule
+Parameter & Default & Note \\
+\midrule
+Legitimate clients (\texttt{numClients}) & 3 & swept to 10/20/80 for crowds \\
+Background nodes (\texttt{numBackground}) & 4 & load floor, not victim/attacker \\
+Attacker nodes (\texttt{numAttackers}) & 3 & swept to 0 to 200 hosts \\
+Attack rate (\texttt{attackRate}) & 10~Mbps & per attacker; swept to 5~Mbps for the single-attacker case \\
+Legit load scale (\texttt{legitRate}) & 2~Mbps & scale factor on each client's service on-rate (reference 2~Mbps); 8~Mbps for 20-user crowds \\
+Bottleneck capacity (\texttt{coreRate}) & 20~Mbps & Router$\to$SiteRouter link \\
+Victim link (\texttt{serverRate}) & 100~Mbps & SiteRouter$\to$\allowbreak Server1; 10~Mbps in victim cells \\
+Simulation time (\texttt{simTime}) & 40~s & attack window is $[10,18]$~s \\
+Sampling interval (\texttt{sampleInterval}) & 0.5~s & time-series CSV cadence \\
+IDS window ($W$) & 1.0~s & \texttt{idsWindow} \\
+Sub-windows ($S$) & 10 & \texttt{subWindows}, 100~ms each, for burstiness \\
+Start jitter (\texttt{startJitter}) & 0.5~s & random spread of legit/background start times \\
+Queue \texttt{MaxSize} & 1000p & packets, not bytes \\
+Lambda step ($\Delta\lambda$) & 0.25 & \texttt{lambdaStep} \\
+Release count ($K$) & 3 & \texttt{lambdaRelease} \\
+Lambda max ($\lambda_{\max}$) & 1.0 & \texttt{lambdaMax} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{IDS thresholds.} Per-source and aggregate detectors count on different scales:
+\begin{itemize}
+\item Per-source (pps): 100, 150, 200, 250, 400, 700, 1000, 1300, 1600, 2000.
+\item Aggregate (pps): 500, 1000, 2000, 3000, 4000, 6000.
+\end{itemize}
+The per-source set replaces an original range (100 to 4000) that gave only
+three distinct outcomes: attackers send roughly 1{,}220~pps, so 250 through
+1000 were identical and higher values detected nothing. It samples the two
+breakpoints, at 100--150~pps and 1000--1300~pps.
+
+\FloatBarrier
+\section{Clean-Load Replication}\label{sec:s-tcp}
+
+This section holds the round-3 TCP replication (Table~\ref{tab:tcp}, moved from the main
+paper) and the 10-user steady clean-load group. The round-7 TCP cells (split+mimicry
+15$\times$4, seeds 1401--1430) are in Table~\ref{tab:s-r7full}.
+
+\begin{table*}[!htbp]
+\caption{TCP replication on seeds 1201--1230: users on ports 80 and 443 use TCP, port 8080 and the attackers use UDP. Attack-window values; identical rows merged. For TCP users, seed pairing matches the random streams that schedule the applications but not the offered load, because TCP reacts to drops.}
+\label{tab:tcp}
+\centering
+\resizebox{\textwidth}{!}{\input{tables/tableS1_tcp}}
+\end{table*}
+
+\begin{table}[!htbp]
+\caption{Ten-user steady clean load, no attacker (seeds 1201--1230, n=30 per row).}
+\label{tab:s-clean10}
+\centering
+\resizebox{\columnwidth}{!}{\input{tables/tableS2_clean10}}
+\end{table}
+
+\FloatBarrier
+\section{Sensitivity Runs}\label{sec:s-sens}
+
+The round-3 sensitivity campaign comprises four groups, each run with 30 seeds
+(1201--1230):
+\begin{itemize}
+\item $\tau_{\text{low}}$ sweep: 9 cells;
+\item per-row score dump: 4 cells;
+\item pulse-wave attacker: 8 cells;
+\item queue size: 6 cells.
+\end{itemize}
+In total these are 810 runs. They are produced by \texttt{tools/run\_p1\_round3.sh}
+with the groups \texttt{tau}, \texttt{scores}, \texttt{pulse} and \texttt{queue}.
+
+\FloatBarrier
+\section{Ablation Table}\label{sec:s-ablations}
+
+\begin{table*}[!htbp]
+\caption{Ablations on seeds 1201--1230: IP decision key, forest retrained without \texttt{share\_of\_total} (``no share'', including IP-key no-share rows), fixed $\lambda=1$, non-ML two-level Two-level-pps, and 1000~pps trigger. Attack-window values; identical rows merged.}
+\label{tab:ablations}
+\centering
+\resizebox{\textwidth}{!}{\input{tables/table6_ablations}}
+\end{table*}
+\FloatBarrier
+
+\section{Run Accounting}\label{sec:s-runs}
+
+\begin{itemize}
+\item Base campaign: 2{,}550 runs, seeds 1--30.
+\item Evasion campaign (cumulative): 3{,}240 runs, seeds 1--30.
+This already includes the 2{,}250 runs of its splitting part.
+\item Confirmatory block: 840 runs, seeds 301--330.
+\item Revision campaign: 2{,}640 runs (88 cells $\times$ 30 seeds), seeds
+1101--1130: a trigger sweep of Two-level+loop at 500, 1000, 2000, 3000, 4000 and 6000~pps on
+the evasion, flash-crowd and 30-host splitting scenarios; splitting combined
+with port and shape mimicry (15$\times$4 and 30$\times$2~Mbps); low-rate mimicry
+below the trigger (6$\times$2 and 6$\times$4~Mbps, port and shape); an attack inside a
+20-user flash crowd (3$\times$10~Mbps plain, 6$\times$10~Mbps port and shape);
+constant-rate attacks of 6 hosts at 2.0 to 3.5~Mbps, with Two-level+loop also at 1000 and
+2000~pps for the 3.5~Mbps case; Two-level+loop and Flag-all on clean traffic at every trigger
+value; and None, Forest and Flag-all reference cells on the same block.
+\item Round-3 campaign, seeds 1201--1230: the decisive group, 2{,}550 runs
+(85 cells $\times$ 30 seeds); a TCP-legitimate replication, 870 runs (29 cells
+$\times$ 30), in which the port-80 and port-443 users use TCP and port 8080
+stays UDP (flag \path{--legitTransport}, value \texttt{tcp}); and a 10-user steady clean-load
+group, 150 runs (5 cells $\times$ 30). Further sensitivity runs are listed in
+Section~\ref{sec:s-sens}.
+\item Round 4, seeds 1201--1230: 1{,}560 runs (52 cells $\times$ 30 seeds): the
+forest retrained without \texttt{share\_of\_total} on the evasion channel,
+split+mimicry 15$\times$4, flash crowd and both attacks inside the crowd (Two-level+loop,
+Two-level at $\lambda$=1, IP-keyed Forest at $\lambda$=1) and on the TCP flash crowd and
+TCP attack in crowd (Two-level+loop, Two-level at $\lambda$=1); split+mimicry 15$\times$4 and
+30$\times$2 with packet-size spoofing (ten defenses each); and the
+fixed-$\lambda$=1 and decision-key cells missing from round 3 (split+mimicry
+15$\times$4 and 30$\times$2 under both keys, the evasion channel under the IP
+key, and the (IP, port)-key Forest, Forest+loop and Two-level+loop on split+mimicry 30$\times$2).
+\item Round 5, seeds 1201--1230: 240 runs (8 cells $\times$ 30 seeds): split+mimicry 15$\times$4 with the no-share model under the IP key (Two-level+loop and Two-level at $\lambda=1$); TCP flash crowd and TCP plain attack in crowd with Forest at $\lambda=1$; and the split+mimicry 30$\times$2 baseline completions (None, FQ-CoDel, Policer and Two-level-pps).
+\item Round 6, seeds 1301--1330 (a block no earlier analysis used): 1{,}680 runs
+(56 cells) repeating the round 3--5 key cells with the primary forests
+(Table~\ref{tab:s-confirm6}), and 3{,}000 runs of twenty further forests
+(\texttt{random\_state} 2--11, with and without \texttt{share\_of\_total}), each
+on Two-level ($\lambda$=1) in the flash crowd, both attacks in the crowd, and
+split+mimicry 15$\times$4 under both keys (Table~\ref{tab:forests}).
+\item Round 7, seeds 1401--1430: 8{,}280 runs (276 cells $\times$ 30 seeds), the
+cells of the main paper (Table~\ref{tab:s-r7full}). The groups and their cells
+are: refs 49, agg 30, queue 24, combo 18, ood1 45, ood2 45, crowd80 27, victim 18,
+thr 12, tcp 5 and profile 3, produced by \texttt{tools/run\_p1\_round7.sh}.
+\item Round-7 addendum R7-6 (post hoc to rule R7-3), seeds 1401--1430: 330 runs
+(11 cells $\times$ 30 seeds), group \texttt{victim2}: fair queueing placed on the
+10~Mb/s link to the victim (\texttt{--serverQdisc}), with None on the base and
+flash-crowd scenarios, and FQ-CoDel, FQ-host and Two-level+FQ-host on the evasion
+channel, split+mimicry 15$\times$4 and the attack in a crowd (plan
+\texttt{docs/plans/2026-10-25-p1-round7-addendum-r7-6.md}). All 330 runs are done
+(Section~\ref{sec:s-r7}).
+\item Round-7 addendum R7-7 (post hoc to rules R7-3 and R7-6), seeds 1401--1430: 90 runs
+(3 cells $\times$ 30 seeds), group \texttt{victim3}: host-fair FQ on both the core and the
+10~Mb/s victim link on the evasion channel, split+mimicry 15$\times$4 and the attack in a
+crowd (plan \texttt{docs/plans/2026-10-26-p1-round7-addendum-r7-7.md}). All 90 runs are
+done (Section~\ref{sec:s-r7}).
+\end{itemize}
+Training and test data (seeds 101--130, 201--215) are regenerated by script. No grand
+total is quoted.
+
+The seed blocks are disjoint: 1--30 discovery; 101--130 model training (101--120) and test (121--130);
+201--215 adversarial retraining (201--212) and test (213--215); 301--330 confirmatory; 1101--1130 revision;
+1201--1230 decisive (round 3, round 4, and round 5); 1301--1330 confirmation
+(round 6); 1401--1430 round 7 and its addenda R7-6 and R7-7. Seeds 401--1030 belong to a
+separate study.
+
+\FloatBarrier
+\section{Round-6 Confirmation on a Fresh Seed Block}\label{sec:s-confirm6}
+
+Table~\ref{tab:s-confirm6} compares the key cells of rounds 3 to 5 (seeds
+1201--1230) with their repetition on seeds 1301--1330, using the same primary
+forests. The main paper's replication check instead compares the round-7 reference
+cells with this block (Section~\ref{M-sec:res-confirm}).
+
+\begin{table*}[!htbp]
+\caption{Round-6 confirmation: the same cells on seeds 1201--1230 and on the fresh
+block 1301--1330, primary forests ($n=30$ per cell). Attack and legitimate
+throughput are attack-window means (Mbps); drops are whole-run legitimate drops by
+the defense. Generated by \texttt{tools/p1\_round6\_analysis.py}.}
+\label{tab:s-confirm6}
+\centering
+\resizebox{\textwidth}{!}{\input{tables/tableS3_round6_confirm}}
+\end{table*}
+
+\FloatBarrier
+\section{Real-Trace Transfer Test (BCCC-cPacket-Cloud-DDoS-2024)}\label{sec:s-bccc}
+
+We tested whether the nine features and the committed forests transfer to real
+ingress traffic. The same nine features were extracted from the pcaps of the
+BCCC-cPacket-Cloud-DDoS-2024 capture (the Monday and Tuesday files, pooled) with
+the simulator's definitions, per decision key and window. Rows were
+labelled by the BCCC time intervals (benign or attack), and scored with the
+committed primary and no-share forests at their $\tau = 0.5$ and
+$\tau_{\text{low}}$ (0.04 and 0.03985). As a sanity check, the 33{,}789 benign
+training rows (seeds 101--120) score $\ge\tau_{\text{low}}$ in 0.0\% of cases
+with the C++ scoring tool.
+
+The pooled capture has 519{,}376 rows in 56{,}366 windows, with a median of 7
+keys per window (mean 9.2, 95th percentile 17). Table~\ref{tab:s-bccc} gives
+the result for both forests. For the primary forest, 1.65\% of benign keys
+reach $\tau$ and 6.71\% reach $\tau_{\text{low}}$; 4.59\% of the 51{,}236
+benign windows contain a key $\ge\tau$ (18.47\% at $\tau_{\text{low}}$). Of the
+29{,}519 attack windows, only 0.18\% contain a key $\ge\tau$ (9.59\% at
+$\tau_{\text{low}}$). The forest therefore flags attack windows about 26 times
+less often than benign windows at $\tau$. The no-share forest behaves the same
+way (0.20\% of attack and 4.62\% of benign windows at $\tau$).
+
+\begin{table}[!htbp]
+\caption{Transfer of the committed forests to BCCC-cPacket-Cloud-DDoS-2024,
+both days pooled. An attack window is a window with at least one key labelled
+attack. Benign keys and windows are the fractions at or above the threshold.}
+\label{tab:s-bccc}
+\centering
+\scriptsize
+\resizebox{\columnwidth}{!}{\input{tables/tableS_bccc}}
+\end{table}
+
+The features are strongly shifted relative to the training benign rows. The
+Kolmogorov--Smirnov statistic between real benign and training benign rows is
+0.860 for \texttt{byte\_rate}, 0.837 for \texttt{mean\_pkt\_size}, 0.819 for
+\texttt{pkt\_rate}, 0.773 for \texttt{burstiness} and 0.639 for
+\texttt{iat\_mean} (median \texttt{pkt\_rate} 4 against 74 pps; median
+\texttt{mean\_pkt\_size} 92 against 540~B). BCCC traffic is mostly TCP, whereas
+the forest was trained on simulated UDP traffic, and the link rates differ.
+
+The honest reading is that the forest does not transfer. It misses nearly all
+attack windows and flags a noticeable share of benign ones, which is what a
+model fitted to constant-rate UDP floods on one simulated topology would do on
+a different traffic mix. This is a transfer test, not a validation. It does not
+measure closed-loop outcomes (no mitigation, no legitimate-throughput effect),
+and because BCCC labels follow time intervals rather than hosts it supports no
+per-host recall.
+
+\FloatBarrier
+\section{Why the Forest Misses 6-Host Constant-Rate Floods Non-Monotonically}\label{sec:s-ood}
+
+In the 6-host constant-rate cells the primary adversarially retrained forest
+detects the 2.0~Mb/s-per-host flood but misses 2.5, 3.0 and 3.5~Mb/s (seeds
+1401--1405, 240 attacker rows per rate). Mean attacker scores are 0.502, 0.302,
+0.444 and 0.404, so the order is not monotone in rate. The Python scorer
+reproduces the C++ scorer exactly on all 2{,}556 rows (maximum difference 0).
+
+The detection at 2.0~Mb/s is a tie, not a confident call: the typical row gets
+25 of 50 tree votes and the threshold 0.5 needs exactly 25, against 15, 22 and
+20 votes at 2.5, 3.0 and 3.5~Mb/s. At 2.0~Mb/s a 6-host flood sends 244~pps per
+key with \texttt{iat\_mean} 0.0041~s, which falls into a narrow rate pocket
+learned from the 30-host, 2~Mb/s training rung (\texttt{pkt\_rate} $\le$ 245.5
+and \texttt{iat\_mean} $>$ 0.003548). At 2.5~Mb/s and above the rows leave the
+pocket: 12, 7 and 9 of the 50 trees end in a different leaf than for the 2.0
+row, mainly through the split on \texttt{iat\_mean} (6, 3 and 4 trees at 2.5, 3.0
+and 3.5~Mb/s) and the splits on \texttt{pkt\_rate} at 245.5, 288.5 and 350 (4, 3
+and 3 trees).
+Table~\ref{tab:s-ood} lists the rows.
+
+The second ingredient is \texttt{share\_of\_total}. The 6-host floods have a
+share of 0.14--0.15, because 6 sources carry about 15\% of the packets. Every
+training attacker rung with \texttt{pkt\_rate} in 150--500~pps has a share of at
+most 0.066 (15 hosts: 488~pps, 0.062--0.066; 20 hosts: 366~pps, 0.047--0.049; 30
+hosts: 244~pps, 0.031--0.033). In the region of share 0.14--0.15 the attack
+class exists only at 610~pps or more (the single-attacker and 12-host rungs),
+while the benign flash-crowd rows (train\_flash10: 5{,}777 rows, train\_flash20:
+11{,}660 rows) cover 150--500~pps. The branches on \texttt{share\_of\_total}
+above about 0.0825 therefore send these rows to the benign side.
+
+\begin{table}[!htbp]
+\caption{Decision-path summary of the 6-host constant-rate floods against the
+primary adversarially retrained forest (seeds 1401--1405). Deciding features
+are those of the trees whose leaf differs from the 2.0~Mb/s reference.}
+\label{tab:s-ood}
+\centering
+\scriptsize
+\resizebox{\columnwidth}{!}{\input{tables/tableS_ood_paths}}
+\end{table}
+
+The counterfactuals support this reading. Replacing any single feature of a
+missed row by the 2.0~Mb/s value restores detection only once (the
+\texttt{iat\_mean} swap at 3.0~Mb/s, 42 of 240 rows), because \texttt{pkt\_rate},
+\texttt{byte\_rate} and \texttt{iat\_mean} are one quantity up to a constant
+(packet size is fixed). Replacing the three together restores 240 of 240 rows
+at every missed rate. Setting only \texttt{share\_of\_total} to the value of the
+30-host or 20-host rung (0.032 or 0.048) makes all 240 rows cross 0.5 at 2.5,
+3.0 and 3.5~Mb/s, while the 15-host value (0.064) restores 0, 240 and 240 rows,
+the 12-host value (0.080) restores 0, 240 and 0, and the 6-host training value
+(0.161) restores none. The rungs come from the training scripts: the base set
+has 3- and 6-host floods at 10~Mb/s per host and a single attacker at 5~Mb/s
+(\texttt{collect\_lab7\_training.sh}), and the adversarial block adds 15$\times$4,
+20$\times$3, 30$\times$2 and 12$\times$5~Mb/s (\texttt{collect\_lab7\_adv\_training.sh}).
+
+The non-monotone pattern is the signature of the splits at \texttt{pkt\_rate}
+245.5, 288.5 and 350 and \texttt{iat\_mean} 0.003548, not a property of the
+attack. It is a memorisation artefact of the training grid: the forest learned
+isolated pockets of the (rate, share) plane where a training rung happened to
+lie, and a flood between the rungs is judged by whichever pocket is nearest.
+
+\FloatBarrier
+\section{Round-7 Cells (Seeds 1401--1430)}\label{sec:s-r7}
+
+The round-7 cells were run on seeds 1401--1430, a block disjoint from every
+earlier block. Their cells, metrics and decision rules R7-1 to R7-5 were fixed before the
+runs in the dated plan \texttt{docs/plans/2026-10-22-p1-round7.md}. Table~\ref{tab:s-r7full}
+lists every cell (276 cells $\times$ 30 seeds) and Table~\ref{tab:s-r7profile} the cost of the per-window
+scoring. The tables are generated by \texttt{tools/make\_round7\_tables.py}. The 11 cells of
+the addendum R7-6 (330 runs; Section~\ref{sec:s-runs}) were fixed afterwards, in
+\texttt{docs/plans/2026-10-25-p1-round7-addendum-r7-6.md}, as a post hoc test of rule
+R7-3, and the 3 cells of R7-7 (90 runs) after that; they are not in
+Table~\ref{tab:s-r7full}.
+Because Pareto on/off periods have infinite variance, the $t$ intervals of 16 headline
+paired contrasts (the six R7-1 differences, FQ-host $-$ Two-level CDR in the six
+main scenarios of Table~\ref{M-tab:matrix}; the six R7-3 victim differences, Two-level $-$ FQ-CoDel and
+Two-level $-$ FQ-host CDR in the three victim scenarios; Forest $-$ Two-level CDR in the two
+crowd-attack scenarios; and Two-level $-$ FQ-host attack throughput on the evasion channel
+and on split+mimicry) were rechecked with a percentile bootstrap over seeds (10{,}000 resamples). The two
+methods agree on whether zero is excluded in all 16 (15 exclude zero; one includes it:
+Forest $-$ Two-level, evading attack in a crowd).
+A Holm step-down adjustment over all 104 paired contrasts of round 7, R7-6 and R7-7
+(familywise $\alpha=0.05$) leaves 90 significant. The 14 that do not are the
+R7-1 evasion-channel difference FQ-host $-$ Two-level CDR ($-0.0068$, Holm $p=0.30$) and the
+split+mimicry one ($-0.0103$, $p=0.28$), the evading-crowd difference ($+0.0340$, $p=0.40$), the
+R7-7 evasion-channel difference ($+0.0100$, $p=0.40$), Forest $-$ Two-level CDR in the evading crowd
+($-0.0295$, $p=0.60$) and Two-level (no share) $-$ Two-level at 80 users in the evading crowd
+($-0.0033$, $p=0.60$), besides eight further contrasts (among them the sign-reversed duplicate of the evading-crowd difference). The list is
+\texttt{results/p1/p1\_round7\_holm.txt}, produced by \texttt{tools/p1\_round7\_holm.py}.
+The family contains two sign-reversed pairs and one exact duplicate, which makes the adjustment
+slightly conservative and changes no conclusion. Before the full campaign, every
+round-7 cell was run once as a pilot on seed 1401 (one seed of the block, after the
+plan was committed) to check that it completes; the pilot output is not used in any
+analysis.
+
+\begin{landscape}
+\input{tables/tableS_r7_full}
+\end{landscape}
+
+\input{tables/tableS_r7_profile}
+
+\subsection*{Addendum R7-6: fair queueing at the victim link}
+
+A reviewer observed that the victim cells of rule R7-3 put fair queueing only on the
+core link. The addendum, committed before its 330 runs (group \texttt{victim2},
+11 cells), adds the flag \texttt{--serverQdisc=none|fq|fqhost} for the
+SiteRouter$\to$Server1 device. Its first version assumed that this link ran ns-3's
+\texttt{pfifo\_fast}. A correction recorded in the addendum before any run showed
+otherwise: this ns-3 build installs FQ-CoDel as the default root queue disc on every
+device when addresses are assigned, so the victim link of every R7-3 cell already ran
+flow-fair FQ-CoDel. The cells \texttt{r7w\_*\_sfq} are therefore identical to
+\texttt{r7v\_*\_none} (maximum difference in attack-window legitimate throughput
+0~Mb/s in all three scenarios) and are kept as a check. The new designs are host-fair
+FQ at the victim link (\texttt{fqhost}) and Two-level on the core with
+\texttt{fqhost} at the victim. Rule R7-6 was unchanged by the correction: Two-level on
+the core must have a 95\% CI below 0 for its paired CDR difference against both
+fair-queueing designs at the victim in at least two of three scenarios. It passes in
+three (Table~\ref{tab:s-r76}). Two-level on top of host-fair FQ at the victim still
+lowers CDR against host-fair FQ alone, by 0.320, 0.299 and 0.066 (descriptive). The
+test was added after the R7-3 results were known and is post hoc to R7-3.
+Against the 10~Mb/s attacker-free reference the crowd cell's CDR is 0.228 for
+FQ-CoDel and 0.102 for Two-level; against the unconstrained reference it is
+0.595 and 0.528, because most of that loss is the 10~Mb/s cap itself.
+The analysis is \texttt{tools/p1\_round7\_r76.py}, output
+\texttt{results/p1/p1\_round7\_r76.txt}.
+
+\input{tables/tableS_r76}
+
+\subsection*{Addendum R7-7: host-fair queueing on both links}
+
+Rule R7-6 left one comparison open: host-fair FQ at the victim link was tested with the
+core link also host-fair, but never against Two-level on the core with host-fair FQ on
+\emph{both} links. The addendum, committed before its 90 runs (group \texttt{victim3},
+3 cells), runs host-fair FQ on both the core and the 10~Mb/s victim link
+(\texttt{r7x\_*\_fqhost\_sfqhost}) on the evasion channel, split+mimicry 15$\times$4 and
+the attack in a crowd. Rule R7-7: the paired CDR difference Two-level (core) $-$ host-fair
+FQ on both links must have a 95\% CI below 0 in at least two of three scenarios. The
+test is post hoc to R7-3 and R7-6. It passes in two of three (Table~\ref{tab:s-r77}):
+split+mimicry $-0.0545$ $[-0.0746,-0.0344]$ and the crowd $-0.0531$ $[-0.0607,-0.0455]$.
+On the evasion channel the difference is $+0.0100$ $[+0.0007,+0.0192]$, so queueing is
+slightly better there, at CDR 0.026 against 0.016 and a delivered attack of 4.44
+against 7.98~Mb/s (descriptive).
+Where None loses its legitimate packets differs by scenario: of its lost legitimate
+packets, the core queue accounts for 98.6\% on the evasion channel (334.4 packets per
+run), 78.2\% on split+mimicry (394.2) and 39.5\% in the crowd (65{,}890), the rest being
+lost downstream of the core queue (whole run, descriptive). The analysis is
+\texttt{tools/p1\_round7\_r77.py}, output \texttt{results/p1/p1\_round7\_r77.txt}.
+
+\input{tables/tableS_r77}
+
+\FloatBarrier
+\section{Tables Moved from the Main Paper}\label{sec:s-moved}
+
+Table~\ref{tab:h2h} is the round-3 head-to-head matrix and Table~\ref{tab:forests} the
+forest replicates; the TCP replication (Table~\ref{tab:tcp}) is in the
+Clean-Load Replication section. Design names follow the round-7 convention.
+
+\begin{table*}[!htbp]
+\caption{Head-to-head, round 3, seeds 1201--1230; superseded in the main paper by the round-7 matrix ($n=30$ per row). Values are attack-window values except Loss and the drop counts (whole run). Delay is byte-weighted over the 0.5~s samples. aw CDR is the mean $\pm$ 95\% CI of the seed-matched per-seed CDR against no defense and no attack at the same legitimate load. Policer and the two-level rows use a 3000~pps trigger. FQ-CoDel has no detector, so Recall and ESR do not apply. ``Bg drops'' counts background packets dropped by the defense. Identical rows are merged. The size-spoofing groups have lower undefended delay because the queue is sized in packets.}
+\label{tab:h2h}
+\centering
+\resizebox{\textwidth}{!}{\input{tables/tableS_h2h}}
+\end{table*}
+
+\begin{table}[!htbp]
+\caption{Eleven forests per feature set that differ only in \texttt{random\_state} (1--11), Two-level ($\lambda$=1) on seeds 1301--1330, $n=30$ per forest and cell. Attack: mean $\pm$ SD across forests of each forest's mean attack-window attack throughput, and its range across forests. Legit drops: whole-run legitimate drops by the defense, mean and range across forests.}
+\label{tab:forests}
+\centering
+\resizebox{\columnwidth}{!}{\input{tables/tableS_forests}}
+\end{table}
+
+\FloatBarrier
+\end{document}
