@@ -1,119 +1,276 @@
-\subsection{Setup and Replication}
+\subsection{Setup and the Start Artefact}
 \label{sec:res-setup}
 \label{sec:res-confirm}
+\label{sec:res-phase}
 
-The round-7 reference cells reproduce the earlier seed block: 0 of 44 non-degenerate cross-block differences have $p<0.05$ (4 attacker-free flash-crowd pairs have zero variance; R7-5, descriptive). All numbers below come from round 7, seeds 1401--1430 ($n=30$ per cell; 276 primary cells plus 20 addendum cells for R7-6, R7-7 and source-IP Two-level-bytes), and are attack-window values except whole-run loss and drop counts (Section~\ref{sec:model-metrics}). A contrast between two designs is paired by seed and quoted as the mean difference with its 95\% CI, the paired-$t$ $p$ value and $d_z$ (Section~\ref{sec:setup-stats}).
+Every number in this section except the real-trace test comes from campaigns 9 to 27 (seed blocks 1601--1630 to 3121--3150), $n=30$ per cell, in which each attacking host starts uniformly within $J=2$~s
+of 10~s unless stated and the attack stops at 18~s unless stated. Values are attack-window values except drop counts
+(Section~\ref{sec:model-metrics}). A contrast between two designs is paired by seed and quoted as the mean difference
+with its 95\% CI; ``equal'' means TOST at $\pm0.02$~CDR, and $^\ddagger$ marks a contrast that does not survive
+Holm's adjustment (Section~\ref{sec:setup-stats}). Each campaign's decision rules were committed with its cells before
+its runs; their full text and verdicts are in Supplementary Sections~\ref{S-sec:s-r9} to~\ref{S-sec:s-r27}, and every
+verdict is reported as registered, including those that went against us. Tables mark the best design in bold and the
+other members of the scenario's winning set with an underline: for campaigns 9 to 11 and 13 that set, $W_s$, holds
+every design not significantly worse than the best; for campaigns 14 to 27, and post hoc for campaign~12's
+Tables~\ref{tab:attr} and~\ref{tab:loaded}, it is $W_s^{0.02}$, every design whose paired 95\%
+interval of the difference to the best has an upper bound of at most $+0.02$ (post hoc for campaigns 12 and 13:
+Supplementary Table~\ref{S-tab:s-r14-posthoc}).
 
-\subsection{Link Bottleneck, Light Users}
+\textbf{Synchronised starts hide most of the undefended damage.} On 30 hosts at 2~Mb/s, None has CDR 0.106 when all
+hosts start at exactly 10.000~s and 0.681 when they start within 10~ms, with no less attack traffic ($+0.575$,
+$[0.558, 0.592]$; Supplementary Table~\ref{S-tab:s-r10-phase}): identical constant-rate sources that start together stay
+in phase at the FIFO \cite{floyd1991phase,floyd1994sync}. Only staggered campaigns are reported here.
+
+\subsection{Packet-Length Signatures and When They Stop Working}
+\label{sec:res-users}
 \label{sec:res-link}
-
-When the shared link is the bottleneck and the users are light, host-fair queueing serves users as well as attribution against few attacking hosts (evasion channel, split+mimicry 15$\times$4) and better in the attack in a crowd ($-0.10$ CDR; R7-1 FAIL, 3/6), but it leaves the attack at the victim and serves users far worse against 30 hosts at a low per-host rate.
-
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=\textwidth]{fig7_granularity_map}
-\caption{Attack traffic delivered to the victim during the attack (x) against attack-window CDR (y), mean $\pm$ 95\% CI over 30 seeds, for ten representative designs in five attacker scenarios: (a) evasion channel, (b) plain splitting, (c) split+mimicry 15$\times$4, (d) attack in a crowd, (e) evading attack in a crowd. Colour and marker encode the design family; a hollow marker means evaded (mean recall below 0.5 and attack delivered at least 0.9 times that of None). Lower left is better for users and victim; a design that moves down but not left protects users without removing the attack. Seeds 1401--1430.}
-\label{fig:map}
-\end{figure*}
-
-\input{tables/table_r7_matrix}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{fig10_attack_timeseries}
-\caption{Legitimate throughput (a, b) and attack traffic delivered at the victim (c, d) over time, mean over 30 seeds (bands in c, d: 95\% CI), on the evasion channel and split+mimicry 15$\times$4; the attack runs from 10 to 18~s (shaded). FQ-host restores users in both scenarios and FQ-CoDel only on the evasion channel; both pass an attack-window mean of about 16~Mbps of attack; Two-level and FQ+Two-level cut it to 5.0--5.9~Mbps; Forest is evaded on split+mimicry. Seeds 1401--1430.}
-\label{fig:attackts}
-\end{figure*}
-
-Table~\ref{tab:matrix} gives the six main scenarios and Fig.~\ref{fig:map} five of them (all but the flash crowd). Rule R7-1 required the upper CI bound of the paired CDR difference FQ-host $-$ Two-level to be at most 0.02 in at least four scenarios. It holds in three: the evasion channel ($-0.007$, 95\% CI $[-0.013, -0.001]$, $p=0.023$, $d_z=-0.44$), split+mimicry 15$\times$4 ($-0.010$, $[-0.019, -0.002]$, $p=0.020$) and the attack in a crowd ($-0.102$, $[-0.129, -0.074]$, $p=3.4\times10^{-8}$); the first two are parity, not significant after Holm. It fails on plain splitting ($+0.108$, $[0.098, 0.117]$), the flash crowd ($+0.022$, $[0.017, 0.027]$) and the evading attack in a crowd ($+0.034$, $[0.002, 0.066]$, not significant after Holm). Plain splitting is the counter-case: 30 hosts at 2~Mb/s give CDR 0.113 under FQ-host and 0.082 under Hashlimit-1M against 0.006 under Forest and Two-level (None: 0.109).
-
-Host fairness spares users without touching the attack (Fig.~\ref{fig:attackts}). On the evasion channel FQ-host delivers 15.9~Mbps of attack traffic against 5.9 for Two-level (paired difference $-9.99$~Mbps, $[-10.74, -9.23]$, $d_z=-4.91$); on split+mimicry it delivers 16.0 against 5.4 ($-10.57$~Mbps, $[-11.34, -9.80]$). FQ-CoDel, which isolates flows rather than hosts, has CDR 0.170 on split+mimicry against 0.005 for FQ-host. Hashlimit-1M gives users the same service at a lower attack throughput on the evasion channel (CDR 0.000, 4.6~Mbps; attack $-1.29$~Mbps against Two-level, $[-2.05, -0.52]$, $p=0.002$), but on split+mimicry it passes 11.5~Mbps ($+6.10$~Mbps against Two-level, $[5.30, 6.89]$).
-
-FQ+Two-level combines both effects in these two scenarios: CDR 0.001 and 0.010 with 5.8 and 5.0~Mbps of attack traffic. Against FQ-host it delivers 10.09 and 10.94~Mbps less attack traffic ($[-10.81, -9.37]$ and $[-11.65, -10.22]$), with CDR lower by 0.005 on the evasion channel ($p=1.4\times10^{-8}$) and unchanged on split+mimicry ($+0.005$, $[-0.0001, 0.0097]$, $p=0.057$).
-
-Aggregate actuators fail against cross-port mimicry. Flag-all, Policer and Policer-sig leave CDR at 0.27 to 0.32 on the evasion channel and on split+mimicry (None: 0.33 and 0.32) and attack traffic at 15.0 to 16.2~Mbps. Policer-sig protects users from single-port attacks (CDR 0.006 against 0.109 for None on plain splitting; 0.111 against 0.438 in a crowd), yet 17.9~Mbps of attack traffic still reaches the victim on plain splitting. CoDel alone and the larger FIFO equal None on the evasion channel (CDR 0.33); on plain splitting the 10240-packet FIFO raises CDR to 0.56 against 0.11 (bufferbloat).
-
-\subsection{10~Mb/s Victim Link}
 \label{sec:res-victim}
+\label{sec:res-ood}
+\label{sec:res-length}
 
-With a 10~Mb/s victim link, Two-level on the core gives users more than FQ-CoDel or FQ-host on the core (R7-3 PASS, 3/3; split+mimicry CDR $-0.33$/$-0.34$) and than host-fair queueing on the victim link (R7-6 PASS, 3/3); against host-fair queueing on both links it gains where 21.8\% and 60.5\% of the undefended loss occurred at the victim link and is at parity where 1.4\% did (R7-7 PASS, 2/3).
+\textbf{When the attack's length is one the users do not send.} With 80 users at half load, each sending one of three
+fixed sizes (300, 536 and 1200~B), the any-port length rule has CDR 0.000 to 0.004 on all ten out-of-grid floods, both
+few-key floods and both victim-link floods (Table~\ref{tab:loaded}); it is in $W_s^{0.02}$ on all twelve of them that
+were run with every design (post hoc). It drops 78 to 89\% of the attack at the core and 65 and 71\% at the 10~Mb/s
+victim link. Two conditions make this possible. The attack's 1024~B packets match no user, so the rule drops almost
+no user packet; and the users' own 1{,}800~pps bring the aggregate past the 3000~pps trigger as soon as the flood
+begins, so the rule acts in the first window. With 3 light users (campaign~10) other designs had looked best
+(Section~\ref{sec:disc-artefacts}).
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig8_victim_contrasts}
-\caption{Paired attack-window CDR difference, Two-level on the core minus X, with a 10~Mb/s victim link (mean and 95\% CI, $n=30$). Negative: Two-level serves users better. Grey band: the $\pm0.02$ parity margin. Only host-fair FQ on both links (R7-7) closes the gap on the evasion channel.}
-\label{fig:victim}
-\end{figure}
+\input{figs/fig_results}
+\input{tables/table_r12_loaded}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig9_loss_location}
-\caption{(a) Where None loses legitimate packets in the three victim-link scenarios (whole run). (b) R7-7 difference using the unconstrained-link reference ($\mathrm{CDR}_U$: Two-level on the core $-$ FQ-host on both links, 95\% CI; $-0.053$ in the crowd, vs.\ $-0.101$ against the 10~Mb/s attacker-free reference, Supplementary Table~\ref{S-tab:s-r77}) against the downstream share of that loss. Three scenarios: a hypothesis, not a fitted relation.}
-\label{fig:losslocation}
-\end{figure}
+\textbf{Users with diverse sizes, attack at 1024~B.} Campaigns 13 and 14 let each of the 80 users draw one packet
+size from 200--1400~B (sizes vary across hosts, not within one host's packets). With TCP users on ports 80 and 443
+(campaign~13) the rule's CDR stays at 0.002 to 0.003; its registered criterion (in $W_s$ on two of three floods) failed
+because FS-any+FQ-host is 0.001 lower on two (Supplementary Section~\ref{S-sec:s-r13}). Campaign~14 repeated the test
+with all users on UDP, where the rule can drop users within $\pm8$~B of 1024, and registered the 0.02 margin: the rule
+is in $W_s^{0.02}$ on all three floods (0.015 to 0.023; Table~\ref{tab:r14}). Of the 40 flood $\times$ duration
+settings of campaigns 12 to 15 whose length is not a service's size, the rule misses $W_s^{0.02}$ on one: 15$\times$4
+with mimicry and all-UDP users at 8~s (0.018, against 0.000 for FS-any+FQ-host). It acts only when a 1~s window
+closes, so the users lose 1 to 2~s of throughput at onset that the window average absorbs. Scored post hoc over 0.5~s
+bins capped at the baseline, it is in $W_s^{0.02}$ on 13 of the 40, while FS-any+FQ-host, which schedules from the
+first packet, is in 24 of the 26 where it ran (Supplementary Table~\ref{S-tab:s-capped-claims}).
 
-Panel A of Table~\ref{tab:crowdvictim} and Fig.~\ref{fig:victim} repeat the evasion channel, split+mimicry 15$\times$4 and the attack in a 20-user crowd with the Server1 link at 10~Mb/s. That link runs ns-3's default flow-fair FQ-CoDel in every cell, so fair queueing does sit at the bottleneck, but there the forwarded attack spreads over many flows (18 on the evasion channel, 45 across 15 hosts on split+mimicry against three user flows, giving 48 flows or 0.21~Mb/s per flow; even host-fair FQ gives 18 hosts $10/18 = 0.56$~Mb/s, below the 0.80~Mb/s port-443 user ON rate). FQ-CoDel and FQ-host on the core deliver 8.0, 8.3 and 2.0~Mbps of attack traffic, Two-level 4.4, 3.7 and 0.8. Two-level $-$ FQ-CoDel is $-0.044$ ($[-0.056, -0.031]$), $-0.327$ ($[-0.362, -0.293]$) and $-0.055$ ($[-0.062, -0.047]$); against FQ-host $-0.038$, $-0.339$ and $-0.055$ (all $p<2\times10^{-6}$). The second level is what pays on split+mimicry: Forest is evaded there (8.3~Mbps) and Two-level's CDR is 0.372 lower ($[-0.402, -0.343]$). Against the attacker-free run at 10~Mb/s ($\mathrm{CDR}_{10}$), the crowd cell's CDR is 0.102 for Two-level and 0.228 for None and FQ-CoDel.
+\input{tables/table_r14_main}
 
-Host-fair FQ on the victim link (rule R7-6, fixed in an addendum after R7-3 and before its 330 runs) does not close the gap: Two-level on the core has lower CDR in all three scenarios ($-0.311$, $[-0.342, -0.281]$; $-0.279$, $[-0.309, -0.248]$; $-0.066$, $[-0.076, -0.057]$; in $\mathrm{CDR}_{10}$ the crowd gain is $-0.126$ against victim FQ-CoDel and $-0.125$ against victim FQ-host, Supplementary Table~\ref{S-tab:s-r76}). The core stays congested in these cells: of None's lost legitimate packets, the core queue drops 98.6\% on the evasion channel, 78.2\% on split+mimicry and 39.5\% in the crowd. With host-fair FQ on both links (rule R7-7, a second addendum fixed before its 90 runs), the two are at parity on the evasion channel ($+0.010$, $[+0.001, +0.019]$, within the $\pm 0.02$ parity margin and not significant after Holm), while Two-level still gains on split+mimicry ($-0.055$, $[-0.075, -0.034]$; CDR 0.048 against 0.102) and in the crowd ($-0.053$, $[-0.061, -0.046]$ using $\mathrm{CDR}_U$, and $-0.101$, $[-0.115, -0.087]$ using $\mathrm{CDR}_{10}$, Supplementary Table~\ref{S-tab:s-r77}; $\mathrm{CDR}_U$ roughly halves the crowd difference because the 10~Mb/s cap itself accounts for roughly half of $\mathrm{CDR}_U$), and delivers less attack traffic in all three (4.4, 3.7, 0.8 against 8.0, 8.1, 2.0~Mbps). The downstream share of None's lost packets (whole-run; Fig.~\ref{fig:losslocation}) is 21.8\% on split+mimicry and 60.5\% in the crowd, against 1.4\% on the evasion channel, so tying the gain to the loss location is a hypothesis from three scenarios; Two-level with host-fair FQ on both links was not run.
+\textbf{Attackers that copy the users' size range.} When each attacking host also draws its size from 200--1400~B,
+the length rule is in the winning set in none of nine floods across the two campaigns (Table~\ref{tab:r14};
+Supplementary Table~\ref{S-tab:r13}): its CDR (0.36 to 0.81) is close to None's, because a $\pm8$~B rule now covers
+only the few hosts whose sizes fall inside it. FQ-host is then best or within 0.006 of the best in every flood but one (6 hosts at 10~Mb/s, where Hashlimit-1M
+reaches 0.000), with or without the rule in front of it. Two-level is best on none (0.023 to 0.559), and no design
+protects the users from 100 or 200 size-copying bots (best CDR 0.26 to 0.41).
+
+\textbf{Up to 1{,}000 hosts and six-fold overload.} Campaign~15 spreads the same 60~Mb/s with mimicry over 100, 500 and
+1{,}000 hosts and doubles the volume to 120~Mb/s (Supplementary Table~\ref{S-tab:r15scale}). FlowSpec-any and FS-any+FQ-host form
+$W_s^{0.02}$ on all five floods (CDR 0.000 to 0.005; registered: at least four). FQ-host falls as hosts outnumber
+users: 0.262 with 100 hosts, 0.570 with 500 and 0.611 with 1{,}000, worse than None (0.520 and 0.501), since each
+attacking host gets the share of one user; with 65{,}536 hash buckets instead of FQ-CoDel's default 1{,}024
+(campaign~16, Supplementary Table~\ref{S-tab:s-r16-hash}) its CDR changes by at most 0.007.
+Over 0.5~s bins (post
+hoc) the stack is 0.020 and 0.016 above a static port allow-list at 500 and 1{,}000 hosts and leaves $W_s^{0.02}$.
+
+\textbf{Victim link.} With a 10~Mb/s victim link and 80 users at 0.5~Mb/s, FlowSpec-any (0.004 and 0.000) is better than
+Two-level (0.021 and 0.019) and host-fair FQ on both links (0.020 and 0.022) on the evasion channel and on 15$\times$4
+with mimicry (3 users: Supplementary Table~\ref{S-tab:s-r10-crowdvictim}). Post hoc, over 0.5 to 4~s bins FQ-host on
+both links is lower than the rule on both floods: the rule's onset shortfall decides this ranking.
+
+\subsection{A Length Rule in Front of Host-Fair Queueing}
+\label{sec:res-layer}
+
+FS-any+FQ-host drops what FlowSpec-any's rule matches and schedules the rest per host. By campaign~14's registered rule, putting FQ-host behind
+the rule costs nothing: the upper bound of the difference is at most $+0.02$ in all 22 floods, the largest mean cost
+$+0.0085$. Where the rule fails, FQ-host takes over: against
+size-copying attackers the stack is within 0.002 of FQ-host alone (Table~\ref{tab:r14}). The stack inherits one failure
+of the rule: when 30 hosts copy a service's 300~B size on its port, the rule also drops that port's users (stack 0.115
+and 0.117, FQ-host alone 0.062 and 0.084). Campaign~13's registered test of the stack as a default (in $W_s$ on 12 of
+15 floods) failed with 10 of 15; under the 0.02 margin it is in $W_s^{0.02}$ on 13 of 15 (post hoc).
+
+\subsection{Where Per-Source Attribution Pays}
+\label{sec:res-attrib}
+
+Per-source attribution pays when the hosts flood one port at that service's packet size, and there a per-source
+packet-rate limit calibrated on benign traffic does at least as well as the forest while every host sends above it and
+the users send one size per service; it stops paying when 30 hosts also copy the users' on/off shape (Tables~\ref{tab:attr}, \ref{tab:r14} and~\ref{tab:r15dur}).
+
+\input{tables/table_r12_attr}
+
+\textbf{Copied size on the users' port.} At 300~B on port 8080 a length rule cannot separate the flood from that
+port's users: every FlowSpec variant drops about 90\% of the attack and those users with it (CDR 0.117 to 0.135 with 80 users;
+0.144 with 3, Supplementary Table~\ref{S-tab:s-r12-attr3}). With 80 users whose ports 80 and 443 run TCP (and with 3 UDP users), Two-level has a lower
+CDR than all seven baselines (interval below zero) on 30$\times$2 and on 40$\times$1.5 (0.022 and 0.026; best baseline
+0.036 and 0.103), and campaign~14 replicates this on new seeds (Two-level $-$ FQ-host $-0.042$, $[-0.049, -0.035]$).
+Post hoc, over 0.5 to 2~s bins this reverses in campaigns 14 to 17 ($+0.032$ to $+0.082$ against FQ-host, every
+interval above zero): the advantage is the TCP users' catch-up after Two-level's onset shortfall. At 40$\times$1.5 Forest alone is evaded; Two-level is not.
+
+\textbf{With all users on UDP, host-fair queueing beats the forest at 8~s.} On the same seeds with all 80 users on
+UDP, Two-level loses to FQ-host (campaign~14: $+0.035$, $[0.028, 0.043]$; 0.119 against 0.084). The time course
+explains the difference (Fig.~\ref{fig:results}a shows it on campaign~17's 300~B flood). Two-level's flags take effect only when a 1~s window closes, so the flood runs unchecked at
+first, whereas FQ-host schedules every packet: with TCP users the users' throughput is below half the reference in
+11.5\% of the window's 0.5~s bins (FQ-host: none) and the CDR over the first 2~s is 0.387 (FQ-host 0.038). TCP users
+then recover the backlog, UDP users cannot (Supplementary Table~\ref{S-tab:s-r14-onset}). An operator who counts a 1~s outage as failure should prefer FQ-host even with TCP
+users.
+
+\input{tables/table_r15_duration}
+
+\textbf{Longer attacks.} Campaign~15 replicates both signs on new seeds ($-0.046$, $[-0.052, -0.041]$, with TCP+UDP
+users; $+0.037$, $[0.029, 0.045]$, all UDP) and runs the flood for 8, 30 and 120~s (Table~\ref{tab:r15dur}). With
+TCP+UDP users Two-level is in $W_s^{0.02}$ at every duration; with all-UDP users FQ-host wins only at 8~s, and at 30
+and 120~s Two-level-pps is best (0.037 and 0.009). The onset outage does not grow with the attack: about 0.8~s for
+Two-level and 1.7~s for Two-level-pps each time, while FQ-host costs the all-UDP users 0.083 to 0.101 at every
+duration. Campaign~16 replicates both 8~s signs ($-0.039$ and $+0.034$) and FQ-host's exclusion from the 30~s winning set.
+
+\textbf{TCP settings.} ns-3's 200~ms delayed ACK made the 0.2~s minimum timeout of campaigns 15 and 16 fire
+spuriously, so verdicts R15-4 and R16-1 are withdrawn (kept in the supplement). With a 40~ms delayed ACK
+(campaign~17), Two-level beats FQ-host at 8~s ($-0.042$, $[-0.050, -0.034]$) and Two-level-pps is best at 30 and
+120~s with FQ-host outside $W_s^{0.02}$ (Supplementary Table~\ref{S-tab:s-r17-tcp}).
+
+\textbf{The forest against a per-source packet-rate threshold.} Two-level-pps, the same trigger with a fixed
+per-source packet-rate threshold (Section~\ref{sec:designs}), is also below every baseline on both floods with 80
+TCP+UDP users, within 0.006 of Two-level; with 3 users Two-level is lower by 0.048 and 0.073. Copying the 300~B size
+raises each host's rate to 625 to 833~pps, above the 515~pps limit; at 1024~B (244~pps per host), or with the same
+60~Mb/s from 60 hosts at 417~pps or 100 at 250~pps (campaign~16, Supplementary Table~\ref{S-tab:s-r16-hosts}),
+Two-level-pps never fires and equals None. Two-level, whose trigger lowers the forest's threshold, is then the only
+member of $W_s^{0.02}$ in six of eight sets (0.013 to 0.090).
+
+\textbf{A per-source limit calibrated on benign traffic.} The 515~pps limit comes from the 3 training users; the 80 users
+never exceed 59~pps per source and the background nodes 74~pps. Calibrated on both by the same recipe (82~pps, 39\% above the users' peak;
+Two-level-pps-82), the limit has the lowest mean CDR in all 12 sets of campaign~17 (both populations; 30, 60 and 100
+hosts; 8 and 30~s; Supplementary Table~\ref{S-tab:s-r17-cal}), beating Two-level in eight by 0.025 to 0.134, and on
+campaign~18's new seeds it is again in $W_s^{0.02}$ against 30 and 100 hosts (0.011 to 0.082). Always on (PPS-82) it
+gives the same CDR on every seed. With on/off shaping added to 60 and 100 hosts it is in $W_s^{0.02}$ in seven of eight sets
+(FS-any+FQ-host wins the eighth, 0.093 against 0.134; not after Holm). Neither a per-source byte cap (Hashlimit-0.5M
+loses to Two-level by 0.295) nor a token-bucket policer at 463~kb/s per source (beaten by 0.115 to 0.789) substitutes.
+
+\textbf{Where the calibrated limit fails (campaign~18).} Spreading the same 60~Mb/s over more hosts lowers each
+host's rate (Supplementary Table~\ref{S-tab:s-r18-spread}). At 300 hosts (83~pps) the limit is best with TCP+UDP users
+(0.042) but 0.016 above FS-any+FQ-host with all-UDP users; at 500 and 1{,}000 hosts it never fires and equals None.
+With the users' sizes drawn from 200--1400~B, the limit drops
+users' packets (CDR 0.033 to 0.184; 0.130 always on without an attack), and recalibrated on them (273~pps) it never
+fires against 100 hosts; FS-any+FQ-host is the only member of $W_s^{0.02}$ in all four sets (0.001 to 0.021;
+Supplementary Table~\ref{S-tab:s-r18-mixed}). When the same users speed up 2 to 8 times (every user then above 82~pps), the trigger fires and the limit blocks them: CDR
+0.226 to 0.559, against FQ-host's 0.007 to 0.026 (Supplementary Table~\ref{S-tab:s-r18-crowds}). Of the 20
+settings with hosts above the limit (campaign~17's 12 sets and two 3$\times$ sets, campaign~18's 30, 100 and 300
+hosts), the limit is in $W_s^{0.02}$ in 19. Over 0.5~s bins (post hoc) it stays in 9 of 10 with all-UDP users but in 5
+of 10 with TCP+UDP users (8 and 9 at 2 and 4~s), where FQ-host (30 hosts) or FS-any+FQ-host (100 and 300 hosts) is
+lower.
+
+\textbf{Shape, ports and sizes copied.} With Pareto on/off shaping added to 30 hosts, no per-source detector beats every baseline (the calibrated limit was not run here).
+With 80 users FQ-host is best (0.028) and Two-level loses to it ($+0.082$, $[0.068, 0.096]$), as do all ten
+replicates: it passes 61\% of this attack. When 40 hosts spread over all three ports and send each
+service's size there, FQ-host is the only design in $W_s$ with 80 users (0.078; FS-any+FQ-host 0.106, Two-level 0.517;
+Supplementary Table~\ref{S-tab:r13}), as it was with 3 users in campaign~10.
+
+\textbf{Three-fold scale.} At 60~Mb/s with 240 users and three times the hosts the same designs win (Supplementary
+Table~\ref{S-tab:s-r17-scale}).
+
+\subsection{Reaction: Install Latency, Trigger Level and Duration}
+\label{sec:res-hosts}
+\label{sec:res-r9}
+\label{sec:res-trigger}
+\label{sec:res-delay}
+
+\textbf{Install latency.} Our detector-driven designs act in the window in which their detector fires.
+Campaign~14 delays decisions by 5 and 10 windows on 30~s attacks and compares with FQ-host, which is inline and has
+nothing to delay (Supplementary Table~\ref{S-tab:latency}). Acting at once, the length rule beats FQ-host on two of three floods; with 5
+or 10 windows of latency it beats it on none, and at 10 windows it loses on all three ($+0.111$ to $+0.186$). Every
+single detector-driven design degrades with latency on the floods it stops (at 10 windows FlowSpec-any by 0.17 to
+0.23, Two-level by 0.18 and 0.25, Policer-sig by 0.51; FlowSpec-any by 0.16 to 0.17 in campaign~19, 0.18 above the stack in campaign~20), while FS-any+FQ-host moves by at most
+0.005 (0.006 in campaign~20), a net figure: TCP users later recover most of what they lose before the rule arrives (post hoc;
+Supplementary Section~\ref{S-sec:s-posthoc-latency}). It needs FQ-host to carry the users, and so few hosts (Fig.~\ref{fig:results}b). Campaign~19
+repeated the test against 100, 500 and 1{,}000 mimicry hosts, where FQ-host alone has CDR 0.285, 0.732 and 0.811:
+with 10 windows of latency the stack loses $+0.040$, $+0.156$ and $+0.185$ (registered R19-1, non-inferiority within
+0.02, fails on all three; 5 windows: $+0.010$, $+0.046$, $+0.055$); at 1{,}000 hosts it is worse than the rule alone
+(0.186 against 0.160; Supplementary Table~\ref{S-tab:s-r19-latency}).
+
+
+\textbf{The lower trigger helps only when the flood ramps up inside a window.} Campaign~11 found that a 1000 instead
+of 3000~pps trigger brought FlowSpec and Two-level to zero CDR. Varying start spread and window (Supplementary
+Table~\ref{S-tab:s-r12-ramp}) shows that it matters only when the aggregate crosses 1000 but not 3000~pps within the
+first window ($J=2$~s, $W=1$~s: FlowSpec 0.054 to 0.000), so the registered claim that it wins with near-synchronised
+starts fails. With 80 TCP+UDP users it fires on the users alone at no cost to the length rules; with all 80 on UDP
+it makes the rule pick a user length (CDR 0.528; campaign~15).
+
+\textbf{Attack duration.} With 30~s attacks the best 8~s design stays in $W_s^{0.02}$ on all four floods with TCP+UDP
+users and on three of four with all-UDP users (Supplementary Table~\ref{S-tab:s-r14-long}). The exception is the
+300~B flood with UDP users, where FQ-host is best at 8~s and Two-level-pps (0.037) and Forest (0.046) at 30~s: the
+per-source detectors' onset loss is diluted over a longer window; campaign~15 confirms this at 120~s
+(Section~\ref{sec:res-attrib}). In campaign~13 all 18 contrasts among four designs kept their sign at 30~s. None's CDR
+rises from 0.53--0.83 to 0.79--0.92 with TCP+UDP users (0.95 at 120~s on the 300~B flood), so the 8~s attack
+understates the benefit of mitigation.
 
 \subsection{Crowds}
 \label{sec:res-crowd}
 
-In a crowd of 20 users at 8~Mb/s with an attack inside, single-level Forest serves users best against the plain attack and at least as well as Two-level against the evading one, while Two-level removes legitimate packets and Hashlimit-1M wrecks the crowd (CDR 0.479).
+A crowd of about 20~Mb/s fires every aggregate trigger (campaign~10, Supplementary Table~\ref{S-tab:crowd}). With 20
+UDP users and no attacker FlowSpec has CDR 0.423, Hashlimit-1M 0.476 and Policer-sig 0.090; Forest, Two-level and the
+queueing designs drop nothing. With a 3$\times$10 attack inside that crowd Two-level has CDR 0.303, worse than Forest
+(0.092; $+0.211$, $[0.182, 0.241]$): the attack inflates the total behind \texttt{share\_of\_total}, and a 20-user
+crowd's keys then score above the lowered threshold.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{fig11_crowd}
-\caption{Crowds of 20 users at 8~Mb/s and 80 users at 2~Mb/s, without attack, with the 3$\times$10 attack and with the evading 6$\times$10 attack. (a) Attack-window CDR (mean, 95\% CI). (b) Legitimate packets dropped by mitigation per run (symlog axis). At 20$\times$8, Two-level drops 12{,}909 per run with the plain attack and Forest none; Hashlimit-1M drops 58{,}479 even without attack. At 80$\times$2 none of the designs shown drops a legitimate packet (Policer does; Table~\ref{tab:crowdvictim}).}
-\label{fig:crowd}
-\end{figure*}
+Campaign~15 runs the recommended designs on crowds (Supplementary Table~\ref{S-tab:s-r15-crowd}). With no attacker
+the length rule, with or without FQ-host, drops UDP crowds (CDR 0.39 with 20 users at 8~Mb/s, 0.48 with 80 at
+2~Mb/s), so the registered claim that it spares a flash crowd holds only for the TCP crowd (2 of 6 cells); with an
+attack inside 80 UDP users the stack loses to FQ-host ($+0.065$ and $+0.106$).
 
-Against the 3$\times$10 attack in the crowd (Fig.~\ref{fig:crowd}), Forest has CDR 0.067 and delivers 1.4~Mbps of attack traffic. Two-level delivers the same attack traffic with CDR 0.331 (Forest $-$ Two-level $-0.264$, $[-0.29, -0.24]$, $p<10^{-12}$, $d_z=-3.57$) and drops 12{,}909 legitimate packets per run, against none for Forest. Against the evading 6$\times$10 attack the two show no statistically significant CDR difference (0.235 and 0.264; $-0.029$, $[-0.070, 0.011]$, $p=0.15$; Forest is non-inferior within $+0.02$, though the CI does not establish two-sided parity), but Two-level delivers 2.30~Mbps less attack traffic ($[-2.75, -1.86]$) and drops 9{,}907 legitimate packets per run. On the crowd alone Two-level drops legitimate packets on 1 of 30 runs (1{,}972 packets; mean 65.7; Forest: none; Fisher exact $p=1.0$). The single-level advantage thus holds for the 3$\times$10 attack only. FQ-CoDel drops no packet by mitigation, but its own queue drops 12{,}131 to 23{,}282 legitimate packets per run in the three crowd cells, fewer than the FIFO of None, so its net legitimate loss is 1.3 to 4.9 percentage points below None ($\Delta$Loss).
+These crowds are the same users sending faster. Campaign~19 adds 160 or 240 new users at the usual 1~Mb/s
+(Supplementary Table~\ref{S-tab:s-r19-crowds}): the trigger fires, but over the registered 8~s window the 82~pps limit
+leaves the CDR equal to None's on every seed (R19-2, true by construction), FQ-host is within $-0.018$ to $+0.006$ of
+None, and the length rule drops the all-UDP crowds (0.494 and 0.249) and spares the TCP+UDP ones.
 
-\textbf{Mechanism.} The feature \texttt{share\_of\_total} divides a key's packet rate by the router-wide total. The aggregate trigger lowers the threshold to $\tau_{\text{low}}=0.04$ (Section~\ref{sec:designs-taulow}); an attack inflates the total, benign keys in a crowd then score above $\tau_{\text{low}}$, and the second level drops them. Retraining without the feature removed the UDP crowd drops in all eleven forests per feature set, whereas 20-user TCP flash-crowd drops persist without \texttt{share\_of\_total} (1{,}319 $\pm$ 186 packets per run for Two-level+loop (no share); Supplementary Table~\ref{S-tab:tcp}), and the split+mimicry gain varied more with the forest than with the feature (Supplementary Table~\ref{S-tab:forests}).
 
-With 80 users at 2~Mbps, offering the same load, Forest and Two-level drop no legitimate packet in the flash crowd or with an attack inside (Panel B of Table~\ref{tab:crowdvictim}; R7-4 FAIL, 0 drops). Two-level has CDR 0.069 and 0.116 with the plain and the evading attack, matching Two-level (no share) (0.113; $[-0.008, +0.002]$, $p=0.19$) and below the others in the evading cell (against FQ-host $-0.021$, $[-0.030, -0.011]$, $p=9.1\times10^{-5}$; against Forest $-0.134$, $[-0.153, -0.115]$). The crowd collateral therefore comes from the per-user load, four times higher at 8~Mbps, not from the number of users.
+\subsection{Round Trips and Split Detection}
+\label{sec:res-topo2}
 
-A per-source limit has to be calibrated to the site. Hashlimit-1M serves the 80-user crowd (CDR 0.000 without attacker) but drops 58{,}479 legitimate packets per run at 20$\times$8 ($+0.479$ over None, $[0.464, 0.494]$, $p<10^{-12}$). With TCP users on split+mimicry 15$\times$4, Two-level and FQ-CoDel both restore user throughput (0.78 and 0.77~Mbps against 0.31 for None), but FQ-CoDel passes 15.9~Mbps of attack traffic and Two-level 5.4; Forest is evaded (Supplementary Table~\ref{S-tab:s-r7full}).
+Campaign~20 puts the hosts behind four access routers (one-way delays 2 to 50~ms, so round trips differ by up to
+96~ms) while one edge router still sees every packet; its four rules hold (Supplementary Section~\ref{S-sec:s-r20}).
+The stack has the lowest mean CDR (at most 0.007) in all six settings against the 30$\times$2, 40$\times$1.5 and
+15$\times$4 floods and the 82~pps limit is best in all four 300~B and 100-host settings. Campaign~21 splits
+detection evenly over four per-router detectors, each with its own trigger, rule and limit (Supplementary Section~\ref{S-sec:s-r21}; four of five rules hold). At the router's
+3{,}000~pps no detector fires on those three floods, so FlowSpec-any equals no defence (CDR 0.37 to 0.79, one detector
+at most 0.02); at 750~pps (6 to 8\% above the
+users' per-detector peaks) the stack is best in all six settings, but
+the rule's onset CDR on the 30$\times$2 flood rises from 0.05 to 0.14 and the all-UDP users alone trip it in 18 of 30
+runs. Unscaled, the trigger-gated 82~pps limit leaves $W_s^{0.02}$ with all-UDP users ($+0.042$, $+0.025$;
+R21-4 fails); the always-on PPS-82 is in every winning set.
 
-\input{tables/table_r7_crowd_victim}
+\subsection{Sampled Telemetry, Rule Scope and Rate Action}
+\label{sec:res-r22}
 
-\subsection{Out-of-Grid Attacks}
-\label{sec:res-ood}
+Campaigns 22 to 27 (214, 134, 38, 26, 18 and 34 cells; Supplementary Sections~\ref{S-sec:s-r22} to~\ref{S-sec:s-r27}) test
+operational departures; Table~\ref{tab:ops} lists their boundaries. All seven rules of campaign~22 hold (Holm:
+supplement); campaign~23's plan, from campaign~22 and the rate model, predicted its eight rules to hold (one part uncertain), and
+R23-2, R23-5 and R23-6 failed (Holm: 17 of 22 contrasts survive; the five that do not are the failed parts).
 
-Outside the training grid the forests keep firing on most mimicry attacks (R7-2 FAIL), but single-level Forest is evaded in five of the six mimicry scenarios (ood2, ood5--ood8), in three of which (ood2, ood5, ood6) Two-level is not, and many low-rate bots evade every design.
+\input{tables/table_ops}
 
-\input{tables/table_r7_ood}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{fig12_ood_heatmap}
-\caption{Out-of-grid scenarios ood1--ood10 ($n=30$). (a) ESR of the forest designs (rs2, rs10: Two-level with forests from other seeds). (b) Attack delivered relative to None; $\dagger$ marks evaded cells. Darker is worse for the defender in both panels. Ticks give attacking hosts $\times$ Mbps per host; m: mimicry (ood5, ood6 with proportional port split), c: constant rate; details in Table~\ref{tab:ood}.}
-\label{fig:ood}
-\end{figure*}
-
-R7-2 required each of three forests (primary, rs2, rs10) to reach ESR $\ge0.5$ in three of the six out-of-grid mimicry scenarios; each does so only on ood8, 200 bots at 0.3~Mbps (1.00, 0.63, 1.00). ESR counts runs with no alert and is lenient: Two-level alerts on ood7 (ESR 0.00) yet delivers 16.29~Mbps, 1.00 times None, so Table~\ref{tab:ood} also gives attack throughput relative to None.
-
-Single-level Forest is evaded on ood2, ood5 and ood6 (attack throughput within 0.05~Mbps of None; Fig.~\ref{fig:ood}), where Two-level delivers 8.79, 9.83 and 6.59~Mbps less than None ($[-9.36, -8.22]$, $[-10.79, -8.87]$ and $[-7.03, -6.14]$, all $p<10^{-12}$). ood5 and ood6 are proportional port splits of grid points (15$\times$4 and 30$\times$2), near-grid; ood2 (25 hosts at 2.4~Mbps) is out of grid, and ood4 (8 at 7.5~Mbps) is the clearest case where Two-level works ($-10.04$~Mbps against None, $[-10.83, -9.25]$). However, forest-seed variance is non-trivial (Table~\ref{tab:ood}): replicate Two-level (rs10) is evaded on ood2 (attack ratio 0.99, recall 0.18) and ood6 (1.00, recall 0.03, despite ESR 0.00), whereas Two-level (rs2) incurs 40.0 to 91.2 legitimate drops per run across the six mimicry cells (ood2, ood4--ood8).
-Many low-rate bots evade every design run on them. On ood7 and ood8 every design leaves attack traffic at 1.00 to 1.03 times None, CDR is 0.309 for None and Hashlimit-1M (Two-level: 0.303 and 0.309), and fair queueing makes users worse because 100--200 attackers (300--600 flows across three ports) pull FQ-CoDel's per-flow share below 0.07/0.035~Mb/s and FQ-host's per-host share to $\le 0.20$/$0.10$~Mb/s, below the users' 0.20--0.80~Mb/s ON rates: FQ-CoDel raises CDR to 0.578 and 0.688 ($+0.269$ and $+0.380$ over None, $[0.244, 0.293]$ and $[0.358, 0.401]$), and FQ-host reaches 0.403 and 0.574.
-
-The constant-rate floods 6$\times$2.5 and 6$\times$3.0 (ood9, ood10) evade all three forests (ESR 1.00), but their 15 and 18~Mbps stay below the 20~Mb/s link, so users lose nothing (CDR 0.000 and 0.006 for None). The same forest flags every attacker row at 6$\times$2.0 and none at 2.5 or 3.0 (mean scores 0.50, 0.30, 0.44): a memorisation pocket of the training grid (Supplementary Section~\ref{S-sec:s-ood}). Under the source-IP key (post-audit addendum), Two-level-bytes is evaded in two of the five attack cells of Table~\ref{tab:matrix} (plain splitting 30$\times$2 at 18.7~Mb/s and split+mimicry 15$\times$4 at 16.3~Mb/s), while detecting the evasion channel (13.7~Mb/s, CDR 0.09) and the evading crowd attack (6.7~Mb/s, CDR 0.32) with zero legitimate drops; under the initial \texttt{(IP, port)} key it is evaded in four of the five.
+\emph{Sampling.} At 1:100 the stack stays best against the 30$\times$2, 40$\times$1.5 and 15$\times$4 floods (CDR at
+most 0.005; 30~s attacks); at 1:1000 it rises to 0.012 to 0.067 with all-UDP users. The 3{,}000~pps trigger never
+dropped users alone at 184 or more expected user samples per 1~s window, all-UDP users from 61 and TCP+UDP users from
+6, points set by the trigger's 1.6-fold headroom and the users' burstiness, not thresholds for other links. \emph{Rule scope.} With 70\% of the attackers behind one router and 3{,}000~pps triggers, the rule alone loses
+0.19 to 0.63 to one detector when each router applies its own rule. Applying every raised rule at all four routers
+cuts that by 0.05 to 0.61 (R23-1) but leaves 0.07 to 0.24 in three of four settings (R23-2 fails): on the
+30$\times$2 flood at the onset, and on the on/off 15$\times$4 flood, where a rule first acted at a median of 15~s
+against 14~s and never in 7 and 1 of 30 runs (post hoc). A 5-window hold-down (campaign~24) lowers the network-wide gap by
+0.09 and 0.06 (R24-2; own rules: R24-3) but leaves $+0.08$ to $+0.18$ and $+0.08$ to $+0.09$ (R24-1 fails; campaigns 24, 25, 27); post hoc, users lost no
+more than with one detector once a rule acted, so the rest is late or absent firing. With each
+router's own rule acting at once and its copies elsewhere 1 or 2~s late (campaign~27; 8~s attacks), on the 15$\times$4 flood one detector as late leads only
+TCP+UDP users at 1~s ($0.08^\ddagger$; all-UDP $0.02^\circ$); at 2~s it leads by $0.06^\circ$ or trails by 0.04 (R27-1,
+R27-2 fail), although its delay stands for export and distribution; on the 30$\times$2 flood it stays within 0.02 at 1~s
+(R27-3; reported lead 0.01 and 0.05). On the 15$\times$4 flood the means come from a few runs with late or absent per-router
+firing; a BCa bootstrap would pass R25-1 $v$, R27-1 $v$ and R27-2 $u$ (post hoc, unadjusted; Supplementary Section~\ref{S-sec:s-r27}). Delaying the routers' own rules too (campaign~26) favours it. Over the whole run, 750~pps network-wide rules (4:3:2:1) cost all-UDP users 0.31 of their
+throughput on the 15$\times$4 flood, no defence 0.08. \emph{Rate action.} Admitting matches at
+2.5~Mb/s cuts the loss where the rule fires on users alone, to 0.019 at 750~pps (upper bound above 0.02, R23-5) and
+0.066 at 1:1000 (R23-6). With one allowance per router (as implemented here) it admits 10.6~Mb/s of the 30$\times$2 flood instead of 3.5,
+raising the rule's CDR under attack to 0.08 to 0.21 and the users' delay 3.3 to 4.2 times (post hoc).
 
 \subsection{Real-Trace Transfer}
 \label{sec:res-bccc}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig13_bccc}
-\caption{Real-trace transfer on BCCC-cPacket-Cloud-DDoS-2024. (a) Windows flagged by the simulation-trained forest at $\tau=0.5$ (solid) and $\tau_{\text{low}}=0.04$ (hatched), Wilson 95\% CI. (b) Ranges of the six features the forest splits on (bar: 5th--95th percentile, dot: median) in training and in the real benign trace; each row in its own units (row label), log axis; right: Kolmogorov--Smirnov statistic. \texttt{iat\_cv}, \texttt{std\_pkt\_size} and \texttt{dst\_port\_entropy} are omitted: the forest never splits on them and their training values are near 0.}
-\label{fig:bccc}
-\end{figure}
-
-The forest does not transfer to real traffic. On BCCC-cPacket-Cloud-DDoS-2024 (both days, 56{,}366 windows, extracted per \texttt{(IP, port)} key), after excluding 133{,}008 \texttt{Suspicious} and \texttt{Unmatched} rows (25.6\% of 519{,}376), the primary forest flags 0.18\% of the 29{,}519 windows with attack-labelled keys at $\tau=0.5$ (9.6\% at $\tau_{\text{low}}$) and 4.6\% of the 51{,}236 benign windows (18.5\%; at least 24{,}389 windows contain both benign- and attack-labelled keys). The median benign byte rate is 463~B/s against 39{,}960~B/s in training (Fig.~\ref{fig:bccc}). This is a transfer test without closed-loop claims (Supplementary Section~\ref{S-sec:s-bccc}).
-
-\subsection{Earlier Decision Rules}
+\label{sec:res-earlier}
+\label{sec:res-r8}
 \label{sec:res-rules}
 
-Four rules were fixed before the round-3 campaign and are applied by a frozen script (\path{tools/p1_round3_decision.py}; Section~\ref{sec:setup-rules}). They are reported as registered, with the adaptive-loop two-level detector on the (IP,port) key (Supplementary Table~\ref{S-tab:h2h}).
-
-\textbf{Rule 1} (beat the better of Policer and FQ-CoDel on attack throughput, with non-inferior CDR and drops, in at least 2 of 5 scenarios): 2 of 5 pass (split+mimicry 15$\times$4; evading attack in a crowd), which would support a ``detector framing'' claiming a method contribution from beating baselines in $\ge 2/5$ cells; we instead adopt an ``evaluation framing'' that maps where attribution pays and where it fails. The count depends on the analysis (3 of 5 with paired CDR; 1 or 2 against FQ-CoDel alone; 4 or 5 against Policer alone). \textbf{Rule 2} (IP-keyed Forest ESR $\le0.10$ on the evasion channel retires the claim that the second level closes it): met, ESR 0.00; the split+mimicry criterion (ESR $\ge0.5$) is not met (0.17, recall 0.026). \textbf{Rule 3} (fixed $\lambda=1$ within 10\% of the loop, tested one-sided as non-inferiority, not as TOST): met (evasion channel 6.60 against 11.15~Mbps and 30-host splitting 3.43 against 10.00~Mbps); the loop is not a performance contribution. \textbf{Rule 4} (Two-level-pps TOST-equivalent to the forest): not met in all five scenarios; the forest is needed.
+The forest does not transfer to real traffic. On BCCC-cPacket-Cloud-DDoS-2024 \cite{shafi2024bccc} (56{,}366 windows, per
+\texttt{(IP, port)} key, after excluding 25.6\% of rows labelled \texttt{Suspicious} or \texttt{Unmatched}), it flags
+0.18\% of the windows with attack-labelled keys at $\tau=0.5$ (9.6\% at $\tau_{\text{low}}$) and 4.6\% of the benign
+windows (18.5\%). Its median benign byte rate is 1.2\% of the training one (Supplementary Section~\ref{S-sec:s-bccc}).

@@ -11,6 +11,300 @@ of Detection Granularity, Actuators and Collateral Damage in DDoS Mitigation".)
 (Round 3 title, superseded: "Separating Trigger from Attribution in Closed-Loop DDoS
 Mitigation: A Two-Level Per-Source Detector Against an Evasion-Aware Attacker".)
 
+## Round 27 (added after campaign 27; adds to the round-26 and earlier blocks, supersedes nothing)
+
+Plan: `docs/plans/2026-12-09-p1-round27.md`; analysis `tools/p1_round27_analysis.py`; outputs
+`results/p1/p1_round27_rules.txt`, `p1_round27_cells.csv`.
+
+- **Campaign 27, seeds 3121-3150**, n = 30, 34 cells, 1,020 runs (group `r27k`, attackers 7:1:1:1).
+  Totals: nineteen staggered campaigns (9 to 27), 3,025 cells, 90,750 runs.
+- **`fsany_Pgh5_rN`** = per-router triggers, network-wide rules, 5-window hold-down, `--remoteDelay=N`: own rule at once,
+  copies at the other ingresses N windows late (the deployed delay model).
+
+## Round 26 (added after campaign 26; adds to the round-25 and earlier blocks, supersedes nothing)
+
+Plan: `docs/plans/2026-12-09-p1-round26.md`; analysis `tools/p1_round26_analysis.py`; outputs
+`results/p1/p1_round26_rules.txt`, `p1_round26_cells.csv`.
+
+- **Campaign 26, seeds 3091-3120**, n = 30, 18 cells, 540 runs (group `r26q`, attackers 7:1:1:1).
+  Totals: eighteen staggered campaigns (9 to 26), 2,991 cells, 89,730 runs.
+- **`fsany_Pgh5_dN`** = per-router triggers, network-wide rules, 5-window hold-down, `--actDelay=N` (same delay as
+  `fsany_S_dN`).
+
+## Round 25 (added after campaign 25; adds to the round-24 and earlier blocks, supersedes nothing)
+
+Plan: `docs/plans/2026-12-09-p1-round25.md`; analysis `tools/p1_round25_analysis.py`; outputs
+`results/p1/p1_round25_rules.txt`, `p1_round25_cells.csv`.
+
+- **Campaign 25, seeds 3061-3090**, n = 30, 26 cells, 780 runs (group `r25e`, attackers 7:1:1:1).
+  Totals: seventeen staggered campaigns (9 to 25), 2,973 cells, 89,190 runs.
+- **`_dN` suffix on `fsany_S`** = `--actDelay=N`: the single detector decides on the counts of N windows ago
+  (export or distribution delay of N s); per-router designs in this campaign have no delay.
+
+## Round 24 (added after campaign 24; adds to the round-23 and earlier blocks, supersedes nothing)
+
+Plan: `docs/plans/2026-12-09-p1-round24.md`; analysis `tools/p1_round24_analysis.py`; outputs
+`results/p1/p1_round24_rules.txt`, `p1_round24_cells.csv`.
+
+- **Campaign 24, seeds 3031-3060**, n = 30, 38 cells, 1,140 runs (group `r24h`, attackers 7:1:1:1).
+  Totals: sixteen staggered campaigns (9 to 24), 2,947 cells, 88,410 runs.
+- **`h5` suffix** = `--flowspecHold=5`: each view keeps its last rule for 5 windows after its trigger stops.
+- **`lt0` test** = one-sided, H0 delta >= 0; holds if the 95% upper bound is below 0.
+
+## Round 23 (added after campaign 23; adds to the round-22 and earlier blocks, supersedes nothing)
+
+Plan: `docs/plans/2026-12-08-p1-round23.md`; analysis `tools/p1_round23_analysis.py`; outputs
+`results/p1/p1_round23_{rules,holm}.txt`, `p1_round23_cells.csv`; tables `tools/p1_round23_tables.py`.
+
+- **Campaign 23, seeds 3001-3030**, n = 30, 134 cells, 4,020 runs (groups `r23w` 56, `r23c` 38, `r23s` 40).
+  Totals: fifteen staggered campaigns (9 to 23), 2,909 cells, 87,270 runs.
+- **Scope:** "own rule" = each access router applies only its view's rule (campaigns 21-22 and `view`); "network-wide" =
+  `g` suffix, `--flowspecScope=global`. **Samples per window** = users' mean pkt/s at the detector / N (1 s window).
+- **"Fired"** = runs of 30 in which the rule dropped at least one user packet (`legit_drops_by_mitigation > 0`).
+
+## Round 22 (added after campaign 22; adds to the round-21 and earlier blocks, supersedes nothing)
+
+Plan: `docs/plans/2026-12-08-p1-round22.md`; analysis `tools/p1_round22_analysis.py`; outputs
+`results/p1/p1_round22_{rules,holm}.txt`, `p1_round22_cells.csv`, `p1_round22_analysis_stdout.txt`; tables
+`tools/p1_round22_tables.py`; model `tools/p1_boundary_model.py`; queue `tools/run_p1_round22_queue.sh`.
+
+- **Campaign 22, seeds 2901-2930**, n = 30, 214 cells, 6,420 runs (groups `r22t` 102, `r22f` 38, `r22w` 40, `r22c` 34).
+  Totals: fourteen staggered campaigns (9 to 22), 2,775 cells, 83,250 runs.
+- **Modes:** sampling `n1` unsampled, `n100` 1:100, `n1000` 1:1000, `n1000w5` 1:1000 with 5 s windows ("sampled
+  telemetry" in the text = packet sampling, each sampled packet counted N times); `rl` = "rate action" (matches admitted
+  at 2.5 Mb/s, 1.1 x the users' 2.24 Mb/s peak at 328 B); split modes S (one detector), P (views at 3,000), Q (views at
+  750), H ("share-scaled", 1,200/900/600/300). Group W = "4:3:2:1" (users and attackers); group C = "70% of the attackers
+  behind one router" (7:1:1:1, users even).
+- **Where the tables live:** supplement `tab:s-r22-t`, `tab:s-r22-f`, `tab:s-r22-wc`, section `sec:s-r22`; model section
+  `sec:s-model`; main text Sections `sec:res-r22` and `sec:disc-model`.
+- **Verdict wording the paper must keep:** all seven rules hold, also after Holm. The model predicted five of them (R22-2,
+  R22-3, R22-4, R22-5 with R22-5b flagged at risk, R22-7), made no prediction for R22-1 or R22-6, and underestimated how
+  often sampled triggers fire on the users (28 of 30 all-UDP runs at 1:100). At 1:1000 with all-UDP users the stack's
+  CDR is 0.012 to 0.067 and FQ-host beats it on 15x4 (reported, not registered).
+- **Bibliography:** campaign 22 adds no reference.
+
+## Round 21 (added after campaign 21; adds to the round-20, round-19, round-18, round-17, round-16, round-15, round-14 and round-7 blocks, supersedes nothing)
+
+Plan: `docs/plans/2026-12-08-p1-round21.md`; analysis `tools/p1_round21_analysis.py`; outputs
+`results/p1/p1_round21_{rules,holm}.txt`, `p1_round21_cells.csv`, `p1_round21_analysis_stdout.txt`; table
+`tools/p1_round21_tables.py`; queue `tools/run_p1_round21_queue.sh`.
+
+- **Campaign 21, seeds 2801-2830**, n = 30, 96 cells, 2,880 runs (groups `r21r` 48, `r21a` 36, `r21b` 12). Label form
+  `r21<g>_<pop><scen>_<design>[_P|_Q]`. Totals: thirteen staggered campaigns (9 to 21), 2,561 cells, 76,830 runs.
+- **Modes:** S (no suffix) = one view, the edge router, trigger 3,000 pps (as campaign 20); P (`_P`) = `--ingressViews=1`,
+  four views each with the 3,000 pps trigger; Q (`_Q`) = `--ingressViews=1 --viewThreshold=750`, four views at 750 pps.
+  All on campaign 20's topology. "Split detection", "one detector per access router" and "views" in the text mean P or Q;
+  W_S, W_P, W_Q are the winning sets taken over None-free designs of that mode (fqhost and ppsaclc belong to every mode).
+- **Names:** group R = `u` / `v` x `dist`, `oog40`, `split15` (as campaign 20); group A = `distz`, `n100` (as campaign 20);
+  group B = the users alone (`ubase`, `vbase`); references `r21b_ubase_none`, `r21b_vbase_none`.
+- **Holm:** 18 distinct contrasts, 12 dropped as identical to zero, 1 merged, 16 of 18 survive (one-sided 0.025); the failed
+  ones are the R21-4 contrasts at P on `vdistz` and `vn100`.
+- **Where the table lives:** supplement `tab:s-r21-sets` (`supplement/tables/tableS_r21_sets.tex`), section `sec:s-r21`;
+  main text Section `sec:res-topo2` ("Round Trips and Split Detection").
+- **Verdict wording the paper must keep:** four of five rules hold. With each view's trigger at the router's 3,000 pps no view
+  fires on dist, oog40 or split15 (predicted by the calibration seed): FS-any equals None on every seed and the stack equals
+  FQ-host (R21-3). Scaled to 750 pps, FS-any+FQ-host is best in all 6 group-R sets (R21-1) and FS-any is non-inferior to the
+  one-view rule (R21-2, upper bounds at most +0.012). R21-4 fails: the 82 pps limit at 3,000 pps is outside W_P on v distz
+  (+0.042) and v n100 (+0.025); at 750 it is in W_Q in all four. R21-5 holds: on the users alone the scaled rule costs at
+  most +0.003 (fired in 18 of 30 all-UDP runs, never with TCP+UDP users).
+- **Bibliography:** campaign 21 adds no reference.
+
+## Round 20 (added after campaign 20; adds to the round-19, round-18, round-17, round-16, round-15, round-14 and round-7 blocks, supersedes nothing)
+
+Plan: `docs/plans/2026-12-08-p1-round20.md`; analysis `tools/p1_round20_analysis.py`; outputs
+`results/p1/p1_round20_{rules,holm}.txt`, `p1_round20_cells.csv`, `p1_round20_analysis_stdout.txt`; tables
+`tools/p1_round20_tables.py`; queue `tools/run_p1_round20_queue.sh`.
+
+- **Campaign 20, seeds 2701-2730**, n = 30, 78 cells, 2,340 runs (groups `r20r` 38, `r20a` 24, `r20l` 16). Label form
+  `r20<g>_<pop><scen>[_L30]_<design>[_dN]`. Totals: twelve staggered campaigns (9 to 20), 2,465 cells, 73,950 runs.
+- **Topology:** every cell runs `--accessRouters=4 --accessRate=100Mbps --accessDelays=2,10,25,50` (new flags, harness
+  commit 35a1215): four access routers, one-way 2/10/25/50 ms links at 100 Mb/s, hosts attached round-robin, FIFO of 100,000
+  packets on the access devices; default `--accessRouters=0` is the old dumbbell, byte-identical (gate
+  `results/p1/verify_lab7_round20.log`). "Multi-ingress topology" in the text means this configuration.
+- **Names:** group R = length rule, populations `u` / `v` x floods `dist` (30 x 2 Mb/s, 1024 B, port 8080), `oog40` (40 x
+  1.5 Mb/s, port+shape mimicry), `split15` (15 x 4 Mb/s, mimicry) as campaign 14, 8 s window, designs `none`, `fqhost`,
+  `fsany`, `fsanyfq`, `pablip`, `thrppsc`, references `r20r_ubase_none`, `r20r_vbase_none`. Group A = copied size on the
+  users' port: `distz` (30 hosts, 300 B, port 8080), `n100` (100 hosts, 300 B, 250 pps per host), designs `none`,
+  `fqhost`, `fsanyfq`, `pablip`, `thrppsc`, `ppsaclc`; references shared with group R. Group L = install latency, `u` x
+  `split15`, `oog40`, `b100` (100 x 0.6 Mb/s), 30 s attacks (`_L30`, window (10, 40] s), designs `none`, `fqhost`, `fsanyfq`,
+  `fsanyfq_d10`, `fsany_d10` (`_d10` = `--actDelay=10`), reference `r20l_ubase_L30_none`.
+- **Holm:** 9 distinct contrasts (six R20-2, two R20-4a, one R20-4b), 4 dropped as identical to zero (R20-3), 0 merged, 8 of 9
+  survive (one-sided 0.025); the failed one is R20-2 on `vsplit15` (p = 0.0514). All rules hold after Holm (R20-2 with the
+  registered slack of 1).
+- **Where the tables live:** supplement `tab:s-r20-sets`, `tab:s-r20-latency` (`supplement/tables/tableS_r20_*.tex`), section
+  `sec:s-r20`.
+- **Verdict wording the paper must keep:** on the multi-ingress topology with RTTs of 2 to 50 ms one way, FS-any+FQ-host is the
+  best design in all 6 group-R sets (R20-1, 6/6); FS-any alone is in W_s^0.02 in 5 of 6 (R20-2) and misses only v `split15`
+  (+0.0159 [+0.0110, +0.0209]); Two-level-pps-82 is in W_s^0.02 in all 4 group-A sets and is identical to PPS-82 on every seed
+  (R20-3, 4/4); the 10-window install-latency cost of the stack is +0.0016 (`split15`) and +0.0063 (`oog40`), non-inferior,
+  and +0.0437 on `b100`, not non-inferior (upper bound +0.0469; campaign 19: +0.040) (R20-4); reported only: Two-level
+  - FQ-host on `distz` is -0.0482 (u) and +0.0224 (v); FS-any with 10 windows - FS-any+FQ-host is +0.175 to +0.178.
+- **Bibliography:** campaign 20 adds no reference.
+
+## Round 19 (added after campaign 19; adds to the round-18, round-17, round-16, round-15, round-14 and round-7 blocks, supersedes nothing)
+
+Plan: `docs/plans/2026-12-07-p1-round19.md`; analysis `tools/p1_round19_analysis.py`; outputs
+`results/p1/p1_round19_{rules,holm}.txt`, `p1_round19_cells.csv`; tables `tools/p1_round19_tables.py`; queue
+`tools/run_p1_round19_queue.sh`.
+
+- **Campaign 19, seeds 2601-2630**, n = 30, 56 cells, 1,680 runs (groups `r19l` 28, `r19n` 28). Label form
+  `r19<g>_<pop><scen>[_L30]_<design>[_dN]`. Totals: eleven staggered campaigns (9 to 19), 2,387 cells, 71,610 runs.
+- **Names:** group L = install latency at scale: population `u` (80 users at 1 Mb/s, TCP on 80/443 + UDP on 8080) under a
+  port+shape mimicry flood of 1024 B packets, 60 Mb/s in total, 10-40 s (`_L30`, simulation 62 s), spread over `b100` =
+  100 x 0.6 Mb/s, `b500` = 500 x 0.12 Mb/s, `b1000` = 1000 x 0.06 Mb/s; designs as campaign 14 (`fsany`, `fsanyfq`, with
+  `_d5` / `_d10` = `--actDelay=5` / `10`, N IDS windows of 1 s) plus `fqhost`, `portaclfq` (Port ACL+FQ-host) and `none`;
+  reference `r19l_ubase_L30_none` (no attacker). Group N = crowds of new users at the usual per-user rate: `n160u`, `n160v`,
+  `n240u`, `n240v` = 160 or 240 users at 1 Mb/s (2 and 3 times the 80 users), `u` = TCP on 80/443 + UDP on 8080, `v` = all
+  UDP, no attacker (`--numAttackers=0`), window (10, 18] s, CDR reference is the crowd's own `none` cell; designs `none`,
+  `fqhost`, `thrppsc` (Two-level-pps-82), `ppsaclc` (PPS-82), `fsany`, `fsanyfq`, `pablip`.
+- **Registered secondary (decides nothing):** the CDR with each bin capped at the reference bin, bins of 0.5 s and 2 s
+  (`cdr05_mean`, `cdr2_mean` in `p1_round19_cells.csv`).
+- **Holm:** 3 distinct contrasts (the R19-1 contrasts), 8 dropped as identical to zero (R19-2a and R19-2b), 0 merged, 0
+  survive (one-sided 0.025); R19-2a and R19-2b hold after Holm (0 of 0 contrasts survive), R19-1 does not hold.
+- **Where the tables live:** supplement `tab:s-r19-latency`, `tab:s-r19-crowds` (`supplement/tables/tableS_r19_*.tex`),
+  section `sec:s-r19`.
+- **Verdict wording the paper must keep:** the length rule in front of FQ-host is not shown robust to 10 s of install latency
+  at 100 to 1,000 hosts (0 of 3 floods; +0.040, +0.156, +0.185); FQ-host alone at 500 and 1,000 hosts is worse than None, so
+  the stack's latency robustness depends on FQ-host protecting the users until the rule arrives, which holds only while hosts
+  are few; the calibrated threshold and the always-on 82 pps limit are safe on a crowd of new users at the usual rate (4 of 4
+  crowds each), while FS-any and FS-any+FQ-host drop the all-UDP crowds (CDR 0.494 at 160 users, 0.249 at 240).
+- **Bibliography:** campaign 19 adds no reference.
+
+## Round 18 (added after campaign 18; adds to the round-17, round-16, round-15, round-14 and round-7 blocks, supersedes nothing)
+
+Plan: `docs/plans/2026-12-07-p1-round18.md`; analysis `tools/p1_round18_analysis.py`; outputs
+`results/p1/p1_round18_{rules,holm}.txt`, `p1_round18_cells.csv`; tables `tools/p1_round18_tables.py`; queue
+`tools/run_p1_round18_queue.sh`.
+
+- **Campaign 18, seeds 2501-2530**, n = 30, 116 cells, 3,480 runs (groups `r18e` 72, `r18m` 32, `r18r` 12). Label form
+  `r18<g>_<pop><scen>_<design>`. Main paper totals now: ten staggered campaigns (9 to 18), 2,331 cells, 69,930 runs.
+- **Names:** Hashlimit-463k (`hlc`: per-source token-bucket policer, `--defense=hashlimit --hlRate=463kbps`, the users' peak
+  byte rate 52,584 B/s x 1.1, always on); Two-level-pps-273 (`thrppsw`: `--ppsLevel2Low=273`, calibrated on mixed-size
+  users: 248 pps x 1.1); populations `w` = 80 all-UDP users with one packet size each drawn from 200-1400 B
+  (`--legitSizeMix=1`), `x` = `u` (TCP+UDP) with the same size mix; floods `n300`, `n500`, `n1000` = 300 x 0.2, 500 x 0.12,
+  1000 x 0.06 Mb/s (300 B, port 8080, 60 Mb/s in total); crowds `c20u`, `c20t`, `c80u` (flash, no attacker; CDR reference is
+  the crowd's own `none` cell).
+- **Holm:** 20 distinct contrasts, 9 dropped as identical to zero, 0 merged, 0 survive (one-sided 0.025); R18-1b and R18-2
+  hold after Holm (0 of 0 contrasts survive), the other verdicts do not hold.
+- **Where the tables live:** supplement `tab:s-r18-spread`, `tab:s-r18-mixed`, `tab:s-r18-crowds`, `tab:s-r18-onset`,
+  `tab:s-r18-cells` (`supplement/tables/tableS_r18_*.tex`), section `sec:s-r18`.
+- **Verdict wording the paper must keep:** the 82 pps threshold is not shown to survive spreading the flood over 300 to
+  1,000 hosts (1 of 6 sets; it equals None at n500 and n1000); campaign 17's copied-size result replicates on new seeds (4 of
+  4 sets); a per-source policer at 463 kb/s is not shown to substitute for the threshold (0 of 4); with mixed-size users
+  neither the 82 pps nor the 273 pps threshold is shown to stay in the winning set (0 of 4 each); the threshold is not shown
+  safe on crowds (0 of 3).
+- **Bibliography:** campaign 18 adds no reference.
+
+## Round 17 (added after campaign 17; adds to the round-16, round-15, round-14 and round-7 blocks, supersedes nothing)
+
+Plan: `docs/plans/2026-12-06-p1-round17.md`; analysis `tools/p1_round17_analysis.py`; outputs
+`results/p1/p1_round17_{rules,holm}.txt`, `p1_round17_cells.csv`; tables `tools/p1_round17_tables.py`; queue
+`tools/run_p1_round17_queue.sh`.
+
+- **Campaign 17, seeds 2401-2430**, n = 30, 196 cells, 5,880 runs (groups `r17t` 36, `r17c` 88, `r17s` 52, `r17x` 20).
+  Label form `r17<g>_<pop><scen>[_L30|_L120][_<cond>]_<design>`. Main paper totals now: nine staggered campaigns (9 to 17),
+  2,215 cells, 66,450 runs.
+- **Names:** Two-level-pps-82 (`thrppsc`: `--defense=twolevel_thr --threshold=3000 --ppsLevel2=1000 --ppsLevel2Low=82`,
+  the per-source limit calibrated on the 80 users: 74 pps x 1.1); PPS-82 (`ppsaclc`: the same limit applied from the first
+  window, `--threshold=0 --ppsLevel2=82 --ppsLevel2Low=82`); FlowSpec-any (`fsany`); conditions `rto02da` (0.2 s minimum
+  RTO plus 40 ms delayed ACK) and `rto02dabuf250` (the same plus 250-packet buffers); populations `U` and `V` = 240 users at
+  3x scale (60 Mb/s bottleneck, 3000-packet queue); floods `n60s`, `n100s` = `n60`, `n100` with on/off shaping, `distz3` =
+  90 x 2 Mb/s, `ood73` = 300 x 0.6 Mb/s at 1024 B.
+- **Holm:** 29 distinct contrasts, 20 dropped as identical to zero, 0 merged, 21 survive (one-sided 0.025); R17-3 does not
+  hold after Holm.
+- **Where the tables live:** supplement `tab:s-r17-tcp`, `tab:s-r17-cal`, `tab:s-r17-shaped`, `tab:s-r17-scale`,
+  `tab:s-r17-cells` (`supplement/tables/tableS_r17_*.tex`), section `sec:s-r17`.
+- **Verdict wording the paper must keep:** R15-4 and R16-1 are withdrawn (200 ms delayed-ACK artefact); under Linux-like TCP
+  (0.2 s RTO, 40 ms delayed ACK, with and without 250-packet buffers) Two-level beats FQ-host at 8 s and a per-source
+  detector wins 30 s and 120 s; a packet-rate limit calibrated on the users (82 pps) matches the forest in 12 of 12 sets and
+  needs no trigger, so "only the forest" is not to be written; per-source attribution survives on/off shaping (7 of 8 sets);
+  at 3x scale the layered stack and Two-level's 8 s win with TCP users hold, FQ-host's 8 s win with all-UDP users is not
+  shown.
+- **Bibliography:** campaign 17 adds no reference.
+
+## Round 16 (added after campaign 16; adds to the round-15, round-14 and round-7 blocks, supersedes nothing)
+
+Plan: `docs/plans/2026-12-05-p1-round16.md`; analysis `tools/p1_round16_analysis.py`; outputs
+`results/p1/p1_round16_{rules,holm}.txt`, `p1_round16_cells.csv`; tables `tools/p1_round16_tables.py`; queue
+`tools/run_p1_round16_queue.sh`.
+
+- **Campaign 16, seeds 2301-2330**, n = 30, 116 cells, 3,480 runs (groups `r16t` 36, `r16h` 16, `r16n` 64). Label form
+  `r16<g>_<pop><scen>[_L30|_L120][_<cond>]_<design>`. Main paper totals now: eight staggered campaigns (9 to 16), 2,019
+  cells, 60,570 runs.
+- **Names:** FQ-host (64k) = `fqhost64k` (`--defense=fq_host --fqFlows=65536`); FS-any+FQ-host (64k) = `fsanyfq64k`;
+  floods `n60` = 60 hosts x 1 Mb/s and `n100` = 100 hosts x 0.6 Mb/s, 300 B on port 8080 (per-host 417 and 250 pps, below
+  TL-pps's 515 pps limit); conditions `rto02` (0.2 s minimum RTO) and `rto02buf250` (0.2 s minimum RTO plus 250-packet
+  buffers).
+- **Holm:** campaign 16 uses the corrected definition (one-sided in the direction of each contrast's own claim;
+  identical or negated vectors merged): 23 contrasts, 23 survive. Campaign 15's family is reported in the paper as
+  recomputed post hoc: 62 distinct contrasts, all survive (registered family: 82, 47 survived).
+- **Where the tables live:** supplement `tab:s-r16-tcp`, `tab:s-r16-hash`, `tab:s-r16-hosts`, `tab:s-r16-cells`
+  (`supplement/tables/tableS_r16_*.tex`), section `sec:s-r16`; no new main-paper table.
+- **Verdict wording the paper must keep:** with TCP users the per-source detectors win 30 and 120 s attacks with the 1 s
+  RTO and with a 0.2 s RTO, but with a 0.2 s RTO and 250-packet buffers FQ-host is the only member at 30 s (Two-level
+  beats FQ-host again at 120 s); FQ-host's fall with the number of hosts is not a hash-bucket artefact (65,536 buckets
+  change its CDR by at most 0.007) and it is worse than None at 1,000 hosts; TL-pps never fires once each host sends
+  below 515 pps (runs identical to None), while Two-level stays best at 60 and 100 hosts except with all-UDP users at
+  8 s, where FS-any+FQ-host wins; campaign 15's distz results replicated.
+- **Bibliography:** campaign 16 adds no reference.
+
+## Round 15 (added after campaign 15; adds to the round-14 and round-7 blocks, supersedes nothing)
+
+Plan: `docs/plans/2026-12-05-p1-round15.md` (amendment A1 and its correction in section 9); analysis
+`tools/p1_round15_analysis.py`; outputs `results/p1/p1_round15_{rules,holm}.txt`, `p1_round15_cells.csv`; tables
+`tools/p1_round15_tables.py`.
+
+- **Campaign 15, seeds 2201-2230**, n = 30, 210 cells, 6,300 runs (groups `r15d` 42, `r15c` 53, `r15k` 48, `r15s` 41,
+  `r15p` 26). Label form `r15<g>_<pop><scen>[_L30|_L120][_<cond>]_<design>`; `_L120` = 120 s attack (10-130 s, simulation
+  152 s). Main paper totals now: seven staggered campaigns (9 to 15), 1,903 cells, 57,090 runs; Holm 82 contrasts, 47 survive.
+- **Design count: 20** (the 18 rows of `tab:designs` before campaign 15 plus Port ACL and Port ACL+FQ-host; references
+  None and None (10240p) not counted), in six families: queueing, static filter, aggregate, per-source rate, per-source
+  forest, layered. The earlier "19" was an off-by-one.
+- **Names:** Port ACL (`portacl`, `--defense=portacl`: always on, drops UDP to the victim on ports 80 and 443);
+  Port ACL+FQ-host (`portaclfq`); TL-pps in tables = Two-level-pps (`thrpps`); FS-any+FQ-host in tables =
+  FlowSpec-any+FQ-host (`fsanyfq`).
+- **Conditions (group K):** `rto02` = TCP minimum RTO 0.2 s; `buf250` = bottleneck FIFO and every FQ-CoDel 250 packets;
+  `fq1000` = FQ-CoDel limit 1000 packets; default TCP is CUBIC, 1,200 B segments, 1 s minimum RTO.
+- **Where the tables live:** `tab:r15dur` (`tables/table_r15_duration.tex`) and `tab:r15scale`
+  (`tables/table_r15_scale.tex`, table*) in the main paper; supplement `tab:s-r15-crowd`, `tab:s-r15-tcp`,
+  `tab:s-r15-cells` (`supplement/tables/tableS_r15_*.tex`), section `sec:s-r15`. `tab:crowd` (campaign 10) moved from the
+  main paper to the supplement (input as `../tables/table_r10_crowd.tex` in `sec:s-r10`; cited as `S-tab:crowd`).
+- **Verdict wording the paper must keep:** with all-UDP users the winner on the 300 B port-8080 flood depends on attack
+  duration (FQ-host at 8 s, Two-level-pps at 30 and 120 s); Two-level's 8 s win with TCP users holds with the 1 s minimum
+  RTO only (inconclusive at 0.2 s, beaten at 0.2 s + 250 packets); FlowSpec-any and the stack drop UDP flash crowds
+  (CDR 0.39 and 0.48) and spare only the TCP crowd; the stack stays in W_s^0.02 up to 1,000 hosts; Port ACL+FQ-host is
+  not as good as the stack (4/10 non-inferior; the stack beats it on 6/10).
+- **Bibliography:** campaign 15 adds no reference.
+
+## Round 14 (added after campaign 14; adds to the round-7 block below, supersedes nothing)
+
+Plan: `docs/plans/2026-12-04-p1-round14.md`; analysis `tools/p1_round14_analysis.py`; outputs
+`results/p1/p1_round14_{rules,holm,posthoc}.txt`, `p1_round14_cells.csv`.
+
+- **Campaign 14, seeds 2101-2130**, n = 30, 290 cells, 8,700 runs (groups `r14t` 180, `r14s` 67, `r14l` 43), disjoint from
+  every earlier block. Label form `r14<g>_<pop><scen>[_L30]_<design>[_dN]`; `_L30` = 30 s attack (10-40 s, simulation 62 s).
+- **Populations** (80 users, 1 Mb/s each): `u` = TCP on 80/443 and UDP on 8080, fixed sizes; `v` = all UDP, fixed sizes;
+  `w` = all UDP with `--legitSizeMix=1`.
+- **Install latency** `_dN` = `--actDelay=N` (N IDS windows of 1 s); in campaign 14 N = 0, 5, 10 (`_d0` = no delay).
+- **Where the tables live:** `tab:r14` (group T, 8 s) and `tab:latency` (group L) are in the main paper; supplement tables
+  `tab:s-r14-long`, `tab:s-r14-onset`, `tab:s-r14-posthoc`, `tab:s-r14-cells` (`supplement/tables/tableS_r14_*.tex`);
+  supplement section `sec:s-r14` (cited from the main paper as `S-sec:s-r14`). `tab:r13` and `tab:delay` moved from the
+  main paper to the supplement (`tableS_r13_main.tex`, `tableS_r13_delay.tex`, in `sec:s-r13`; cited as `S-tab:r13`,
+  `S-tab:delay`).
+
+| id | Name | flags |
+| :--- | :--- | :--- |
+| hl05 | Hashlimit-0.5M (HL-0.5M) | `--defense=hashlimit --hlRate=0.5Mbps` |
+| `<design>_d0` / `_d5` / `_d10` | `<design>` with 0 / 5 / 10 windows of install latency | the design's flags plus `--actDelay=N` |
+
+| Metric | Definition |
+| :--- | :--- |
+| **W_s^{0.02}** | `$W_s^{0.02}$`: best (lowest mean CDR in D11 without None) plus every design whose 95% paired-t CI upper bound of (D - best) is at most +0.02; "beats" = CI of the difference below -0.02. The old W_s is printed beside it. Applied post hoc to campaigns 12 and 13 (`p1_round14_posthoc.txt`, `tab:s-r14-posthoc`) |
+| **goodput CDR** | CDR computed from application goodput of legitimate users (victim `PacketSink` `Rx` trace, packets from legitimate source addresses only; excludes TCP retransmissions); columns `legit_goodput_mbps`, `aw_legit_goodput_mbps` |
+| **outage** | fraction of 0.5 s attack-window bins in which a run's user throughput is below 50% of the reference run's same bin (same seed, same population and duration); a fraction, 0 to 1 |
+| **onset CDR** | CDR over the bins in (10, 12] s of the attack window |
+| **steady CDR** | CDR over the bins in (12, end of window] s; negative = users above the reference run |
+
 ## Round 7 (supersedes the round-4 and round-6 blocks where they conflict)
 
 Plan: `docs/plans/2026-10-22-p1-round7.md` (cells, metrics, decision rules R7-1..R7-5) and
@@ -53,6 +347,9 @@ Design names (id = design id in `tools/run_p1_round7.sh` and `DESIGN_LABEL`):
 | pablip_rs2 / pablip_rs10 | Two-level (rs2) / (rs10) | pablip with replicate forests `random_state` 2 / 10 |
 | pablip1k | Two-level @1000 | pablip with `--threshold=1000` |
 | thrbytes | Two-level-bytes | `--defense=twolevel_thr --level2Feature=byte_rate --bpsLevel2=876054 --bpsLevel2Low=451168` |
+| fsanyfq | FlowSpec-any+FQ-host | fsany (`--defense=flowspec --threshold=3000 --flowspecAnyPort=1`) plus `--innerQdisc=fqhost` |
+| `<design>_d2` | `<design>`+2w | the design's flags plus `--actDelay=2` (mitigation takes effect from the third consecutive trigger window; every detector-driven design) |
+| fsanyh5 | FlowSpec-any (hold 5) | fsany plus `--flowspecHold=5` |
 | fqb2ip / fqpablip / fqpip | FQ+Forest / FQ+Two-level / FQ+Two-level+loop | design above plus `--innerQdisc=fqcodel` |
 
 Old code to new name (use the new name everywhere in prose, captions and tables; the old codes survive
@@ -248,6 +545,31 @@ Related-work keys added 2026-10-22 for round 7 (each verified against Crossref b
 | `lee2013codef` | Crossref DOI 10.1145/2535372.2535398 (ACM CoNEXT 2013) |
 | `xu2022xatu` | Crossref DOI 10.1145/3555050.3569121 (ACM CoNEXT 2022) |
 | `fu2021whisper` | Crossref DOI 10.1145/3460120.3484585 (ACM CCS 2021) |
+
+Keys added 2026-12-03 for the campaign-12 revision (each resolved by DOI on Crossref on 2026-12-03; the three
+2024-2026 journal keys were already in `refs.bib` as verified entries, Crossref has no abstract for them, so
+claims are title-level only):
+
+| key | verification |
+| :--- | :--- |
+| `shafi2024bccc` | Crossref DOI 10.3390/info15040195 (Information 15(4):195, 2024) |
+| `floyd1991phase` | Crossref DOI 10.1145/122419.122421 (ACM SIGCOMM CCR 21(2):26-42, 1991) |
+| `mahajan2001redpd` | Crossref DOI 10.1109/icnp.2001.992899 (ICNP 2001, pp. 192-201) |
+| `wagner2021united` | Crossref DOI 10.1145/3460120.3485385 (ACM CCS 2021, pp. 970-987) |
+| `chen2024excalibur` | Crossref DOI 10.1109/tnet.2023.3281449 (IEEE/ACM ToN) |
+| `kumar2025collateral` | Crossref DOI 10.1109/tifs.2024.3516560 (IEEE TIFS) |
+| `hasan2026detection2policy` | Crossref DOI 10.1109/tnsm.2026.3701638 (IEEE TNSM) |
+
+Keys added 2026-12-04 for the campaign-13 revision (each resolved by DOI on Crossref on 2026-12-04; Crossref has no
+abstract for any of them, so claims are title-level only):
+
+| key | verification |
+| :--- | :--- |
+| `kumari2009rfc5635` | Crossref DOI 10.17487/RFC5635 (RFC Editor, RFC 5635, 2009) |
+| `dietzel2016blackholing` | Crossref DOI 10.1007/978-3-319-30505-9_24 (PAM 2016, LNCS, pp. 319-332) |
+| `jonker2018blackholing` | Crossref DOI 10.1145/3278532.3278571 (IMC 2018, pp. 457-463) |
+| `pan2000choke` | Crossref DOI 10.1109/infcom.2000.832269 (IEEE INFOCOM 2000, vol. 2, pp. 942-951) |
+| `feng2001sfb` | Crossref DOI 10.1109/INFCOM.2001.916648 (IEEE INFOCOM 2001, vol. 3, pp. 1520-1529) |
 
 Five entries previously listed here (`bhuiyan2022mlids`, `nguyen2024fedids`,
 `alshammari2023ddos`, `sacco2023deep`, `wang2025darwin`) matched no publication

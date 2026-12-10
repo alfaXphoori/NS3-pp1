@@ -1,0 +1,209 @@
+# POST HOC re-analysis of the Holm families of campaigns 14, 15 and 16 under the definition revised after review r17 (docs/plans/2026-12-06-p1-round17.md section 6). NOT registered; written after the campaign-14/15/16 verdicts. Every contrast a registered verdict rests on is tested one-sided at 0.025 in the direction of the registered claim (ni: membership / non-inferiority, H0 d >= +0.02; gt02: exclusion / CI above +0.02, H0 d <= +0.02; sup: beats, H0 d >= -0.02; gt0: CI above 0, H0 d <= 0; neg: negative, H0 d >= 0), failed claims stay in the family, identical or exactly negated per-seed vectors count once, all-zero vectors are dropped and listed, Holm step-down at familywise 0.025. Recomputed from results/p1/lab7_round1{4,5,6}_attackwindow.csv through tools/p1_round1{4,5,6}_analysis.py; registered verdicts and registered Holm files are unchanged.
+# direction choices where the rule text does not fix one are documented in the docstring of tools/p1_posthoc_holm_r17def.py (N1-N6).
+
+=== CAMPAIGN 14 (POST HOC) ===
+family size: 58 claim contrasts -> 58 distinct tests after merging (0 duplicates merged, 0 of them negated orientations of the same contrast), 0 all-zero dropped, 45 of 58 survive Holm at 0.025 (one-sided); 58 contrast estimates asserted equal to the registered file
+non-surviving contrasts (claim | estimate [95% CI] | one-sided p | Holm p | verdicts):
+  r14t_vdistz_pablip-r14t_vdistz_fqhost [cdr] | beats: H0 d>=-0.02 | +0.03531 [+0.02811, +0.04251] | p=1 | Holm p=1 | R14-1:v
+  r14t_vdistz_pablip-r14t_vdistz_fsany [cdr] | beats: H0 d>=-0.02 | -0.01599 [-0.02646, -0.00552] | p=0.78 | Holm p=1 | R14-1:v
+  r14t_vdistz_pablip-r14t_vdistz_fq [cdr] | beats: H0 d>=-0.02 | +0.00346 [-0.00444, +0.01137] | p=1 | Holm p=1 | R14-1:v
+  r14t_vdistz_pablip-r14t_vdistz_fsanyfq [cdr] | beats: H0 d>=-0.02 | +0.00221 [-0.00746, +0.01189] | p=1 | Holm p=1 | R14-1:v
+  r14t_vdistz_pablip-r14t_vdistz_aggsig [cdr] | beats: H0 d>=-0.02 | -0.00132 [-0.01091, +0.00827] | p=1 | Holm p=1 | R14-1:v
+  r14t_vdistz_L30_fqhost-r14t_vdistz_L30_thrpps [cdr] | member/non-inferior: H0 d>=+0.02 | +0.05515 [+0.04981, +0.06049] | p=1 | Holm p=1 | R14-3:v
+  r14l_usplit15_L30_fsany_d0-r14l_usplit15_L30_fqhost [cdr] | beats: H0 d>=-0.02 | -0.01074 [-0.01273, -0.00875] | p=1 | Holm p=1 | R14-5:d0
+  r14l_usplit15_L30_fsany_d5-r14l_usplit15_L30_fqhost [cdr] | beats: H0 d>=-0.02 | +0.03304 [+0.02848, +0.03761] | p=1 | Holm p=1 | R14-5:d5
+  r14l_udist_L30_fsany_d5-r14l_udist_L30_fqhost [cdr] | beats: H0 d>=-0.02 | +0.02011 [+0.01479, +0.02543] | p=1 | Holm p=1 | R14-5:d5
+  r14l_uoog40_L30_fsany_d5-r14l_uoog40_L30_fqhost [cdr] | beats: H0 d>=-0.02 | -0.01590 [-0.02254, -0.00926] | p=0.892 | Holm p=1 | R14-5:d5
+  r14l_udist_L30_fsany_d10-r14l_udist_L30_fqhost [cdr] | beats: H0 d>=-0.02 | +0.18556 [+0.17677, +0.19435] | p=1 | Holm p=1 | R14-5:d10
+  r14l_usplit15_L30_fsany_d10-r14l_usplit15_L30_fqhost [cdr] | beats: H0 d>=-0.02 | +0.15748 [+0.14948, +0.16549] | p=1 | Holm p=1 | R14-5:d10
+  r14l_uoog40_L30_fsany_d10-r14l_uoog40_L30_fqhost [cdr] | beats: H0 d>=-0.02 | +0.11063 [+0.10218, +0.11908] | p=1 | Holm p=1 | R14-5:d10
+registered verdicts:
+  R14-1:u: per-source attribution pays for population u (pablip beats all 7 designs without a per-source detector)
+      made unadjusted: yes; contrasts it rests on: 7 distinct, 7 survive; rule requirement recounted on survivors: yes
+      R14-1:u holds after Holm (revised definition): yes
+  R14-1:v: per-source attribution pays for population v (pablip beats all 7 designs without a per-source detector)
+      made unadjusted: no; contrasts it rests on: 7 distinct, 2 survive; rule requirement recounted on survivors: no
+      R14-1:v holds after Holm (revised definition): no (claim not made unadjusted)
+  R14-2: Two-level trades a deeper outage for its CDR (u outage CI above 0)
+      made unadjusted: yes; contrasts it rests on: 1 distinct, 1 survive; rule requirement recounted on survivors: yes
+      R14-2 holds after Holm (revised definition): yes
+  R14-3:u: the 8 s ranking holds at 30 s for u (8 s best in the 30 s W_s^0.02 in >= 3 of 4 floods)
+      made unadjusted: yes; contrasts it rests on: 1 distinct, 1 survive; rule requirement recounted on survivors: yes
+      R14-3:u holds after Holm (revised definition): yes
+  R14-3:v: the 8 s ranking holds at 30 s for v (8 s best in the 30 s W_s^0.02 in >= 3 of 4 floods)
+      made unadjusted: yes; contrasts it rests on: 2 distinct, 1 survive; rule requirement recounted on survivors: yes
+      R14-3:v holds after Holm (revised definition): no (1 of 2 contrasts survive)
+  R14-4a: size diversity alone does not remove the length rule's advantage (fsany in W_s^0.02 in >= 2 of 3)
+      made unadjusted: yes; contrasts it rests on: 2 distinct, 2 survive; rule requirement recounted on survivors: yes
+      R14-4a holds after Holm (revised definition): yes
+  R14-4b: the length rule fails against size-copying attackers (fsany not in W_s^0.02 in >= 2 of 3)
+      made unadjusted: yes; contrasts it rests on: 3 distinct, 3 survive; rule requirement recounted on survivors: yes
+      R14-4b holds after Holm (revised definition): yes
+  R14-5:d0: fsany_d0 beats fqhost in >= 2 of 3 floods (registered verdict for N >= 5: does not beat at any)
+      made unadjusted: yes; contrasts it rests on: 3 distinct, 2 survive; rule requirement recounted on survivors: yes
+      R14-5:d0 holds after Holm (revised definition): no (2 of 3 contrasts survive)
+  R14-5:d5: fsany_d5 beats fqhost in >= 2 of 3 floods (registered verdict for N >= 5: does not beat at any)
+      made unadjusted: no; contrasts it rests on: 3 distinct, 0 survive; rule requirement recounted on survivors: no
+      R14-5:d5 holds after Holm (revised definition): no (claim not made unadjusted)
+  R14-5:d10: fsany_d10 beats fqhost in >= 2 of 3 floods (registered verdict for N >= 5: does not beat at any)
+      made unadjusted: no; contrasts it rests on: 3 distinct, 0 survive; rule requirement recounted on survivors: no
+      R14-5:d10 holds after Holm (revised definition): no (claim not made unadjusted)
+  R14-7: FQ-host behind the length rule costs nothing (upper bound <= +0.02 in all 22 floods)
+      made unadjusted: yes; contrasts it rests on: 22 distinct, 22 survive; rule requirement recounted on survivors: yes
+      R14-7 holds after Holm (revised definition): yes
+  R14-8: campaign-12 headline contrasts replicate (fsany in W_s^0.02 at dist, oog40, split15; pablip - fqhost negative at distz)
+      made unadjusted: yes; contrasts it rests on: 4 distinct, 4 survive; rule requirement recounted on survivors: yes
+      R14-8 holds after Holm (revised definition): yes
+
+=== CAMPAIGN 15 (POST HOC) ===
+family size: 50 claim contrasts -> 47 distinct tests after merging (2 duplicates merged, 0 of them negated orientations of the same contrast), 1 all-zero dropped, 28 of 47 survive Holm at 0.025 (one-sided); 50 contrast estimates asserted equal to the registered file
+registered file had 82 rows; contrasts no verdict rests on are outside the revised family (N1)
+dropped (all-zero vector): r15c_c20tflash_fsany [cdr] claim member/non-inferior: H0 d>=+0.02 (verdicts R15-2:a); claim true by exact equality
+non-surviving contrasts (claim | estimate [95% CI] | one-sided p | Holm p | verdicts):
+  r15c_c20uflash_fsany [cdr] | member/non-inferior: H0 d>=+0.02 | +0.39354 [+0.35990, +0.42718] | p=1 | Holm p=1 | R15-2:a
+  r15c_c20uflash_fsanyfq [cdr] | member/non-inferior: H0 d>=+0.02 | +0.39695 [+0.36390, +0.43001] | p=1 | Holm p=1 | R15-2:a
+  r15c_c80uflash_fsany [cdr] | member/non-inferior: H0 d>=+0.02 | +0.48298 [+0.46979, +0.49617] | p=1 | Holm p=1 | R15-2:a
+  r15c_c80uflash_fsanyfq [cdr] | member/non-inferior: H0 d>=+0.02 | +0.48324 [+0.47015, +0.49632] | p=1 | Holm p=1 | R15-2:a
+  r15c_c80ufinplain_fsanyfq-r15c_c80ufinplain_fqhost [cdr] | member/non-inferior: H0 d>=+0.02 | +0.06491 [+0.04705, +0.08278] | p=1 | Holm p=1 | R15-2:b
+  r15c_c80ufinevade_fsanyfq-r15c_c80ufinevade_fqhost [cdr] | member/non-inferior: H0 d>=+0.02 | +0.10605 [+0.09070, +0.12141] | p=1 | Holm p=1 | R15-2:b
+  r15c_vbase_fsany1k [cdr] | member/non-inferior: H0 d>=+0.02 | +0.52773 [+0.51714, +0.53832] | p=1 | Holm p=1 | R15-3
+  r15k_udistz_rto02buf250_pablip-r15k_udistz_rto02buf250_fqhost [cdr] | beats: H0 d>=-0.02 | +0.07582 [+0.06425, +0.08740] | p=1 | Holm p=1 | R15-4:class
+  r15k_udistz_rto02_pablip-r15k_udistz_rto02_fqhost [cdr] | beats: H0 d>=-0.02 | -0.01036 [-0.02328, +0.00256] | p=0.931 | Holm p=1 | R15-4:class
+  r15s_ub1000_portaclfq-r15s_ub1000_fsanyfq [cdr] | member/non-inferior: H0 d>=+0.02 | +0.06937 [+0.05841, +0.08032] | p=1 | Holm p=1 | R15-7ni
+  r15s_ub500_portaclfq-r15s_ub500_fsanyfq [cdr] | member/non-inferior: H0 d>=+0.02 | +0.07857 [+0.06708, +0.09005] | p=1 | Holm p=1 | R15-7ni
+  r15s_uood7_portaclfq-r15s_uood7_fsanyfq [cdr] | member/non-inferior: H0 d>=+0.02 | +0.07529 [+0.06468, +0.08590] | p=1 | Holm p=1 | R15-7ni
+  r15s_uo2m_portaclfq-r15s_uo2m_fsanyfq [cdr] | member/non-inferior: H0 d>=+0.02 | +0.05795 [+0.05334, +0.06257] | p=1 | Holm p=1 | R15-7ni
+  r15p_udist_portaclfq-r15p_udist_fsanyfq [cdr] | member/non-inferior: H0 d>=+0.02 | +0.06599 [+0.06101, +0.07098] | p=1 | Holm p=1 | R15-7ni
+  r15s_uo2_portaclfq-r15s_uo2_fsanyfq [cdr] | member/non-inferior: H0 d>=+0.02 | +0.06628 [+0.06113, +0.07143] | p=1 | Holm p=1 | R15-7ni
+  r15p_uoog40_fsanyfq-r15p_uoog40_portaclfq [cdr] | beats: H0 d>=-0.02 | -0.01067 [-0.01323, -0.00811] | p=1 | Holm p=1 | R15-7sup
+  r15p_udistz_fsanyfq-r15p_udistz_portaclfq [cdr] | beats: H0 d>=-0.02 | +0.04549 [+0.03913, +0.05184] | p=1 | Holm p=1 | R15-7sup
+  r15p_uevade_fsanyfq-r15p_uevade_portaclfq [cdr] | beats: H0 d>=-0.02 | -0.00399 [-0.00473, -0.00325] | p=1 | Holm p=1 | R15-7sup
+  r15p_usplit15_fsanyfq-r15p_usplit15_portaclfq [cdr] | beats: H0 d>=-0.02 | -0.00411 [-0.00508, -0.00313] | p=1 | Holm p=1 | R15-7sup
+registered verdicts:
+  R15-1:u: u: pablip in W_s^0.02 at 8, 30 and 120 s (winner does not depend on duration)
+      made unadjusted: yes; contrasts it rests on: 2 distinct, 2 survive; rule requirement recounted on survivors: yes
+      R15-1:u holds after Holm (revised definition): yes
+  R15-1:v: v: fqhost in W_s^0.02 at 8 s and not at 120 s (winner depends on duration)
+      made unadjusted: yes; contrasts it rests on: 1 distinct, 1 survive; rule requirement recounted on survivors: yes
+      R15-1:v holds after Holm (revised definition): yes
+  R15-2:a: flash crowds are spared (upper bound of the flash-cell CDR <= +0.02, all 6 cells)
+      made unadjusted: no; contrasts it rests on: 5 distinct, 1 survive; rule requirement recounted on survivors: no
+      R15-2:a holds after Holm (revised definition): no (claim not made unadjusted)
+  R15-2:b: the stack costs nothing over FQ-host in crowds (non-inferior in all 6 attack-in-crowd cells)
+      made unadjusted: no; contrasts it rests on: 6 distinct, 4 survive; rule requirement recounted on survivors: no
+      R15-2:b holds after Holm (revised definition): no (claim not made unadjusted)
+  R15-3: a trigger firing on all-UDP users costs the length rule nothing (v base fsany1k upper bound <= +0.02)
+      made unadjusted: no; contrasts it rests on: 1 distinct, 0 survive; rule requirement recounted on survivors: no
+      R15-3 holds after Holm (revised definition): no (claim not made unadjusted)
+  R15-4:class: the attribution ranking with TCP users is robust to MinRto and buffer (pablip beats fqhost in all four conditions)
+      made unadjusted: no; contrasts it rests on: 4 distinct, 2 survive; rule requirement recounted on survivors: no
+      R15-4:class holds after Holm (revised definition): no (claim not made unadjusted)
+  R15-4:outage: the onset outage is not an artefact of the 1 s RTO (rto02 outage CI above 0)
+      made unadjusted: yes; contrasts it rests on: 1 distinct, 1 survive; rule requirement recounted on survivors: yes
+      R15-4:outage holds after Holm (revised definition): yes
+  R15-5: FQ-host's results do not depend on its larger default buffer (same classification under default and fq1000, u and v)
+      made unadjusted: yes; contrasts it rests on: 4 distinct, 4 survive; rule requirement recounted on survivors: yes
+      R15-5 holds after Holm (revised definition): yes
+  R15-6a: the layered stack holds as the bot count grows (fsanyfq in W_s^0.02 on >= 4 of 5 floods)
+      made unadjusted: yes; contrasts it rests on: 2 distinct, 2 survive; rule requirement recounted on survivors: yes
+      R15-6a holds after Holm (revised definition): yes
+  R15-6b: FQ-host's protection falls with the bot-to-user ratio (b1000 - ood7 CI above +0.02)
+      made unadjusted: yes; contrasts it rests on: 1 distinct, 1 survive; rule requirement recounted on survivors: yes
+      R15-6b holds after Holm (revised definition): yes
+  R15-7ni: a static port allow-list in front of FQ-host is as good as the stack (portaclfq - fsanyfq non-inferior in >= 8 of 10)
+      made unadjusted: no; contrasts it rests on: 10 distinct, 4 survive; rule requirement recounted on survivors: no
+      R15-7ni holds after Holm (revised definition): no (claim not made unadjusted)
+  R15-7sup: the layered stack beats the allow-list (fsanyfq - portaclfq beats in >= 5 of 10)
+      made unadjusted: yes; contrasts it rests on: 10 distinct, 6 survive; rule requirement recounted on survivors: yes
+      R15-7sup holds after Holm (revised definition): no (6 of 10 contrasts survive)
+  R15-8: replication: pablip - fqhost beats in u and is beaten or worse in v
+      made unadjusted: yes; contrasts it rests on: 2 distinct, 2 survive; rule requirement recounted on survivors: yes
+      R15-8 holds after Holm (revised definition): yes
+
+=== CAMPAIGN 16 (POST HOC) ===
+family size: 27 claim contrasts -> 23 distinct tests after merging (4 duplicates merged, 0 of them negated orientations of the same contrast), 0 all-zero dropped, 21 of 23 survive Holm at 0.025 (one-sided); 27 contrast estimates asserted equal to the registered file
+non-surviving contrasts (claim | estimate [95% CI] | one-sided p | Holm p | verdicts):
+  r16t_udistz_L30_rto02buf250_pablip-r16t_udistz_L30_rto02buf250_fqhost [cdr] | member/non-inferior: H0 d>=+0.02 | +0.03305 [+0.02115, +0.04494] | p=0.984 | Holm p=1 | R16-1
+  r16t_udistz_L30_rto02buf250_thrpps-r16t_udistz_L30_rto02buf250_fqhost [cdr] | member/non-inferior: H0 d>=+0.02 | +0.04475 [+0.03141, +0.05809] | p=1 | Holm p=1 | R16-1
+registered verdicts:
+  R16-1: with TCP users a per-source detector wins long attacks under Linux-like TCP (both conditions, 30 and 120 s: pablip or thrpps in W_s^0.02 and fqhost not)
+      made unadjusted: no; contrasts it rests on: 8 distinct, 6 survive; rule requirement recounted on survivors: no
+      R16-1 holds after Holm (revised definition): no (claim not made unadjusted)
+  R16-2a: fqhost's fall with the number of hosts is not a hash-collision artefact (fqhost64k b1000 - ood7 CI above +0.02)
+      made unadjusted: yes; contrasts it rests on: 1 distinct, 1 survive; rule requirement recounted on survivors: yes
+      R16-2a holds after Holm (revised definition): yes
+  R16-2b: fqhost is worse than no defence at 1000 hosts (fqhost64k - none CI above 0)
+      made unadjusted: yes; contrasts it rests on: 1 distinct, 1 survive; rule requirement recounted on survivors: yes
+      R16-2b holds after Holm (revised definition): yes
+  R16-3a: the per-source packet-rate threshold stops paying with many hosts (thrpps not in W_s^0.02 at n60 and n100, all 8 sets)
+      made unadjusted: yes; contrasts it rests on: 8 distinct, 8 survive; rule requirement recounted on survivors: yes
+      R16-3a holds after Holm (revised definition): yes
+  R16-3b: per-source attribution pays only above the per-host limit (pablip and thrpps both not in W_s^0.02 at n100, all 4 sets)
+      made unadjusted: no; contrasts it rests on: 5 distinct, 5 survive; rule requirement recounted on survivors: no
+      R16-3b holds after Holm (revised definition): no (claim not made unadjusted)
+  R16-4: replication of campaign 15 at distz (u 8 s: pablip beats fqhost; v 8 s: beaten or worse; 30 s: fqhost not in W_s^0.02 in u and v)
+      made unadjusted: yes; contrasts it rests on: 4 distinct, 4 survive; rule requirement recounted on survivors: yes
+      R16-4 holds after Holm (revised definition): yes
+
+=== W_s^0.01 sensitivity (POST HOC): membership with a 0.01 margin (upper bound of D - best <= +0.01) vs the registered 0.02, every W_s^0.02 set printed in the rules files ===
+campaign | set | W^0.02 | W^0.01 | changed
+14 | udistz 8 s | {pablip, thrpps, b2ip} | {pablip, thrpps} | yes (leaves: b2ip)
+14 | udistz 30 s | {thrpps, pablip, b2ip} | {thrpps, pablip, b2ip} | no
+14 | udist 8 s | {fsanyfq, fsany, pablip} | {fsanyfq, fsany} | yes (leaves: pablip)
+14 | udist 30 s | {fsanyfq, fsany, pablip, b2ip} | {fsanyfq, fsany, pablip, b2ip} | no
+14 | uoog40 8 s | {fsanyfq, fsany} | {fsanyfq, fsany} | no
+14 | uoog40 30 s | {fsanyfq, fsany} | {fsanyfq, fsany} | no
+14 | usplit15 8 s | {fsanyfq, hl05, fsany, pablip, fqhost} | {fsanyfq, hl05, fsany} | yes (leaves: pablip, fqhost)
+14 | usplit15 30 s | {fsanyfq, hl05, fsany, pablip, fqhost} | {fsanyfq, hl05, fsany, pablip} | yes (leaves: fqhost)
+14 | vdistz 8 s | {fqhost} | {fqhost} | no
+14 | vdistz 30 s | {thrpps, b2ip} | {thrpps} | yes (leaves: b2ip) [borderline upper bound(s) within 0.0005 of 0.01: b2ip +0.0104]
+14 | vdist 8 s | {fsanyfq, fsany} | {fsanyfq} | yes (leaves: fsany)
+14 | vdist 30 s | {fsanyfq, fsany} | {fsanyfq, fsany} | no
+14 | voog40 8 s | {fsanyfq, fsany} | {fsanyfq} | yes (leaves: fsany)
+14 | voog40 30 s | {fsanyfq, fsany} | {fsanyfq, fsany} | no
+14 | vsplit15 8 s | {fsanyfq, hl05, fqhost} | {fsanyfq, hl05} | yes (leaves: fqhost)
+14 | vsplit15 30 s | {hl05, fsanyfq, fsany, fqhost} | {hl05, fsanyfq, fsany} | yes (leaves: fqhost)
+14 | wdist 8 s | {fsanyfq, fsany} | {fsanyfq, fsany} | no [borderline upper bound(s) within 0.0005 of 0.01: fsany +0.0098]
+14 | woog40 8 s | {fsanyfq, fsany} | {fsanyfq} | yes (leaves: fsany)
+14 | wood7 8 s | {fsany, fsanyfq} | {fsany} | yes (leaves: fsanyfq) [borderline upper bound(s) within 0.0005 of 0.01: fsanyfq +0.0105]
+14 | wdists 8 s | {fqhost, fsanyfq} | {fqhost, fsanyfq} | no
+14 | woog40s 8 s | {fqhost, fsanyfq} | {fqhost, fsanyfq} | no
+14 | wood7s 8 s | {fqhost, fsanyfq} | {fqhost, fsanyfq} | no
+15 | udistz 8 s | {pablip, thrpps, b2ip} | {pablip, thrpps} | yes (leaves: b2ip)
+15 | udistz 30 s | {thrpps, pablip, b2ip} | {thrpps, pablip, b2ip} | no
+15 | udistz 120 s | {thrpps, b2ip, pablip} | {thrpps, b2ip, pablip} | no
+15 | vdistz 8 s | {fqhost} | {fqhost} | no
+15 | vdistz 30 s | {thrpps, b2ip} | {thrpps} | yes (leaves: b2ip)
+15 | vdistz 120 s | {thrpps, b2ip} | {thrpps, b2ip} | no
+15 | uood7 8 s | {fsanyfq, fsany} | {fsanyfq, fsany} | no
+15 | ub500 8 s | {fsany, fsanyfq} | {fsany, fsanyfq} | no
+15 | ub1000 8 s | {fsany, fsanyfq} | {fsany, fsanyfq} | no
+15 | uo2 8 s | {fsanyfq, fsany} | {fsanyfq, fsany} | no
+15 | uo2m 8 s | {fsanyfq, fsany} | {fsanyfq, fsany} | no
+15 | udist 8 s | {fsanyfq} | {fsanyfq} | no
+15 | udistz 8 s | {fqhost, portaclfq} | {fqhost, portaclfq} | no
+15 | uoog40 8 s | {fsanyfq, portaclfq} | {fsanyfq} | yes (leaves: portaclfq)
+15 | usplit15 8 s | {fsanyfq, portaclfq, fqhost} | {fsanyfq, portaclfq} | yes (leaves: fqhost)
+15 | uevade 8 s | {fsanyfq, portaclfq, fqhost} | {fsanyfq, portaclfq} | yes (leaves: fqhost)
+16 | t:udistz 8 s rto02 | {pablip, fqhost} | {pablip} | yes (leaves: fqhost)
+16 | t:udistz 30 s rto02 | {pablip, thrpps} | {pablip} | yes (leaves: thrpps)
+16 | t:udistz 120 s rto02 | {thrpps, pablip} | {thrpps, pablip} | no
+16 | t:udistz 8 s rto02buf250 | {fqhost} | {fqhost} | no
+16 | t:udistz 30 s rto02buf250 | {fqhost} | {fqhost} | no
+16 | t:udistz 120 s rto02buf250 | {pablip, thrpps} | {pablip} | yes (leaves: thrpps)
+16 | h:uood7 8 s | {fsanyfq64k, fsanyfq} | {fsanyfq64k, fsanyfq} | no
+16 | h:ub500 8 s | {fsanyfq64k, fsanyfq} | {fsanyfq64k, fsanyfq} | no
+16 | h:ub1000 8 s | {fsanyfq64k, fsanyfq} | {fsanyfq64k, fsanyfq} | no
+16 | n:udistz 8 s | {pablip, thrpps} | {pablip, thrpps} | no
+16 | n:udistz 30 s | {thrpps, pablip} | {thrpps, pablip} | no
+16 | n:un60 8 s | {pablip} | {pablip} | no
+16 | n:un60 30 s | {pablip} | {pablip} | no
+16 | n:un100 8 s | {pablip} | {pablip} | no
+16 | n:un100 30 s | {pablip} | {pablip} | no
+16 | n:vdistz 8 s | {fqhost} | {fqhost} | no
+16 | n:vdistz 30 s | {thrpps} | {thrpps} | no
+16 | n:vn60 8 s | {fsanyfq} | {fsanyfq} | no
+16 | n:vn60 30 s | {pablip} | {pablip} | no
+16 | n:vn100 8 s | {fsanyfq} | {fsanyfq} | no
+16 | n:vn100 30 s | {pablip} | {pablip} | no
+sets changed: campaign 14: 11 of 22; campaign 15: 5 of 16; campaign 16: 3 of 21

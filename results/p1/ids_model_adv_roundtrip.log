@@ -1,0 +1,5 @@
+# 2026-12-09, ns3_container, /workspace/ns-3-allinone/ns-3-dev
+# retrain: python3 tools/train_ids_model.py results/p1/lab7_train_features_adv.csv --train-seeds 101-120,201-212 --test-seeds 121-130,213-215 --out /tmp/rt/adv.txt --golden /tmp/rt/adv_golden.csv
+# md5 retrained model = md5 results/p1/ids_model_adv.txt = 3fccde19e440430957fcf474208e31d0; golden md5 e3ebe3b95e0dc38cecbef9be7dd1d399
+# gate: python3 tools/test_model_roundtrip.py --model results/p1/ids_model_adv.txt --golden results/p1/ids_model_adv_golden.csv --scorer ./build/scratch/labs/ns3-dev-ids_score_tool-default
+ผ่าน: 22059/22059 แถวตรงกันภายใน 1e-06

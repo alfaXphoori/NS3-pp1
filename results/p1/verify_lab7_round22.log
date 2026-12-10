@@ -1,0 +1,114 @@
+### md5 of sources and binaries
+e49965499090c98a2bdbbe7cb654b8d4  scratch/labs/lab7_closed_loop_ids.cc
+f1b9d36fde23acab0fad6c99bbe5ab3b  scratch/labs/ids/flow-feature-extractor.cc
+5fec1b14e2238e3ab7fb667153b7f5e0  scratch/labs/ids/flow-feature-extractor.h
+cbec25e12d61bba711801a56da7cb588  scratch/labs/ids/mitigation-actuator.cc
+38c8e9681f2486e3f5d433c5b1bea10b  scratch/labs/ids/mitigation-actuator.h
+32cb6a91e5109b60acce5d2216b565e3  scratch/labs/ids_policy_test.cc
+47beb9b42c70b9c1ccce890598f72d87  /tmp/lab7_old_r22
+a23dd641a292de7282481ac2281c2cd6  build/scratch/labs/ns3-dev-lab7_closed_loop_ids-default
+
+### unit test (ids_policy_test)
+flowspec rate 8000 bps: admitted 34 of 200 (expected about 35), dropped 166
+flowspec rate 0 bps: admitted 0 of 200 (expected 0), dropped 200
+PASS
+rc=0
+
+### (a) defaults NEW == OLD (no new flag), seed 9001, simTime 40
+$ u dist fsany
+a1_old rc=0 wall=7938 ms
+a1_new rc=0 wall=7989 ms
+  u dist fsany summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  u dist fsany timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+  u dist fsany stdout: IDENTICAL (341 lines)
+$ u distz thrppsc
+a2_old rc=0 wall=12423 ms
+a2_new rc=0 wall=12254 ms
+  u distz thrppsc summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  u distz thrppsc timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+  u distz thrppsc stdout: IDENTICAL (341 lines)
+$ u split15 fsanyfq K4
+a3_old rc=0 wall=6373 ms
+a3_new rc=0 wall=6196 ms
+  u split15 fsanyfq K4 summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  u split15 fsanyfq K4 timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+  u split15 fsanyfq K4 stdout: IDENTICAL (391 lines)
+$ u dist fsany K4 --ingressViews=1 --viewThreshold=750
+a4_old rc=0 wall=7410 ms
+a4_new rc=0 wall=7244 ms
+  u dist fsany K4 views summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  u dist fsany K4 views timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+  u dist fsany K4 views stdout: IDENTICAL (347 lines)
+
+### (b) --telemetrySample=1 == default (u dist fsany)
+b_def rc=0 wall=7905 ms
+b_s1 rc=0 wall=7922 ms
+  telemetrySample=1 summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  telemetrySample=1 timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+  telemetrySample=1 stdout: IDENTICAL (341 lines)
+
+### (c) --flowspecAction=rate --flowspecRate=0bps == discard
+c1_d rc=0 wall=12281 ms
+c1_r rc=0 wall=12294 ms
+  u distz fsany summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  u distz fsany timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+  u distz fsany stdout: IDENTICAL (341 lines)
+c2_d rc=0 wall=8172 ms
+c2_r rc=0 wall=8163 ms
+  u dist fsanyfq summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  u dist fsanyfq timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+  u dist fsanyfq stdout: IDENTICAL (341 lines)
+
+### (d) K4 with equal weights == K4 without weights (u dist fsany, --ingressViews=1 --viewThreshold=750)
+d_nw rc=0 wall=7402 ms
+d_w rc=0 wall=7305 ms
+    [access] hosts per access router: users=20,20,20,20 background=1,1,1,1 attackers=8,8,7,7
+    [access] router=0 delay_ms=2 fwd_to_edge_pkts=31591 fwd_from_edge_pkts=6081 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] router=1 delay_ms=10 fwd_to_edge_pkts=32604 fwd_from_edge_pkts=6117 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] router=2 delay_ms=25 fwd_to_edge_pkts=29883 fwd_from_edge_pkts=5670 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] router=3 delay_ms=50 fwd_to_edge_pkts=30287 fwd_from_edge_pkts=5918 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] hostfacing_qdisc_drops=0 device_queue_drops=0 total_qdisc_drops=0
+  equal weights summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  equal weights timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+  equal weights stdout: IDENTICAL (347 lines)
+
+### (e) --viewThresholds=750,750,750,750 == --viewThreshold=750 (u dist fsany K4 views)
+e_a rc=0 wall=7086 ms
+e_b rc=0 wall=7071 ms
+  viewThresholds summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  viewThresholds timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+  viewThresholds stdout: IDENTICAL (346 lines)
+
+### (f) sanity (printed, not cmp)
+# telemetrySample: detector aggregate pkts/s per window (--viewLog=1, whole router), attack windows t in (10,18]
+f_s1 rc=0 wall=7962 ms
+f_s100 rc=0 wall=7787 ms
+f_s1000 rc=0 wall=8127 ms
+    telemetry sampling 1:100
+    telemetry sampling 1:1000
+  f_s1: mean ratio (est/unsampled) over 8 attack windows = 1.000 (min 1.000, max 1.000); est pps t=11..18: 4133 7864 9164 9155 9233 9529 9371 9257; trig windows=8; rule installed (first_mitigate_time)=12; mitigation_drops=49835; legit_drops_by_mitigation=0
+  f_s100: mean ratio (est/unsampled) over 8 attack windows = 1.043 (min 0.918, max 1.159); est pps t=11..18: 4200 7600 9800 10000 10700 10700 9400 8500; trig windows=8; rule installed (first_mitigate_time)=12; mitigation_drops=49835; legit_drops_by_mitigation=0
+  f_s1000: mean ratio (est/unsampled) over 8 attack windows = 1.063 (min 0.242, max 1.748); est pps t=11..18: 1000 9000 11000 16000 5000 10000 8000 16000; trig windows=17; rule installed (first_mitigate_time)=13; mitigation_drops=44502; legit_drops_by_mitigation=539
+# flowspecAction=rate 1Gbps on u distz fsany (matched packets all within the rate: mitigation drops must be 0)
+f_r1g rc=0 wall=12400 ms
+f_r0 rc=0 wall=12205 ms
+  f_r0: first_mitigate_time=12 mitigation_drops=175170 legit_drops_by_mitigation=5097
+  f_r1g: first_mitigate_time=-1 mitigation_drops=0 legit_drops_by_mitigation=0
+  rate 1Gbps: mitigation drops 0: OK
+# accessWeights=4,3,2,1 attackAccessWeights=7,1,1,1 (K4): hosts per access router (expect users 32,24,16,8; attackers 21,3,3,3)
+f_w rc=0 wall=7633 ms
+    [access] hosts per access router: users=32,24,16,8 background=2,1,1,0 attackers=21,3,3,3
+    [access] router=0 delay_ms=2 fwd_to_edge_pkts=65542 fwd_from_edge_pkts=11081 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] router=1 delay_ms=10 fwd_to_edge_pkts=27000 fwd_from_edge_pkts=6225 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] router=2 delay_ms=25 fwd_to_edge_pkts=19922 fwd_from_edge_pkts=4450 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] router=3 delay_ms=50 fwd_to_edge_pkts=11812 fwd_from_edge_pkts=1998 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] hostfacing_qdisc_drops=0 device_queue_drops=0 total_qdisc_drops=0
+  weighted host counts: OK
+
+### (g) invalid combinations must exit 1
+  flowspecAction=rate with defense=fq_host -> rc=1 OK: lab7_closed_loop_ids: --flowspecAction=rate ต้องใช้ร่วมกับ --defense=flowspec (ได้ "fq_host")
+  viewThresholds without ingressViews -> rc=1 OK: lab7_closed_loop_ids: --viewThresholds ต้องใช้ร่วมกับ --ingressViews=1
+  accessWeights with 3 values at K4 -> rc=1 OK: lab7_closed_loop_ids: --accessWeights ต้องมี 4 ค่า (ได้ 3)
+  flowspecAction=bogus -> rc=1 OK: lab7_closed_loop_ids: --flowspecAction ต้องเป็น discard|rate (ได้ "bogus")
+
+GATE: PASS (all IDENTICAL, invalid combinations exit 1)

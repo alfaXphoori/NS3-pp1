@@ -1,0 +1,40 @@
+[verify] PASS: 1. defense=none -> mitigation_drops=0, legit_drops_by_mitigation=0
+[verify] PASS: 2. defense=oracle lambda=0 -> legit_throughput_mbps=0.615705 ตรงกับ none=0.615705 ภายใน 1%
+[verify] PASS: 3. defense=oracle lambda=1 -> attack_mbps เป็นศูนย์ครบทั้ง 9 หน้าต่างหลัง t=12
+[verify] PASS: 4. featureCsv สอดคล้อง: แถว=80 จาก หน้าต่าง=14 x คีย์=10 (ขอบบน 140) ไม่มีแถวซ้ำ
+[verify] PASS: 6. Flash crowd: threshold=0 alerts (มองไม่เห็น) vs aggregate=13 alerts พร้อมทิ้งแพ็กเก็ตสุจริต 19969
+[verify] PASS: 7. ปิดธงหลบทั้งสาม -> ผลตรงกับไม่ส่งธงเลยทุกคอลัมน์
+[verify] PASS: 8a. twolevel บน Flash crowd -> ไม่ทิ้งแพ็กเก็ตสุจริตเลย (0)
+[verify] PASS: 8b. สถานการณ์ที่หลบ ml สำเร็จ (alerts=0) -> twolevel ยังเตือนได้ (alerts=4)
+[verify] PASS: 8c. การโจมตีตรงๆ -> twolevel ให้ผลเท่ากับ ml ทุกคอลัมน์ (ไม่มี regression)
+[verify] PASS: 5. สเปกโมเดล features: สลับลำดับ -> โปรแกรม exit ไม่ศูนย์ตามที่คาด
+[compare] คอลัมน์ที่มีเฉพาะในการรันซ้ำ (ไม่ถูกเทียบ): ['evade_size', 'evade_port', 'evade_shape']
+[compare] /tmp/lab7_verify/gate9/camp_b_summary.csv vs results/p1/lab7_summary.csv
+[compare] ตรงทุกคอลัมน์ 85 / 85 แถว, ต่าง 0, ไม่มีในไฟล์ที่ commit 0
+[compare] /tmp/lab7_verify/gate9/camp_e_summary.csv vs results/p1/lab7_evasion_summary.csv
+[compare] ตรงทุกคอลัมน์ 108 / 108 แถว, ต่าง 0, ไม่มีในไฟล์ที่ commit 0
+[compare] /tmp/lab7_verify/gate9/camp_r_summary.csv vs results/p1/lab7_rq5confirm_summary.csv
+[compare] ตรงทุกคอลัมน์ 28 / 28 แถว, ต่าง 0, ไม่มีในไฟล์ที่ commit 0
+[verify] PASS: 9. ค่า default ให้ผล seed 1 ของทั้งสาม campaign ตรงกับที่ commit ทุกคอลัมน์
+[verify] PASS: 10. UDP+static: featureCsv ของ none และ oracle λ=1 เหมือนกันทุกไบต์
+[verify] PASS: 11. ผู้ใช้ TCP ที่โดน flag ส่งน้อยลง (รวม 3 ซีด Σpkt_rate 2676 vs 3634, อัตราส่วน 0.736; seed1=0.832 seed2=0.731 seed3=0.673)
+[verify] PASS: 12a. --holdoutEps=0 ให้ผลเหมือนไม่ใส่ flag ทุกไบต์
+[verify] PASS: 12b. ε=1 (ยกเว้นทุก spell ตลอดรัน) -> mitigation_drops=0
+[verify] PASS: 12c. ε=0.1: exempt_attack_pkts=6103 ไม่เกินส่วนแบ่งของหนึ่งเครื่อง (25635/3)
+[verify] PASS: 13a. ไม่มี mitigation -> ผู้โจมตีอยู่ขั้น 0 ตลอด (ddos6, mixed × seed 1-3)
+[verify] PASS: 13b. ขั้น 1: แรงที่ตั้ง = 60000000 bps เท่าขั้น 0, ส่งจริง 60002304 bps (tol 0.02)
+[verify] PASS: 13b. ขั้น 2: แรงที่ตั้ง = 60000000 bps เท่าขั้น 0, ส่งจริง 6.56368e+07 bps (tol 0.35)
+[verify] PASS: 14. น้ำหนัก ipw ที่ p=1 ทุกแถวได้ model เดียวกับ none ทุกไบต์ และผ่าน round-trip
+[verify] PASS: 15. flag ใหม่ที่ค่า default -> summary ตรงกันทุกคอลัมน์ และ timeseries ตรงกันทุกแถว
+[verify] PASS: 16. hashlimit 1Gbps เป็น no-op: legit_rx=1352 attack_rx=15848 เท่า none, mitigation_drops=0
+[verify] PASS: 17. fq_host ≈ fq เมื่อหนึ่ง flow ต่อโฮสต์: legit_throughput_mbps 0.710738 vs 0.710738 (1%)
+[verify] PASS: 18a. wrapper λ=0 = FQ: legit_throughput_mbps 0.710738 vs 0.710738 (1%), mitigation_drops=0
+[verify] PASS: 18b. policy ทำงานผ่าน wrapper (ml λ=1 + fqcodel): mitigation_drops=21972 > 0
+[verify] PASS: 19. คอลัมน์ round7 ครบ; none: attack_drops_by_queue=8676, fq: Σ*_drops_by_queue=3658
+[verify] PASS: 20. ผู้โจมตี 100 และ 200 เครื่อง (mimicry) รันจบด้วย exit 0
+[verify] PASS: 21. flag ไม่ถูกต้องทั้ง 5 แบบถูกปฏิเสธด้วย exit ไม่ศูนย์
+[verify] PASS: 22a. --serverQdisc=fq = default ของ ns-3 (FqCoDel 5-tuple): legit_throughput_mbps none=8.32535 fq=8.32535
+[verify] PASS: 22b. --serverQdisc=fqhost เปลี่ยนผลที่ลิงก์ victim: legit_throughput_mbps none=8.32535 fqhost=8.34851
+[verify] PASS: 22c. --serverQdisc=foo ถูกปฏิเสธด้วย exit ไม่ศูนย์
+[verify] -----------------------------------------------------------
+[verify] ผ่านครบทั้ง 31 ข้อ

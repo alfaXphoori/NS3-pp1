@@ -1,0 +1,22 @@
+== split15, group C: first mitigation time and late-window attack throughput (post hoc)
+r23c_usplit15_fsany_P            n=30 first_mitigate median=15.0 min=14.0 max=19.0 never=7 | attack (15,18] s: <1 Mb/s 0, 1-10 5, >=10 25 (of 30)
+r23c_usplit15_fsany_Pg           n=30 first_mitigate median=15.0 min=14.0 max=19.0 never=7 | attack (15,18] s: <1 Mb/s 5, 1-10 10, >=10 15 (of 30)
+r23c_usplit15_fsany_Q            n=30 first_mitigate median=13.0 min=13.0 max=14.0 never=0 | attack (15,18] s: <1 Mb/s 1, 1-10 29, >=10 0 (of 30)
+r23c_usplit15_fsany_Qg           n=30 first_mitigate median=13.0 min=13.0 max=14.0 never=0 | attack (15,18] s: <1 Mb/s 30, 1-10 0, >=10 0 (of 30)
+r23c_usplit15_fsany_S            n=30 first_mitigate median=14.0 min=13.0 max=14.0 never=0 | attack (15,18] s: <1 Mb/s 30, 1-10 0, >=10 0 (of 30)
+r23c_usplit15_fsanyfq_P          n=30 first_mitigate median=15.0 min=14.0 max=18.0 never=1 | attack (15,18] s: <1 Mb/s 0, 1-10 29, >=10 1 (of 30)
+r23c_usplit15_fsanyfq_Pg         n=30 first_mitigate median=15.0 min=14.0 max=18.0 never=1 | attack (15,18] s: <1 Mb/s 0, 1-10 30, >=10 0 (of 30)
+r23c_vsplit15_fsany_P            n=30 first_mitigate median=15.0 min=14.0 max=18.0 never=1 | attack (15,18] s: <1 Mb/s 0, 1-10 8, >=10 22 (of 30)
+r23c_vsplit15_fsany_Pg           n=30 first_mitigate median=15.0 min=14.0 max=18.0 never=1 | attack (15,18] s: <1 Mb/s 6, 1-10 16, >=10 8 (of 30)
+r23c_vsplit15_fsany_Q            n=30 first_mitigate median=13.0 min=6.0 max=14.0 never=0 | attack (15,18] s: <1 Mb/s 1, 1-10 29, >=10 0 (of 30)
+r23c_vsplit15_fsany_Qg           n=30 first_mitigate median=13.0 min=6.0 max=14.0 never=0 | attack (15,18] s: <1 Mb/s 30, 1-10 0, >=10 0 (of 30)
+r23c_vsplit15_fsany_S            n=30 first_mitigate median=14.0 min=13.0 max=14.0 never=0 | attack (15,18] s: <1 Mb/s 30, 1-10 0, >=10 0 (of 30)
+r23c_vsplit15_fsanyfq_P          n=30 first_mitigate median=15.0 min=14.0 max=18.0 never=1 | attack (15,18] s: <1 Mb/s 0, 1-10 26, >=10 4 (of 30)
+r23c_vsplit15_fsanyfq_Pg         n=30 first_mitigate median=15.0 min=14.0 max=18.0 never=1 | attack (15,18] s: <1 Mb/s 0, 1-10 30, >=10 0 (of 30)
+== group W, 750 pps views: users' attack-window delay, rate action vs discard (post hoc)
+ubase     delay ms: discard 18.2  rate 18.2
+udist     delay ms: discard 103.5  rate 342.8
+usplit15  delay ms: discard 63.3  rate 241.8
+vbase     delay ms: discard 19.5  rate 18.2
+vdist     delay ms: discard 97.0  rate 332.9
+vsplit15  delay ms: discard 52.1  rate 219.1

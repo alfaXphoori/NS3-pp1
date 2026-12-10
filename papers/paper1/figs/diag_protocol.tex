@@ -1,3 +1,4 @@
+\resizebox{0.78\textwidth}{!}{%
 \begin{tikzpicture}[font=\scriptsize, >={Stealth[length=4pt]}, x=1cm, y=1cm,
   blk/.style={draw=dgInk, rounded corners=1pt, thick, align=center, inner sep=2pt, minimum height=0.95cm, anchor=south west, text depth=0pt},
   runbox/.style={draw=dgInk, align=center, inner sep=2pt, minimum height=0.5cm, anchor=west},
@@ -32,29 +33,22 @@
 \node[below, inner sep=1pt] at (8,\A-0.5) {whole-run metrics (loss, drop counts): 0--40 s};
 % ---------------- panel (b): seed blocks ----------------
 \node[anchor=south west, font=\footnotesize\bfseries] at (0,1.15) {(b)};
-\node[anchor=south west] at (0.7,1.15) {Seed blocks (disjoint, widths not to scale) and rule order for the last block};
-\node[blk, fill=dgGrey!15, minimum width=1.4cm] (b1) at (0,0) {\textbf{1--30}\\discovery\\\strut};
-\node[blk, fill=dgBlue!10, minimum width=2.3cm] (b2) at (1.46,0) {\textbf{101--130}\\train 101--120\\test 121--130};
-\node[blk, fill=dgGreen!10, minimum width=2.4cm] (b3) at (3.82,0) {\textbf{201--215}\\retrain 201--212\\test 213--215};
-\node[blk, fill=dgPurple!10, minimum width=2.0cm] (b4) at (6.28,0) {\textbf{301--330}\\confirmatory\\\strut};
-\node[blk, fill=dgOchre!10, minimum width=1.8cm] (b5) at (8.34,0) {\textbf{1101--1130}\\revision\\\strut};
-\node[blk, fill=dgBlue!10, minimum width=2.0cm] (b6) at (10.2,0) {\textbf{1201--1230}\\decisive\\(rounds 3--5)};
-\node[blk, fill=dgGreen!10, minimum width=2.1cm] (b7) at (12.26,0) {\textbf{1301--1330}\\confirmation\\(round 6)};
-\node[blk, fill=dgRed!12, line width=1.2pt, minimum width=2.9cm] (b8) at (14.42,0) {\textbf{1401--1430}\\round 7 + R7-6,\\R7-7, thrip};
-% pre-registration row
-\draw[dgGrey, dashed, rounded corners=2pt] (0,-0.14) rectangle (17.32,-0.84);
-\draw[dgGrey] (b8.south) -- (b8.south |- 0,-0.14);
-\node[rulemark] at (0.2,-0.49) {};
-\node[anchor=west, align=left, inner sep=1pt] at (0.4,-0.49) {rule fixed\\before results};
-\node[rulemark] (d1) at (2.3,-0.49) {};
-\node[anchor=west, align=left, inner sep=1pt] (c1) at (2.5,-0.49) {e8a1939 (Oct 22):\\plan + R7-1\ldots R7-5};
-\node[runbox, fill=dgBlue!10] (r1) at (4.85,-0.49) {round-7 runs: 8,280\\(276 cells $\times$ 30 seeds)};
-\node[rulemark] (d2) at (8.1,-0.49) {};
-\node[anchor=west, align=left, inner sep=1pt] (c2) at (8.3,-0.49) {959dcba + f084b8e\\(Oct 25): addendum R7-6};
-\node[runbox, fill=dgBlue!10] (r2) at (11.2,-0.49) {R7-6 runs:\\330};
-\node[rulemark] (d3) at (12.8,-0.49) {};
-\node[anchor=west, align=left, inner sep=1pt] (c3) at (13.0,-0.49) {410c5e3 (Oct 26):\\addendum R7-7};
-\node[runbox, fill=dgBlue!10] (r3) at (15.25,-0.49) {R7-7 runs:\\90};
-\draw[->, dgInk] (r1.east) -- (7.92,-0.49);
-\draw[->, dgInk] (r2.east) -- (12.62,-0.49);
-\end{tikzpicture}
+\node[anchor=south west] at (0.7,1.15) {Seed blocks (disjoint, widths not to scale); bold: campaigns in the main paper (staggered attacker starts)};
+\node[blk, fill=dgBlue!10, minimum width=2.1cm] (b2) at (0,0) {\textbf{101--130}\\train 101--120\\test 121--130};
+\node[blk, fill=dgGreen!10, minimum width=2.2cm] (b3) at (2.16,0) {\textbf{201--215}\\retrain 201--212\\test 213--215};
+\node[blk, fill=dgGrey!15, minimum width=3.6cm] (b4) at (4.42,0) {\textbf{1--30, 301--330, 1101--1530}\\campaigns 3--8\\(synchronised; supplement)};
+\node[blk, fill=dgPurple!12, line width=1.2pt, minimum width=1.9cm] (b10) at (8.08,0) {\textbf{1601--1630}\\campaign 9\\(4,050 runs)};
+\node[blk, fill=dgRed!12, line width=1.2pt, minimum width=1.9cm] (b11) at (10.04,0) {\textbf{1701--1730}\\campaign 10\\(13,140 runs)};
+\node[blk, fill=dgOchre!12, line width=1.2pt, minimum width=1.9cm] (b12) at (12.00,0) {\textbf{1801--1830}\\campaign 11\\(6,060 runs)};
+\node[blk, fill=dgGreen!12, line width=1.2pt, minimum width=1.9cm] (b13) at (13.96,0) {\textbf{1901--1930}\\campaign 12\\(11,520 runs)};
+\node[blk, fill=dgBlue!12, line width=1.2pt, minimum width=1.9cm] (b14) at (15.92,0) {\textbf{2001--2030}\\campaign 13\\(7,320 runs)};
+\node[blk, fill=dgPurple!12, line width=1.2pt, minimum width=1.9cm] (b15) at (0.00,-1.1) {\textbf{2101--2130}\\campaign 14\\(8,700 runs)};
+\node[blk, fill=dgRed!12, line width=1.2pt, minimum width=1.9cm] (b16) at (1.96,-1.1) {\textbf{2201--2230}\\campaign 15\\(6,300 runs)};
+\node[blk, fill=dgOchre!12, line width=1.2pt, minimum width=1.9cm] (b17) at (3.92,-1.1) {\textbf{2301--2330}\\campaign 16\\(3,480 runs)};
+\node[blk, fill=dgGreen!12, line width=1.2pt, minimum width=1.9cm] (b18) at (5.88,-1.1) {\textbf{2401--2430}\\campaign 17\\(5,880 runs)};
+\node[blk, fill=dgBlue!12, line width=1.2pt, minimum width=1.9cm] (b19) at (7.84,-1.1) {\textbf{2501--2530}\\campaign 18\\(3,480 runs)};
+\node[blk, fill=dgPurple!12, line width=1.2pt, minimum width=1.9cm] (b20) at (9.80,-1.1) {\textbf{2601--2630}\\campaign 19\\(1,680 runs)};
+\node[blk, fill=dgBlue!12, line width=1.2pt, minimum width=1.9cm] (b21) at (11.76,-1.1) {\textbf{2701--2730}\\campaign 20\\(2,340 runs)};
+\node[blk, fill=dgRed!12, line width=1.2pt, minimum width=1.9cm] (b22) at (13.72,-1.1) {\textbf{2801--2830}\\campaign 21\\(2,880 runs)};
+\node[blk, fill=dgGreen!12, line width=1.2pt, minimum width=1.9cm] (b23) at (15.68,-1.1) {\textbf{2901--3150}\\campaigns 22--27\\(13,920 runs)};
+\end{tikzpicture}}

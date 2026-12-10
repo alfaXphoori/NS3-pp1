@@ -1,0 +1,472 @@
+[views] K=4 threshold=1e+06
+เริ่มการจำลอง... (Starting simulation...) defense=flowspec
+[view] t=1.000 k=0 pkts_per_s=0.000 trig=0
+[view] t=1.000 k=1 pkts_per_s=0.000 trig=0
+[view] t=1.000 k=2 pkts_per_s=0.000 trig=0
+[view] t=1.000 k=3 pkts_per_s=0.000 trig=0
+[view] t=2.000 k=0 pkts_per_s=0.000 trig=0
+[view] t=2.000 k=1 pkts_per_s=0.000 trig=0
+[view] t=2.000 k=2 pkts_per_s=0.000 trig=0
+[view] t=2.000 k=3 pkts_per_s=0.000 trig=0
+[view] t=3.000 k=0 pkts_per_s=58.000 trig=0
+[view] t=3.000 k=1 pkts_per_s=26.000 trig=0
+[view] t=3.000 k=2 pkts_per_s=77.000 trig=0
+[view] t=3.000 k=3 pkts_per_s=56.000 trig=0
+[view] t=4.000 k=0 pkts_per_s=350.000 trig=0
+[view] t=4.000 k=1 pkts_per_s=239.000 trig=0
+[view] t=4.000 k=2 pkts_per_s=279.000 trig=0
+[view] t=4.000 k=3 pkts_per_s=247.000 trig=0
+[view] t=5.000 k=0 pkts_per_s=708.000 trig=0
+[view] t=5.000 k=1 pkts_per_s=652.000 trig=0
+[view] t=5.000 k=2 pkts_per_s=668.000 trig=0
+[view] t=5.000 k=3 pkts_per_s=583.000 trig=0
+[view] t=6.000 k=0 pkts_per_s=565.000 trig=0
+[view] t=6.000 k=1 pkts_per_s=556.000 trig=0
+[view] t=6.000 k=2 pkts_per_s=536.000 trig=0
+[view] t=6.000 k=3 pkts_per_s=573.000 trig=0
+[view] t=7.000 k=0 pkts_per_s=459.000 trig=0
+[view] t=7.000 k=1 pkts_per_s=552.000 trig=0
+[view] t=7.000 k=2 pkts_per_s=685.000 trig=0
+[view] t=7.000 k=3 pkts_per_s=539.000 trig=0
+[view] t=8.000 k=0 pkts_per_s=585.000 trig=0
+[view] t=8.000 k=1 pkts_per_s=625.000 trig=0
+[view] t=8.000 k=2 pkts_per_s=533.000 trig=0
+[view] t=8.000 k=3 pkts_per_s=464.000 trig=0
+[view] t=9.000 k=0 pkts_per_s=527.000 trig=0
+[view] t=9.000 k=1 pkts_per_s=332.000 trig=0
+[view] t=9.000 k=2 pkts_per_s=374.000 trig=0
+[view] t=9.000 k=3 pkts_per_s=432.000 trig=0
+[view] t=10.000 k=0 pkts_per_s=352.000 trig=0
+[view] t=10.000 k=1 pkts_per_s=325.000 trig=0
+[view] t=10.000 k=2 pkts_per_s=418.000 trig=0
+[view] t=10.000 k=3 pkts_per_s=575.000 trig=0
+[view] t=11.000 k=0 pkts_per_s=507.000 trig=0
+[view] t=11.000 k=1 pkts_per_s=470.000 trig=0
+[view] t=11.000 k=2 pkts_per_s=457.000 trig=0
+[view] t=11.000 k=3 pkts_per_s=590.000 trig=0
+[view] t=12.000 k=0 pkts_per_s=576.000 trig=0
+[view] t=12.000 k=1 pkts_per_s=723.000 trig=0
+[view] t=12.000 k=2 pkts_per_s=730.000 trig=0
+[view] t=12.000 k=3 pkts_per_s=717.000 trig=0
+[view] t=13.000 k=0 pkts_per_s=948.000 trig=0
+[view] t=13.000 k=1 pkts_per_s=1202.000 trig=0
+[view] t=13.000 k=2 pkts_per_s=1448.000 trig=0
+[view] t=13.000 k=3 pkts_per_s=1256.000 trig=0
+[view] t=14.000 k=0 pkts_per_s=1217.000 trig=0
+[view] t=14.000 k=1 pkts_per_s=1326.000 trig=0
+[view] t=14.000 k=2 pkts_per_s=1442.000 trig=0
+[view] t=14.000 k=3 pkts_per_s=694.000 trig=0
+[view] t=15.000 k=0 pkts_per_s=1172.000 trig=0
+[view] t=15.000 k=1 pkts_per_s=1281.000 trig=0
+[view] t=15.000 k=2 pkts_per_s=1133.000 trig=0
+[view] t=15.000 k=3 pkts_per_s=1152.000 trig=0
+[view] t=16.000 k=0 pkts_per_s=1333.000 trig=0
+[view] t=16.000 k=1 pkts_per_s=1690.000 trig=0
+[view] t=16.000 k=2 pkts_per_s=1154.000 trig=0
+[view] t=16.000 k=3 pkts_per_s=1046.000 trig=0
+[view] t=17.000 k=0 pkts_per_s=1296.000 trig=0
+[view] t=17.000 k=1 pkts_per_s=1178.000 trig=0
+[view] t=17.000 k=2 pkts_per_s=1115.000 trig=0
+[view] t=17.000 k=3 pkts_per_s=908.000 trig=0
+[view] t=18.000 k=0 pkts_per_s=1193.000 trig=0
+[view] t=18.000 k=1 pkts_per_s=1142.000 trig=0
+[view] t=18.000 k=2 pkts_per_s=915.000 trig=0
+[view] t=18.000 k=3 pkts_per_s=1053.000 trig=0
+[view] t=19.000 k=0 pkts_per_s=599.000 trig=0
+[view] t=19.000 k=1 pkts_per_s=539.000 trig=0
+[view] t=19.000 k=2 pkts_per_s=283.000 trig=0
+[view] t=19.000 k=3 pkts_per_s=402.000 trig=0
+[view] t=20.000 k=0 pkts_per_s=740.000 trig=0
+[view] t=20.000 k=1 pkts_per_s=805.000 trig=0
+[view] t=20.000 k=2 pkts_per_s=599.000 trig=0
+[view] t=20.000 k=3 pkts_per_s=329.000 trig=0
+
+=== ผลการจำลอง Stage B Closed-Loop IDS ===
+Flow ID: 1 (10.2.74.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 322
+  Rx Packets: 306
+Flow ID: 3 (10.2.1.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 363
+  Rx Packets: 337
+Flow ID: 5 (10.2.70.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 290
+  Rx Packets: 266
+Flow ID: 6 (10.2.58.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 337
+  Rx Packets: 315
+Flow ID: 7 (10.2.43.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 226
+  Rx Packets: 226
+Flow ID: 10 (10.2.47.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 267
+  Rx Packets: 254
+Flow ID: 11 (10.2.44.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 369
+  Rx Packets: 356
+Flow ID: 12 (10.2.55.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 426
+  Rx Packets: 405
+Flow ID: 13 (10.2.37.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 232
+  Rx Packets: 214
+Flow ID: 16 (10.2.31.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 286
+  Rx Packets: 286
+Flow ID: 19 (10.2.20.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 251
+  Rx Packets: 248
+Flow ID: 20 (10.2.59.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 297
+  Rx Packets: 286
+Flow ID: 22 (10.2.25.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 576
+  Rx Packets: 556
+Flow ID: 25 (10.2.49.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 325
+  Rx Packets: 297
+Flow ID: 28 (10.2.29.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 287
+  Rx Packets: 274
+Flow ID: 30 (10.2.8.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 52
+  Rx Packets: 49
+Flow ID: 32 (10.2.28.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 316
+  Rx Packets: 296
+Flow ID: 33 (10.2.41.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 327
+  Rx Packets: 313
+Flow ID: 34 (10.2.14.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 240
+  Rx Packets: 230
+Flow ID: 36 (10.2.79.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 391
+  Rx Packets: 376
+Flow ID: 37 (10.2.64.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 391
+  Rx Packets: 368
+Flow ID: 42 (10.2.46.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 82
+  Rx Packets: 82
+Flow ID: 46 (10.2.76.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 299
+  Rx Packets: 280
+Flow ID: 47 (10.2.53.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 415
+  Rx Packets: 387
+Flow ID: 49 (10.2.5.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 268
+  Rx Packets: 255
+Flow ID: 51 (10.2.2.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 393
+  Rx Packets: 379
+Flow ID: 52 (10.2.23.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 478
+  Rx Packets: 454
+Flow ID: 53 (10.2.4.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 440
+  Rx Packets: 432
+Flow ID: 55 (10.2.73.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 416
+  Rx Packets: 399
+Flow ID: 56 (10.2.62.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 377
+  Rx Packets: 361
+Flow ID: 57 (10.2.17.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 476
+  Rx Packets: 449
+Flow ID: 59 (10.2.13.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 357
+  Rx Packets: 334
+Flow ID: 62 (10.2.32.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 308
+  Rx Packets: 275
+Flow ID: 65 (10.2.22.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 479
+  Rx Packets: 454
+Flow ID: 67 (10.2.38.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 533
+  Rx Packets: 509
+Flow ID: 68 (10.2.50.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 385
+  Rx Packets: 375
+Flow ID: 70 (10.2.56.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 323
+  Rx Packets: 294
+Flow ID: 73 (10.2.10.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 485
+  Rx Packets: 466
+Flow ID: 74 (10.2.11.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 394
+  Rx Packets: 368
+Flow ID: 76 (10.2.52.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 260
+  Rx Packets: 260
+Flow ID: 77 (10.2.7.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 523
+  Rx Packets: 500
+Flow ID: 79 (10.2.68.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 269
+  Rx Packets: 247
+Flow ID: 80 (10.2.61.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 518
+  Rx Packets: 490
+Flow ID: 84 (10.2.77.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 280
+  Rx Packets: 269
+Flow ID: 88 (10.2.71.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 298
+  Rx Packets: 287
+Flow ID: 89 (10.2.34.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 408
+  Rx Packets: 384
+Flow ID: 94 (10.2.19.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 71
+  Rx Packets: 71
+Flow ID: 95 (10.2.35.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 502
+  Rx Packets: 481
+Flow ID: 96 (10.2.65.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 4
+  Rx Packets: 4
+Flow ID: 97 (10.2.80.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 353
+  Rx Packets: 319
+Flow ID: 101 (10.2.40.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 356
+  Rx Packets: 336
+Flow ID: 102 (10.2.26.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 354
+  Rx Packets: 329
+Flow ID: 103 (10.2.67.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 119
+  Rx Packets: 96
+Flow ID: 104 (10.2.16.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 280
+  Rx Packets: 260
+Flow ID: 112 (10.2.60.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 412
+  Rx Packets: 355
+Flow ID: 113 (10.2.21.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 431
+  Rx Packets: 379
+Flow ID: 114 (10.2.63.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 377
+  Rx Packets: 361
+Flow ID: 115 (10.2.69.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 588
+  Rx Packets: 513
+Flow ID: 116 (10.2.48.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 555
+  Rx Packets: 487
+Flow ID: 117 (10.2.72.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 412
+  Rx Packets: 352
+Flow ID: 118 (10.2.9.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 551
+  Rx Packets: 461
+Flow ID: 119 (10.2.36.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 685
+  Rx Packets: 600
+Flow ID: 120 (10.2.66.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 622
+  Rx Packets: 520
+Flow ID: 121 (10.2.12.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 462
+  Rx Packets: 351
+Flow ID: 122 (10.2.57.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 296
+  Rx Packets: 269
+Flow ID: 123 (10.2.3.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 252
+  Rx Packets: 200
+Flow ID: 124 (10.2.42.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 450
+  Rx Packets: 383
+Flow ID: 125 (10.2.75.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 477
+  Rx Packets: 393
+Flow ID: 126 (10.2.27.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 199
+  Rx Packets: 199
+Flow ID: 127 (10.2.30.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 321
+  Rx Packets: 281
+Flow ID: 128 (10.2.18.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 221
+  Rx Packets: 175
+Flow ID: 129 (10.2.78.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 432
+  Rx Packets: 340
+Flow ID: 130 (10.2.15.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 436
+  Rx Packets: 387
+Flow ID: 131 (10.2.33.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 334
+  Rx Packets: 272
+Flow ID: 132 (10.2.24.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 391
+  Rx Packets: 334
+Flow ID: 133 (10.2.54.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 379
+  Rx Packets: 300
+Flow ID: 134 (10.2.39.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 301
+  Rx Packets: 249
+Flow ID: 135 (10.2.51.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 374
+  Rx Packets: 297
+Flow ID: 137 (10.2.6.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 341
+  Rx Packets: 304
+Flow ID: 138 (10.3.2.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 621
+  Rx Packets: 416
+Flow ID: 139 (10.3.15.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 783
+  Rx Packets: 568
+Flow ID: 140 (10.3.3.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 706
+  Rx Packets: 511
+Flow ID: 141 (10.3.12.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 361
+  Rx Packets: 258
+Flow ID: 142 (10.3.15.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 623
+  Rx Packets: 468
+Flow ID: 143 (10.3.8.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 775
+  Rx Packets: 557
+Flow ID: 144 (10.3.3.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 535
+  Rx Packets: 370
+Flow ID: 145 (10.3.2.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 628
+  Rx Packets: 422
+Flow ID: 146 (10.3.8.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 367
+  Rx Packets: 237
+Flow ID: 147 (10.3.8.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 686
+  Rx Packets: 473
+Flow ID: 148 (10.3.12.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 473
+  Rx Packets: 321
+Flow ID: 149 (10.3.3.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 228
+  Rx Packets: 116
+Flow ID: 150 (10.3.5.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 985
+  Rx Packets: 805
+Flow ID: 151 (10.3.10.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 493
+  Rx Packets: 419
+Flow ID: 152 (10.3.5.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 560
+  Rx Packets: 268
+Flow ID: 153 (10.3.14.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 948
+  Rx Packets: 572
+Flow ID: 154 (10.3.15.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 542
+  Rx Packets: 366
+Flow ID: 155 (10.3.10.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 241
+  Rx Packets: 76
+Flow ID: 156 (10.3.6.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 667
+  Rx Packets: 351
+Flow ID: 157 (10.3.4.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 905
+  Rx Packets: 607
+Flow ID: 158 (10.3.9.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 516
+  Rx Packets: 278
+Flow ID: 159 (10.3.6.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 395
+  Rx Packets: 225
+Flow ID: 160 (10.3.9.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 360
+  Rx Packets: 70
+Flow ID: 161 (10.3.6.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 651
+  Rx Packets: 475
+Flow ID: 162 (10.3.11.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 494
+  Rx Packets: 307
+Flow ID: 163 (10.3.5.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 632
+  Rx Packets: 361
+Flow ID: 164 (10.3.7.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 461
+  Rx Packets: 311
+Flow ID: 165 (10.3.7.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 421
+  Rx Packets: 302
+Flow ID: 166 (10.3.13.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 346
+  Rx Packets: 63
+Flow ID: 167 (10.3.13.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 187
+  Rx Packets: 54
+Flow ID: 168 (10.3.11.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 581
+  Rx Packets: 421
+Flow ID: 169 (10.3.14.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 518
+  Rx Packets: 217
+Flow ID: 170 (10.3.1.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 705
+  Rx Packets: 236
+Flow ID: 171 (10.3.4.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 476
+  Rx Packets: 351
+Flow ID: 172 (10.3.11.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 458
+  Rx Packets: 190
+Flow ID: 173 (10.3.2.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 657
+  Rx Packets: 453
+Flow ID: 174 (10.3.1.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 281
+  Rx Packets: 103
+Flow ID: 175 (10.3.7.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 301
+  Rx Packets: 117
+Flow ID: 176 (10.3.12.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 389
+  Rx Packets: 191
+Flow ID: 177 (10.3.13.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 361
+  Rx Packets: 168
+Flow ID: 178 (10.3.14.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 199
+  Rx Packets: 49
+Flow ID: 179 (10.2.45.1 -> 10.1.2.2) [Legitimate Client]
+  Tx Packets: 138
+  Rx Packets: 111
+Flow ID: 180 (10.3.10.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 202
+  Rx Packets: 54
+Flow ID: 181 (10.3.1.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 268
+  Rx Packets: 230
+Flow ID: 182 (10.3.9.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 277
+  Rx Packets: 163
+Flow ID: 183 (10.3.4.1 -> 10.1.2.2) [Attacker]
+  Tx Packets: 202
+  Rx Packets: 181
+
+สรุปการรับข้อมูลที่ Server1 (เหยื่อ):
+  ข้อมูลปกติ (Legitimate Data): 18.3967 MB
+  ข้อมูลโจมตี (Attack Data): 13.7959 MB
+  IDS Alerts (windows flagged): 0
+  tp=0 fp=0 tn=1078 fn=206
+  mitigation_drops=0 legit_drops_by_mitigation=0
+  [CSV] เขียนผลลงไฟล์: scratch/r22_calib/out3/m_usplit15_summary.csv
+[access] router=0 delay_ms=2 fwd_to_edge_pkts=13302 fwd_from_edge_pkts=2440 up_qdisc_drops=0 down_qdisc_drops=0
+[access] router=1 delay_ms=10 fwd_to_edge_pkts=14137 fwd_from_edge_pkts=2365 up_qdisc_drops=0 down_qdisc_drops=0
+[access] router=2 delay_ms=25 fwd_to_edge_pkts=13341 fwd_from_edge_pkts=2177 up_qdisc_drops=0 down_qdisc_drops=0
+[access] router=3 delay_ms=50 fwd_to_edge_pkts=12075 fwd_from_edge_pkts=2167 up_qdisc_drops=0 down_qdisc_drops=0
+[access] hostfacing_qdisc_drops=0 device_queue_drops=0 total_qdisc_drops=0

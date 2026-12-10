@@ -356,7 +356,7 @@ def full_tex(rows, outdir):
          "% longtable; set in landscape (pdflscape) with \\tiny, e.g. inside \\begin{landscape}...\\end{landscape}",
          "{\\tiny", "\\setlength{\\tabcolsep}{2pt}",
          "\\begin{longtable}{l" + "r" * 12 + "cl}",
-         "\\caption{All round-7 cells (seeds 1401--1430, $n=30$, plus the six post-audit source-IP Two-level-bytes cells). Legit and Attack are "
+         "\\caption{All campaign-7 cells (seeds 1401--1430, $n=30$, plus the six post-audit source-IP Two-level-bytes cells). Legit and Attack are "
          "attack-window throughputs in Mbps; Delay is the throughput-weighted legitimate delay; CDR is paired per "
          "seed with the reference cell. $\\Delta$loss is the loss in excess of None of the same scenario, in packets "
          "and in percentage points. Drops are legitimate (10.2) and background (10.4) packets dropped by the "

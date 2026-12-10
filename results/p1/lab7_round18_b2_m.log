@@ -1,0 +1,36 @@
+[resume] found 0 stored runs
+[r18:m] cells: 32
+[r18:m] r18m_wbase_none                              seeds=2506..2510
+[r18:m] r18m_wbase_ppsaclc                           seeds=2506..2510
+[r18:m] r18m_wdistz_none                             seeds=2506..2510
+[r18:m] r18m_wdistz_fqhost                           seeds=2506..2510
+[r18:m] r18m_wdistz_pablip                           seeds=2506..2510
+[r18:m] r18m_wdistz_thrppsc                          seeds=2506..2510
+[r18:m] r18m_wdistz_thrppsw                          seeds=2506..2510
+[r18:m] r18m_wdistz_ppsaclc                          seeds=2506..2510
+[r18:m] r18m_wdistz_fsanyfq                          seeds=2506..2510
+[r18:m] r18m_wn100_none                              seeds=2506..2510
+[r18:m] r18m_wn100_fqhost                            seeds=2506..2510
+[r18:m] r18m_wn100_pablip                            seeds=2506..2510
+[r18:m] r18m_wn100_thrppsc                           seeds=2506..2510
+[r18:m] r18m_wn100_thrppsw                           seeds=2506..2510
+[r18:m] r18m_wn100_ppsaclc                           seeds=2506..2510
+[r18:m] r18m_wn100_fsanyfq                           seeds=2506..2510
+[r18:m] r18m_xbase_none                              seeds=2506..2510
+[r18:m] r18m_xbase_ppsaclc                           seeds=2506..2510
+[r18:m] r18m_xdistz_none                             seeds=2506..2510
+[r18:m] r18m_xdistz_fqhost                           seeds=2506..2510
+[r18:m] r18m_xdistz_pablip                           seeds=2506..2510
+[r18:m] r18m_xdistz_thrppsc                          seeds=2506..2510
+[r18:m] r18m_xdistz_thrppsw                          seeds=2506..2510
+[r18:m] r18m_xdistz_ppsaclc                          seeds=2506..2510
+[r18:m] r18m_xdistz_fsanyfq                          seeds=2506..2510
+[r18:m] r18m_xn100_none                              seeds=2506..2510
+[r18:m] r18m_xn100_fqhost                            seeds=2506..2510
+[r18:m] r18m_xn100_pablip                            seeds=2506..2510
+[r18:m] r18m_xn100_thrppsc                           seeds=2506..2510
+[r18:m] r18m_xn100_thrppsw                           seeds=2506..2510
+[r18:m] r18m_xn100_ppsaclc                           seeds=2506..2510
+[r18:m] r18m_xn100_fsanyfq                           seeds=2506..2510
+[r18:m] DONE: 160 runs (new 160, skipped 0)
+[r18:m] results: results/p1/lab7_round18_b2_m_summary.csv

@@ -1,0 +1,24 @@
+\begin{table*}[!t]
+\centering
+\caption{Round 9, synchronized attacker starts (same seeds): CDR and attack ratio.}
+\label{tab:r9sync}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{30$\times$2} & \multicolumn{2}{c}{40$\times$1.5} & \multicolumn{2}{c}{50$\times$1.2} & \multicolumn{2}{c}{40$\times$1.5 mim.} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+Design & CDR & Atk & CDR & Atk & CDR & Atk & CDR & Atk \\
+\midrule
+None & 0.103 $\pm$ 0.011 & 1.00 & 0.092 $\pm$ 0.011 & 1.00 & 0.085 $\pm$ 0.011 & 1.00 & 0.322 $\pm$ 0.022 & 1.00 \\
+FQ-CoDel & 0.119 $\pm$ 0.014 & 1.00 & 0.240 $\pm$ 0.021 & 1.01 & 0.349 $\pm$ 0.022 & 1.01 & 0.373 $\pm$ 0.030 & 0.99 \\
+FQ-host & 0.107 $\pm$ 0.012 & 1.00 & 0.195 $\pm$ 0.021 & 1.01 & 0.310 $\pm$ 0.022 & 1.01 & 0.113 $\pm$ 0.017 & 0.98 \\
+FQ-host (64k) & 0.122 $\pm$ 0.014 & 1.00 & 0.245 $\pm$ 0.021 & 1.00 & 0.352 $\pm$ 0.023 & 1.01 & 0.146 $\pm$ 0.021 & 0.98 \\
+Hashlimit & 0.078 $\pm$ 0.011 & 1.00 & 0.077 $\pm$ 0.011 & 1.00 & 0.079 $\pm$ 0.011 & 1.00 & 0.284 $\pm$ 0.022 & 1.00 \\
+Policer-sig & 0.006 $\pm$ 0.001 & 0.96 & 0.004 $\pm$ 0.001 & 0.96 & 0.004 $\pm$ 0.001 & 0.96 & 0.314 $\pm$ 0.030 & 0.99 \\
+FlowSpec & 0.005 $\pm$ 0.001 & 0.18 & 0.004 $\pm$ 0.001 & 0.18 & 0.003 $\pm$ 0.001 & 0.18 & 0.120 $\pm$ 0.019 & 0.98 \\
+Forest & 0.005 $\pm$ 0.001 & 0.18 & 0.092 $\pm$ 0.011 & 1.00 & 0.085 $\pm$ 0.011 & 1.00 & 0.322 $\pm$ 0.022 & 1.00 \\
+Two-level & 0.005 $\pm$ 0.001 & 0.18 & 0.004 $\pm$ 0.001 & 0.18 & 0.003 $\pm$ 0.001 & 0.18 & 0.017 $\pm$ 0.010 & 0.77 \\
+\bottomrule
+\end{tabular}
+\end{table*}

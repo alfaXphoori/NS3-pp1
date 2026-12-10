@@ -19,23 +19,32 @@ scenarios without attackers); the adversarially retrained model adds seeds
 and 12$\times$5~Mb/s (Supplementary Table~\ref{S-tab:s-traincomp}). Its held-out test confusion matrix
 (seeds 121--130 and 213--215) is $[[19411, 0], [0, 2648]]$. The no-share
 model uses the same data and settings without \texttt{share\_of\_total}.
+Training rows are keyed by (source IP, destination port), the simulator's
+default, whereas the forest designs in Section~\ref{sec:results} score
+source-IP keys. Every training scenario sends each source to one port,
+so the two keys give the same rows there; with port mimicry a source-IP
+row pools three ports, a feature combination (e.g.\ high
+\texttt{dst\_port\_entropy}) the forest never saw in training.
 Ten further forests per feature set differ from these only in
 \texttt{random\_state} (2--11); the same rule sets their $\tau_{\text{low}}$,
 which ranges from 0.020 to 0.069 across the 22 forests.
 Two checks gate every result: the C++ scorer matches
 \texttt{predict\_proba} row by row (22{,}059 of 22{,}059 rows for the no-share
-model), and the 30 invariant checks of \texttt{tools/verify\_lab7.sh} pass (\texttt{results/p1/verify\_lab7\_round7.log}), e.g., that an oracle at $\lambda=0$ equals no defense.
+model), and the 31 invariant checks of \texttt{tools/verify\_lab7.sh} pass on the final harness
+(\path{results/p1/verify_lab7_round15_amend1_gate.log}), e.g., that an oracle at $\lambda=0$ equals no defense.
 
 \subsection{Scenarios}
 \label{sec:setup-scen}
 
 \begin{itemize}
-\item \emph{Evasion channel} (continuity label from earlier \texttt{(IP, port)} rounds): 6 hosts $\times$ 10~Mbps with port spreading and
-on/off shaping (port+shape mimicry); under round~7's source-IP key, Forest detects it (ESR 0.00).
+\item \emph{Evasion channel}: 6 hosts $\times$ 10~Mbps with port spreading and
+on/off shaping (port+shape mimicry); it evades an \texttt{(IP, port)} key but not the source-IP key used here.
 \item \emph{Plain splitting}: 30 hosts $\times$ 2~Mbps, constant rate.
 \item \emph{Split+mimicry 15$\times$4} and \emph{30$\times$2}: 15 hosts at
 4~Mbps or 30 hosts at 2~Mbps with port+shape mimicry.
 \item \emph{Size spoofing}: the same two splits with \texttt{--evadeSize=1}.
+\item \emph{Service-size floods on one port}: 30 hosts $\times$ 2~Mbps (near-grid) or 40 $\times$ 1.5~Mbps
+  (out-of-grid) on port 8080 at its 300~B size; \emph{+shape} adds Pareto on/off shaping.
 \item \emph{Flash crowd}: 20 users at \texttt{legitRate} 8~Mbps (about
 20~Mbps offered), no attacker.
 \item \emph{Attack in crowd}: 3 hosts $\times$ 10~Mbps constant rate inside
@@ -43,6 +52,20 @@ the crowd; \emph{evading attack in crowd}: 6 hosts $\times$ 10~Mbps with
 port+shape mimicry inside the crowd.
 \item \emph{Normal load}: 3 users at \texttt{legitRate} 2~Mbps (about
 0.75~Mbps offered).
+\item \emph{Many users}: 80 users at \texttt{legitRate} 1~Mbps (10.40 to 10.69~Mb/s delivered without attack
+across user mixes, 10.64 in campaign~12; about half the bottleneck, about 1{,}800~pps), ports 80 and 443 over TCP and
+8080 over UDP. TCP is ns-3's default (CUBIC) with 1{,}200~B segments and a 1~s minimum retransmission timeout
+(RFC~6298's floor). Campaign~12 repeats every flood of Table~\ref{tab:attr} and the ten out-of-grid floods with them; at
+the 10~Mb/s victim link, 80 users at 0.5~Mbps offer about half that link.
+\item \emph{User mixes (campaigns 13 and 14)}: the 80 users with sizes drawn per user uniformly from 200--1400~B
+(\texttt{--legitSizeMix}), optionally with each attacking host drawing its size from the same range
+(\texttt{--attackSizeMix}); all 80 users on UDP at their fixed sizes; or both (all UDP, sizes drawn). Attacks of 30~s
+(window $(10, 40]$~s, runs of 62~s) repeat four floods for every design.
+\item \emph{Campaigns 15 to 27}: attack duration (8, 30, 120~s), crowds, 100 to 1{,}000 hosts and 120~Mb/s floods,
+TCP timers and buffers, FQ-host's hash buckets, the per-source limit's calibration, a 3$\times$ setting, install
+latency at scale, four access routers with round trips differing by 96~ms (campaign~20), detection split over
+them (21), sampled telemetry (1:$N$, each sample counted $N$ times), a rate action and uneven splits (22), and
+network-wide rules (23), a rule hold-down (24) and decision delay (25 to 27); each is described with its results and specified in its supplementary section.
 \end{itemize}
 The evasion flags are independent: \texttt{--evadeSize} assigns each per-port attacker application its fixed service packet size (536, 1200, or 300~B on ports 80, 443, and 8080) instead of a fixed 1024~B, \texttt{--evadePort} spreads
 the flood over all three service ports, and \texttt{--evadeShape} replaces
@@ -51,55 +74,57 @@ the constant rate with Pareto on/off shaping. Runs last 40~s; attacks start at 1
 \emph{near-grid} if only hosts $\times$ rate do (training has no evasion
 flags), and \emph{out-of-grid} otherwise.
 
-\subsection{Seed Blocks and Pairing}
+\subsection{Campaigns, Seeds and Pairing}
 \label{sec:setup-seeds}
+\label{sec:setup-rules}
+\label{sec:setup-runs}
 
 \begin{figure*}[t]
 \centering
 \input{figs/diag_protocol}
-\caption{Evaluation protocol. (a) One run: 40~s with the attack from 10 to 18~s; attack-window metrics use $(10, 18]$~s, whole-run metrics the whole run, and flags take effect when a 1~s IDS window closes. (b) Disjoint seed blocks (widths not to scale) and, for round~7, the order of commits: each rule set (diamond) was committed before the runs it governs.}
+\caption{Evaluation protocol. (a) One run: 40~s with the attack from 10 to 18~s; attack-window metrics use $(10, 18]$~s, whole-run metrics the whole run, and flags take effect when a 1~s IDS window closes. (b) Disjoint seed blocks (widths not to scale); each campaign's cells and decision rules were committed to the repository before its runs.}
 \label{fig:protocol}
 \end{figure*}
 
-Seed blocks are disjoint: 1--30 discovery, 101--130 training, 201--215
-adversarial retraining, 301--330 confirmatory, 1101--1130 revision and
-1201--1230 decisive, 1301--1330 for confirming the exploratory cells and
-1401--1430 for round~7 (seeds 401--1030 belong to another study; Fig.~\ref{fig:protocol}b). Evaluation
-seeds are disjoint from training seeds 101--120 and 201--212, and every cell
-uses $n = 30$ seeds.
-Random streams are fixed per role (1000, 2000, 3000 and 4000 for clients,
-attackers, background nodes and mitigation, plus overflow block 5000+ when many-attacker runs exhaust the 2000 block), so every defense sees the same
-legitimate and attack traffic for a given seed. These are common random
-numbers, exact for UDP sources, which do not react to drops. For TCP users, seed pairing matches the random streams that schedule the applications but not the offered load, because TCP reacts to drops.
+The study ran as a sequence of campaigns on disjoint seed blocks, each designed after the previous one and each with
+its cells, decision rules and multiple-comparison family committed to the repository before any run on its block
+(not deposited with a third party). The main paper reports the nineteen campaigns in which attackers start staggered
+(Section~\ref{sec:res-phase}): one 30-seed block per campaign, 1601--1630 to 3121--3150, 3{,}025 cells (19 of campaign~11's are an addendum written after its first results and labelled as such; per-campaign counts in each supplementary section), in all 90{,}750 runs; none failed in the final data. What each campaign adds is listed in Section~\ref{sec:setup-scen} and, with its rules, in its supplementary section; campaign~14 registered the 0.02 margin for the winning set, and
+one harness limit of campaign~15 (at most 250 attacking hosts) was raised by a committed amendment before any campaign
+run of the affected cells (Supplementary Section~\ref{S-sec:s-r15}). They are numbered 9 to 27 after the earlier campaigns 3 to 8 (seeds 1--1530), whose
+attackers start synchronised; those are summarised in Supplementary
+Section~\ref{S-sec:s-discovery}. Training uses seeds 101--120 and 201--212; every cell has $n = 30$
+seeds (Fig.~\ref{fig:protocol}b).
+
+Random streams are fixed per role (1000, 2000, 3000 and 4000 for clients, attackers, background nodes and mitigation,
+plus 5000+ when many attackers exhaust the 2000 block), so every defense sees the same legitimate and attack traffic
+for a given seed: common random numbers, exact for UDP sources, which do not react to drops. Attacker start jitter
+draws from its own stream (7000), once per attacking host: each host starts at $10+U(0, J)$~s with $J=2$ unless
+stated, and all stop at the attack's end, so a late host sends less. For TCP users, seed pairing matches the streams
+that schedule the applications but not the offered load, because TCP reacts to drops.
 
 \subsection{Statistics}
 \label{sec:setup-stats}
 
-Cells are reported as the mean with a 95\% $t$ interval at $n-1$ degrees of
-freedom. Contrasts between cells of one block are paired by seed: a paired
-$t$-test on per-seed differences, with the mean difference, its 95\% interval
-and the effect size $d_z$. Welch's test is used across blocks and in the
-supplement's analyses of earlier blocks, as they were originally run.
-Equivalence is claimed only by TOST at a 10\% margin in earlier rounds; the frozen round-3 script tests Rule~3 by one-sided non-inferiority within 10\%. In round~7, two-sided parity requires both 95\% CI bounds within $[-0.02, +0.02]$~CDR, whereas one-sided non-inferiority requires the upper CI bound $\le +0.02$~CDR. The per-test $p$ values are not corrected for multiplicity, and about 100 paired contrasts are reported. A Holm step-down adjustment over all 98 deduplicated confirmatory paired contrasts (round~7, R7-6 and R7-7, computed from unrounded $p$ values; \texttt{results/p1/p1\_round7\_holm.txt}) leaves 86 below 0.05. The quoted differences that do not survive are read as descriptive or as parity/non-inferiority: the R7-1 evasion-channel and split+mimicry differences ($p=0.023$, $0.020$; Holm $p=0.255$, $0.235$), the R7-1 evading-crowd difference ($+0.034$, $p=0.036$, Holm $p=0.320$), the R7-7 evasion-channel difference ($+0.010$, $p=0.036$, Holm $p=0.320$), Forest $-$ Two-level in the evading crowd ($p=0.15$, Holm $p=0.452$), and Two-level (no share) at 80 users ($p=0.19$, Holm $p=0.452$). Because finite-horizon (40~s) metrics are bounded on a capped link and have finite variance, Pareto on/off periods (shape 1.5) induce finite-sample skewness at $n=30$ rather than infinite variance; the $t$ intervals of 27 headline, addendum (R7-6, R7-7) and borderline contrasts were checked with a bias-corrected and accelerated (BCa) seed bootstrap (10{,}000 resamples), which agrees on every exclusion of zero (Supplementary material, round-7 section).
-
-\subsection{Decision Rules and Exploratory Cells}
-\label{sec:setup-rules}
-
-Four decision rules and their script (\texttt{tools/p1\_round3\_decision.py}) were
-written before the decisive round-3 campaign, without third-party deposit.
-Section~\ref{sec:res-rules} states them with their outcomes and two analysis flaws. The round-4 and round-5 cells were designed after the round-3 results and run on the
-same seed block, so they are exploratory; their key cells are repeated on a
-fresh block in Supplementary Section~\ref{S-sec:s-confirm6}.
-
-Round~7 uses seeds 1401--1430: 276 primary cells $\times$ 30 = 8{,}280 runs, plus 20 addendum cells (600 runs) on the same seeds: R7-6 (11 cells, 330 runs, post hoc to R7-3), R7-7 (3 cells, 90 runs, a second addendum), and post-audit source-IP Two-level-bytes (6 cells, 180 runs). The primary cells
-and rules R7-1 to R7-5, R7-6 and R7-7 were
-committed to the project repository before the runs they govern, not deposited
-with a third party (see supplement).
-All main-paper numbers come from this block, except Section~\ref{sec:res-rules} (earlier
-rules, rounds 3--4), the training-derived thresholds and the real-trace test (no seeds); earlier blocks otherwise serve only for
-confirmation in the supplement. The decision-path analysis uses seeds 1401--1405, a subset of this block.
-
-\subsection{Run Accounting}
-\label{sec:setup-runs}
-
-Round 7 (1401--1430): 8{,}280 primary runs (276 cells $\times$ 30), plus 600 addendum runs on the same seeds (R7-6: 11 cells; R7-7: 3 cells; source-IP Two-level-bytes: 6 cells). Earlier rounds (seeds 1--30, 301--330, 1101--1130, 1201--1230 and 1301--1330), sensitivity runs and the full list: Supplementary Section~\ref{S-sec:s-runs}.
+Cells are reported as the mean with a 95\% $t$ interval at $n-1$ degrees of freedom. Contrasts are paired by seed: a
+paired $t$-test on per-seed CDR differences, with the mean difference and its 95\% interval. One vocabulary is used throughout the text: for a
+contrast $A-B$, $A$ \emph{beats} $B$ when the interval lies entirely below $-0.02$; $A$ is \emph{better} when it lies
+below zero but not below $-0.02$ (\emph{worse} and \emph{beaten} are the mirror cases); the two are \emph{equal} only
+when TOST at $\pm0.02$~CDR passes (90\% paired interval inside $[-0.02, +0.02]$); anything else is
+\emph{inconclusive}, not parity. The registered rules of campaigns 9 to 13 counted a design as winning when its
+interval lay below zero (\emph{better} or \emph{beats}); their verdicts are reported under that registered
+criterion. The margin 0.02 is 2\% of the users' attack-free throughput. Across the 257 CDR contrasts of campaign~14, the
+seed-to-seed standard deviation of the paired difference has median 0.016 (interquartile range 0.009--0.023), so with
+30 seeds a typical 95\% interval has a half-width of about 0.006 and can resolve the margin. Each campaign's family is every distinct contrast its rules use, with Holm's step-down adjustment; contrasts
+between cells identical on every seed are removed first. Up to campaign~16 the family's definition varied;
+recomputed post hoc with one definition (one-sided in the direction of the registered claim, failed claims kept),
+three verdicts of campaigns 14 and 15 that held unadjusted rest on a non-surviving contrast. Campaigns 17 to 27 use
+that definition from the start: R17-3 holds unadjusted but not after Holm, and in campaigns 18 and 19 no contrast
+survives (the rules that held rest on contrasts identical to zero). Family sizes and survivors are in each
+campaign's supplementary section and Supplementary Section~\ref{S-sec:s-posthoc-holm}. Rule verdicts use the unadjusted
+intervals as registered; main-text contrasts that do not survive Holm are marked $^\ddagger$.
+Counts of settings in which a design is in $W_s^{0.02}$ are descriptive: the best design's membership is not
+itself tested.
+Pareto on/off periods (shape 1.5) skew per-seed values; in campaign~7 the $t$ intervals of 27 headline contrasts
+agreed with a BCa seed bootstrap on every exclusion of zero; in campaigns 25 to 27, on 15 of 18 registered
+contrasts (post hoc; three $t$ failures the bootstrap would pass, Section~\ref{sec:res-r22}). Verdicts follow $t$.

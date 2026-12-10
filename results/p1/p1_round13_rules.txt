@@ -1,0 +1,603 @@
+== round 13: 244 cells present, 244 of 244 complete (30 seeds)
+== W_s: lowest-mean design in D11 minus none, plus every design whose difference to it is not 'loses'
+   mdists    fq-best(fsanyfq) +0.0168 [+0.0133, +0.0203] p=1.01e-10 n=30 -> loses
+   mdists    fqhost-best(fsanyfq) +0.0060 [+0.0041, +0.0080] p=5.33e-07 n=30 -> loses
+   mdists    hl1-best(fsanyfq) +0.6143 [+0.6072, +0.6215] p=1.93e-45 n=30 -> loses
+   mdists    aggsig-best(fsanyfq) +0.0308 [+0.0232, +0.0384] p=3.84e-09 n=30 -> loses
+   mdists    flowspec-best(fsanyfq) +0.7399 [+0.7323, +0.7476] p=5.64e-47 n=30 -> loses
+   mdists    fsany-best(fsanyfq) +0.7398 [+0.7323, +0.7473] p=3.25e-47 n=30 -> loses
+   mdists    b2ip-best(fsanyfq) +0.6675 [+0.6419, +0.6931] p=1.7e-30 n=30 -> loses
+   mdists    pablip-best(fsanyfq) +0.0439 [+0.0061, +0.0818] p=0.0245 n=30 -> loses
+   mdists    thrpps-best(fsanyfq) +0.7312 [+0.7245, +0.7380] p=2.26e-48 n=30 -> loses
+W_s [mdists] best = fsanyfq; W_s (by mean CDR) = {fsanyfq (0.0689)}
+   moog40s   fq-best(fsanyfq) +0.1160 [+0.1108, +0.1211] p=1e-28 n=30 -> loses
+   moog40s   fqhost-best(fsanyfq) +0.0040 [+0.0026, +0.0054] p=2.22e-06 n=30 -> loses
+   moog40s   hl1-best(fsanyfq) +0.4549 [+0.4466, +0.4633] p=9.35e-40 n=30 -> loses
+   moog40s   aggsig-best(fsanyfq) +0.4687 [+0.4576, +0.4797] p=1.43e-36 n=30 -> loses
+   moog40s   flowspec-best(fsanyfq) +0.4722 [+0.4628, +0.4815] p=8.67e-39 n=30 -> loses
+   moog40s   fsany-best(fsanyfq) +0.4613 [+0.4524, +0.4702] p=3.9e-39 n=30 -> loses
+   moog40s   b2ip-best(fsanyfq) +0.4758 [+0.4662, +0.4855] p=1.74e-38 n=30 -> loses
+   moog40s   pablip-best(fsanyfq) +0.4430 [+0.4334, +0.4527] p=1.54e-37 n=30 -> loses
+   moog40s   thrpps-best(fsanyfq) +0.4722 [+0.4624, +0.4821] p=4.16e-38 n=30 -> loses
+W_s [moog40s] best = fsanyfq; W_s (by mean CDR) = {fsanyfq (0.0823)}
+   msplit15s fq-best(fsanyfq) +0.0507 [+0.0424, +0.0590] p=3.31e-13 n=30 -> loses
+   msplit15s fqhost-best(fsanyfq) +0.0001 [-0.0007, +0.0009] p=0.78 n=30 -> equal(TOST)
+   msplit15s hl1-best(fsanyfq) +0.1661 [+0.1521, +0.1802] p=9.31e-21 n=30 -> loses
+   msplit15s aggsig-best(fsanyfq) +0.5207 [+0.5019, +0.5395] p=3.17e-31 n=30 -> loses
+   msplit15s flowspec-best(fsanyfq) +0.5316 [+0.5202, +0.5430] p=9.44e-38 n=30 -> loses
+   msplit15s fsany-best(fsanyfq) +0.5074 [+0.4950, +0.5197] p=3.64e-36 n=30 -> loses
+   msplit15s b2ip-best(fsanyfq) +0.5210 [+0.5092, +0.5328] p=4.08e-37 n=30 -> loses
+   msplit15s pablip-best(fsanyfq) +0.1012 [+0.0727, +0.1296] p=5.19e-08 n=30 -> loses
+   msplit15s thrpps-best(fsanyfq) +0.4753 [+0.4555, +0.4951] p=1.76e-29 n=30 -> loses
+W_s [msplit15s] best = fsanyfq; W_s (by mean CDR) = {fsanyfq (0.0137), fqhost (0.0138)}
+   mevades   fq-best(hl1) +0.0102 [+0.0089, +0.0115] p=5.24e-16 n=30 -> loses
+   mevades   fqhost-best(hl1) +0.0104 [+0.0086, +0.0122] p=1.21e-12 n=30 -> loses
+   mevades   aggsig-best(hl1) +0.5244 [+0.4995, +0.5494] p=7.96e-28 n=30 -> loses
+   mevades   flowspec-best(hl1) +0.5487 [+0.5314, +0.5659] p=5.74e-33 n=30 -> loses
+   mevades   fsany-best(hl1) +0.5036 [+0.4874, +0.5199] p=1.11e-32 n=30 -> loses
+   mevades   b2ip-best(hl1) +0.1471 [+0.1046, +0.1895] p=8.58e-08 n=30 -> loses
+   mevades   pablip-best(hl1) +0.0228 [+0.0193, +0.0264] p=1.03e-13 n=30 -> loses
+   mevades   thrpps-best(hl1) +0.1103 [+0.0723, +0.1482] p=1.89e-06 n=30 -> loses
+   mevades   fsanyfq-best(hl1) +0.0108 [+0.0088, +0.0127] p=3.87e-12 n=30 -> loses
+W_s [mevades] best = hl1; W_s (by mean CDR) = {hl1 (0.0005)}
+   mood7s    fq-best(fsanyfq) +0.1457 [+0.1410, +0.1505] p=1.87e-32 n=30 -> loses
+   mood7s    fqhost-best(fsanyfq) +0.0036 [+0.0027, +0.0044] p=1.64e-09 n=30 -> loses
+   mood7s    hl1-best(fsanyfq) +0.2977 [+0.2917, +0.3037] p=1.61e-38 n=30 -> loses
+   mood7s    aggsig-best(fsanyfq) +0.2920 [+0.2862, +0.2978] p=1.14e-38 n=30 -> loses
+   mood7s    flowspec-best(fsanyfq) +0.2971 [+0.2905, +0.3038] p=3.08e-37 n=30 -> loses
+   mood7s    fsany-best(fsanyfq) +0.2878 [+0.2817, +0.2940] p=8.22e-38 n=30 -> loses
+   mood7s    b2ip-best(fsanyfq) +0.2977 [+0.2917, +0.3037] p=1.61e-38 n=30 -> loses
+   mood7s    pablip-best(fsanyfq) +0.2997 [+0.2934, +0.3060] p=4.86e-38 n=30 -> loses
+   mood7s    thrpps-best(fsanyfq) +0.2977 [+0.2917, +0.3037] p=1.61e-38 n=30 -> loses
+W_s [mood7s] best = fsanyfq; W_s (by mean CDR) = {fsanyfq (0.2588)}
+   mood8s    fq-best(fsanyfq) +0.1227 [+0.1193, +0.1261] p=1.53e-34 n=30 -> loses
+   mood8s    fqhost-best(fsanyfq) +0.0036 [+0.0029, +0.0044] p=1.09e-10 n=30 -> loses
+   mood8s    hl1-best(fsanyfq) +0.1411 [+0.1373, +0.1450] p=9.32e-35 n=30 -> loses
+   mood8s    aggsig-best(fsanyfq) +0.1365 [+0.1318, +0.1413] p=1.02e-31 n=30 -> loses
+   mood8s    flowspec-best(fsanyfq) +0.1394 [+0.1352, +0.1436] p=1.47e-33 n=30 -> loses
+   mood8s    fsany-best(fsanyfq) +0.1345 [+0.1311, +0.1379] p=8.15e-36 n=30 -> loses
+   mood8s    b2ip-best(fsanyfq) +0.1411 [+0.1373, +0.1450] p=9.32e-35 n=30 -> loses
+   mood8s    pablip-best(fsanyfq) +0.1455 [+0.1421, +0.1489] p=1.06e-36 n=30 -> loses
+   mood8s    thrpps-best(fsanyfq) +0.1411 [+0.1373, +0.1450] p=9.32e-35 n=30 -> loses
+W_s [mood8s] best = fsanyfq; W_s (by mean CDR) = {fsanyfq (0.4130)}
+   mdist     fq-best(fsanyfq) +0.0853 [+0.0786, +0.0920] p=1.37e-21 n=30 -> loses
+   mdist     fqhost-best(fsanyfq) +0.0745 [+0.0682, +0.0807] p=5.97e-21 n=30 -> loses
+   mdist     hl1-best(fsanyfq) +0.6663 [+0.6577, +0.6749] p=3.25e-44 n=30 -> loses
+   mdist     aggsig-best(fsanyfq) +0.0712 [+0.0659, +0.0764] p=2.22e-22 n=30 -> loses
+   mdist     flowspec-best(fsanyfq) +0.0010 [+0.0003, +0.0018] p=0.00653 n=30 -> loses
+   mdist     fsany-best(fsanyfq) +0.0010 [+0.0003, +0.0018] p=0.00653 n=30 -> loses
+   mdist     b2ip-best(fsanyfq) +0.0344 [+0.0321, +0.0366] p=8e-24 n=30 -> loses
+   mdist     pablip-best(fsanyfq) +0.0243 [+0.0217, +0.0268] p=3.25e-18 n=30 -> loses
+   mdist     thrpps-best(fsanyfq) +0.7965 [+0.7891, +0.8039] p=2.71e-48 n=30 -> loses
+W_s [mdist] best = fsanyfq; W_s (by mean CDR) = {fsanyfq (0.0011)}
+   moog40    fq-best(fsanyfq) +0.1854 [+0.1757, +0.1951] p=1.25e-26 n=30 -> loses
+   moog40    fqhost-best(fsanyfq) +0.0811 [+0.0743, +0.0879] p=6.71e-21 n=30 -> loses
+   moog40    hl1-best(fsanyfq) +0.5229 [+0.5109, +0.5349] p=6.85e-37 n=30 -> loses
+   moog40    aggsig-best(fsanyfq) +0.5260 [+0.5139, +0.5381] p=7.09e-37 n=30 -> loses
+   moog40    flowspec-best(fsanyfq) +0.4325 [+0.4186, +0.4463] p=9.41e-33 n=30 -> loses
+   moog40    fsany-best(fsanyfq) +0.0012 [+0.0007, +0.0017] p=3.16e-05 n=30 -> loses
+   moog40    b2ip-best(fsanyfq) +0.5435 [+0.5319, +0.5552] p=8.84e-38 n=30 -> loses
+   moog40    pablip-best(fsanyfq) +0.3819 [+0.3675, +0.3963] p=1.12e-30 n=30 -> loses
+   moog40    thrpps-best(fsanyfq) +0.5435 [+0.5319, +0.5552] p=8.84e-38 n=30 -> loses
+W_s [moog40] best = fsanyfq; W_s (by mean CDR) = {fsanyfq (0.0016)}
+   mood7     fq-best(fsany) +0.3991 [+0.3887, +0.4095] p=2.48e-35 n=30 -> loses
+   mood7     fqhost-best(fsany) +0.2582 [+0.2493, +0.2672] p=9.6e-32 n=30 -> loses
+   mood7     hl1-best(fsany) +0.5392 [+0.5279, +0.5506] p=5.24e-38 n=30 -> loses
+   mood7     aggsig-best(fsany) +0.5243 [+0.5130, +0.5355] p=8.59e-38 n=30 -> loses
+   mood7     flowspec-best(fsany) +0.4359 [+0.4247, +0.4471] p=1.69e-35 n=30 -> loses
+   mood7     b2ip-best(fsany) +0.5392 [+0.5279, +0.5506] p=5.24e-38 n=30 -> loses
+   mood7     pablip-best(fsany) +0.5433 [+0.5319, +0.5546] p=4.6e-38 n=30 -> loses
+   mood7     thrpps-best(fsany) +0.5392 [+0.5279, +0.5506] p=5.24e-38 n=30 -> loses
+   mood7     fsanyfq-best(fsany) +0.0007 [+0.0002, +0.0012] p=0.00982 n=30 -> loses
+W_s [mood7] best = fsany; W_s (by mean CDR) = {fsany (0.0028)}
+   vdistz    fq-best(fqhost) +0.0359 [+0.0323, +0.0395] p=9.72e-19 n=30 -> loses
+   vdistz    hl1-best(fqhost) +0.3730 [+0.3631, +0.3829] p=4.19e-35 n=30 -> loses
+   vdistz    aggsig-best(fqhost) +0.0431 [+0.0348, +0.0513] p=1.45e-11 n=30 -> loses
+   vdistz    flowspec-best(fqhost) +0.0581 [+0.0491, +0.0670] p=7.36e-14 n=30 -> loses
+   vdistz    fsany-best(fqhost) +0.0581 [+0.0491, +0.0670] p=7.36e-14 n=30 -> loses
+   vdistz    b2ip-best(fqhost) +0.0873 [+0.0788, +0.0958] p=4.21e-19 n=30 -> loses
+   vdistz    pablip-best(fqhost) +0.0354 [+0.0272, +0.0436] p=9.7e-10 n=30 -> loses
+   vdistz    thrpps-best(fqhost) +0.0518 [+0.0443, +0.0594] p=1.8e-14 n=30 -> loses
+   vdistz    fsanyfq-best(fqhost) +0.0401 [+0.0326, +0.0477] p=9.6e-12 n=30 -> loses
+W_s [vdistz] best = fqhost; W_s (by mean CDR) = {fqhost (0.0804)}
+   vdistz40  fq-best(fsanyfq) +0.0773 [+0.0692, +0.0855] p=3.55e-18 n=30 -> loses
+   vdistz40  fqhost-best(fsanyfq) +0.0156 [+0.0083, +0.0230] p=0.000159 n=30 -> loses
+   vdistz40  hl1-best(fsanyfq) +0.4228 [+0.4097, +0.4358] p=3.42e-33 n=30 -> loses
+   vdistz40  aggsig-best(fsanyfq) +0.0040 [+0.0006, +0.0073] p=0.0227 n=30 -> loses
+   vdistz40  flowspec-best(fsanyfq) +0.0185 [+0.0155, +0.0215] p=1.88e-13 n=30 -> loses
+   vdistz40  fsany-best(fsanyfq) +0.0185 [+0.0155, +0.0215] p=1.88e-13 n=30 -> loses
+   vdistz40  b2ip-best(fsanyfq) +0.5417 [+0.5271, +0.5563] p=6.81e-35 n=30 -> loses
+   vdistz40  pablip-best(fsanyfq) +0.0124 [+0.0040, +0.0208] p=0.00515 n=30 -> loses
+   vdistz40  thrpps-best(fsanyfq) +0.0364 [+0.0294, +0.0434] p=1.65e-11 n=30 -> loses
+W_s [vdistz40] best = fsanyfq; W_s (by mean CDR) = {fsanyfq (0.1209)}
+   voog40    fq-best(fsanyfq) +0.2423 [+0.2353, +0.2492] p=4.17e-34 n=30 -> loses
+   voog40    fqhost-best(fsanyfq) +0.0880 [+0.0830, +0.0930] p=1.31e-25 n=30 -> loses
+   voog40    hl1-best(fsanyfq) +0.3421 [+0.3349, +0.3492] p=4.04e-38 n=30 -> loses
+   voog40    aggsig-best(fsanyfq) +0.3992 [+0.3857, +0.4128] p=5.34e-32 n=30 -> loses
+   voog40    flowspec-best(fsanyfq) +0.2725 [+0.2628, +0.2822] p=1.91e-31 n=30 -> loses
+   voog40    fsany-best(fsanyfq) +0.0123 [+0.0095, +0.0150] p=5.29e-10 n=30 -> loses
+   voog40    b2ip-best(fsanyfq) +0.3621 [+0.3545, +0.3697] p=4.17e-38 n=30 -> loses
+   voog40    pablip-best(fsanyfq) +0.2944 [+0.2855, +0.3033] p=1.9e-33 n=30 -> loses
+   voog40    thrpps-best(fsanyfq) +0.3621 [+0.3545, +0.3697] p=4.17e-38 n=30 -> loses
+W_s [voog40] best = fsanyfq; W_s (by mean CDR) = {fsanyfq (0.0053)}
+   vood7     fq-best(fsany) +0.4270 [+0.4207, +0.4333] p=1.81e-42 n=30 -> loses
+   vood7     fqhost-best(fsany) +0.2841 [+0.2785, +0.2897] p=8.14e-39 n=30 -> loses
+   vood7     hl1-best(fsany) +0.3488 [+0.3427, +0.3548] p=1.94e-40 n=30 -> loses
+   vood7     aggsig-best(fsany) +0.3991 [+0.3895, +0.4088] p=3.13e-36 n=30 -> loses
+   vood7     flowspec-best(fsany) +0.2601 [+0.2533, +0.2668] p=1.98e-35 n=30 -> loses
+   vood7     b2ip-best(fsany) +0.3488 [+0.3427, +0.3548] p=1.94e-40 n=30 -> loses
+   vood7     pablip-best(fsany) +0.3576 [+0.3516, +0.3635] p=5.65e-41 n=30 -> loses
+   vood7     thrpps-best(fsany) +0.3488 [+0.3427, +0.3548] p=1.94e-40 n=30 -> loses
+   vood7     fsanyfq-best(fsany) +0.0138 [+0.0121, +0.0155] p=2.35e-16 n=30 -> loses
+W_s [vood7] best = fsany; W_s (by mean CDR) = {fsany (0.0174)}
+   vsplit15  fq-best(fsanyfq) +0.0812 [+0.0740, +0.0885] p=4e-20 n=30 -> loses
+   vsplit15  fqhost-best(fsanyfq) +0.0129 [+0.0112, +0.0146] p=1.13e-15 n=30 -> loses
+   vsplit15  hl1-best(fsanyfq) +0.1193 [+0.1119, +0.1267] p=1.67e-24 n=30 -> loses
+   vsplit15  aggsig-best(fsanyfq) +0.3873 [+0.3699, +0.4048] p=1.72e-28 n=30 -> loses
+   vsplit15  flowspec-best(fsanyfq) +0.2759 [+0.2628, +0.2889] p=6.56e-28 n=30 -> loses
+   vsplit15  fsany-best(fsanyfq) +0.0150 [+0.0114, +0.0185] p=1.75e-09 n=30 -> loses
+   vsplit15  b2ip-best(fsanyfq) +0.3503 [+0.3412, +0.3594] p=2.23e-35 n=30 -> loses
+   vsplit15  pablip-best(fsanyfq) +0.0532 [+0.0480, +0.0583] p=4.51e-19 n=30 -> loses
+   vsplit15  thrpps-best(fsanyfq) +0.3635 [+0.3549, +0.3721] p=1.45e-36 n=30 -> loses
+W_s [vsplit15] best = fsanyfq; W_s (by mean CDR) = {fsanyfq (0.0004)}
+   uspread   fq-best(fqhost) +0.1166 [+0.1112, +0.1219] p=3e-28 n=30 -> loses
+   uspread   hl1-best(fqhost) +0.4493 [+0.4402, +0.4584] p=1.6e-38 n=30 -> loses
+   uspread   aggsig-best(fqhost) +0.4606 [+0.4485, +0.4727] p=2.96e-35 n=30 -> loses
+   uspread   flowspec-best(fqhost) +0.3699 [+0.3571, +0.3828] p=9.98e-32 n=30 -> loses
+   uspread   fsany-best(fqhost) +0.3904 [+0.3767, +0.4040] p=1.13e-31 n=30 -> loses
+   uspread   b2ip-best(fqhost) +0.4741 [+0.4647, +0.4836] p=1.16e-38 n=30 -> loses
+   uspread   pablip-best(fqhost) +0.4388 [+0.4286, +0.4489] p=8.08e-37 n=30 -> loses
+   uspread   thrpps-best(fqhost) +0.4741 [+0.4647, +0.4836] p=1.16e-38 n=30 -> loses
+   uspread   fsanyfq-best(fqhost) +0.0286 [+0.0232, +0.0340] p=1.25e-11 n=30 -> loses
+W_s [uspread] best = fqhost; W_s (by mean CDR) = {fqhost (0.0778)}
+== R13-1 size-copying attackers (users with mixed sizes, attackers draw sizes too): fsany in W_s in >= 5 of 6
+   mdists    fsany in W_s: no
+   mdists    pablip-fsany -0.6959 [-0.7346, -0.6572] p=7.11e-26 n=30 -> wins
+   mdists    thrpps-fsany -0.0086 [-0.0116, -0.0055] p=3.45e-06 n=30 -> wins
+   mdists    fqhost-fsany -0.7338 [-0.7412, -0.7263] p=4.05e-47 n=30 -> wins
+   moog40s   fsany in W_s: no
+   moog40s   pablip-fsany -0.0182 [-0.0238, -0.0126] p=2.7e-07 n=30 -> wins
+   moog40s   thrpps-fsany +0.0110 [+0.0079, +0.0140] p=3.51e-08 n=30 -> loses
+   moog40s   fqhost-fsany -0.4573 [-0.4660, -0.4486] p=2.7e-39 n=30 -> wins
+   msplit15s fsany in W_s: no
+   msplit15s pablip-fsany -0.4062 [-0.4323, -0.3801] p=4.08e-24 n=30 -> wins
+   msplit15s thrpps-fsany -0.0320 [-0.0485, -0.0156] p=0.000426 n=30 -> wins
+   msplit15s fqhost-fsany -0.5073 [-0.5193, -0.4952] p=1.63e-36 n=30 -> wins
+   mevades   fsany in W_s: no
+   mevades   pablip-fsany -0.4808 [-0.4964, -0.4652] p=1.46e-32 n=30 -> wins
+   mevades   thrpps-fsany -0.3934 [-0.4367, -0.3501] p=1.2e-17 n=30 -> wins
+   mevades   fqhost-fsany -0.4933 [-0.5092, -0.4774] p=1.13e-32 n=30 -> wins
+   mood7s    fsany in W_s: no
+   mood7s    pablip-fsany +0.0119 [+0.0088, +0.0149] p=9.67e-09 n=30 -> loses
+   mood7s    thrpps-fsany +0.0099 [+0.0077, +0.0121] p=5.79e-10 n=30 -> loses
+   mood7s    fqhost-fsany -0.2842 [-0.2904, -0.2781] p=1.13e-37 n=30 -> wins
+   mood8s    fsany in W_s: no
+   mood8s    pablip-fsany +0.0110 [+0.0083, +0.0137] p=2.55e-09 n=30 -> loses
+   mood8s    thrpps-fsany +0.0066 [+0.0047, +0.0085] p=6.42e-08 n=30 -> loses
+   mood8s    fqhost-fsany -0.1309 [-0.1341, -0.1277] p=3.47e-36 n=30 -> wins
+   fsany in W_s: 0 of 6 available scenarios (6 registered)
+   row [Few keys (mevades, msplit15s)] (used only if the claim fails): names NONE (in W_s in >= 2 of 2; counts: fqhost 1, fsanyfq 1, hl1 1)
+   row [Tens of keys (mdists, moog40s)] (used only if the claim fails): names fsanyfq (in W_s in >= 2 of 2; counts: fsanyfq 2)
+   row [Hundreds of keys (mood7s, mood8s)] (used only if the claim fails): names fsanyfq (in W_s in >= 2 of 2; counts: fsanyfq 2)
+R13-1 verdict: CLAIM CONDITIONAL on the attack's packet length differing from the users' (fsany in W_s in 0 of 6); decision-table rows rewritten from the row lines above
+== R13-2 user size diversity alone: (a) CDR(D) on mbase (no attack); (b) fsany in W_s in >= 2 of 3 (1024 B attack)
+   mbase aggsig    mean CDR +0.0000 [+0.0000, +0.0000]
+   mbase flowspec  mean CDR +0.0000 [+0.0000, +0.0000]
+   mbase fsany     mean CDR +0.0000 [-0.0000, +0.0001]
+   mbase pablip    mean CDR +0.0009 [-0.0008, +0.0025]
+   mbase thrpps    mean CDR +0.0000 [+0.0000, +0.0000]
+   mbase fsanyfq   mean CDR +0.0000 [-0.0000, +0.0001]
+   harms mixed-size users: 0 of 6 available designs (6 registered)
+R13-2 (a) verdict: NO DESIGN HARMS (CI not above +0.02)
+   mdist     fsany in W_s: no
+   moog40    fsany in W_s: no
+   mood7     fsany in W_s: yes
+   fsany in W_s: 1 of 3 available scenarios (3 registered)
+R13-2 (b) verdict: USER SIZE DIVERSITY REMOVES THE LENGTH RULE'S ADVANTAGE (1/3)
+== R13-3 transport: W_s at the five all-UDP scenarios vs the TCP counterpart in campaign 12 (descriptive cross-campaign, no paired test; v W_s over D11 as registered; D10-only variant as a check)
+   vdistz    v: best fqhost, W_s {fqhost} | r12a_udistz: best pablip, W_s {pablip} -> DIFFER
+             D10-only v: best fqhost, W_s {fqhost} -> DIFFER
+             CDR mean v / r12: fq 0.116/0.078, fqhost 0.080/0.065, hl1 0.453/0.701, aggsig 0.123/0.106, flowspec 0.138/0.119, fsany 0.138/0.119, b2ip 0.168/0.036, pablip 0.116/0.022, thrpps 0.132/0.026
+   vdistz40  v: best fsanyfq, W_s {fsanyfq} | r12a_udistz40: best pablip, W_s {pablip} -> DIFFER
+             D10-only v: best aggsig, W_s {aggsig} -> DIFFER
+             CDR mean v / r12: fq 0.198/0.135, fqhost 0.136/0.103, hl1 0.544/0.776, aggsig 0.125/0.106, flowspec 0.139/0.119, fsany 0.139/0.119, b2ip 0.663/0.838, pablip 0.133/0.026, thrpps 0.157/0.032
+   voog40    v: best fsanyfq, W_s {fsanyfq} | r12a_uoog40: best fsany, W_s {fsany} -> DIFFER
+             D10-only v: best fsany, W_s {fsany} -> AGREE
+             CDR mean v / r12: fq 0.248/0.182, fqhost 0.093/0.073, hl1 0.347/0.509, aggsig 0.404/0.517, flowspec 0.278/0.433, fsany 0.018/0.002, b2ip 0.367/0.528, pablip 0.300/0.384, thrpps 0.367/0.528
+   vood7     v: best fsany, W_s {fsany} | r12l_uood7: best fsany, W_s {fsany} -> AGREE
+             D10-only v: best fsany, W_s {fsany} -> AGREE
+             CDR mean v / r12: fq 0.444/0.404, fqhost 0.301/0.256, hl1 0.366/0.529, aggsig 0.417/0.519, flowspec 0.277/0.434, fsany 0.017/0.002, b2ip 0.366/0.529, pablip 0.375/0.529, thrpps 0.366/0.529
+   vsplit15  v: best fsanyfq, W_s {fsanyfq} | r12a_usplit15: best fsany, W_s {fsany} -> DIFFER
+             D10-only v: best fqhost, W_s {fqhost, fsany} -> DIFFER
+             CDR mean v / r12: fq 0.082/0.046, fqhost 0.013/0.012, hl1 0.120/0.170, aggsig 0.388/0.517, flowspec 0.276/0.436, fsany 0.015/0.003, b2ip 0.351/0.528, pablip 0.054/0.012, thrpps 0.364/0.536
+   agree (best in the other's W_s, both ways): 1 of 5 (D11 W_s); 2 of 5 (D10-only check)
+R13-3 verdict: RESTATE PER TRANSPORT (1/5)
+== R13-4 uniform install latency (--actDelay=2): X_d2 - X; pablip(_d2) - fsany_d2; thrpps_d2 - fsany_d2
+   udist    aggsig_d2-aggsig   +0.3160 [+0.2969, +0.3351] p=7.42e-25 n=30 -> loses
+   udist    fsany_d2-fsany    +0.0361 [+0.0333, +0.0389] p=9.24e-22 n=30 -> loses
+   udist    b2ip_d2-b2ip     +0.1992 [+0.1860, +0.2124] p=1.01e-23 n=30 -> loses
+   udist    pablip_d2-pablip   +0.0661 [+0.0562, +0.0760] p=3.76e-14 n=30 -> loses
+   udist    thrpps_d2-thrpps   +0.0000 [+0.0000, +0.0000] p=1 n=30 -> equal(TOST)
+   udist    pablip-fsany_d2     -0.0247 [-0.0286, -0.0209] p=9.25e-14 n=30 -> wins
+      delay pablip-fsany_d2 -36.56 ms [-44.24, -28.89]
+   udist    pablip_d2-fsany_d2  +0.0414 [+0.0323, +0.0504] p=2.9e-10 n=30 -> loses
+      delay pablip_d2-fsany_d2 +86.06 ms [+78.50, +93.62]
+   udist    thrpps_d2-fsany_d2  +0.7537 [+0.7464, +0.7609] p=7.48e-48 n=30 -> loses
+   udistz   aggsig_d2-aggsig   +0.2527 [+0.2368, +0.2686] p=2.38e-24 n=30 -> loses
+   udistz   fsany_d2-fsany    +0.0058 [+0.0032, +0.0085] p=0.000107 n=30 -> loses
+   udistz   b2ip_d2-b2ip     +0.2596 [+0.2350, +0.2843] p=2.18e-19 n=30 -> loses
+   udistz   pablip_d2-pablip   +0.1053 [+0.0894, +0.1213] p=4.79e-14 n=30 -> loses
+   udistz   thrpps_d2-thrpps   +0.1898 [+0.1706, +0.2091] p=1.33e-18 n=30 -> loses
+   udistz   pablip-fsany_d2     -0.1082 [-0.1122, -0.1043] p=3.31e-31 n=30 -> wins
+      delay pablip-fsany_d2 -2.88 ms [-6.25, +0.50]
+   udistz   pablip_d2-fsany_d2  -0.0029 [-0.0183, +0.0124] p=0.7 n=30 -> equal(TOST)
+      delay pablip_d2-fsany_d2 +48.16 ms [+44.58, +51.74]
+   udistz   thrpps_d2-fsany_d2  +0.0868 [+0.0668, +0.1068] p=9.02e-10 n=30 -> loses
+   uoog40   aggsig_d2-aggsig   +0.0115 [+0.0045, +0.0185] p=0.00215 n=30 -> loses
+   uoog40   fsany_d2-fsany    +0.0280 [+0.0227, +0.0334] p=1.22e-11 n=30 -> loses
+   uoog40   b2ip_d2-b2ip     +0.0000 [+0.0000, +0.0000] p=1 n=30 -> equal(TOST)
+   uoog40   pablip_d2-pablip   +0.0847 [+0.0761, +0.0932] p=1.07e-18 n=30 -> loses
+   uoog40   thrpps_d2-thrpps   +0.0000 [+0.0000, +0.0000] p=1 n=30 -> equal(TOST)
+   uoog40   pablip-fsany_d2     +0.3536 [+0.3420, +0.3652] p=1.79e-32 n=30 -> loses
+      delay pablip-fsany_d2 +112.75 ms [+107.13, +118.38]
+   uoog40   pablip_d2-fsany_d2  +0.4383 [+0.4273, +0.4493] p=8.16e-36 n=30 -> loses
+      delay pablip_d2-fsany_d2 +117.81 ms [+112.35, +123.27]
+   uoog40   thrpps_d2-fsany_d2  +0.4977 [+0.4871, +0.5082] p=6.54e-38 n=30 -> loses
+   usplit15 aggsig_d2-aggsig   +0.0215 [+0.0117, +0.0313] p=0.000106 n=30 -> loses
+   usplit15 fsany_d2-fsany    +0.0292 [+0.0244, +0.0339] p=3.1e-13 n=30 -> loses
+   usplit15 b2ip_d2-b2ip     +0.0045 [+0.0016, +0.0074] p=0.00365 n=30 -> loses
+   usplit15 pablip_d2-pablip   +0.1011 [+0.0815, +0.1207] p=1.88e-11 n=30 -> loses
+   usplit15 thrpps_d2-thrpps   +0.0000 [+0.0000, +0.0000] p=1 n=30 -> equal(TOST)
+   usplit15 pablip-fsany_d2     -0.0218 [-0.0271, -0.0166] p=2.32e-09 n=30 -> wins
+      delay pablip-fsany_d2 -67.49 ms [-74.23, -60.75]
+   usplit15 pablip_d2-fsany_d2  +0.0793 [+0.0617, +0.0969] p=4.19e-10 n=30 -> loses
+      delay pablip_d2-fsany_d2 +29.95 ms [+25.77, +34.13]
+   usplit15 thrpps_d2-fsany_d2  +0.4935 [+0.4825, +0.5046] p=3.12e-37 n=30 -> loses
+   uevade   aggsig_d2-aggsig   +0.0253 [+0.0101, +0.0404] p=0.00197 n=30 -> loses
+   uevade   fsany_d2-fsany    +0.0315 [+0.0258, +0.0372] p=4.1e-12 n=30 -> loses
+   uevade   b2ip_d2-b2ip     +0.1948 [+0.1551, +0.2345] p=6.03e-11 n=30 -> loses
+   uevade   pablip_d2-pablip   +0.0897 [+0.0644, +0.1151] p=5.72e-08 n=30 -> loses
+   uevade   thrpps_d2-thrpps   +0.1720 [+0.1310, +0.2130] p=1.93e-09 n=30 -> loses
+   uevade   pablip-fsany_d2     -0.0248 [-0.0313, -0.0182] p=1.54e-08 n=30 -> wins
+      delay pablip-fsany_d2 -90.04 ms [-99.36, -80.72]
+   uevade   pablip_d2-fsany_d2  +0.0649 [+0.0410, +0.0889] p=5.67e-06 n=30 -> loses
+      delay pablip_d2-fsany_d2 +32.93 ms [+22.66, +43.19]
+   uevade   thrpps_d2-fsany_d2  +0.3079 [+0.2706, +0.3452] p=1.55e-16 n=30 -> loses
+   wins: pablip - fsany_d2: 4 of 5; pablip_d2 - fsany_d2: 0 of 5 (5 registered)
+R13-4 verdict: ROW 1 'A LENGTH RULE LOSES ITS EDGE ONLY IF IT ACTS LATER THAN THE PER-SOURCE DETECTOR'; abstract install-latency sentence restated (4/5 and 0/5)
+== R13-5 rule hold-down on on/off floods: fsanyh5 - fsany (descriptive)
+   uoog40   fsanyh5-fsany +0.0000 [+0.0000, +0.0000] p=1 n=30 -> equal(TOST)
+      delay fsanyh5-fsany +0.00 ms [+0.00, +0.00]
+   usplit15 fsanyh5-fsany +0.0000 [+0.0000, +0.0000] p=1 n=30 -> equal(TOST)
+      delay fsanyh5-fsany +0.00 ms [+0.00, +0.00]
+   uevade   fsanyh5-fsany +0.0000 [+0.0000, +0.0000] p=1 n=30 -> equal(TOST)
+      delay fsanyh5-fsany +0.00 ms [+0.00, +0.00]
+   wins: 0 of 3; loses: 0 of 3 (3 registered)
+R13-5 verdict: DESCRIPTIVE: hold-down wins in 0, loses in 0, neither in 3 of 3 scenarios
+== R13-6 copying ports and sizes (80 users): W_s at uspread
+   uspread W_s = {fqhost} (best fqhost)
+R13-6 verdict: row 'tens of keys copying ports and sizes' rewritten to W_s = {fqhost}; FQ-host IS in W_s
+== R13-7 duration: 30 s contrasts vs the 8 s sign (campaign 12); 'kept' iff not of opposite verdict (wins <-> loses)
+   udist     fqhost-fsany   8 s +0.0629 (loses); 30 s +0.0466 [+0.0425, +0.0507] (loses) -> KEPT; change (30-8) -0.0164
+   udist     fqhost-pablip  8 s +0.0490 (loses); 30 s +0.0410 [+0.0368, +0.0453] (loses) -> KEPT; change (30-8) -0.0080
+   udist     fqhost-thrpps  8 s -0.7385 (wins); 30 s -0.8626 [-0.8692, -0.8559] (wins) -> KEPT; change (30-8) -0.1241
+   udist     fsany-pablip  8 s -0.0140 (wins); 30 s -0.0056 [-0.0062, -0.0050] (wins) -> KEPT; change (30-8) +0.0084
+   udist     fsany-thrpps  8 s -0.8015 (wins); 30 s -0.9092 [-0.9136, -0.9047] (wins) -> KEPT; change (30-8) -0.1077
+   udist     pablip-thrpps  8 s -0.7875 (wins); 30 s -0.9036 [-0.9079, -0.8993] (wins) -> KEPT; change (30-8) -0.1161
+   uoog40    fqhost-fsany   8 s +0.0705 (loses); 30 s +0.0602 [+0.0552, +0.0652] (loses) -> KEPT; change (30-8) -0.0104
+   uoog40    fqhost-pablip  8 s -0.3110 (wins); 30 s -0.4114 [-0.4249, -0.3980] (wins) -> KEPT; change (30-8) -0.1004
+   uoog40    fqhost-thrpps  8 s -0.4548 (wins); 30 s -0.7289 [-0.7338, -0.7241] (wins) -> KEPT; change (30-8) -0.2741
+   uoog40    fsany-pablip  8 s -0.3816 (wins); 30 s -0.4716 [-0.4864, -0.4569] (wins) -> KEPT; change (30-8) -0.0901
+   uoog40    fsany-thrpps  8 s -0.5253 (wins); 30 s -0.7891 [-0.7933, -0.7849] (wins) -> KEPT; change (30-8) -0.2638
+   uoog40    pablip-thrpps  8 s -0.1438 (wins); 30 s -0.3175 [-0.3309, -0.3040] (wins) -> KEPT; change (30-8) -0.1737
+   udistz40  fqhost-fsany   8 s -0.0161 (wins); 30 s -0.0419 [-0.0485, -0.0354] (wins) -> KEPT; change (30-8) -0.0258
+   udistz40  fqhost-pablip  8 s +0.0769 (loses); 30 s +0.0785 [+0.0731, +0.0839] (loses) -> KEPT; change (30-8) +0.0016
+   udistz40  fqhost-thrpps  8 s +0.0710 (loses); 30 s +0.0785 [+0.0734, +0.0837] (loses) -> KEPT; change (30-8) +0.0075
+   udistz40  fsany-pablip  8 s +0.0930 (loses); 30 s +0.1204 [+0.1175, +0.1233] (loses) -> KEPT; change (30-8) +0.0274
+   udistz40  fsany-thrpps  8 s +0.0871 (loses); 30 s +0.1205 [+0.1173, +0.1236] (loses) -> KEPT; change (30-8) +0.0334
+   udistz40  pablip-thrpps  8 s -0.0058 (wins); 30 s +0.0001 [-0.0007, +0.0008] (equal(TOST)) -> KEPT; change (30-8) +0.0059
+   kept: 18 of 18 contrasts (18 registered); of those with a significant 8 s sign: 18 of 18
+R13-7 verdict: 'kept in 18 of 18 contrasts' (significant 8 s signs: 18 of 18)
+== R13-8 layered design: fsanyfq in W_s in >= 12 of 15 attack scenarios (mix 6+3, udp 5, spread 1)
+   mdists    fsanyfq in W_s: yes
+   mdists    fsanyfq-fsany   -0.7398 [-0.7473, -0.7323] p=3.25e-47 n=30 -> wins
+   mdists    fsanyfq-fqhost  -0.0060 [-0.0080, -0.0041] p=5.33e-07 n=30 -> wins
+   moog40s   fsanyfq in W_s: yes
+   moog40s   fsanyfq-fsany   -0.4613 [-0.4702, -0.4524] p=3.9e-39 n=30 -> wins
+   moog40s   fsanyfq-fqhost  -0.0040 [-0.0054, -0.0026] p=2.22e-06 n=30 -> wins
+   msplit15s fsanyfq in W_s: yes
+   msplit15s fsanyfq-fsany   -0.5074 [-0.5197, -0.4950] p=3.64e-36 n=30 -> wins
+   msplit15s fsanyfq-fqhost  -0.0001 [-0.0009, +0.0007] p=0.78 n=30 -> equal(TOST)
+   mevades   fsanyfq in W_s: no
+   mevades   fsanyfq-fsany   -0.4929 [-0.5087, -0.4771] p=1.01e-32 n=30 -> wins
+   mevades   fsanyfq-fqhost  +0.0004 [-0.0002, +0.0010] p=0.166 n=30 -> equal(TOST)
+   mood7s    fsanyfq in W_s: yes
+   mood7s    fsanyfq-fsany   -0.2878 [-0.2940, -0.2817] p=8.22e-38 n=30 -> wins
+   mood7s    fsanyfq-fqhost  -0.0036 [-0.0044, -0.0027] p=1.64e-09 n=30 -> wins
+   mood8s    fsanyfq in W_s: yes
+   mood8s    fsanyfq-fsany   -0.1345 [-0.1379, -0.1311] p=8.15e-36 n=30 -> wins
+   mood8s    fsanyfq-fqhost  -0.0036 [-0.0044, -0.0029] p=1.09e-10 n=30 -> wins
+   mdist     fsanyfq in W_s: yes
+   mdist     fsanyfq-fsany   -0.0010 [-0.0018, -0.0003] p=0.00653 n=30 -> wins
+   mdist     fsanyfq-fqhost  -0.0745 [-0.0807, -0.0682] p=5.97e-21 n=30 -> wins
+   moog40    fsanyfq in W_s: yes
+   moog40    fsanyfq-fsany   -0.0012 [-0.0017, -0.0007] p=3.16e-05 n=30 -> wins
+   moog40    fsanyfq-fqhost  -0.0811 [-0.0879, -0.0743] p=6.71e-21 n=30 -> wins
+   mood7     fsanyfq in W_s: no
+   mood7     fsanyfq-fsany   +0.0007 [+0.0002, +0.0012] p=0.00982 n=30 -> loses
+   mood7     fsanyfq-fqhost  -0.2576 [-0.2667, -0.2485] p=1.75e-31 n=30 -> wins
+   vdistz    fsanyfq in W_s: no
+   vdistz    fsanyfq-fsany   -0.0179 [-0.0216, -0.0143] p=4.45e-11 n=30 -> wins
+   vdistz    fsanyfq-fqhost  +0.0401 [+0.0326, +0.0477] p=9.6e-12 n=30 -> loses
+   vdistz40  fsanyfq in W_s: yes
+   vdistz40  fsanyfq-fsany   -0.0185 [-0.0215, -0.0155] p=1.88e-13 n=30 -> wins
+   vdistz40  fsanyfq-fqhost  -0.0156 [-0.0230, -0.0083] p=0.000159 n=30 -> wins
+   voog40    fsanyfq in W_s: yes
+   voog40    fsanyfq-fsany   -0.0123 [-0.0150, -0.0095] p=5.29e-10 n=30 -> wins
+   voog40    fsanyfq-fqhost  -0.0880 [-0.0930, -0.0830] p=1.31e-25 n=30 -> wins
+   vood7     fsanyfq in W_s: no
+   vood7     fsanyfq-fsany   +0.0138 [+0.0121, +0.0155] p=2.35e-16 n=30 -> loses
+   vood7     fsanyfq-fqhost  -0.2703 [-0.2760, -0.2646] p=4.78e-38 n=30 -> wins
+   vsplit15  fsanyfq in W_s: yes
+   vsplit15  fsanyfq-fsany   -0.0150 [-0.0185, -0.0114] p=1.75e-09 n=30 -> wins
+   vsplit15  fsanyfq-fqhost  -0.0129 [-0.0146, -0.0112] p=1.13e-15 n=30 -> wins
+   uspread   fsanyfq in W_s: no
+   uspread   fsanyfq-fsany   -0.3618 [-0.3760, -0.3475] p=3.79e-30 n=30 -> wins
+   uspread   fsanyfq-fqhost  +0.0286 [+0.0232, +0.0340] p=1.25e-11 n=30 -> loses
+   mbase fsanyfq (no attack) mean CDR +0.0000 [-0.0000, +0.0001]
+   fsanyfq in W_s: 10 of 15 available scenarios (15 registered; need 12)
+R13-8 verdict: DO NOT RECOMMEND fsanyfq AS DEFAULT STACK (10/15)
+== Holm family: 220 distinct contrasts; dropped 7 with identical aw_legit on every seed
+   dropped r13d_udist_thrpps_d2-r13d_udist_thrpps
+   dropped r13d_uevade_fsanyh5-r13d_uevade_fsany
+   dropped r13d_uoog40_b2ip_d2-r13d_uoog40_b2ip
+   dropped r13d_uoog40_fsanyh5-r13d_uoog40_fsany
+   dropped r13d_uoog40_thrpps_d2-r13d_uoog40_thrpps
+   dropped r13d_usplit15_fsanyh5-r13d_usplit15_fsany
+   dropped r13d_usplit15_thrpps_d2-r13d_usplit15_thrpps
+== Holm over the round-13 family: 203 of 213 significant after adjustment
+== per-cell: mean attack-window CDR | mean legit delay (ms) | attack throughput ratio to None (same scenario)
+   r13d_ubase_none                    cdr +0.0000  delay     4.59  atk/none    n/a
+   r13d_udist_aggsig                  cdr +0.0284  delay   109.27  atk/none    n/a
+   r13d_udist_aggsig_d2               cdr +0.3444  delay   288.82  atk/none    n/a
+   r13d_udist_b2ip                    cdr +0.0283  delay   140.90  atk/none    n/a
+   r13d_udist_b2ip_d2                 cdr +0.2274  delay   258.04  atk/none    n/a
+   r13d_udist_fsany                   cdr +0.0011  delay    41.02  atk/none    n/a
+   r13d_udist_fsany_d2                cdr +0.0372  delay   144.02  atk/none    n/a
+   r13d_udist_pablip                  cdr +0.0125  delay   107.46  atk/none    n/a
+   r13d_udist_pablip_d2               cdr +0.0786  delay   230.08  atk/none    n/a
+   r13d_udist_thrpps                  cdr +0.7909  delay   384.48  atk/none    n/a
+   r13d_udist_thrpps_d2               cdr +0.7909  delay   384.48  atk/none    n/a
+   r13d_udistz_aggsig                 cdr +0.1075  delay    37.02  atk/none    n/a
+   r13d_udistz_aggsig_d2              cdr +0.3602  delay   128.83  atk/none    n/a
+   r13d_udistz_b2ip                   cdr +0.0354  delay    57.45  atk/none    n/a
+   r13d_udistz_b2ip_d2                cdr +0.2950  delay    96.41  atk/none    n/a
+   r13d_udistz_fsany                  cdr +0.1215  delay    16.15  atk/none    n/a
+   r13d_udistz_fsany_d2               cdr +0.1274  delay    55.71  atk/none    n/a
+   r13d_udistz_pablip                 cdr +0.0191  delay    52.83  atk/none    n/a
+   r13d_udistz_pablip_d2              cdr +0.1245  delay   103.87  atk/none    n/a
+   r13d_udistz_thrpps                 cdr +0.0244  delay    60.29  atk/none    n/a
+   r13d_udistz_thrpps_d2              cdr +0.2142  delay   107.03  atk/none    n/a
+   r13d_uevade_aggsig                 cdr +0.4952  delay   268.26  atk/none    n/a
+   r13d_uevade_aggsig_d2              cdr +0.5205  delay   274.97  atk/none    n/a
+   r13d_uevade_b2ip                   cdr +0.1227  delay   206.35  atk/none    n/a
+   r13d_uevade_b2ip_d2                cdr +0.3176  delay   234.43  atk/none    n/a
+   r13d_uevade_fsany                  cdr +0.0025  delay    46.16  atk/none    n/a
+   r13d_uevade_fsany_d2               cdr +0.0339  delay   153.19  atk/none    n/a
+   r13d_uevade_fsanyh5                cdr +0.0025  delay    46.16  atk/none    n/a
+   r13d_uevade_pablip                 cdr +0.0092  delay    63.14  atk/none    n/a
+   r13d_uevade_pablip_d2              cdr +0.0989  delay   186.11  atk/none    n/a
+   r13d_uevade_thrpps                 cdr +0.1698  delay   217.15  atk/none    n/a
+   r13d_uevade_thrpps_d2              cdr +0.3418  delay   238.15  atk/none    n/a
+   r13d_uoog40_aggsig                 cdr +0.5094  delay   276.60  atk/none    n/a
+   r13d_uoog40_aggsig_d2              cdr +0.5209  delay   280.44  atk/none    n/a
+   r13d_uoog40_b2ip                   cdr +0.5281  delay   284.76  atk/none    n/a
+   r13d_uoog40_b2ip_d2                cdr +0.5281  delay   284.76  atk/none    n/a
+   r13d_uoog40_fsany                  cdr +0.0024  delay    55.33  atk/none    n/a
+   r13d_uoog40_fsany_d2               cdr +0.0304  delay   160.07  atk/none    n/a
+   r13d_uoog40_fsanyh5                cdr +0.0024  delay    55.33  atk/none    n/a
+   r13d_uoog40_pablip                 cdr +0.3840  delay   272.82  atk/none    n/a
+   r13d_uoog40_pablip_d2              cdr +0.4687  delay   277.88  atk/none    n/a
+   r13d_uoog40_thrpps                 cdr +0.5281  delay   284.76  atk/none    n/a
+   r13d_uoog40_thrpps_d2              cdr +0.5281  delay   284.76  atk/none    n/a
+   r13d_usplit15_aggsig               cdr +0.4954  delay   273.19  atk/none    n/a
+   r13d_usplit15_aggsig_d2            cdr +0.5169  delay   277.37  atk/none    n/a
+   r13d_usplit15_b2ip                 cdr +0.5176  delay   282.34  atk/none    n/a
+   r13d_usplit15_b2ip_d2              cdr +0.5221  delay   282.49  atk/none    n/a
+   r13d_usplit15_fsany                cdr +0.0024  delay    54.87  atk/none    n/a
+   r13d_usplit15_fsany_d2             cdr +0.0316  delay   159.56  atk/none    n/a
+   r13d_usplit15_fsanyh5              cdr +0.0024  delay    54.87  atk/none    n/a
+   r13d_usplit15_pablip               cdr +0.0098  delay    92.07  atk/none    n/a
+   r13d_usplit15_pablip_d2            cdr +0.1109  delay   189.51  atk/none    n/a
+   r13d_usplit15_thrpps               cdr +0.5251  delay   283.06  atk/none    n/a
+   r13d_usplit15_thrpps_d2            cdr +0.5251  delay   283.06  atk/none    n/a
+   r13m_mbase_aggsig                  cdr +0.0000  delay     4.59  atk/none    n/a
+   r13m_mbase_flowspec                cdr +0.0000  delay     4.59  atk/none    n/a
+   r13m_mbase_fsany                   cdr +0.0000  delay     4.59  atk/none    n/a
+   r13m_mbase_fsanyfq                 cdr +0.0000  delay     4.59  atk/none    n/a
+   r13m_mbase_none                    cdr +0.0000  delay     4.59  atk/none    n/a
+   r13m_mbase_pablip                  cdr +0.0009  delay     4.60  atk/none    n/a
+   r13m_mbase_thrpps                  cdr +0.0000  delay     4.59  atk/none    n/a
+   r13m_mdist_aggsig                  cdr +0.0723  delay    96.62  atk/none  0.484
+   r13m_mdist_b2ip                    cdr +0.0355  delay   144.41  atk/none  0.364
+   r13m_mdist_flowspec                cdr +0.0021  delay    38.07  atk/none  0.108
+   r13m_mdist_fq                      cdr +0.0864  delay    63.83  atk/none  0.548
+   r13m_mdist_fqhost                  cdr +0.0755  delay    62.04  atk/none  0.542
+   r13m_mdist_fsany                   cdr +0.0021  delay    38.07  atk/none  0.108
+   r13m_mdist_fsanyfq                 cdr +0.0011  delay    10.12  atk/none  0.095
+   r13m_mdist_hl1                     cdr +0.6674  delay   362.40  atk/none  0.908
+   r13m_mdist_none                    cdr +0.7976  delay   393.43  atk/none  1.000
+   r13m_mdist_pablip                  cdr +0.0254  delay   106.10  atk/none  0.248
+   r13m_mdist_thrpps                  cdr +0.7976  delay   393.43  atk/none  1.000
+   r13m_mdists_aggsig                 cdr +0.0997  delay    59.89  atk/none  0.483
+   r13m_mdists_b2ip                   cdr +0.7364  delay   336.70  atk/none  0.944
+   r13m_mdists_flowspec               cdr +0.8089  delay   272.15  atk/none  0.995
+   r13m_mdists_fq                     cdr +0.0857  delay    56.25  atk/none  0.542
+   r13m_mdists_fqhost                 cdr +0.0750  delay    55.18  atk/none  0.535
+   r13m_mdists_fsany                  cdr +0.8087  delay   271.12  atk/none  0.995
+   r13m_mdists_fsanyfq                cdr +0.0689  delay    54.89  atk/none  0.530
+   r13m_mdists_hl1                    cdr +0.6833  delay   255.04  atk/none  0.907
+   r13m_mdists_none                   cdr +0.8157  delay   263.91  atk/none  1.000
+   r13m_mdists_pablip                 cdr +0.1129  delay   184.73  atk/none  0.528
+   r13m_mdists_thrpps                 cdr +0.8002  delay   331.34  atk/none  0.989
+   r13m_mevades_aggsig                cdr +0.5249  delay   199.20  atk/none  0.960
+   r13m_mevades_b2ip                  cdr +0.1475  delay   154.30  atk/none  0.623
+   r13m_mevades_flowspec              cdr +0.5491  delay   218.24  atk/none  0.985
+   r13m_mevades_fq                    cdr +0.0107  delay    29.91  atk/none  0.533
+   r13m_mevades_fqhost                cdr +0.0109  delay    25.31  atk/none  0.533
+   r13m_mevades_fsany                 cdr +0.5041  delay   213.76  atk/none  0.946
+   r13m_mevades_fsanyfq               cdr +0.0113  delay    25.35  atk/none  0.533
+   r13m_mevades_hl1                   cdr +0.0005  delay     5.35  atk/none  0.302
+   r13m_mevades_none                  cdr +0.5662  delay   216.41  atk/none  1.000
+   r13m_mevades_pablip                cdr +0.0233  delay    62.68  atk/none  0.346
+   r13m_mevades_thrpps                cdr +0.1107  delay   153.34  atk/none  0.577
+   r13m_mood7_aggsig                  cdr +0.5271  delay   288.75  atk/none  0.982
+   r13m_mood7_b2ip                    cdr +0.5421  delay   292.98  atk/none  1.000
+   r13m_mood7_flowspec                cdr +0.4388  delay   286.97  atk/none  0.909
+   r13m_mood7_fq                      cdr +0.4019  delay   131.66  atk/none  0.892
+   r13m_mood7_fqhost                  cdr +0.2611  delay    91.94  atk/none  0.773
+   r13m_mood7_fsany                   cdr +0.0028  delay    44.72  atk/none  0.184
+   r13m_mood7_fsanyfq                 cdr +0.0035  delay    18.36  atk/none  0.165
+   r13m_mood7_hl1                     cdr +0.5421  delay   292.98  atk/none  1.000
+   r13m_mood7_none                    cdr +0.5421  delay   292.98  atk/none  1.000
+   r13m_mood7_pablip                  cdr +0.5461  delay   293.20  atk/none  1.002
+   r13m_mood7_thrpps                  cdr +0.5421  delay   292.98  atk/none  1.000
+   r13m_mood7s_aggsig                 cdr +0.5508  delay   195.26  atk/none  0.989
+   r13m_mood7s_b2ip                   cdr +0.5565  delay   205.52  atk/none  1.000
+   r13m_mood7s_flowspec               cdr +0.5559  delay   205.32  atk/none  0.999
+   r13m_mood7s_fq                     cdr +0.4046  delay   131.03  atk/none  0.884
+   r13m_mood7s_fqhost                 cdr +0.2624  delay    89.60  atk/none  0.766
+   r13m_mood7s_fsany                  cdr +0.5467  delay   204.90  atk/none  0.991
+   r13m_mood7s_fsanyfq                cdr +0.2588  delay    88.85  atk/none  0.763
+   r13m_mood7s_hl1                    cdr +0.5565  delay   205.52  atk/none  1.000
+   r13m_mood7s_none                   cdr +0.5565  delay   205.52  atk/none  1.000
+   r13m_mood7s_pablip                 cdr +0.5585  delay   206.85  atk/none  1.000
+   r13m_mood7s_thrpps                 cdr +0.5565  delay   205.52  atk/none  1.000
+   r13m_mood8s_aggsig                 cdr +0.5496  delay   191.91  atk/none  0.990
+   r13m_mood8s_b2ip                   cdr +0.5541  delay   201.83  atk/none  1.000
+   r13m_mood8s_flowspec               cdr +0.5525  delay   201.93  atk/none  0.998
+   r13m_mood8s_fq                     cdr +0.5358  delay   204.96  atk/none  0.997
+   r13m_mood8s_fqhost                 cdr +0.4167  delay   139.82  atk/none  0.897
+   r13m_mood8s_fsany                  cdr +0.5475  delay   202.16  atk/none  0.994
+   r13m_mood8s_fsanyfq                cdr +0.4130  delay   137.22  atk/none  0.894
+   r13m_mood8s_hl1                    cdr +0.5541  delay   201.83  atk/none  1.000
+   r13m_mood8s_none                   cdr +0.5541  delay   201.83  atk/none  1.000
+   r13m_mood8s_pablip                 cdr +0.5586  delay   201.10  atk/none  1.003
+   r13m_mood8s_thrpps                 cdr +0.5541  delay   201.83  atk/none  1.000
+   r13m_moog40_aggsig                 cdr +0.5276  delay   289.40  atk/none  0.980
+   r13m_moog40_b2ip                   cdr +0.5451  delay   294.86  atk/none  1.000
+   r13m_moog40_flowspec               cdr +0.4341  delay   287.76  atk/none  0.903
+   r13m_moog40_fq                     cdr +0.1870  delay    80.96  atk/none  0.705
+   r13m_moog40_fqhost                 cdr +0.0827  delay    56.57  atk/none  0.616
+   r13m_moog40_fsany                  cdr +0.0028  delay    40.43  atk/none  0.171
+   r13m_moog40_fsanyfq                cdr +0.0016  delay    12.72  atk/none  0.153
+   r13m_moog40_hl1                    cdr +0.5245  delay   291.07  atk/none  0.982
+   r13m_moog40_none                   cdr +0.5451  delay   294.86  atk/none  1.000
+   r13m_moog40_pablip                 cdr +0.3835  delay   278.57  atk/none  0.860
+   r13m_moog40_thrpps                 cdr +0.5451  delay   294.86  atk/none  1.000
+   r13m_moog40s_aggsig                cdr +0.5510  delay   197.67  atk/none  0.988
+   r13m_moog40s_b2ip                  cdr +0.5582  delay   208.02  atk/none  1.000
+   r13m_moog40s_flowspec              cdr +0.5545  delay   207.69  atk/none  0.996
+   r13m_moog40s_fq                    cdr +0.1983  delay    81.13  atk/none  0.707
+   r13m_moog40s_fqhost                cdr +0.0863  delay    49.25  atk/none  0.613
+   r13m_moog40s_fsany                 cdr +0.5436  delay   207.85  atk/none  0.987
+   r13m_moog40s_fsanyfq               cdr +0.0823  delay    48.07  atk/none  0.609
+   r13m_moog40s_hl1                   cdr +0.5373  delay   207.79  atk/none  0.981
+   r13m_moog40s_none                  cdr +0.5587  delay   208.07  atk/none  1.000
+   r13m_moog40s_pablip                cdr +0.5254  delay   215.69  atk/none  0.970
+   r13m_moog40s_thrpps                cdr +0.5546  delay   213.33  atk/none  0.997
+   r13m_msplit15s_aggsig              cdr +0.5344  delay   199.37  atk/none  0.978
+   r13m_msplit15s_b2ip                cdr +0.5347  delay   216.72  atk/none  0.983
+   r13m_msplit15s_flowspec            cdr +0.5453  delay   213.61  atk/none  0.992
+   r13m_msplit15s_fq                  cdr +0.0644  delay    49.75  atk/none  0.588
+   r13m_msplit15s_fqhost              cdr +0.0138  delay    27.82  atk/none  0.551
+   r13m_msplit15s_fsany               cdr +0.5211  delay   211.92  atk/none  0.971
+   r13m_msplit15s_fsanyfq             cdr +0.0137  delay    27.39  atk/none  0.550
+   r13m_msplit15s_hl1                 cdr +0.1799  delay   185.55  atk/none  0.663
+   r13m_msplit15s_none                cdr +0.5544  delay   212.83  atk/none  1.000
+   r13m_msplit15s_pablip              cdr +0.1149  delay   157.40  atk/none  0.616
+   r13m_msplit15s_thrpps              cdr +0.4890  delay   239.49  atk/none  0.944
+   r13s_ubase_none                    cdr +0.0000  delay     4.59  atk/none    n/a
+   r13s_uspread_aggsig                cdr +0.5384  delay   174.99  atk/none  0.983
+   r13s_uspread_b2ip                  cdr +0.5519  delay   169.96  atk/none  1.000
+   r13s_uspread_flowspec              cdr +0.4477  delay   170.62  atk/none  0.911
+   r13s_uspread_fq                    cdr +0.1943  delay    76.52  atk/none  0.713
+   r13s_uspread_fqhost                cdr +0.0778  delay    42.33  atk/none  0.616
+   r13s_uspread_fsany                 cdr +0.4681  delay   213.71  atk/none  0.928
+   r13s_uspread_fsanyfq               cdr +0.1064  delay    44.86  atk/none  0.637
+   r13s_uspread_hl1                   cdr +0.5271  delay   164.06  atk/none  0.978
+   r13s_uspread_none                  cdr +0.5519  delay   169.96  atk/none  1.000
+   r13s_uspread_pablip                cdr +0.5166  delay   172.72  atk/none  0.969
+   r13s_uspread_thrpps                cdr +0.5519  delay   169.96  atk/none  1.000
+   r13v_vbase_none                    cdr +0.0000  delay     4.59  atk/none    n/a
+   r13v_vdistz40_aggsig               cdr +0.1248  delay    36.49  atk/none  0.547
+   r13v_vdistz40_b2ip                 cdr +0.6626  delay   149.73  atk/none  1.000
+   r13v_vdistz40_flowspec             cdr +0.1394  delay    16.72  atk/none  0.098
+   r13v_vdistz40_fq                   cdr +0.1982  delay    52.16  atk/none  0.682
+   r13v_vdistz40_fqhost               cdr +0.1365  delay    43.60  atk/none  0.643
+   r13v_vdistz40_fsany                cdr +0.1394  delay    16.72  atk/none  0.098
+   r13v_vdistz40_fsanyfq              cdr +0.1209  delay     8.88  atk/none  0.118
+   r13v_vdistz40_hl1                  cdr +0.5436  delay   152.43  atk/none  0.917
+   r13v_vdistz40_none                 cdr +0.6626  delay   149.73  atk/none  1.000
+   r13v_vdistz40_pablip               cdr +0.1333  delay    58.50  atk/none  0.291
+   r13v_vdistz40_thrpps               cdr +0.1573  delay    58.55  atk/none  0.332
+   r13v_vdistz_aggsig                 cdr +0.1234  delay    36.73  atk/none  0.547
+   r13v_vdistz_b2ip                   cdr +0.1677  delay    57.63  atk/none  0.339
+   r13v_vdistz_flowspec               cdr +0.1384  delay    16.71  atk/none  0.097
+   r13v_vdistz_fq                     cdr +0.1162  delay    44.53  atk/none  0.629
+   r13v_vdistz_fqhost                 cdr +0.0804  delay    38.80  atk/none  0.605
+   r13v_vdistz_fsany                  cdr +0.1384  delay    16.71  atk/none  0.097
+   r13v_vdistz_fsanyfq                cdr +0.1205  delay     8.62  atk/none  0.118
+   r13v_vdistz_hl1                    cdr +0.4534  delay   151.79  atk/none  0.852
+   r13v_vdistz_none                   cdr +0.6606  delay   149.64  atk/none  1.000
+   r13v_vdistz_pablip                 cdr +0.1158  delay    54.34  atk/none  0.270
+   r13v_vdistz_thrpps                 cdr +0.1322  delay    60.18  atk/none  0.317
+   r13v_vood7_aggsig                  cdr +0.4165  delay   260.80  atk/none  1.039
+   r13v_vood7_b2ip                    cdr +0.3662  delay   275.98  atk/none  1.000
+   r13v_vood7_flowspec                cdr +0.2774  delay   266.95  atk/none  0.913
+   r13v_vood7_fq                      cdr +0.4444  delay   122.18  atk/none  1.076
+   r13v_vood7_fqhost                  cdr +0.3015  delay    81.46  atk/none  0.941
+   r13v_vood7_fsany                   cdr +0.0174  delay    57.45  atk/none  0.254
+   r13v_vood7_fsanyfq                 cdr +0.0312  delay    18.09  atk/none  0.225
+   r13v_vood7_hl1                     cdr +0.3662  delay   275.98  atk/none  1.000
+   r13v_vood7_none                    cdr +0.3662  delay   275.98  atk/none  1.000
+   r13v_vood7_pablip                  cdr +0.3749  delay   277.47  atk/none  1.008
+   r13v_vood7_thrpps                  cdr +0.3662  delay   275.98  atk/none  1.000
+   r13v_voog40_aggsig                 cdr +0.4045  delay   263.73  atk/none  1.027
+   r13v_voog40_b2ip                   cdr +0.3674  delay   277.42  atk/none  1.000
+   r13v_voog40_flowspec               cdr +0.2778  delay   267.87  atk/none  0.913
+   r13v_voog40_fq                     cdr +0.2475  delay    79.02  atk/none  0.881
+   r13v_voog40_fqhost                 cdr +0.0933  delay    46.05  atk/none  0.738
+   r13v_voog40_fsany                  cdr +0.0175  delay    55.20  atk/none  0.244
+   r13v_voog40_fsanyfq                cdr +0.0053  delay    13.56  atk/none  0.217
+   r13v_voog40_hl1                    cdr +0.3473  delay   273.18  atk/none  0.980
+   r13v_voog40_none                   cdr +0.3674  delay   277.42  atk/none  1.000
+   r13v_voog40_pablip                 cdr +0.2997  delay   271.21  atk/none  0.934
+   r13v_voog40_thrpps                 cdr +0.3674  delay   277.42  atk/none  1.000
+   r13v_vsplit15_aggsig               cdr +0.3877  delay   263.83  atk/none  1.015
+   r13v_vsplit15_b2ip                 cdr +0.3507  delay   274.94  atk/none  0.987
+   r13v_vsplit15_flowspec             cdr +0.2763  delay   266.52  atk/none  0.914
+   r13v_vsplit15_fq                   cdr +0.0816  delay    54.09  atk/none  0.720
+   r13v_vsplit15_fqhost               cdr +0.0133  delay    33.22  atk/none  0.663
+   r13v_vsplit15_fsany                cdr +0.0154  delay    53.32  atk/none  0.240
+   r13v_vsplit15_fsanyfq              cdr +0.0004  delay    13.19  atk/none  0.232
+   r13v_vsplit15_hl1                  cdr +0.1197  delay   204.17  atk/none  0.735
+   r13v_vsplit15_none                 cdr +0.3639  delay   276.28  atk/none  1.000
+   r13v_vsplit15_pablip               cdr +0.0536  delay    87.35  atk/none  0.424
+   r13v_vsplit15_thrpps               cdr +0.3639  delay   276.28  atk/none  1.000
+   r13w_ubase_none                    cdr +0.0000  delay     4.60  atk/none    n/a
+   r13w_udist_fqhost                  cdr +0.0469  delay    61.61  atk/none  0.496
+   r13w_udist_fsany                   cdr +0.0003  delay    14.31  atk/none  0.028
+   r13w_udist_none                    cdr +0.9094  delay   427.33  atk/none  1.000
+   r13w_udist_pablip                  cdr +0.0058  delay    32.19  atk/none  0.061
+   r13w_udist_thrpps                  cdr +0.9094  delay   427.33  atk/none  1.000
+   r13w_udistz40_fqhost               cdr +0.0869  delay    62.36  atk/none  0.518
+   r13w_udistz40_fsany                cdr +0.1289  delay     7.70  atk/none  0.022
+   r13w_udistz40_none                 cdr +0.9251  delay   147.74  atk/none  1.000
+   r13w_udistz40_pablip               cdr +0.0085  delay    19.10  atk/none  0.070
+   r13w_udistz40_thrpps               cdr +0.0084  delay    19.00  atk/none  0.083
+   r13w_uoog40_fqhost                 cdr +0.0608  delay    64.75  atk/none  0.537
+   r13w_uoog40_fsany                  cdr +0.0006  delay    18.13  atk/none  0.044
+   r13w_uoog40_none                   cdr +0.7897  delay   386.01  atk/none  1.000
+   r13w_uoog40_pablip                 cdr +0.4723  delay   361.14  atk/none  0.791
+   r13w_uoog40_thrpps                 cdr +0.7897  delay   386.01  atk/none  1.000

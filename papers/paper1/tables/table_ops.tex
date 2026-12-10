@@ -1,0 +1,48 @@
+% Table: operational boundaries of campaigns 21 to 27 (values from results/p1/p1_round2{1,2,3,4,5,6,7}_rules.txt and
+% the matching _cells.csv / lab7_round22_attackwindow.csv; ranges span the campaigns that measured the cell)
+\begin{table}[t]
+\centering
+\caption{Operational boundaries (campaigns 21 to 27). Attack-window CDR; $u$: TCP+UDP users, $v$: all-UDP users;
+``alone'': users without an attack, in parentheses the runs of 30 in which a user packet was dropped. Samples: expected
+user samples per 1~s window at the 3{,}000~pps trigger; pairs are (30$\times$2, 15$\times$4) floods of 8~s; rep.:
+reported, not registered; $^\circ$: registered $t$ interval includes 0; $^\ddagger$: not after Holm. Upper bounds of the two
+rate-action costs alone: 0.026 and 0.075.}
+\label{tab:ops}
+\scriptsize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}lll@{}}
+\toprule
+Condition & $u$ & $v$ & Rule R \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Sampled telemetry (dumbbell); FS-any rows: users alone}} \\
+1:10 (184 samples) & 0.000 (0) & 0.000 (0) & 23-7 \\
+1:30 (61 samples) & 0.000 (0) & 0.002 (7) & 23-7 \\
+1:100 (18 samples) & 0.000 (0) & 0.016--0.021 (25--28) & 22-2, 23-7 \\
+1:300 (6 samples) & 0.001 (4) & 0.073 (30) & reported \\
+1:1000 (1.8 samples) & 0.003--0.004 (26--27) & 0.146--0.147 (30) & 22-2, 23-7 \\
+1:100 per-source limit $-$ PPS-82, attack & $+0.046$, $+0.050$ & $+0.237$, $+0.238$ & 22-3 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Split 4:3:2:1, FS-any, users alone}} \\
+750~pps per router, own rules & 0.000 (0) & 0.185--0.189 (30) & 22-5, 23 \\
+750~pps per router, network-wide & 0.000 (0) & 0.389 (30) & 23-4 \\
+Share-scaled, own / network-wide & 0.000 / 0.000 & 0.003 (23) / 0.012 (22) & 22-5 / rep. \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Split 7:1:1:1, 3{,}000~pps per router, minus one detector (attack)}} \\
+FS-any, own rules & $+0.36$ to $+0.63$ & $+0.19$ to $+0.38$ & 22-7, 23 rep. \\
+FS-any, network-wide & $+0.01$, $+0.17$--$0.27$ & $+0.07$, $+0.14$--$0.15$ & 23-2, rep. \\
+\quad with 5-window hold-down & $+0.01$, $+0.08$--$0.18$ & $+0.07$, $+0.08$--$0.09$ & rep., 24-1 \\
+One detector 1 / 2~s late minus hold-down rules, copies 1 / 2~s late, 15$\times$4 & $-0.08^\ddagger$ / $-0.06^\circ$ & $-0.02^\circ$ / $+0.04$ & 27-1, 27-2 \\
+\quad same, 30$\times$2, 1~s & $-0.01$ & $-0.05$ & 27-3 \\
+FS-any+FQ-host minus one-detector stack & $+0.005$, $+0.009$ & $+0.018$, $+0.009$ & rep. \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Even split (campaign 21), 3{,}000~pps per router, minus one detector (attack)}} \\
+FS-any+FQ-host (= FQ-host) & $+0.01$ to $+0.08$ & $+0.01$ to $+0.09$ & rep. \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Rate action 2.5~Mb/s; alone: CDR (with discard)}} \\
+Stack, 300~B floods, minus discard & $-0.004$ & $-0.004$ to $-0.002$ & 22-4 \\
+Alone, 750~pps per router & 0.000 (0.000) & 0.019 (0.189) & 23-5 \\
+Alone, 1:1000 & 0.000 (0.004) & 0.066 (0.147) & 23-6 \\
+FS-any, attack, per-router, minus discard & $+0.20$, $+0.10$ & $+0.10$, $+0.01^\circ$ & rep. \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -2,12 +2,11 @@ The consequential failure of a DDoS defense is what it does to the users it
 protects. A countermeasure that cannot tell an attacker from a legitimate crowd
 attacks its own users: on a flash crowd with no attacker, an aggregate packet-rate
 threshold still discards legitimate packets. Machine-learning intrusion detectors
-cannot show this failure because they are scored open-loop, on pre-recorded
+cannot show this failure when, as is usual, they are scored open-loop, on pre-recorded
 labelled traffic, so the countermeasure they would trigger is never applied
 \cite{buczak2016survey,ferrag2022deepids,sharafaldin2018cicids,doriguzzi2020lucid}.
 This practice has been criticised repeatedly
-\cite{sommer2010outside,arp2023lessons,apruzzese2023sok}, and detection rate and F1
-are silent on what happens to a legitimate flow once mitigation is on. DDoS
+\cite{sommer2010outside,arp2023lessons,apruzzese2023sok}. DDoS
 defenses that enforce their decisions have long measured the damage to
 legitimate users \cite{mirkovic2002dward,mirkovic2006measuring}, as have learned and
 in-network systems \cite{simpson2020perhost,kim2006packetscore,ilha2021euclid}.
@@ -22,48 +21,43 @@ itself. Which granularity pays depends on the actuator, the decision key, the
 mitigation strength, the traffic and which resource is the bottleneck, and these
 factors are rarely varied together.
 
-This paper is a controlled closed-loop evaluation of 16 mitigation designs (22 configurations, plus two undefended references) in five
-actuator families. Outcomes for legitimate users are primary, attack traffic
-delivered is secondary, and detection metrics are tertiary. One design is a
-two-level detector in which an aggregate packet-rate trigger lowers the threshold
-of a per-source random forest; the aggregate-trigger idea has precedents
-\cite{kim2006packetscore,ilha2021euclid} and is evaluated here as one design among
-the others, not proposed as a solution. The contributions are as follows.
+This paper is a controlled closed-loop evaluation of 22 mitigation designs in six families, including
+operator-style FlowSpec length rules. Outcomes for legitimate users are primary, attack traffic delivered is secondary,
+and detection metrics are tertiary. One design is a two-level detector in which an aggregate packet-rate trigger lowers
+the threshold of a per-source random forest; the aggregate-trigger idea has precedents
+\cite{kim2006packetscore,ilha2021euclid,alcoz2022acc} and is evaluated here as one design among the others, not
+proposed as a solution. The contributions are as follows; the wins in C2 and C3 are conditional, and their boundaries matter as much as the
+wins.
 
 \begin{itemize}
-\item \textbf{C1.} \emph{Harness and protocol.} A closed-loop ns-3 harness in
-  which collateral damage is measured in the loop, with 30 paired seeds per cell
-  and seed blocks disjoint from training and from each other. The decisive
-  round-7 campaign (276 primary cells plus 20 addendum cells) used rules R7-1 to R7-5, fixed in a dated plan
-  before any run. R7-3 passed, R7-1, R7-2 and R7-4 failed, and the replication
-  check R7-5 is descriptive: 0 of 44 non-degenerate cross-block differences were significant.
-  Two later addendum rules, post hoc to R7-3, also passed (R7-6, R7-7).
-\item \textbf{C2.} \emph{A conditional map.} Per-source attribution pays where
-  much of the undefended user loss occurred at the victim link (split+mimicry
-  21.8\%, crowd 60.5\%; parity on the evasion channel, 1.4\%), even against
-  host-fair queueing on both links; this loss-location reading is a hypothesis
-  from three scenarios. On a shared link with light users it
-  pays against many hosts at low per-host rates (30 hosts at 2~Mb/s: CDR 0.113
-  for FQ-host and 0.082 for Hashlimit-1M against 0.006 for Forest and Two-level).
-  Against few hosts (6 and 15) host-fair queueing or a calibrated per-source rate
-  limit serves users as well, although queueing leaves the attack at the victim
-  (R7-1 failed, 3/6). In a 20-user crowd at 8~Mb/s per user, a single-level forest
-  serves users at least as well as the two-level design and best against the plain
-  attack (near-grid cells); at 80 users $\times$ 2~Mb/s Two-level is better
-  against the evading attack ($-0.134$ against Forest). Attribution does not pay against many low-rate bots,
-  which evade every design, or on real traffic without local feature redesign and validation.
-\item \textbf{C3.} \emph{Mechanisms.} The feature \texttt{share\_of\_total}
-  couples a key's score to router-wide load and causes the crowd collateral of
-  the two-level design; the collateral follows the per-user load, not the number
-  of users. Missed constant-rate floods are memorisation pockets of the training
-  grid.
-\item \textbf{C4.} \emph{Evaluation artefacts.} Eight that would have produced
-  wrong conclusions, each with a check (Section~\ref{sec:disc-artefacts}).
+\item \textbf{C1.} \emph{Harness and protocol.} A closed-loop ns-3 harness that measures collateral damage in the
+  loop, with 30 paired seeds per cell and seed blocks disjoint from training and from each other. The results rest on
+  nineteen campaigns with staggered attacker starts (3{,}025 cells, 90{,}750 runs), each with cells, decision rules and
+  multiple-comparison family committed to the repository before its runs; every rule is reported as registered,
+  including those that failed or were withdrawn.
+\item \textbf{C2.} \emph{A length rule in front of host-fair queueing wins while the attack's length is its own.}
+  With 80 users at half load the stack is in the winning set ($W_s^{0.02}$) on all 26 flood settings whose length is
+  no service's size (20 registered in campaigns 14 and 15, 6 post hoc in campaign~13), also with the users' sizes spread over 200--1400~B. The rule
+  alone is in 39 of 40 (19 of 20 registered) but leaves a 1 to 2~s onset shortfall (over 0.5~s bins, post hoc, 13 of 40; the stack 24 of
+  26); it fails when attacking hosts draw their sizes from the users' range and drops UDP crowds. With decisions 10~s
+  late every single detector-driven design loses 0.16 to 0.51, the stack at most 0.006 against 15 to 40 hosts but up
+  to 0.185 against 100 to 1{,}000. These results held with round trips varied by 96~ms; over four routers one detector
+  on summed telemetry needed no scaling and led per-router rules, a lead lost with 2~s of collector delay (registered test; 70\% of attackers behind one router), while
+  unscaled per-router triggers hurt the rule alone and, under an even
+  split, the stack (Table~\ref{tab:ops}).
+\item \textbf{C3.} \emph{Per-source attribution pays in a narrow band.} When 30 to 300 hosts copy a service's packet
+  size on its port, every length rule also drops that port's users. A per-source packet-rate limit 10\% above the
+  benign per-source peak (limit 82~pps; peak 74, users' 59) is then in $W_s^{0.02}$ in 19 of 20 settings where every host sends above it (14 over 0.5~s bins, post hoc), but only while no
+  user does: against 500 hosts it equals no defence, with users of mixed sizes it loses to the stack, and users who
+  speed up 2 to 8 times lose 0.23 to 0.56. The forest's advantage over host-fair queueing with TCP users reverses at
+  2~s resolution or finer. A rate model explains most of these boundaries to first order (Section~\ref{sec:disc-model}).
+\item \textbf{C4.} \emph{Evaluation artefacts.} Eight choices that changed a conclusion, each with a check
+  (Section~\ref{sec:disc-artefacts}). Attackers that start at the same instant phase-lock at the FIFO: a 10~ms spread
+  of start times raises None's CDR from 0.106 to 0.681 without changing the attack volume. Light users, users of one size, attackers
+  with a size of their own, latency for one design only, window averages, 8~s attacks and ns-3's delayed ACK each
+  reversed or inflated a result.
 \end{itemize}
 
-The scope is deliberately narrow: one 20~Mb/s dumbbell, synthetic on/off users
-with one user per address, genuine source addresses, and an open-loop attacker
-choosing from a fixed menu.
-
-Sections~\ref{sec:related} to~\ref{sec:protocol} give related work, testbed, designs and protocol; Sections~\ref{sec:results}
-to~\ref{sec:conclusion} give results, discussion and conclusions.
+The scope is deliberately narrow: one 20~Mb/s bottleneck behind one edge router (in campaigns 20 to 27
+behind four access routers), synthetic on/off users with one user per address, genuine
+source addresses, and an open-loop attacker choosing from a fixed menu.

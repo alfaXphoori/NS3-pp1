@@ -1,0 +1,11 @@
+# round-15 amendment A1: >250 static attackers (/30 addressing, stream block 100000+)
+# old = binary of a63a9ad, new = a63a9ad + amendment; seed 2201, simTime 40
+A summary byte-identical
+A timeseries byte-identical
+B summary byte-identical
+B timeseries byte-identical
+A: fq_host, 200 shaped attackers x 3 ports (exercises the 5000+ overflow block); B: flowspec any-port + fqhost, 30x2 distz
+smoke: 500 and 1000 shaped attackers at 60 Mb/s nominal, defense none: rc 0 (63 s, 100 s wall)
+500,9.98029,20544,12953,2.86875
+1000,9.97688,19820,12666,2.80519
+cols: num_attackers, legit_throughput_mbps, attack_tx_pkts, attack_rx_pkts, attack_throughput_mbps; r15s_uood7_none seed 2201 (100 x 0.6 Mb/s): 100,9.9245,21187,13287,2.94272

@@ -30,7 +30,10 @@
 
 #include <algorithm>
 #include <chrono>
+#include <cmath>
+#include <cstdlib>
 #include <cstring>
+#include <deque>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -63,6 +66,31 @@ static const char* const kNominalLegitRate = "2Mbps";
 // ยังต้องเป็นตัวแปรชุดเดียวที่ทั้งการตั้งเวลา Application และเฉลย labelAttack ใช้
 double g_attackStartSec = 10.0;
 double g_attackStopSec = 18.0;
+bool g_flowspecAnyPort = false; // round 10: FlowSpec rule matches the dominant length on any service port
+uint32_t g_flowspecDelayWindows = 0; // round 12: rule takes effect only after the trigger has fired this many earlier windows in a row
+uint32_t g_flowspecTrigStreak = 0;   // round 12: consecutive windows in which the trigger fired
+uint32_t g_flowspecHold = 0;         // round 13: keep the last FlowSpec rule this many windows after the trigger goes quiet
+uint32_t g_flowspecHoldLeft = 0;     // round 13: remaining hold windows
+uint32_t g_actDelay = 0;             // round 13: mitigation decision from window k takes effect N windows later
+// campaign 21: optional per-ingress views (default off = single router-wide detector/trigger/rule, unchanged)
+bool g_ingressViews = false;                      // --ingressViews=1: one detector/trigger/FlowSpec rule per access router
+uint32_t g_viewCount = 0;                         // K (only when g_ingressViews)
+bool g_viewLog = false;                           // --viewLog=1: one stdout line per window per view
+std::map<Ipv4Address, uint32_t> g_srcView;        // host source address -> view index (the access router of the host); unknown -> view 0
+std::vector<Ptr<IdsDetector>> g_viewDetectors;    // one detector per view (empty for defense none/fq_host)
+std::vector<uint32_t> g_viewTrigStreak;           // per-view consecutive trigger windows (flowspec)
+std::vector<uint32_t> g_viewHoldLeft;             // per-view remaining hold windows (flowspec)
+uint32_t g_remoteDelay = 0;                       // campaign 27: network-wide copies reach other ingresses N windows late
+struct RemoteSnap
+{
+    uint16_t port;
+    uint32_t lo;
+    uint32_t hi;
+    bool active;
+};
+std::vector<RemoteSnap> g_viewRuleNow;            // campaign 27: rule fields last installed per view
+std::vector<std::deque<RemoteSnap>> g_remoteQueue; // campaign 27: per-view history, front = N windows ago
+double g_attackJitterSec = 0.0; // round 8: ผู้โจมตีแต่ละตัวเริ่มช้าแบบสุ่มสม่ำเสมอใน [0, jitter] 0 = เริ่มพร้อมกัน
 
 
 static const ServiceSpec kServices[3] = {
@@ -157,6 +185,27 @@ FlowClass(const Ipv4FlowClassifier::FiveTuple& t)
     return 0;
 }
 
+// round 14: application goodput ของผู้ใช้สุจริต นับไบต์ที่ PacketSink ของเหยื่อรับได้ (trace Rx) เฉพาะ
+// แพ็กเก็ตที่ต้นทางอยู่ใน 10.2.0.0/16 (prefix เดียวกับ FlowClass == 1) ไม่รวม retransmission ของ TCP
+// เขียนลงไฟล์ผลเฉพาะเมื่อ --round7Csv=1 (คอลัมน์ท้ายสุด) ค่าเริ่มต้นไม่เปลี่ยนไฟล์ผลเดิม
+uint64_t g_goodputBytes = 0;     // สะสมทั้งรัน
+uint64_t g_goodputLastBytes = 0; // ค่า ณ การสุ่มตัวอย่างก่อนหน้า (ใช้หาผลต่างต่อ bin)
+bool g_goodputCols = false;
+
+void
+LegitSinkRx(Ptr<const Packet> packet, const Address& from)
+{
+    if (!InetSocketAddress::IsMatchingType(from))
+    {
+        return;
+    }
+    const Ipv4Address src = InetSocketAddress::ConvertFrom(from).GetIpv4();
+    if (src.CombineMask(Ipv4Mask("255.255.0.0")) == Ipv4Address("10.2.0.0"))
+    {
+        g_goodputBytes += packet->GetSize();
+    }
+}
+
 // สุ่มตัวอย่างเมตริกตามคาบ (เหมือน lab6) บวกสามคอลัมน์ใหม่ของ Stage B:
 // lambda_now, flagged_sources, legit_dropped_pkts
 void
@@ -207,6 +256,11 @@ SampleMetrics()
         {
             g_tsFile << "," << (g_reactive ? g_reactive->GetStage() : 0) << ","
                      << (g_policy ? g_policy->GetExemptCount() : 0);
+        }
+        if (g_goodputCols)
+        {
+            g_tsFile << "," << ((g_goodputBytes - g_goodputLastBytes) * 8.0 / g_sampleInterval / 1e6);
+            g_goodputLastBytes = g_goodputBytes;
         }
         g_tsFile << "\n";
     }
@@ -284,11 +338,117 @@ OnQueueDrop(Ptr<const QueueDiscItem> item, const char* reason)
     }
 }
 
+// campaign 21: view index of a source address (addresses not in the map belong to view 0)
+uint32_t
+ViewOf(Ipv4Address a)
+{
+    auto it = g_srcView.find(a);
+    return it == g_srcView.end() ? 0 : it->second;
+}
+
+// campaign 21: --viewLog line (calibration output; does not touch any CSV or RNG)
+void
+PrintViewLine(double t, uint32_t k, double pktsPerSec, bool trig)
+{
+    std::ostringstream o;
+    o << std::fixed << "[view] t=" << std::setprecision(3) << t << " k=" << k
+      << " pkts_per_s=" << std::setprecision(3) << pktsPerSec << " trig=" << (trig ? 1 : 0) << '\n';
+    std::cout << o.str();
+}
+
+// round 8 (moved out of OnWindow in campaign 21, logic unchanged): FlowSpec length rule from a window set.
+// Returns false when no rule can be built (no packets on the rule ports).
+bool
+ComputeFlowspecRule(const std::vector<FlowWindow>& windows, uint16_t& rulePort, uint32_t& ruleLo, uint32_t& ruleHi)
+{
+    // (a) เลือกพอร์ตที่ byte_rate รวมสูงสุด (tie-break เหมือน aggregate_sig)
+    double portSum[3] = {0.0, 0.0, 0.0};
+    for (const auto& w : windows)
+    {
+        for (uint32_t k = 0; k < 3; ++k)
+        {
+            if (w.key.dstPort == kServices[k].port)
+            {
+                portSum[k] += w.f[1];
+            }
+        }
+    }
+    uint32_t best = 0;
+    for (uint32_t k = 1; k < 3; ++k)
+    {
+        if (portSum[k] > portSum[best] ||
+            (portSum[k] == portSum[best] && kServices[k].port < kServices[best].port))
+        {
+            best = k;
+        }
+    }
+    // (b) แบ่ง mean_pkt_size (f[2]) ของ window บนพอร์ตนั้นเป็น bucket ละ 16 byte
+    // เลือก bucket ที่ผลรวม byte_rate สูงสุด (เท่ากัน = bucket เล็กกว่า)
+    // round 10: --flowspecAnyPort=1 builds the length signature over all service ports (port 0 = any)
+    auto onRulePort = [&](uint16_t p) {
+        if (!g_flowspecAnyPort)
+        {
+            return p == kServices[best].port;
+        }
+        for (uint32_t k = 0; k < 3; ++k)
+        {
+            if (p == kServices[k].port)
+            {
+                return true;
+            }
+        }
+        return false;
+    };
+    std::map<uint32_t, double> bucketSum;
+    for (const auto& w : windows)
+    {
+        if (onRulePort(w.key.dstPort))
+        {
+            bucketSum[static_cast<uint32_t>(std::floor(w.f[2] / 16.0))] += w.f[1];
+        }
+    }
+    if (!bucketSum.empty())
+    {
+        uint32_t bestBucket = bucketSum.begin()->first;
+        double bestSum = bucketSum.begin()->second;
+        for (const auto& kv : bucketSum)
+        {
+            if (kv.second > bestSum) // map เรียงจากเล็กไปใหญ่ จึงคง bucket เล็กกว่าเมื่อเท่ากัน
+            {
+                bestBucket = kv.first;
+                bestSum = kv.second;
+            }
+        }
+        // ขนาด signature S = ค่าเฉลี่ยถ่วงน้ำหนักด้วย byte_rate ของ f[2] ใน bucket ที่เลือก
+        double num = 0.0;
+        double den = 0.0;
+        for (const auto& w : windows)
+        {
+            if (onRulePort(w.key.dstPort) &&
+                static_cast<uint32_t>(std::floor(w.f[2] / 16.0)) == bestBucket)
+            {
+                num += w.f[1] * w.f[2];
+                den += w.f[1];
+            }
+        }
+        const double S = (den > 0.0) ? num / den : bestBucket * 16.0;
+        // (c) f[2] วัดที่ Ipv4L3Protocol/Rx (p->GetSize() รวม IP header แล้ว) และ size ใน
+        // PolicyDrops ก็เป็นความยาวระดับ IP (Ipv4QueueDiscItem::GetSize) จึงไม่ต้องบวก offset
+        const double lo = std::max(0.0, std::round(S) - 8.0);
+        const double hi = std::round(S) + 8.0;
+        rulePort = g_flowspecAnyPort ? uint16_t{0} : kServices[best].port;
+        ruleLo = static_cast<uint32_t>(lo);
+        ruleHi = static_cast<uint32_t>(hi);
+        return true;
+    }
+    return false;
+}
+
 // ตัวควบคุมต่อหน้าต่าง (§5.1 ของเอกสารออกแบบ) เรียกทุกครั้งที่ FlowFeatureExtractor
 // ปิดหน้าต่าง แม้ไม่มีแพ็กเก็ตเลยก็ตาม ทำตามลำดับที่เอกสารกำหนดเป๊ะ เพราะลำดับมีผล:
 // ต้องล้างป้ายก่อนตราหน้าใหม่ (ข้อ 3) และต้องรู้ผลตราหน้าของหน้าต่างนี้ก่อนจะปรับ λ (ข้อ 4)
 void
-OnWindow(const std::vector<FlowWindow>& windows)
+OnWindow(const std::vector<FlowWindow>& windowsNow)
 {
     double now = Simulator::Now().GetSeconds();
 
@@ -298,7 +458,7 @@ OnWindow(const std::vector<FlowWindow>& windows)
     const uint32_t stageDuring = g_reactive ? g_stageNextWindow : 0;
     if (g_extendedCsv)
     {
-        for (const auto& w : windows)
+        for (const auto& w : windowsNow)
         {
             if (treat.count(w.key.src) == 0)
             {
@@ -316,9 +476,23 @@ OnWindow(const std::vector<FlowWindow>& windows)
     // ว่าเงื่อนไขนี้มีตัวตรวจจับหรือไม่
     if (!g_detector)
     {
+        if (g_viewLog)
+        {
+            // campaign 21: no detector -> no trigger; one line per view (or one for the whole router)
+            const uint32_t nv = g_ingressViews ? g_viewCount : 1;
+            std::vector<double> rate(nv, 0.0);
+            for (const auto& w : windowsNow)
+            {
+                rate[g_ingressViews ? ViewOf(w.key.src) : 0] += w.f[0];
+            }
+            for (uint32_t k = 0; k < nv; ++k)
+            {
+                PrintViewLine(now, k, rate[k], false);
+            }
+        }
         if (g_featureCsvEnabled)
         {
-            for (const auto& w : windows)
+            for (const auto& w : windowsNow)
             {
                 WriteFeatureRow(w, treat, lambdaDuring, stageDuring, -1.0);
             }
@@ -326,6 +500,22 @@ OnWindow(const std::vector<FlowWindow>& windows)
         g_stageNextWindow = g_reactive ? g_reactive->GetStage() : 0;
         return;
     }
+
+    // round 13: --actDelay=N shifts only the input of the decision (BeginWindow, scoring, Flag/limiters,
+    // FlowSpec, profile) by N windows; the feature-CSV rows/treat above and the writer at the end use windowsNow.
+    // Default 0: windows is windowsNow itself (no copy, existing path unchanged).
+    static std::deque<std::vector<FlowWindow>> actDelayQueue;
+    std::vector<FlowWindow> delayedStore;
+    if (g_actDelay > 0)
+    {
+        actDelayQueue.push_back(windowsNow);
+        if (actDelayQueue.size() > g_actDelay)
+        {
+            delayedStore = actDelayQueue.front();
+            actDelayQueue.pop_front();
+        }
+    }
+    const std::vector<FlowWindow>& windows = (g_actDelay > 0) ? delayedStore : windowsNow;
 
     // ให้ตัวตรวจจับที่ตัดสินจากภาพรวมทั้งหน้าต่าง (เช่น aggregate) ได้เห็นหน้าต่างทั้งบาน
     // ก่อนเริ่มให้คะแนนรายแถว ตัวที่ตัดสินรายแถวจะไม่ทำอะไรกับ hook นี้
@@ -335,47 +525,115 @@ OnWindow(const std::vector<FlowWindow>& windows)
     {
         profileT0 = std::chrono::steady_clock::now();
     }
-    g_detector->BeginWindow(windows);
+    // campaign 21: --ingressViews=1 splits the delayed window set by source view; each view has its own detector
+    std::vector<std::vector<FlowWindow>> viewWindows;
+    std::vector<bool> viewFlagged;
+    if (g_ingressViews)
+    {
+        viewWindows.assign(g_viewCount, std::vector<FlowWindow>());
+        viewFlagged.assign(g_viewCount, false);
+        for (const auto& w : windows)
+        {
+            viewWindows[ViewOf(w.key.src)].push_back(w);
+        }
+        for (uint32_t k = 0; k < g_viewCount; ++k)
+        {
+            g_viewDetectors[k]->BeginWindow(viewWindows[k]);
+        }
+    }
+    else
+    {
+        g_detector->BeginWindow(windows);
+    }
 
     // ข้อ 2: ให้คะแนนทุกแถว นับ tp/fp/tn/fn ที่ระดับ (คีย์, หน้าต่าง)
     bool anyFlaggedThisWindow = false;
     bool anyTruePositiveThisWindow = false;
     g_policy->ClearFlags(); // ข้อ 3 (ทำก่อนเริ่มตราหน้าใหม่)
     std::vector<double> scores;
-    for (const auto& w : windows)
+    if (g_ingressViews)
     {
+        // campaign 21: same scoring/flagging/counting as the single-detector loop below, per view; extended-CSV
+        // scores keep the original row order (one score per row of `windows`, from the row's own view detector)
         if (g_extendedCsv)
         {
-            scores.push_back(g_detector->Score(w));
-        }
-        bool judgedAttack = g_detector->IsAttack(w);
-        if (judgedAttack && w.labelAttack)
-        {
-            ++g_tp;
-            anyTruePositiveThisWindow = true;
-        }
-        else if (judgedAttack && !w.labelAttack)
-        {
-            ++g_fp;
-        }
-        else if (!judgedAttack && w.labelAttack)
-        {
-            ++g_fn;
-        }
-        else
-        {
-            ++g_tn;
-        }
-
-        if (judgedAttack)
-        {
-            // aggregate_rl (round 3): ไม่ชี้ตัวต้นทาง ใช้ตัวจำกัดอัตรารวมแทนด้านล่าง
-            // round 7: aggregate_sig และ hashlimit ก็ไม่ Flag รายต้นทางเช่นกัน (ใช้ limiter ของตัวเอง)
-            if (g_defense != "aggregate_rl" && g_defense != "aggregate_sig" && g_defense != "hashlimit")
+            for (const auto& w : windows)
             {
-                g_policy->Flag(w.key.src); // ข้อ 3
+                scores.push_back(g_viewDetectors[ViewOf(w.key.src)]->Score(w));
             }
-            anyFlaggedThisWindow = true;
+        }
+        for (uint32_t k = 0; k < g_viewCount; ++k)
+        {
+            for (const auto& w : viewWindows[k])
+            {
+                bool judgedAttack = g_viewDetectors[k]->IsAttack(w);
+                if (judgedAttack && w.labelAttack)
+                {
+                    ++g_tp;
+                    anyTruePositiveThisWindow = true;
+                }
+                else if (judgedAttack && !w.labelAttack)
+                {
+                    ++g_fp;
+                }
+                else if (!judgedAttack && w.labelAttack)
+                {
+                    ++g_fn;
+                }
+                else
+                {
+                    ++g_tn;
+                }
+                if (judgedAttack)
+                {
+                    if (g_defense != "flowspec") // flowspec flags no sources (rule only)
+                    {
+                        g_policy->Flag(w.key.src);
+                    }
+                    viewFlagged[k] = true;
+                    anyFlaggedThisWindow = true;
+                }
+            }
+        }
+    }
+    else
+    {
+        for (const auto& w : windows)
+        {
+            if (g_extendedCsv)
+            {
+                scores.push_back(g_detector->Score(w));
+            }
+            bool judgedAttack = g_detector->IsAttack(w);
+            if (judgedAttack && w.labelAttack)
+            {
+                ++g_tp;
+                anyTruePositiveThisWindow = true;
+            }
+            else if (judgedAttack && !w.labelAttack)
+            {
+                ++g_fp;
+            }
+            else if (!judgedAttack && w.labelAttack)
+            {
+                ++g_fn;
+            }
+            else
+            {
+                ++g_tn;
+            }
+
+            if (judgedAttack)
+            {
+                // aggregate_rl (round 3): ไม่ชี้ตัวต้นทาง ใช้ตัวจำกัดอัตรารวมแทนด้านล่าง
+                // round 7: aggregate_sig และ hashlimit ก็ไม่ Flag รายต้นทางเช่นกัน (ใช้ limiter ของตัวเอง)
+                if (g_defense != "aggregate_rl" && g_defense != "aggregate_sig" && g_defense != "hashlimit" &&
+                    g_defense != "flowspec")
+                {
+                    g_policy->Flag(w.key.src); // ข้อ 3
+                }
+                anyFlaggedThisWindow = true;
+            }
         }
     }
     if (g_profile && !windows.empty())
@@ -436,6 +694,107 @@ OnWindow(const std::vector<FlowWindow>& windows)
         }
     }
 
+    else if (g_defense == "flowspec" && g_ingressViews)
+    {
+        // campaign 21: one trigger streak, hold counter and FlowSpec rule per view, each from its own windows
+        for (uint32_t k = 0; k < g_viewCount; ++k)
+        {
+            bool ruleSet = false;
+            g_viewTrigStreak[k] = viewFlagged[k] ? g_viewTrigStreak[k] + 1 : 0;
+            if (viewFlagged[k] && g_viewTrigStreak[k] > g_flowspecDelayWindows)
+            {
+                uint16_t rulePort = 0;
+                uint32_t ruleLo = 0;
+                uint32_t ruleHi = 0;
+                if (ComputeFlowspecRule(viewWindows[k], rulePort, ruleLo, ruleHi))
+                {
+                    g_policy->SetFlowspecRuleView(k, g_server1Addr, rulePort, ruleLo, ruleHi);
+                    if (g_remoteDelay > 0)
+                    {
+                        g_viewRuleNow[k] = RemoteSnap{rulePort, ruleLo, ruleHi, true};
+                    }
+                    ruleSet = true;
+                }
+            }
+            if (g_flowspecHold > 0)
+            {
+                if (ruleSet)
+                {
+                    g_viewHoldLeft[k] = g_flowspecHold;
+                }
+                else if (g_viewHoldLeft[k] > 0)
+                {
+                    --g_viewHoldLeft[k];
+                    ruleSet = true; // rule stays as last installed; not recomputed
+                }
+            }
+            g_policy->SetFlowspecActiveView(k, ruleSet);
+            if (g_remoteDelay > 0)
+            {
+                // campaign 27: the other ingresses see this view's rule as it was N decisions ago
+                RemoteSnap s = g_viewRuleNow[k];
+                s.active = ruleSet;
+                g_remoteQueue[k].push_back(s);
+                RemoteSnap r{0, 0, 0, false};
+                if (g_remoteQueue[k].size() > g_remoteDelay)
+                {
+                    r = g_remoteQueue[k].front();
+                    g_remoteQueue[k].pop_front();
+                }
+                g_policy->SetFlowspecRemoteView(k, g_server1Addr, r.port, r.lo, r.hi, r.active);
+            }
+        }
+    }
+    else if (g_defense == "flowspec")
+    {
+        // round 8: baseline แบบ operator (FlowSpec) กฎ = dst victim + UDP + dst port + ช่วงความยาว IP
+        // คำนวณใหม่ทุก window ที่ trigger ยิง และปิดใน window ที่ไม่ยิง
+        bool ruleSet = false;
+        // round 12: install latency. Default 0 = the rule acts in the first window the trigger fires (unchanged).
+        g_flowspecTrigStreak = anyFlaggedThisWindow ? g_flowspecTrigStreak + 1 : 0;
+        if (anyFlaggedThisWindow && g_flowspecTrigStreak > g_flowspecDelayWindows)
+        {
+            uint16_t rulePort = 0;
+            uint32_t ruleLo = 0;
+            uint32_t ruleHi = 0;
+            if (ComputeFlowspecRule(windows, rulePort, ruleLo, ruleHi))
+            {
+                g_policy->SetFlowspecRule(g_server1Addr, rulePort, ruleLo, ruleHi);
+                ruleSet = true;
+            }
+        }
+        // round 13: --flowspecHold=H keeps the last installed rule for H windows after the trigger stops
+        // (default 0 = unchanged; the counter is never touched)
+        if (g_flowspecHold > 0)
+        {
+            if (ruleSet)
+            {
+                g_flowspecHoldLeft = g_flowspecHold;
+            }
+            else if (g_flowspecHoldLeft > 0)
+            {
+                --g_flowspecHoldLeft;
+                ruleSet = true; // rule stays as last installed; not recomputed
+            }
+        }
+        g_policy->SetFlowspecActive(ruleSet);
+    }
+
+    if (g_viewLog)
+    {
+        // campaign 21: calibration line per view (packet rate of the undelayed windows, trigger of this decision)
+        const uint32_t nv = g_ingressViews ? g_viewCount : 1;
+        std::vector<double> rate(nv, 0.0);
+        for (const auto& w : windowsNow)
+        {
+            rate[g_ingressViews ? ViewOf(w.key.src) : 0] += w.f[0];
+        }
+        for (uint32_t k = 0; k < nv; ++k)
+        {
+            PrintViewLine(now, k, rate[k], g_ingressViews ? static_cast<bool>(viewFlagged[k]) : anyFlaggedThisWindow);
+        }
+    }
+
     if (anyFlaggedThisWindow)
     {
         ++g_alertCount;
@@ -482,9 +841,14 @@ OnWindow(const std::vector<FlowWindow>& windows)
     // ข้อ 6: append ทุกแถวลง feature CSV (สัญญากับ tools/train_ids_model.py ดู §5.2)
     if (g_featureCsvEnabled)
     {
-        for (size_t i = 0; i < windows.size(); ++i)
+        // round 13: with --actDelay>0 the scores belong to the delayed vector, so the (undelayed) rows get -1
+        for (size_t i = 0; i < windowsNow.size(); ++i)
         {
-            WriteFeatureRow(windows[i], treat, lambdaDuring, stageDuring, g_extendedCsv ? scores[i] : -1.0);
+            WriteFeatureRow(windowsNow[i],
+                            treat,
+                            lambdaDuring,
+                            stageDuring,
+                            (g_extendedCsv && g_actDelay == 0) ? scores[i] : -1.0);
         }
     }
     g_stageNextWindow = g_reactive ? g_reactive->GetStage() : 0;
@@ -578,6 +942,8 @@ main(int argc, char* argv[])
     bool evadeSize = false;
     bool evadePort = false;
     bool evadeShape = false;
+    bool legitSizeMix = false;  // round 13
+    bool attackSizeMix = false; // round 13
 
     // paper 2 (spec §2, §4) ค่าเริ่มต้นทุกตัว = paper 1
     std::string legitTransport = "udp";
@@ -610,6 +976,7 @@ main(int argc, char* argv[])
 
     // round 7 (panel รอบ 6) ค่าเริ่มต้นทุกตัว = พฤติกรรมเดิมทุกไบต์
     std::string innerQdisc = "fifo";
+    std::string fqMaxSize = ""; // round 15: FqCoDel MaxSize (e.g. 250p); "" = ns-3 default
     std::string hlRate = "1Mbps";
     uint32_t hlBurst = 15000;
     bool hlTriggered = false;
@@ -620,7 +987,20 @@ main(int argc, char* argv[])
     std::string serverRate = "100Mbps";
     bool profile = false;
     bool round7Csv = false;
+    uint32_t fqFlows = 1024; // round 9: จำนวน bucket ของ FqCoDel (fq, fq_host); 1024 = ค่า default ของ ns-3
     std::string serverQdisc = "none"; // round 7 (R7-6): none = ไม่แตะ qdisc ของลิงก์ Server1 เลย
+    uint32_t accessRouters = 0;       // round 20: 0 = dumbbell เดิม (ไม่สร้างโหนดเพิ่ม)
+    std::string accessRate = "100Mbps";
+    std::string accessDelays = "2,10,25,50";
+    bool ingressViews = false;        // campaign 21: per-ingress views (detector/trigger/rule per access router)
+    double viewThreshold = -1.0;      // campaign 21: -1 = use --threshold
+    uint32_t telemetrySample = 1;     // campaign 22: 1:N packet sampling for the IDS (1 = off)
+    std::string flowspecAction = "discard"; // campaign 22: discard|rate
+    std::string flowspecScope = "view";     // campaign 23: view|global
+    std::string flowspecRate = "0bps";      // campaign 22: rate of the FlowSpec rate action
+    std::string accessWeights;        // campaign 22: weights of users/background over the access routers
+    std::string attackAccessWeights;  // campaign 22: weights of attackers over the access routers
+    std::string viewThresholds;       // campaign 22: per-view trigger levels (pps)
 
     CommandLine cmd;
     cmd.AddValue("numAttackers", "Number of Attacker Nodes (จำนวนโหนดโจมตี)", numAttackers);
@@ -649,7 +1029,7 @@ main(int argc, char* argv[])
                  startJitter);
     cmd.AddValue("defense",
                  "Defense condition: none|threshold|aggregate|ml|closedloop|twolevel|twolevel_cl|oracle|"
-                 "aggregate_rl|fq|twolevel_thr|aggregate_sig|hashlimit|fq_host|codel|fq_noaqm "
+                 "aggregate_rl|fq|twolevel_thr|aggregate_sig|hashlimit|flowspec|fq_host|codel|fq_noaqm|portacl "
                  "(เงื่อนไขการป้องกัน; aggregate = B1 แบบ Stage A นับ pps รวมทั้งเราเตอร์; "
                  "twolevel = ตรวจจับสองระดับ + λ คงที่ (Ablation); "
                  "twolevel_cl = วิธีที่เสนอฉบับเต็ม = ตรวจจับสองระดับ + วงป้อนกลับ λ)",
@@ -676,6 +1056,24 @@ main(int argc, char* argv[])
                  "Attacker uses Pareto on/off like a real user instead of a constant rate "
                  "(หลบด้วยการปั้นรูปทราฟฟิก -> โจมตี iat_cv/burstiness; เป็นเทคนิคเดียวที่มีราคา)",
                  evadeShape);
+    cmd.AddValue("legitSizeMix",
+                 "round 13: each legitimate client draws its own packet size, uniform integer in [200,1400] B "
+                 "(stream 7101); default 0 = per-service size",
+                 legitSizeMix);
+    cmd.AddValue("attackSizeMix",
+                 "round 13: each attacker host draws one packet size, uniform integer in [200,1400] B "
+                 "(stream 7102); an evasion flag, rejected with --evadeSize",
+                 attackSizeMix);
+    cmd.AddValue("actDelay",
+                 "round 13: the mitigation decision made from IDS window k takes effect N windows later; 0 = off",
+                 g_actDelay);
+    cmd.AddValue("remoteDelay",
+                 "campaign 27: with --flowspecScope=global, each per-router rule acts at its own ingress at once and at "
+                 "the other ingresses N windows later; 0 = off",
+                 g_remoteDelay);
+    cmd.AddValue("flowspecHold",
+                 "round 13: --defense=flowspec keeps its last rule this many windows after the trigger stops; 0 = off",
+                 g_flowspecHold);
     cmd.AddValue("subWindows", "Number of sub-windows per IDS window, used for burstiness (จำนวนหน้าต่างย่อย)",
                  subWindows);
     cmd.AddValue("legitTransport", "paper 2: udp|tcp for the port 80/443 users (ทรานสปอร์ตของผู้ใช้จริง)",
@@ -693,6 +1091,10 @@ main(int argc, char* argv[])
     cmd.AddValue("attackerForceStage", "paper 2: >=0 pins the reactive attacker to this stage", attackerForceStage);
     cmd.AddValue("attackStart", "Attack start time in seconds (เวลาเริ่มโจมตี)", g_attackStartSec);
     cmd.AddValue("attackStop", "Attack stop time in seconds (เวลาหยุดโจมตี)", g_attackStopSec);
+    cmd.AddValue("attackJitter",
+                 "Per-attacker start jitter, uniform in [0, jitter] seconds added to attackStart; 0 = all start "
+                 "together (ผู้โจมตีแต่ละตัวเริ่มช้าแบบสุ่มสม่ำเสมอ 0 = เริ่มพร้อมกัน)",
+                 g_attackJitterSec);
     cmd.AddValue("holdoutEps", "paper 2: exploration holdout probability per flag spell (0 = off)", holdoutEps);
     cmd.AddValue("holdoutSpell", "paper 2: windows a source stays exempt (H)", holdoutSpell);
     cmd.AddValue("holdoutMaxConcurrent", "paper 2: max sources exempt at once", holdoutMaxConcurrent);
@@ -724,9 +1126,14 @@ main(int argc, char* argv[])
                  "round 3: MaxSize of the bottleneck MitigationQueueDisc, e.g. 1000p; ignored for --defense=fq "
                  "(ขนาดคิวคอขวด)",
                  queueMaxSize);
+    cmd.AddValue("fqMaxSize",
+                 "round 15: MaxSize of every FqCoDel (--defense=fq|fq_host|fq_noaqm, or the child of "
+                 "--innerQdisc=fqcodel|fqhost) in packets, e.g. 250p; empty = ns-3 default",
+                 fqMaxSize);
     cmd.AddValue("innerQdisc",
-                 "round 7: fifo|fqcodel; fqcodel = detector policy then an FqCoDel child, for ml|closedloop|"
-                 "twolevel|twolevel_cl|twolevel_thr (คิวภายในหลัง policy ของ detector)",
+                 "round 7: fifo|fqcodel|fqhost; fqcodel = detector policy then an FqCoDel child, for ml|closedloop|"
+                 "twolevel|twolevel_cl|twolevel_thr|flowspec; fqhost = same child hashing on source host "
+                 "(คิวภายในหลัง policy ของ detector)",
                  innerQdisc);
     cmd.AddValue("hlRate", "round 7: hashlimit per-source token-bucket rate (อัตราต่อ source IP)", hlRate);
     cmd.AddValue("hlBurst", "round 7: hashlimit per-source burst in bytes (burst ต่อ source IP)", hlBurst);
@@ -759,6 +1166,62 @@ main(int argc, char* argv[])
                  "round 7 (R7-6): none|fq|fqhost queue disc on the SiteRouter->Server1 link; none leaves the "
                  "default untouched (คิวบนลิงก์ไป Server1 ซึ่งเป็นคอขวดจริงเมื่อ --serverRate ต่ำ)",
                  serverQdisc);
+    cmd.AddValue("accessRouters",
+                 "round 20: K > 0 puts K access routers between the hosts and the edge router (host i of each class "
+                 "attaches to access router i mod K); 0 = the original dumbbell, output byte-identical "
+                 "(จำนวน access router)",
+                 accessRouters);
+    cmd.AddValue("accessRate", "round 20: DataRate of each access router -> edge router link", accessRate);
+    cmd.AddValue("accessDelays",
+                 "round 20: comma list of one-way delays in ms of the access -> edge links, one per access router "
+                 "(needed only when --accessRouters > 0)",
+                 accessDelays);
+    cmd.AddValue("ingressViews",
+                 "campaign 21: 1 = one detector, aggregate trigger and FlowSpec rule per access router, each seeing only "
+                 "its own hosts (needs --accessRouters >= 1; --defense none|fq_host|flowspec|twolevel_thr); 0 = off, unchanged",
+                 ingressViews);
+    cmd.AddValue("viewThreshold",
+                 "campaign 21: aggregate pkt/s trigger threshold of each view; -1 = use --threshold",
+                 viewThreshold);
+    cmd.AddValue("telemetrySample",
+                 "campaign 22: IDS sees 1 packet in N (random, as sFlow) and scales counts and bytes by N; 1 = off, unchanged "
+                 "(the mitigation data plane is not sampled)",
+                 telemetrySample);
+    cmd.AddValue("flowspecAction",
+                 "campaign 22: discard|rate; rate = matched packets are admitted at --flowspecRate (token bucket) "
+                 "instead of dropped (needs --defense=flowspec)",
+                 flowspecAction);
+    cmd.AddValue("flowspecScope",
+                 "campaign 23: view|global; global = with --ingressViews=1 each view's rule is installed at every "
+                 "access router (network-wide FlowSpec), view = only at its own (unchanged)",
+                 flowspecScope);
+    cmd.AddValue("flowspecRate",
+                 "campaign 22: DataRate of --flowspecAction=rate (0bps = discard everything matched)",
+                 flowspecRate);
+    cmd.AddValue("accessWeights",
+                 "campaign 22: comma list of K positive integer weights; users and background hosts attach to the "
+                 "access routers by smooth weighted round-robin (needs --accessRouters=K); empty = i mod K",
+                 accessWeights);
+    cmd.AddValue("attackAccessWeights",
+                 "campaign 22: like --accessWeights but for the attacker nodes",
+                 attackAccessWeights);
+    cmd.AddValue("viewThresholds",
+                 "campaign 22: comma list of K per-view trigger levels (pkt/s), overrides --viewThreshold per view "
+                 "(needs --ingressViews=1)",
+                 viewThresholds);
+    cmd.AddValue("viewLog",
+                 "campaign 21: print one '[view] t= k= pkts_per_s= trig=' stdout line per window per view "
+                 "(with --ingressViews=0 one line for the whole router)",
+                 g_viewLog);
+    cmd.AddValue("flowspecDelay",
+                 "round 12: --defense=flowspec installs its rule only after the trigger has fired this many windows in a row",
+                 g_flowspecDelayWindows);
+    cmd.AddValue("flowspecAnyPort",
+                 "round 10: --defense=flowspec builds its length rule over all service ports and matches any port",
+                 g_flowspecAnyPort);
+    cmd.AddValue("fqFlows",
+                 "round 9: ns3::FqCoDelQueueDisc::Flows for --defense=fq|fq_host and (round 16) the child FqCoDel of --innerQdisc=fqcodel|fqhost; 1024 = ns-3 default (จำนวน bucket)",
+                 fqFlows);
     cmd.Parse(argc, argv);
 
     g_seed = static_cast<uint32_t>(RngSeedManager::GetRun());
@@ -770,7 +1233,7 @@ main(int argc, char* argv[])
     // บังคับเป็น 0 เพื่อให้ไฟล์ผลสะท้อนความจริงว่าเงื่อนไขนี้ไม่มีมาตรการเลย
     // round 7: hashlimit/fq_host/codel/fq_noaqm ก็ไม่มี λ (limiter/คิวทำงานเอง)
     if (defense == "none" || defense == "fq" || defense == "hashlimit" || defense == "fq_host" ||
-        defense == "codel" || defense == "fq_noaqm") // fq = ไม่มีตัวตรวจจับเช่นเดียวกับ none
+        defense == "codel" || defense == "fq_noaqm" || defense == "portacl") // fq = ไม่มีตัวตรวจจับเช่นเดียวกับ none
     {
         lambda = 0.0;
     }
@@ -786,11 +1249,12 @@ main(int argc, char* argv[])
         defense != "closedloop" && defense != "twolevel" && defense != "twolevel_cl" &&
         defense != "oracle" && defense != "aggregate_rl" && defense != "fq" &&
         defense != "twolevel_thr" && defense != "aggregate_sig" && defense != "hashlimit" &&
-        defense != "fq_host" && defense != "codel" && defense != "fq_noaqm")
+        defense != "flowspec" && defense != "fq_host" && defense != "codel" && defense != "fq_noaqm" &&
+        defense != "portacl")
     {
         std::cerr << "lab7_closed_loop_ids: --defense ไม่รู้จัก: \"" << defense << "\" "
                   << "(ต้องเป็นหนึ่งใน none|threshold|aggregate|ml|closedloop|twolevel|twolevel_cl|oracle|"
-                     "aggregate_rl|fq|twolevel_thr|aggregate_sig|hashlimit|fq_host|codel|fq_noaqm)"
+                     "aggregate_rl|fq|twolevel_thr|aggregate_sig|hashlimit|flowspec|fq_host|codel|fq_noaqm|portacl)"
                   << std::endl;
         return 1;
     }
@@ -846,9 +1310,17 @@ main(int argc, char* argv[])
         return reject("--attackerMode ต้องเป็น static|reactive");
     }
     const bool reactive = (attackerMode == "reactive");
-    if (reactive && (evadeSize || evadePort || evadeShape))
+    if (reactive && (evadeSize || evadePort || evadeShape || attackSizeMix))
     {
-        return reject("--attackerMode=reactive มีบันไดกลยุทธ์ของตัวเอง ใช้ร่วมกับ --evade* ไม่ได้");
+        return reject("--attackerMode=reactive มีบันไดกลยุทธ์ของตัวเอง ใช้ร่วมกับ --evade* หรือ --attackSizeMix ไม่ได้");
+    }
+    if (attackSizeMix && evadeSize)
+    {
+        return reject("--attackSizeMix และ --evadeSize กำหนดขนาดแพ็กเก็ตทั้งคู่ ใช้ร่วมกันไม่ได้");
+    }
+    if (g_actDelay > 0 && reactive)
+    {
+        return reject("--actDelay>0 ใช้ร่วมกับ --attackerMode=reactive ไม่ได้");
     }
     // เช็ก attackStart < simTime เฉพาะเมื่อผู้ใช้ส่ง --attackStart เอง เพราะ paper 1 รัน
     // --simTime สั้นกว่าค่า default 10 s ได้ (การโจมตีแค่ไม่เริ่ม) เช่น test_legit_rate_scaling.sh
@@ -874,9 +1346,10 @@ main(int argc, char* argv[])
     }
     // round 7: จำกัด 250 ที่จำนวนโหนดผู้โจมตีจริง (static = numAttackers เอง) เพื่อให้ 200 ผู้โจมตี (ood8) รันได้
     // ส่วน reactive ยังคิด numAttackers x attackerPool เหมือนเดิม จึงไม่ปฏิเสธรันที่เคยผ่านมาก่อน
-    if (attackerPool == 0 || (reactive ? numAttackers * attackerPool : numAttackers) > 250)
+    // round 15: static attackers may exceed 250 (up to 2000); above 250 each host gets a /30 inside 10.3.0.0/16
+    if (attackerPool == 0 || (reactive ? numAttackers * attackerPool > 250 : numAttackers > 2000))
     {
-        return reject("--attackerPool ต้อง >= 1 และ numAttackers x attackerPool <= 250 (ซับเน็ต 10.3.x)");
+        return reject("--attackerPool ต้อง >= 1, reactive: numAttackers x attackerPool <= 250, static: numAttackers <= 2000");
     }
     if (attackerForceStage < -1 || attackerForceStage > 2)
     {
@@ -896,7 +1369,7 @@ main(int argc, char* argv[])
         return reject("--pulseOn และ --pulseOff ต้องไม่ติดลบ และต้องมากกว่า 0 พร้อมกันทั้งคู่ (หรือเป็น 0 ทั้งคู่)");
     }
     const bool pulseMode = (pulseOn > 0.0 && pulseOff > 0.0);
-    if (pulseMode && (evadeSize || evadePort || evadeShape || reactive))
+    if (pulseMode && (evadeSize || evadePort || evadeShape || attackSizeMix || reactive))
     {
         return reject("--pulseOn/--pulseOff ใช้ร่วมกับ --evade* หรือ --attackerMode=reactive ไม่ได้");
     }
@@ -917,16 +1390,33 @@ main(int argc, char* argv[])
                           "\")");
         }
     }
-    // round 7: ตรวจ flag ใหม่ (ค่าเริ่มต้นไม่กระทบเส้นทางเดิม)
-    if (innerQdisc != "fifo" && innerQdisc != "fqcodel")
+    if (!fqMaxSize.empty())
     {
-        return reject("--innerQdisc ต้องเป็น fifo|fqcodel");
+        QueueSize parsedFqSize;
+        try
+        {
+            parsedFqSize = QueueSize(fqMaxSize);
+        }
+        catch (...)
+        {
+            return reject("--fqMaxSize invalid: \"" + fqMaxSize + "\" (example 250p)");
+        }
+        if (parsedFqSize.GetUnit() != QueueSizeUnit::PACKETS || parsedFqSize.GetValue() == 0)
+        {
+            return reject("--fqMaxSize must be in packets and > 0, e.g. 250p (got \"" + fqMaxSize + "\")");
+        }
     }
-    if (innerQdisc == "fqcodel" && defense != "ml" && defense != "closedloop" && defense != "twolevel" &&
-        defense != "twolevel_cl" && defense != "twolevel_thr")
+    // round 7: ตรวจ flag ใหม่ (ค่าเริ่มต้นไม่กระทบเส้นทางเดิม)
+    if (innerQdisc != "fifo" && innerQdisc != "fqcodel" && innerQdisc != "fqhost")
     {
-        return reject(
-            "--innerQdisc=fqcodel ใช้ได้เฉพาะ --defense=ml|closedloop|twolevel|twolevel_cl|twolevel_thr");
+        return reject("--innerQdisc ต้องเป็น fifo|fqcodel|fqhost");
+    }
+    if ((innerQdisc == "fqcodel" || innerQdisc == "fqhost") && defense != "ml" && defense != "closedloop" &&
+        defense != "twolevel" && defense != "twolevel_cl" && defense != "twolevel_thr" && defense != "flowspec" &&
+        defense != "portacl")
+    {
+        return reject("--innerQdisc=fqcodel|fqhost ใช้ได้เฉพาะ "
+                      "--defense=ml|closedloop|twolevel|twolevel_cl|twolevel_thr|flowspec|portacl");
     }
     if (portSplit != "equal" && portSplit != "proportional")
     {
@@ -952,6 +1442,18 @@ main(int argc, char* argv[])
     {
         return reject("--defense=aggregate_sig ต้องใช้ --decisionKey=srcport และ --rlRate > 0, --rlBurst > 0");
     }
+    if (defense == "flowspec" && decisionKey != "srcport")
+    {
+        return reject("--defense=flowspec ต้องใช้ --decisionKey=srcport");
+    }
+    if (g_attackJitterSec < 0.0)
+    {
+        return reject("--attackJitter ต้อง >= 0");
+    }
+    if (g_attackJitterSec > 0.0 && attackerMode == "reactive")
+    {
+        return reject("--attackJitter > 0 ใช้ร่วมกับ --attackerMode=reactive ไม่ได้");
+    }
     if (defense == "hashlimit" && (DataRate(hlRate).GetBitRate() == 0 || hlBurst == 0))
     {
         return reject("--defense=hashlimit ต้องมี --hlRate > 0 และ --hlBurst > 0");
@@ -960,14 +1462,144 @@ main(int argc, char* argv[])
     {
         return reject("--serverRate ต้องมากกว่าศูนย์ (ได้ \"" + serverRate + "\")");
     }
+    if (fqFlows == 0)
+    {
+        return reject("--fqFlows ต้อง > 0");
+    }
     if (serverQdisc != "none" && serverQdisc != "fq" && serverQdisc != "fqhost")
     {
         return reject("--serverQdisc ต้องเป็น none|fq|fqhost (ได้ \"" + serverQdisc + "\")");
+    }
+    std::vector<std::string> accessDelayMs; // round 20: เฉพาะ K > 0
+    if (accessRouters > 0)
+    {
+        if (DataRate(accessRate).GetBitRate() == 0)
+        {
+            return reject("--accessRate ต้องมากกว่าศูนย์ (ได้ \"" + accessRate + "\")");
+        }
+        std::istringstream delayStream(accessDelays);
+        std::string tok;
+        while (std::getline(delayStream, tok, ','))
+        {
+            char* endp = nullptr;
+            const double v = std::strtod(tok.c_str(), &endp);
+            if (tok.empty() || endp == tok.c_str() || *endp != '\0' || v < 0.0)
+            {
+                return reject("--accessDelays ต้องเป็นรายการเลข ms >= 0 คั่นด้วยจุลภาค (ได้ \"" + accessDelays + "\")");
+            }
+            accessDelayMs.push_back(tok);
+        }
+        if (accessDelayMs.size() != accessRouters)
+        {
+            return reject("--accessDelays ต้องมี " + std::to_string(accessRouters) + " ค่า (ได้ " +
+                          std::to_string(accessDelayMs.size()) + ")");
+        }
+    }
+    if (ingressViews)
+    {
+        if (accessRouters == 0)
+        {
+            return reject("--ingressViews=1 ต้องใช้ร่วมกับ --accessRouters >= 1 (requires --accessRouters >= 1)");
+        }
+        if (defense != "none" && defense != "fq_host" && defense != "flowspec" && defense != "twolevel_thr")
+        {
+            return reject("--ingressViews=1 รองรับเฉพาะ --defense=none|fq_host|flowspec|twolevel_thr (ได้ \"" +
+                          defense + "\")");
+        }
+        g_ingressViews = true;
+        g_viewCount = accessRouters;
+        const double viewT = viewThreshold >= 0.0 ? viewThreshold : static_cast<double>(g_attackThreshold);
+        std::cout << "[views] K=" << g_viewCount << " threshold=" << viewT << std::endl;
+    }
+    // ---- campaign 22 flags ----
+    if (telemetrySample < 1)
+    {
+        return reject("--telemetrySample ต้อง >= 1 (ได้ 0)");
+    }
+    if (flowspecAction != "discard" && flowspecAction != "rate")
+    {
+        return reject("--flowspecAction ต้องเป็น discard|rate (ได้ \"" + flowspecAction + "\")");
+    }
+    if (flowspecScope != "view" && flowspecScope != "global")
+    {
+        return reject("--flowspecScope must be view|global (got \"" + flowspecScope + "\")");
+    }
+    if (flowspecScope == "global" && (!ingressViews || defense != "flowspec"))
+    {
+        return reject("--flowspecScope=global needs --ingressViews=1 and --defense=flowspec");
+    }
+    if (g_remoteDelay > 0 && flowspecScope != "global")
+    {
+        return reject("--remoteDelay needs --flowspecScope=global");
+    }
+    if (flowspecAction == "rate" && defense != "flowspec")
+    {
+        return reject("--flowspecAction=rate ต้องใช้ร่วมกับ --defense=flowspec (ได้ \"" + defense + "\")");
+    }
+    const uint64_t flowspecRateBps = DataRate(flowspecRate).GetBitRate();
+    auto parseList = [&](const std::string& flag, const std::string& text, bool integers, std::vector<double>& out) {
+        std::istringstream st(text);
+        std::string tok;
+        while (std::getline(st, tok, ','))
+        {
+            char* endp = nullptr;
+            const double v = std::strtod(tok.c_str(), &endp);
+            if (tok.empty() || endp == tok.c_str() || *endp != '\0' || v < 0.0 ||
+                (integers && (v < 1.0 || v != std::floor(v))))
+            {
+                return reject(flag + (integers ? " ต้องเป็นรายการจำนวนเต็มบวกคั่นด้วยจุลภาค" : " ต้องเป็นรายการเลข >= 0 คั่นด้วยจุลภาค") +
+                              " (ได้ \"" + text + "\")");
+            }
+            out.push_back(v);
+        }
+        const uint32_t want = integers ? accessRouters : g_viewCount;
+        if (out.size() != want)
+        {
+            return reject(flag + " ต้องมี " + std::to_string(want) + " ค่า (ได้ " + std::to_string(out.size()) + ")");
+        }
+        return 0;
+    };
+    std::vector<double> userWeights;
+    std::vector<double> attackWeights;
+    std::vector<double> viewThresholdList;
+    if (!accessWeights.empty() || !attackAccessWeights.empty())
+    {
+        if (accessRouters == 0)
+        {
+            return reject("--accessWeights/--attackAccessWeights ต้องใช้ร่วมกับ --accessRouters >= 1");
+        }
+        if (!accessWeights.empty())
+        {
+            if (const int rc = parseList("--accessWeights", accessWeights, true, userWeights))
+            {
+                return rc;
+            }
+        }
+        if (!attackAccessWeights.empty())
+        {
+            if (const int rc = parseList("--attackAccessWeights", attackAccessWeights, true, attackWeights))
+            {
+                return rc;
+            }
+        }
+    }
+    if (!viewThresholds.empty())
+    {
+        if (!ingressViews)
+        {
+            return reject("--viewThresholds ต้องใช้ร่วมกับ --ingressViews=1");
+        }
+        if (const int rc = parseList("--viewThresholds", viewThresholds, false, viewThresholdList))
+        {
+            return rc;
+        }
+        std::cout << "[views] per-view thresholds=" << viewThresholds << std::endl;
     }
     if (round7Csv)
     {
         round3Csv = true; // round7Csv บังคับคอลัมน์ round 3 ก่อนคอลัมน์ของ round 7
     }
+    g_goodputCols = round7Csv; // round 14: คอลัมน์ legit_goodput_mbps เฉพาะแบบ round7Csv
     g_profile = profile;
     const uint32_t numAttackerNodes = reactive ? numAttackers * attackerPool : numAttackers;
     const bool legitTcp = (legitTransport == "tcp");
@@ -1004,6 +1636,76 @@ main(int argc, char* argv[])
     NodeContainer serverNodes; // [0] = server1 (เหยื่อ), [1] = server2 (background sink)
     serverNodes.Create(2);
 
+    // round 20: access router สร้างหลังโหนดเดิมทั้งหมด เพื่อให้ node ID เดิมไม่เปลี่ยนแม้ K > 0
+    // (accessRouters = 0 ไม่สร้างโหนดใดเลย)
+    NodeContainer accessNodes;
+    if (accessRouters > 0)
+    {
+        accessNodes.Create(accessRouters);
+    }
+    // โหนดที่โฮสต์ลำดับ i ต่อเข้า: K = 0 -> เราเตอร์ขอบ (เดิม), K > 0 -> access router (i mod K)
+    // campaign 22: access router of host i of a class (0 = attackers, 1 = users and background). Default i mod K;
+    // with weights, nginx smooth weighted round-robin (add weight to current[k], pick the max, lowest index on
+    // ties, subtract the total from it), computed per class over i = 0, 1, 2, ...
+    const uint32_t numAccessHosts = std::max({numAttackerNodes, numClients, numBackground});
+    auto swrrMap = [&](const std::vector<double>& weights) {
+        std::vector<uint32_t> m(numAccessHosts, 0);
+        std::vector<int64_t> current(accessRouters, 0);
+        int64_t total = 0;
+        for (double w : weights)
+        {
+            total += static_cast<int64_t>(w);
+        }
+        for (uint32_t i = 0; i < numAccessHosts; ++i)
+        {
+            uint32_t best = 0;
+            for (uint32_t k = 0; k < accessRouters; ++k)
+            {
+                current[k] += static_cast<int64_t>(weights[k]);
+                if (current[k] > current[best])
+                {
+                    best = k;
+                }
+            }
+            current[best] -= total;
+            m[i] = best;
+        }
+        return m;
+    };
+    std::vector<uint32_t> userAccessMap;
+    std::vector<uint32_t> attackAccessMap;
+    if (accessRouters > 0)
+    {
+        userAccessMap = userWeights.empty() ? std::vector<uint32_t>() : swrrMap(userWeights);
+        attackAccessMap = attackWeights.empty() ? std::vector<uint32_t>() : swrrMap(attackWeights);
+        if (!userWeights.empty() || !attackWeights.empty())
+        {
+            auto countOn = [&](const std::vector<uint32_t>& m, uint32_t n) {
+                std::vector<uint32_t> c(accessRouters, 0);
+                for (uint32_t i = 0; i < n; ++i)
+                {
+                    ++c[m.empty() ? i % accessRouters : m[i]];
+                }
+                std::ostringstream o;
+                for (uint32_t k = 0; k < accessRouters; ++k)
+                {
+                    o << (k ? "," : "") << c[k];
+                }
+                return o.str();
+            };
+            std::cout << "[access] hosts per access router: users=" << countOn(userAccessMap, numClients)
+                      << " background=" << countOn(userAccessMap, numBackground)
+                      << " attackers=" << countOn(attackAccessMap, numAttackerNodes) << std::endl;
+        }
+    }
+    auto accessIndex = [&](bool attacker, uint32_t i) {
+        const std::vector<uint32_t>& m = attacker ? attackAccessMap : userAccessMap;
+        return m.empty() ? i % accessRouters : m[i];
+    };
+    auto hostAttachNode = [&](bool attacker, uint32_t i) {
+        return accessRouters > 0 ? accessNodes.Get(accessIndex(attacker, i)) : routerNode.Get(0);
+    };
+
     PointToPointHelper ptpEdge;
     ptpEdge.SetDeviceAttribute("DataRate", StringValue("100Mbps"));
     ptpEdge.SetChannelAttribute("Delay", StringValue("2ms"));
@@ -1024,19 +1726,19 @@ main(int argc, char* argv[])
     std::vector<NetDeviceContainer> attackerDevices;
     for (uint32_t i = 0; i < numAttackerNodes; ++i)
     {
-        attackerDevices.push_back(ptpEdge.Install(attackerNodes.Get(i), routerNode.Get(0)));
+        attackerDevices.push_back(ptpEdge.Install(attackerNodes.Get(i), hostAttachNode(true, i)));
     }
 
     std::vector<NetDeviceContainer> clientDevices;
     for (uint32_t i = 0; i < numClients; ++i)
     {
-        clientDevices.push_back(ptpEdge.Install(clientNodes.Get(i), routerNode.Get(0)));
+        clientDevices.push_back(ptpEdge.Install(clientNodes.Get(i), hostAttachNode(false, i)));
     }
 
     std::vector<NetDeviceContainer> backgroundDevices;
     for (uint32_t i = 0; i < numBackground; ++i)
     {
-        backgroundDevices.push_back(ptpEdge.Install(backgroundNodes.Get(i), routerNode.Get(0)));
+        backgroundDevices.push_back(ptpEdge.Install(backgroundNodes.Get(i), hostAttachNode(false, i)));
     }
 
     NetDeviceContainer coreDevices = ptpCore.Install(routerNode.Get(0), siteRouterNode.Get(0));
@@ -1047,6 +1749,19 @@ main(int argc, char* argv[])
     ptpServer.SetDeviceAttribute("DataRate", StringValue("100Mbps"));
     NetDeviceContainer server2Devices = ptpServer.Install(siteRouterNode.Get(0), serverNodes.Get(1));
 
+    // round 20: ลิงก์ access router -> เราเตอร์ขอบ (Get(0) = ฝั่ง access, Get(1) = ฝั่งเราเตอร์ขอบ)
+    std::vector<NetDeviceContainer> accessDevices;
+    if (accessRouters > 0)
+    {
+        for (uint32_t k = 0; k < accessRouters; ++k)
+        {
+            PointToPointHelper ptpAccess;
+            ptpAccess.SetDeviceAttribute("DataRate", StringValue(accessRate));
+            ptpAccess.SetChannelAttribute("Delay", StringValue(accessDelayMs[k] + "ms"));
+            accessDevices.push_back(ptpAccess.Install(accessNodes.Get(k), routerNode.Get(0)));
+        }
+    }
+
     InternetStackHelper stack;
     stack.Install(attackerNodes);
     stack.Install(clientNodes);
@@ -1054,6 +1769,10 @@ main(int argc, char* argv[])
     stack.Install(routerNode);
     stack.Install(siteRouterNode);
     stack.Install(serverNodes);
+    if (accessRouters > 0)
+    {
+        stack.Install(accessNodes);
+    }
 
     NS_LOG_INFO("กำหนดหมายเลข IP (Assigning IP Addresses...)");
     Ipv4AddressHelper address;
@@ -1083,8 +1802,17 @@ main(int argc, char* argv[])
     for (uint32_t i = 0; i < numAttackerNodes; ++i)
     {
         std::ostringstream subnet;
-        subnet << "10.3." << (i + 1) << ".0";
-        address.SetBase(subnet.str().c_str(), "255.255.255.0");
+        if (numAttackerNodes <= 250)
+        {
+            subnet << "10.3." << (i + 1) << ".0";
+            address.SetBase(subnet.str().c_str(), "255.255.255.0");
+        }
+        else
+        {
+            // round 15: more than 250 hosts: one /30 per host, 64 per /24, inside 10.3.0.0/16
+            subnet << "10.3." << (i / 64) << "." << ((i % 64) * 4);
+            address.SetBase(subnet.str().c_str(), "255.255.255.252");
+        }
         attackerInterfaces.push_back(address.Assign(attackerDevices[i]));
     }
 
@@ -1098,10 +1826,69 @@ main(int argc, char* argv[])
         backgroundInterfaces.push_back(address.Assign(backgroundDevices[i]));
     }
 
+    // round 20: ซับเน็ตของลิงก์ access-edge = 10.5.(k+1).0/24 (ไม่ชนกับ 10.1-10.4) และ qdisc ของ access router
+    // Assign ติด FqCoDel ค่าเริ่มต้นให้ทุกอุปกรณ์ จึงถอดออกจากอุปกรณ์ของ access router ทุกตัว (ทั้งฝั่งโฮสต์และฝั่งขอบ)
+    // และฝั่งเราเตอร์ขอบของลิงก์ access แล้วใช้ FifoQueueDisc ใหญ่ (100000p) แทน เพื่อไม่ให้ทิ้งแพ็กเก็ตเลย
+    // (access link ไม่ใช่คอขวด) อุปกรณ์ฝั่งโฮสต์ และ qdisc ของเราเตอร์ขอบด้านคอขวด ไม่ถูกแตะ
+    std::vector<QueueDiscContainer> accessUpQdiscs;   // access -> edge, ต่อ access router
+    std::vector<QueueDiscContainer> accessDownQdiscs; // edge -> access, ต่อ access router
+    std::vector<Ptr<NetDevice>> accessAuditDevices;   // ทุกอุปกรณ์ที่ตรวจตัวนับ drop ของคิวอุปกรณ์
+    std::vector<Ptr<QueueDisc>> accessHostQdiscs;     // qdisc ฝั่งโฮสต์ของ access router (ทิศ access -> โฮสต์)
+    if (accessRouters > 0)
+    {
+        for (uint32_t k = 0; k < accessRouters; ++k)
+        {
+            std::ostringstream subnet;
+            subnet << "10.5." << (k + 1) << ".0";
+            address.SetBase(subnet.str().c_str(), "255.255.255.0");
+            address.Assign(accessDevices[k]);
+        }
+        TrafficControlHelper tchAccess;
+        tchAccess.SetRootQueueDisc("ns3::FifoQueueDisc", "MaxSize", StringValue("100000p"));
+        auto bigFifo = [&](Ptr<NetDevice> dev) {
+            tchAccess.Uninstall(dev);
+            return tchAccess.Install(dev);
+        };
+        for (uint32_t k = 0; k < accessRouters; ++k)
+        {
+            accessUpQdiscs.push_back(bigFifo(accessDevices[k].Get(0)));
+            accessDownQdiscs.push_back(bigFifo(accessDevices[k].Get(1)));
+            accessAuditDevices.push_back(accessDevices[k].Get(0));
+            accessAuditDevices.push_back(accessDevices[k].Get(1));
+        }
+        auto hostFacing = [&](const std::vector<NetDeviceContainer>& hostDevs) {
+            for (const auto& devs : hostDevs)
+            {
+                accessHostQdiscs.push_back(bigFifo(devs.Get(1)).Get(0));
+                accessAuditDevices.push_back(devs.Get(1));
+            }
+        };
+        hostFacing(attackerDevices);
+        hostFacing(clientDevices);
+        hostFacing(backgroundDevices);
+    }
+
     Ipv4GlobalRoutingHelper::PopulateRoutingTables();
 
     Ipv4Address server1Addr = server1Interfaces.GetAddress(1);
     Ipv4Address server2Addr = server2Interfaces.GetAddress(1);
+
+    // campaign 21: host source address -> view index (the same access router that hostAttachNode used)
+    if (g_ingressViews)
+    {
+        for (uint32_t i = 0; i < numAttackerNodes; ++i)
+        {
+            g_srcView[attackerInterfaces[i].GetAddress(0)] = accessIndex(true, i);
+        }
+        for (uint32_t i = 0; i < numClients; ++i)
+        {
+            g_srcView[clientInterfaces[i].GetAddress(0)] = accessIndex(false, i);
+        }
+        for (uint32_t i = 0; i < numBackground; ++i)
+        {
+            g_srcView[backgroundInterfaces[i].GetAddress(0)] = accessIndex(false, i);
+        }
+    }
 
     NS_LOG_INFO("สร้างแอปพลิเคชัน (Creating Applications...)");
 
@@ -1124,7 +1911,9 @@ main(int argc, char* argv[])
         const char* factory =
             (legitTcp && svc.port != kServices[2].port) ? "ns3::TcpSocketFactory" : "ns3::UdpSocketFactory";
         PacketSinkHelper sink(factory, InetSocketAddress(Ipv4Address::GetAny(), svc.port));
-        serverApps.Add(sink.Install(serverNodes.Get(0)));
+        ApplicationContainer victimSink = sink.Install(serverNodes.Get(0));
+        victimSink.Get(0)->TraceConnectWithoutContext("Rx", MakeCallback(&LegitSinkRx));
+        serverApps.Add(victimSink);
     }
     if (legitTcp)
     {
@@ -1134,7 +1923,9 @@ main(int argc, char* argv[])
         for (uint16_t port : {kServices[0].port, kServices[1].port})
         {
             PacketSinkHelper udpSink("ns3::UdpSocketFactory", InetSocketAddress(Ipv4Address::GetAny(), port));
-            serverApps.Add(udpSink.Install(serverNodes.Get(0)));
+            ApplicationContainer victimUdpSink = udpSink.Install(serverNodes.Get(0));
+            victimUdpSink.Get(0)->TraceConnectWithoutContext("Rx", MakeCallback(&LegitSinkRx));
+            serverApps.Add(victimUdpSink);
         }
     }
     // ผู้รับที่ Server2 (background sink)
@@ -1147,6 +1938,13 @@ main(int argc, char* argv[])
     // OnTime/OffTime มาจาก ParetoRandomVariable (shape 1.5) ทำให้ทราฟฟิกรวมเป็น
     // self-similar (แก้ข้อจำกัด §9 ข้อ 3 ของ lab6 ที่เป็นอัตราคงที่เป๊ะ)
     ApplicationContainer clientApps;
+    // round 13: --legitSizeMix draws one size per client (stream 7101); created only when the flag is on
+    Ptr<UniformRandomVariable> legitSizeRv;
+    if (legitSizeMix)
+    {
+        legitSizeRv = CreateObject<UniformRandomVariable>();
+        legitSizeRv->SetStream(7101);
+    }
     for (uint32_t i = 0; i < numClients; ++i)
     {
         const ServiceSpec& svc = kServices[i % 3];
@@ -1167,7 +1965,16 @@ main(int argc, char* argv[])
         onoff.SetAttribute("DataRate",
                            DataRateValue(DataRate(static_cast<uint64_t>(
                                DataRate(svc.onRate).GetBitRate() * rateScale))));
-        onoff.SetAttribute("PacketSize", UintegerValue(svc.packetSize));
+        uint32_t clientPktSize = svc.packetSize;
+        if (legitSizeMix)
+        {
+            clientPktSize = legitSizeRv->GetInteger(200, 1400);
+            if (std::getenv("LAB7_DEBUG_SIZES"))
+            {
+                std::cerr << "[legitSizeMix] client " << i << " size " << clientPktSize << std::endl;
+            }
+        }
+        onoff.SetAttribute("PacketSize", UintegerValue(clientPktSize));
         onoff.SetAttribute("OnTime", StringValue("ns3::ParetoRandomVariable[Scale=1.0|Shape=1.5|Bound=0]"));
         onoff.SetAttribute("OffTime", StringValue("ns3::ParetoRandomVariable[Scale=1.0|Shape=1.5|Bound=0]"));
         clientApps.Add(onoff.Install(clientNodes.Get(i)));
@@ -1197,6 +2004,8 @@ main(int argc, char* argv[])
     // จึงกระโดดไปบล็อก 5000-5999 ที่ไม่มีใครใช้ (ตรวจแล้ว: ใช้อยู่แค่ 1000/2000/3000/4000+)
     // รันที่ไม่ล้นยังได้เลขสตรีมเดิมทุกตัว
     static const int64_t kAttackerOverflowBase = 5000;
+    // round 15: more than ~333 shaped attackers overflow 5000-5999 too; continue at 100000 (unused elsewhere)
+    static const int64_t kAttackerOverflow2Base = 100000;
 
     // OnOffApplication::AssignStreams ใช้ 2 สตรีมต่ออินสแตนซ์ (OnTime, OffTime) จึงเว้น
     // ช่องคนละ 2 ต่อโหนด ยังเหลือพื้นที่มากพอในบล็อก 1000 ก่อนชนบล็อกถัดไปแน่นอน
@@ -1251,8 +2060,15 @@ main(int argc, char* argv[])
     // ข้อกำหนดที่ห้ามละเมิด: เมื่อปิดทั้งสามธง เส้นทางโค้ดต้องเป็นของเดิมเป๊ะ มิฉะนั้น
     // ผลของ Stage B ที่เก็บไว้แล้วจะเทียบกับ Stage C ไม่ได้ (มี invariant ข้อ 7 คุมไว้)
     ApplicationContainer attackerApps;
-    const bool anyEvasion = evadeSize || evadePort || evadeShape;
+    const bool anyEvasion = evadeSize || evadePort || evadeShape || attackSizeMix;
     int64_t attackerStream = kAttackerStreamBase;
+    // round 13: --attackSizeMix draws one size per attacker host (stream 7102); only when the flag is on
+    Ptr<UniformRandomVariable> attackSizeRv;
+    if (attackSizeMix)
+    {
+        attackSizeRv = CreateObject<UniformRandomVariable>();
+        attackSizeRv->SetStream(7102);
+    }
 
     if (!reactive)
     {
@@ -1288,6 +2104,17 @@ main(int argc, char* argv[])
                 continue;
             }
 
+            // round 13: one size per host, in host index order, shared by all of that host's apps
+            uint32_t hostMixSize = 0;
+            if (attackSizeMix)
+            {
+                hostMixSize = attackSizeRv->GetInteger(200, 1400);
+                if (std::getenv("LAB7_DEBUG_SIZES"))
+                {
+                    std::cerr << "[attackSizeMix] host " << i << " size " << hostMixSize << std::endl;
+                }
+            }
+
             // เลือกบริการเป้าหมาย: กระจายครบสามบริการ หรือเกาะพอร์ต 8080 เดิมพอร์ตเดียว
             const uint32_t firstSvc = evadePort ? 0 : 2;
             const uint32_t lastSvc = evadePort ? 2 : 2;
@@ -1311,7 +2138,11 @@ main(int argc, char* argv[])
                         static_cast<double>(DataRate(attackRate).GetBitRate()) *
                         static_cast<double>(DataRate(kServices[s].onRate).GetBitRate()) / onSum);
                 }
-                const uint32_t pktSize = evadeSize ? kServices[s].packetSize : 1024;
+                uint32_t pktSize = evadeSize ? kServices[s].packetSize : 1024;
+                if (attackSizeMix)
+                {
+                    pktSize = hostMixSize;
+                }
 
                 if (evadeShape)
                 {
@@ -1330,6 +2161,10 @@ main(int argc, char* argv[])
                     if (attackerStream + 2 > kBackgroundStreamBase && attackerStream < kAttackerOverflowBase)
                     {
                         attackerStream = kAttackerOverflowBase; // round 7: ล้นบล็อกแล้ว ใช้บล็อก 5000+
+                    }
+                    if (attackerStream + 2 > kAttackerOverflowBase + 1000 && attackerStream < kAttackerOverflow2Base)
+                    {
+                        attackerStream = kAttackerOverflow2Base; // round 15: second overflow block 100000+
                     }
                     one.Get(0)->AssignStreams(attackerStream);
                     attackerStream += 2;
@@ -1384,10 +2219,35 @@ main(int argc, char* argv[])
                                       MakeCallback(&OnVictimRx));
     }
     NS_ABORT_MSG_IF((attackerStream >= kBackgroundStreamBase && attackerStream < kAttackerOverflowBase) ||
-                        attackerStream >= kAttackerOverflowBase + 1000,
+                        (attackerStream > kAttackerOverflowBase + 1000 && attackerStream < kAttackerOverflow2Base) ||
+                        attackerStream > kAttackerOverflow2Base + 20000,
                     "สตรีมของผู้โจมตีล้นเข้าไปในบล็อกของ background หรือเกินบล็อกล้น 5000+ - ลดจำนวนผู้โจมตี");
     // เริ่มโจมตีที่วินาทีที่ 10 หยุดที่ 18 เหมือน lab6 เป๊ะ เพื่อให้ Stage A/B เทียบช่วงเวลากันได้
-    attackerApps.Start(Seconds(g_attackStartSec));
+    if (g_attackJitterSec > 0.0)
+    {
+        // round 8: ผู้โจมตีแต่ละตัวเริ่มไม่พร้อมกัน (RNG แยกสตรีม 7000 ไม่ชนบล็อกอื่น)
+        Ptr<UniformRandomVariable> jitterRv = CreateObject<UniformRandomVariable>();
+        jitterRv->SetAttribute("Min", DoubleValue(0.0));
+        jitterRv->SetAttribute("Max", DoubleValue(g_attackJitterSec));
+        jitterRv->SetStream(7000);
+        // สุ่มครั้งเดียวต่อเครื่อง (ผู้โจมตีแบบกระจายพอร์ตมีหลาย app ต่อเครื่อง ให้เริ่มพร้อมกันภายในเครื่อง)
+        std::map<uint32_t, double> startOfNode;
+        for (uint32_t i = 0; i < attackerApps.GetN(); ++i)
+        {
+            Ptr<Application> app = attackerApps.Get(i);
+            const uint32_t nodeId = app->GetNode()->GetId();
+            auto it = startOfNode.find(nodeId);
+            if (it == startOfNode.end())
+            {
+                it = startOfNode.emplace(nodeId, g_attackStartSec + jitterRv->GetValue()).first;
+            }
+            app->SetStartTime(Seconds(it->second));
+        }
+    }
+    else
+    {
+        attackerApps.Start(Seconds(g_attackStartSec));
+    }
     attackerApps.Stop(Seconds(g_attackStopSec));
 
     if (enablePcap)
@@ -1412,6 +2272,27 @@ main(int argc, char* argv[])
     g_rlRateBps = static_cast<double>(DataRate(rlRate).GetBitRate());
     g_rlBurst = rlBurst;
     g_server1Addr = server1Addr;
+    if (flowspecAction == "rate")
+    {
+        g_policy->SetFlowspecRateLimit(flowspecRateBps); // campaign 22 (0 bps = discard, unchanged)
+    }
+    if (g_ingressViews)
+    {
+        g_policy->SetFlowspecViewCount(g_viewCount);
+        g_policy->SetFlowspecGlobalScope(flowspecScope == "global"); // campaign 23
+        if (flowspecScope == "global")
+        {
+            std::cout << "[views] flowspec scope=global" << std::endl;
+        }
+        for (const auto& kv : g_srcView)
+        {
+            g_policy->SetSourceView(kv.first, kv.second);
+        }
+        g_viewTrigStreak.assign(g_viewCount, 0);
+        g_viewHoldLeft.assign(g_viewCount, 0);
+        g_viewRuleNow.assign(g_viewCount, RemoteSnap{0, 0, 0, false});
+        g_remoteQueue.assign(g_viewCount, std::deque<RemoteSnap>());
+    }
     if (defense == "hashlimit")
     {
         g_policy->SetPerSourceLimiter(static_cast<double>(DataRate(hlRate).GetBitRate()), hlBurst);
@@ -1419,6 +2300,11 @@ main(int argc, char* argv[])
         {
             g_policy->SetPerSourceLimitActive(true); // always-on ตั้งแต่ต้น
         }
+    }
+    if (defense == "portacl")
+    {
+        // round 15: always-on port allow-list baseline; drops UDP to the victim on the TCP-service ports
+        g_policy->SetPortAcl(server1Addr, {80, 443});
     }
     if (holdoutEps > 0.0)
     {
@@ -1438,12 +2324,30 @@ main(int argc, char* argv[])
     if (defense == "fq")
     {
         // round 3 (D1): baseline FQ-CoDel มาตรฐานของ ns-3 ไม่มีตัวตรวจจับ (policy ยังถูกสร้างแต่ไม่ถูกใช้)
-        tch.SetRootQueueDisc("ns3::FqCoDelQueueDisc");
+        if (fqMaxSize.empty())
+        {
+            tch.SetRootQueueDisc("ns3::FqCoDelQueueDisc", "Flows", UintegerValue(fqFlows));
+        }
+        else
+        {
+            tch.SetRootQueueDisc("ns3::FqCoDelQueueDisc",
+                                 "Flows",
+                                 UintegerValue(fqFlows),
+                                 "MaxSize",
+                                 QueueSizeValue(QueueSize(fqMaxSize)));
+        }
     }
     else if (defense == "fq_host")
     {
         // round 7: FqCoDel ที่ hash ด้วย source IP (host-fair) แทน 5-tuple
-        const uint16_t handle = tch.SetRootQueueDisc("ns3::FqCoDelQueueDisc");
+        const uint16_t handle =
+            fqMaxSize.empty()
+                ? tch.SetRootQueueDisc("ns3::FqCoDelQueueDisc", "Flows", UintegerValue(fqFlows))
+                : tch.SetRootQueueDisc("ns3::FqCoDelQueueDisc",
+                                       "Flows",
+                                       UintegerValue(fqFlows),
+                                       "MaxSize",
+                                       QueueSizeValue(QueueSize(fqMaxSize)));
         tch.AddPacketFilter(handle, "ns3::lab::SrcHostPacketFilter");
     }
     else if (defense == "codel")
@@ -1454,15 +2358,45 @@ main(int argc, char* argv[])
     else if (defense == "fq_noaqm")
     {
         // round 7: FqCoDel ที่ CoDel ไม่เคยเข้าสถานะ dropping (Interval 1000 s) เหลือแต่ FQ + tail drop
-        tch.SetRootQueueDisc("ns3::FqCoDelQueueDisc", "Interval", StringValue("1000s"));
+        if (fqMaxSize.empty())
+        {
+            tch.SetRootQueueDisc("ns3::FqCoDelQueueDisc", "Interval", StringValue("1000s"));
+        }
+        else
+        {
+            tch.SetRootQueueDisc("ns3::FqCoDelQueueDisc",
+                                 "Interval",
+                                 StringValue("1000s"),
+                                 "MaxSize",
+                                 QueueSizeValue(QueueSize(fqMaxSize)));
+        }
     }
-    else if (innerQdisc == "fqcodel")
+    else if (innerQdisc == "fqcodel" || innerQdisc == "fqhost")
     {
         // round 7: policy ของ detector ด้านหน้า แล้วส่งต่อ FqCoDel ลูก (FQ + attribution)
+        // round 13: fqhost = same child but hashing on the source host (SrcHostPacketFilter)
         const uint16_t handle =
             tch.SetRootQueueDisc("ns3::lab::MitigationWrapQueueDisc", "Policy", PointerValue(g_policy));
         const auto classes = tch.AddQueueDiscClasses(handle, 1, "ns3::QueueDiscClass");
-        tch.AddChildQueueDisc(handle, classes[0], "ns3::FqCoDelQueueDisc");
+        // round 16: the child FqCoDel also takes --fqFlows (default 1024 = ns-3's default, so defaults are unchanged)
+        const uint16_t childHandle =
+            fqMaxSize.empty()
+                ? tch.AddChildQueueDisc(handle,
+                                        classes[0],
+                                        "ns3::FqCoDelQueueDisc",
+                                        "Flows",
+                                        UintegerValue(fqFlows))
+                : tch.AddChildQueueDisc(handle,
+                                        classes[0],
+                                        "ns3::FqCoDelQueueDisc",
+                                        "Flows",
+                                        UintegerValue(fqFlows),
+                                        "MaxSize",
+                                        QueueSizeValue(QueueSize(fqMaxSize)));
+        if (innerQdisc == "fqhost")
+        {
+            tch.AddPacketFilter(childHandle, "ns3::lab::SrcHostPacketFilter");
+        }
     }
     else if (queueMaxSize != "1000p")
     {
@@ -1478,7 +2412,7 @@ main(int argc, char* argv[])
         tch.SetRootQueueDisc("ns3::lab::MitigationQueueDisc", "Policy", PointerValue(g_policy));
     }
     QueueDiscContainer qdiscs = tch.Install(routerCoreDevice);
-    if (innerQdisc == "fqcodel")
+    if (innerQdisc == "fqcodel" || innerQdisc == "fqhost")
     {
         // round 7: child ไม่ได้รับ NetDeviceQueueInterface จึงอนุมาน quantum จาก MTU ของอุปกรณ์เองไม่ได้
         // (CheckConfig ล้ม) ตั้ง 1500 = MTU ของลิงก์ point-to-point เท่ากับที่ root FqCoDel (--defense=fq) ได้
@@ -1523,19 +2457,39 @@ main(int argc, char* argv[])
     // เสมอ ห้าม hardcode เพราะลำดับการติดตั้งอุปกรณ์กำหนดดัชนี ไม่ใช่ลำดับในซอร์สโค้ด
     Ptr<Ipv4> routerIpv4 = routerNode.Get(0)->GetObject<Ipv4>();
     std::set<uint32_t> ingressIfs;
-    for (const auto& devs : attackerDevices)
+    if (accessRouters > 0)
     {
-        ingressIfs.insert(routerIpv4->GetInterfaceForDevice(devs.Get(1)));
+        // round 20: ขาเข้าของเราเตอร์ขอบ = ฝั่งขอบของลิงก์ access ทั้ง K เส้น (โฮสต์ไม่ต่อตรงกับเราเตอร์ขอบแล้ว)
+        for (const auto& devs : accessDevices)
+        {
+            ingressIfs.insert(routerIpv4->GetInterfaceForDevice(devs.Get(1)));
+        }
     }
-    for (const auto& devs : clientDevices)
+    else
     {
-        ingressIfs.insert(routerIpv4->GetInterfaceForDevice(devs.Get(1)));
-    }
-    for (const auto& devs : backgroundDevices)
-    {
-        ingressIfs.insert(routerIpv4->GetInterfaceForDevice(devs.Get(1)));
+        for (const auto& devs : attackerDevices)
+        {
+            ingressIfs.insert(routerIpv4->GetInterfaceForDevice(devs.Get(1)));
+        }
+        for (const auto& devs : clientDevices)
+        {
+            ingressIfs.insert(routerIpv4->GetInterfaceForDevice(devs.Get(1)));
+        }
+        for (const auto& devs : backgroundDevices)
+        {
+            ingressIfs.insert(routerIpv4->GetInterfaceForDevice(devs.Get(1)));
+        }
     }
     extractor->SetIngressInterfaces(ingressIfs);
+    if (telemetrySample > 1)
+    {
+        // campaign 22: created only when sampling (an extra RV would shift the auto-assigned streams); stream 7200
+        // is outside every block in use (1000+, 2000+, 3000+, 4000/4001, 5000+, 7000, 7101, 7102, 100000+)
+        Ptr<UniformRandomVariable> sampleRv = CreateObject<UniformRandomVariable>();
+        sampleRv->SetStream(7200);
+        extractor->SetSampling(telemetrySample, sampleRv);
+        std::cout << "telemetry sampling 1:" << telemetrySample << std::endl;
+    }
     extractor->SetWindowCallback(MakeCallback(&OnWindow));
 
     Config::ConnectWithoutContext("/NodeList/" + std::to_string(routerNode.Get(0)->GetId()) +
@@ -1544,6 +2498,8 @@ main(int argc, char* argv[])
     extractor->Start();
 
     // --- สร้างตัวตรวจจับตาม --defense (ค่าและ modelFile ถูกตรวจสอบไปแล้วข้างต้น) ---
+    const double viewT = viewThreshold >= 0.0 ? viewThreshold : static_cast<double>(g_attackThreshold);
+    auto viewTk = [&](uint32_t k) { return viewThresholdList.empty() ? viewT : viewThresholdList[k]; }; // campaign 22
     if (defense == "threshold")
     {
         g_detector = Create<ThresholdDetector>(static_cast<double>(g_attackThreshold));
@@ -1566,6 +2522,23 @@ main(int argc, char* argv[])
         // round 7: ตัวจุดชนวนเดียวกับ aggregate เป๊ะ ผลลัพธ์คือ signature limiter ดู OnWindow
         g_detector = Create<AggregateThresholdDetector>(static_cast<double>(g_attackThreshold));
     }
+    else if (defense == "flowspec")
+    {
+        // round 8: ตัวจุดชนวนเดียวกับ aggregate เป๊ะ ผลลัพธ์คือกฎทิ้งแบบ FlowSpec ดู OnWindow
+        if (g_ingressViews)
+        {
+            // campaign 21: one trigger per view
+            for (uint32_t k = 0; k < g_viewCount; ++k)
+            {
+                g_viewDetectors.push_back(Create<AggregateThresholdDetector>(viewTk(k)));
+            }
+            g_detector = g_viewDetectors[0]; // non-null marks "a detector exists"; OnWindow uses g_viewDetectors
+        }
+        else
+        {
+            g_detector = Create<AggregateThresholdDetector>(static_cast<double>(g_attackThreshold));
+        }
+    }
     else if (defense == "hashlimit")
     {
         // round 7: always-on ไม่ต้องมี detector (limiter เปิดตั้งแต่ต้น) แบบ triggered ใช้ trigger รวมเดิม
@@ -1577,7 +2550,31 @@ main(int argc, char* argv[])
     else if (defense == "twolevel_thr")
     {
         // สองระดับแบบไม่ใช้ ML: ตัวจุดชนวนรวมเดิม + เกณฑ์ pkt_rate รายต้นทางที่ลดลงขณะจุดชนวนทำงาน
-        if (level2Feature == "byte_rate")
+        if (g_ingressViews)
+        {
+            // campaign 21: one two-level detector per view, same factory as below with the view threshold
+            for (uint32_t k = 0; k < g_viewCount; ++k)
+            {
+                if (level2Feature == "byte_rate")
+                {
+                    Ptr<TwoLevelThresholdDetector> d = Create<TwoLevelThresholdDetector>(
+                        Create<AggregateThresholdDetector>(viewTk(k)),
+                        bpsLevel2,
+                        bpsLevel2Low);
+                    d->SetFeatureIndex(1);
+                    g_viewDetectors.push_back(d);
+                }
+                else
+                {
+                    g_viewDetectors.push_back(Create<TwoLevelThresholdDetector>(
+                        Create<AggregateThresholdDetector>(viewTk(k)),
+                        ppsLevel2,
+                        ppsLevel2Low));
+                }
+            }
+            g_detector = g_viewDetectors[0];
+        }
+        else if (level2Feature == "byte_rate")
         {
             // round 7: ระดับ 2 ใช้ byte_rate (เกณฑ์หน่วยไบต์/วินาที)
             Ptr<TwoLevelThresholdDetector> d = Create<TwoLevelThresholdDetector>(
@@ -1664,7 +2661,8 @@ main(int argc, char* argv[])
         {
             g_tsFile << "scenario,seed,time_s,legit_mbps,attack_mbps,legit_delay_ms,alerts_cum,"
                         "lambda_now,flagged_sources,legit_dropped_pkts"
-                     << (g_extendedCsv ? ",attacker_stage,exempt_sources" : "") << "\n";
+                     << (g_extendedCsv ? ",attacker_stage,exempt_sources" : "")
+                     << (g_goodputCols ? ",legit_goodput_mbps" : "") << "\n";
         }
         Simulator::Schedule(Seconds(g_sampleInterval), &SampleMetrics);
     }
@@ -1735,7 +2733,7 @@ main(int argc, char* argv[])
         double recall = (g_tp + g_fn > 0) ? (static_cast<double>(g_tp) / (g_tp + g_fn)) : 0.0;
 
         std::ostringstream queueMaxSizeStr;
-        if (innerQdisc == "fqcodel")
+        if (innerQdisc == "fqcodel" || innerQdisc == "fqhost")
         {
             // round 7: คิวแม่ของ wrapper เป็น NO_LIMITS (GetMaxSize จะ fatal) จึงรายงานขนาดของ child
             queueMaxSizeStr << qdiscs.Get(0)->GetQueueDiscClass(0)->GetQueueDisc()->GetMaxSize();
@@ -1771,7 +2769,8 @@ main(int argc, char* argv[])
             if (round7Csv)
             {
                 sum << ",legit_drops_by_queue,bg_drops_by_queue,attack_drops_by_queue,inner_qdisc,hl_rate,"
-                    << "port_split,server_rate,level2_feature,keys_max,score_us_mean,server_qdisc";
+                    << "port_split,server_rate,level2_feature,keys_max,score_us_mean,server_qdisc,"
+                    << "legit_goodput_mbps";
             }
             sum << "\n";
         }
@@ -1807,7 +2806,8 @@ main(int argc, char* argv[])
             sum << "," << g_queueDropLegit << "," << g_queueDropBg << "," << g_queueDropAttack << ","
                 << innerQdisc << "," << hlRate << "," << portSplit << "," << serverRate << "," << level2Feature
                 << "," << (g_profile ? g_keysMax : 0) << "," << scoreUsMean
-                << "," << serverQdisc;
+                << "," << serverQdisc << ","
+                << ((window > 0) ? (g_goodputBytes * 8.0 / window / 1e6) : 0.0);
         }
         sum << "\n";
         sum.close();
@@ -1820,6 +2820,40 @@ main(int argc, char* argv[])
     if (g_featureCsv.is_open())
     {
         g_featureCsv.close();
+    }
+
+    if (accessRouters > 0)
+    {
+        // round 20: ตัวนับสำหรับ gate (stdout เท่านั้น ไม่แตะสคีมา CSV) forwarded = แพ็กเก็ตที่ qdisc ของลิงก์ access -> edge
+        // ส่งออกจริง; drops = qdisc ทั้งสองทิศ + qdisc ฝั่งโฮสต์ของ access router + คิวอุปกรณ์ p2p ทุกตัวที่ตรวจ
+        uint64_t hostQdiscDrops = 0;
+        for (const auto& q : accessHostQdiscs)
+        {
+            hostQdiscDrops += q->GetStats().nTotalDroppedPackets;
+        }
+        uint64_t devQueueDrops = 0;
+        for (const auto& d : accessAuditDevices)
+        {
+            Ptr<PointToPointNetDevice> p = DynamicCast<PointToPointNetDevice>(d);
+            if (p && p->GetQueue())
+            {
+                devQueueDrops += p->GetQueue()->GetTotalDroppedPackets();
+            }
+        }
+        uint64_t qdiscDrops = hostQdiscDrops;
+        for (uint32_t k = 0; k < accessRouters; ++k)
+        {
+            const auto up = accessUpQdiscs[k].Get(0)->GetStats();
+            const auto down = accessDownQdiscs[k].Get(0)->GetStats();
+            qdiscDrops += up.nTotalDroppedPackets + down.nTotalDroppedPackets;
+            std::cout << "[access] router=" << k << " delay_ms=" << accessDelayMs[k]
+                      << " fwd_to_edge_pkts=" << up.nTotalSentPackets
+                      << " fwd_from_edge_pkts=" << down.nTotalSentPackets
+                      << " up_qdisc_drops=" << up.nTotalDroppedPackets
+                      << " down_qdisc_drops=" << down.nTotalDroppedPackets << std::endl;
+        }
+        std::cout << "[access] hostfacing_qdisc_drops=" << hostQdiscDrops
+                  << " device_queue_drops=" << devQueueDrops << " total_qdisc_drops=" << qdiscDrops << std::endl;
     }
 
     Simulator::Destroy();

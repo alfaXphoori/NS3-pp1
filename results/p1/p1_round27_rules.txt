@@ -1,0 +1,126 @@
+== campaign 27: 34 cells x 30 seeds complete; window (10, 18] s; CDR paired by seed against <pop>base_none
+== R27-1 split15: fsany_S_d1 - fsany_Pgh5_r1 upper < 0
+   usplit15 S_d1-Pgh5_r1                        -0.0822 [-0.1491, -0.0153] p[lt0]=0.00889 n=30 -> holds
+   vsplit15 S_d1-Pgh5_r1                        -0.0228 [-0.0462, +0.0005] p[lt0]=0.0273 n=30 -> fails
+R27-1 verdict: one detector 1 s late beats per-router rules whose network-wide copies are 1 s late: FAILS (1/2)
+== R27-2 split15: fsany_S_d2 - fsany_Pgh5_r2 upper < 0
+   usplit15 S_d2-Pgh5_r2                        -0.0609 [-0.1303, +0.0086] p[lt0]=0.0417 n=30 -> fails
+   vsplit15 S_d2-Pgh5_r2                        +0.0400 [+0.0135, +0.0665] p[lt0]=0.998 n=30 -> fails
+R27-2 verdict: one detector 2 s late beats per-router rules whose network-wide copies are 2 s late: FAILS (0/2)
+== R27-3 dist: fsany_S_d1 - fsany_Pgh5_r1 non-inferior (upper <= +0.02)
+   udist S_d1-Pgh5_r1                           -0.0076 [-0.0085, -0.0067] p[ni]=2.33e-32 n=30 -> holds
+   vdist S_d1-Pgh5_r1                           -0.0483 [-0.0516, -0.0450] p[ni]=4.39e-28 n=30 -> holds
+R27-3 verdict: one detector 1 s late is within 0.02 of per-router rules with 1 s late copies on the 30 x 2 flood: HOLDS (2/2)
+== Holm (one-sided, familywise 0.025) over the registered contrasts
+   R27-3 udist S_d1-Pgh5_r1                       p=2.33e-32 holm=yes (holds True)
+   R27-3 vdist S_d1-Pgh5_r1                       p=4.39e-28 holm=yes (holds True)
+   R27-1 usplit15 S_d1-Pgh5_r1                    p=0.00889 holm=no (holds True)
+   R27-1 vsplit15 S_d1-Pgh5_r1                    p=0.0273 holm=no (holds False)
+   R27-2 usplit15 S_d2-Pgh5_r2                    p=0.0417 holm=no (holds False)
+   R27-2 vsplit15 S_d2-Pgh5_r2                    p=0.998 holm=no (holds False)
+   2 of 6 survive
+== Reported (not registered): the three delay models on one seed block
+   udist     fsany_S-fsany_Pgh5     -0.0116 [-0.0126, -0.0105]
+   udist     fsany_S_d1-fsany_Pgh5     +0.0000 [+0.0000, +0.0000]
+   udist     fsany_S_d1-fsany_Pgh5_r1  -0.0076 [-0.0085, -0.0067]
+   udist     fsany_S_d1-fsany_Pgh5_d1  -0.0254 [-0.0279, -0.0229]
+   udist     fsany_S_d2-fsany_Pgh5     +0.0254 [+0.0229, +0.0279]
+   udist     fsany_S_d2-fsany_Pgh5_r2  -0.0017 [-0.0064, +0.0031]
+   udist     fsany_S_d2-fsany_Pgh5_d2  -0.0472 [-0.0542, -0.0401]
+   udist     fsany_S_d1-fsany_S        +0.0116 [+0.0105, +0.0126]
+   udist     fsany_S_d2-fsany_S        +0.0370 [+0.0342, +0.0397]
+   udist     fsany_Pgh5_r1-fsany_Pgh5     +0.0076 [+0.0067, +0.0085]
+   udist     fsany_Pgh5_r2-fsany_Pgh5     +0.0270 [+0.0228, +0.0313]
+   udist     fsany_Pgh5_d1-fsany_Pgh5_r1  +0.0178 [+0.0155, +0.0201]
+   udist     fsany_Pgh5_d2-fsany_Pgh5_r2  +0.0455 [+0.0413, +0.0498]
+   usplit15  fsany_S-fsany_Pgh5     -0.0841 [-0.1460, -0.0223]
+   usplit15  fsany_S_d1-fsany_Pgh5     -0.0731 [-0.1352, -0.0109]
+   usplit15  fsany_S_d1-fsany_Pgh5_r1  -0.0822 [-0.1491, -0.0153]
+   usplit15  fsany_S_d1-fsany_Pgh5_d1  -0.1161 [-0.1830, -0.0491]
+   usplit15  fsany_S_d2-fsany_Pgh5     -0.0412 [-0.1036, +0.0213]
+   usplit15  fsany_S_d2-fsany_Pgh5_r2  -0.0609 [-0.1303, +0.0086]
+   usplit15  fsany_S_d2-fsany_Pgh5_d2  -0.2034 [-0.2581, -0.1488]
+   usplit15  fsany_S_d1-fsany_S        +0.0111 [+0.0096, +0.0125]
+   usplit15  fsany_S_d2-fsany_S        +0.0430 [+0.0365, +0.0495]
+   usplit15  fsany_Pgh5_r1-fsany_Pgh5     +0.0092 [-0.0020, +0.0204]
+   usplit15  fsany_Pgh5_r2-fsany_Pgh5     +0.0197 [+0.0013, +0.0381]
+   usplit15  fsany_Pgh5_d1-fsany_Pgh5_r1  +0.0338 [+0.0234, +0.0443]
+   usplit15  fsany_Pgh5_d2-fsany_Pgh5_r2  +0.1425 [+0.1163, +0.1688]
+   vdist     fsany_S-fsany_Pgh5     -0.0754 [-0.0793, -0.0715]
+   vdist     fsany_S_d1-fsany_Pgh5     +0.0000 [+0.0000, +0.0000]
+   vdist     fsany_S_d1-fsany_Pgh5_r1  -0.0483 [-0.0516, -0.0450]
+   vdist     fsany_S_d1-fsany_Pgh5_d1  -0.0942 [-0.0980, -0.0904]
+   vdist     fsany_S_d2-fsany_Pgh5     +0.0942 [+0.0904, +0.0980]
+   vdist     fsany_S_d2-fsany_Pgh5_r2  +0.0022 [-0.0024, +0.0068]
+   vdist     fsany_S_d2-fsany_Pgh5_d2  -0.0931 [-0.0966, -0.0895]
+   vdist     fsany_S_d1-fsany_S        +0.0754 [+0.0715, +0.0793]
+   vdist     fsany_S_d2-fsany_S        +0.1696 [+0.1637, +0.1756]
+   vdist     fsany_Pgh5_r1-fsany_Pgh5     +0.0483 [+0.0450, +0.0516]
+   vdist     fsany_Pgh5_r2-fsany_Pgh5     +0.0920 [+0.0867, +0.0973]
+   vdist     fsany_Pgh5_d1-fsany_Pgh5_r1  +0.0459 [+0.0439, +0.0479]
+   vdist     fsany_Pgh5_d2-fsany_Pgh5_r2  +0.0953 [+0.0920, +0.0986]
+   vsplit15  fsany_S-fsany_Pgh5     -0.0836 [-0.1064, -0.0608]
+   vsplit15  fsany_S_d1-fsany_Pgh5     -0.0162 [-0.0399, +0.0075]
+   vsplit15  fsany_S_d1-fsany_Pgh5_r1  -0.0228 [-0.0462, +0.0005]
+   vsplit15  fsany_S_d1-fsany_Pgh5_d1  -0.0801 [-0.1009, -0.0593]
+   vsplit15  fsany_S_d2-fsany_Pgh5     +0.0506 [+0.0253, +0.0758]
+   vsplit15  fsany_S_d2-fsany_Pgh5_r2  +0.0400 [+0.0135, +0.0665]
+   vsplit15  fsany_S_d2-fsany_Pgh5_d2  -0.0780 [-0.0987, -0.0573]
+   vsplit15  fsany_S_d1-fsany_S        +0.0674 [+0.0630, +0.0718]
+   vsplit15  fsany_S_d2-fsany_S        +0.1342 [+0.1271, +0.1412]
+   vsplit15  fsany_Pgh5_r1-fsany_Pgh5     +0.0067 [+0.0038, +0.0095]
+   vsplit15  fsany_Pgh5_r2-fsany_Pgh5     +0.0106 [+0.0058, +0.0154]
+   vsplit15  fsany_Pgh5_d1-fsany_Pgh5_r1  +0.0572 [+0.0519, +0.0626]
+   vsplit15  fsany_Pgh5_d2-fsany_Pgh5_r2  +0.1180 [+0.1083, +0.1276]
+== Post hoc diagnostic: first mitigation time, never, attack over (15, 18] s
+   r27k_usplit15_fsany_S          first median 14.0 never 0 attack<1 Mb/s 30 of 30
+   r27k_usplit15_fsany_S_d1       first median 15.0 never 0 attack<1 Mb/s 30 of 30
+   r27k_usplit15_fsany_S_d2       first median 16.0 never 0 attack<1 Mb/s 1 of 30
+   r27k_usplit15_fsany_Pgh5       first median 15.0 never 2 attack<1 Mb/s 24 of 30
+   r27k_usplit15_fsany_Pgh5_d1    first median 16.0 never 3 attack<1 Mb/s 2 of 30
+   r27k_usplit15_fsany_Pgh5_d2    first median 17.0 never 4 attack<1 Mb/s 0 of 30
+   r27k_usplit15_fsany_Pgh5_r1    first median 15.0 never 2 attack<1 Mb/s 23 of 30
+   r27k_usplit15_fsany_Pgh5_r2    first median 15.0 never 2 attack<1 Mb/s 1 of 30
+   r27k_vsplit15_fsany_S          first median 14.0 never 0 attack<1 Mb/s 30 of 30
+   r27k_vsplit15_fsany_S_d1       first median 15.0 never 0 attack<1 Mb/s 30 of 30
+   r27k_vsplit15_fsany_S_d2       first median 16.0 never 0 attack<1 Mb/s 1 of 30
+   r27k_vsplit15_fsany_Pgh5       first median 15.0 never 1 attack<1 Mb/s 26 of 30
+   r27k_vsplit15_fsany_Pgh5_d1    first median 16.0 never 1 attack<1 Mb/s 2 of 30
+   r27k_vsplit15_fsany_Pgh5_d2    first median 17.0 never 1 attack<1 Mb/s 0 of 30
+   r27k_vsplit15_fsany_Pgh5_r1    first median 15.0 never 1 attack<1 Mb/s 23 of 30
+   r27k_vsplit15_fsany_Pgh5_r2    first median 15.0 never 1 attack<1 Mb/s 2 of 30
+== cells: CDR [CI] onset steady | whole-run loss | runs with user drops
+   r27k_ubase_none                0.0000 [0.0000, 0.0000] 0.000 0.000 | 0.0000 | 0
+   r27k_udist_fsany_S             0.0004 [0.0001, 0.0006] 0.012 -0.004 | 0.0001 | 0
+   r27k_udist_fsany_S_d1          0.0120 [0.0107, 0.0132] 0.385 -0.113 | 0.0026 | 0
+   r27k_udist_fsany_S_d2          0.0373 [0.0346, 0.0401] 0.385 -0.080 | 0.0080 | 0
+   r27k_udist_fsany_Pgh5          0.0120 [0.0107, 0.0132] 0.385 -0.113 | 0.0026 | 0
+   r27k_udist_fsany_Pgh5_d1       0.0373 [0.0346, 0.0401] 0.385 -0.080 | 0.0080 | 0
+   r27k_udist_fsany_Pgh5_d2       0.0845 [0.0770, 0.0920] 0.385 -0.017 | 0.0154 | 0
+   r27k_udist_fsany_Pgh5_r1       0.0196 [0.0178, 0.0213] 0.385 -0.103 | 0.0042 | 0
+   r27k_udist_fsany_Pgh5_r2       0.0390 [0.0341, 0.0440] 0.385 -0.077 | 0.0077 | 0
+   r27k_usplit15_fsany_S          0.0017 [0.0011, 0.0023] 0.009 -0.001 | 0.0004 | 0
+   r27k_usplit15_fsany_S_d1       0.0128 [0.0110, 0.0146] 0.009 0.014 | 0.0026 | 0
+   r27k_usplit15_fsany_S_d2       0.0447 [0.0377, 0.0516] 0.009 0.057 | 0.0062 | 0
+   r27k_usplit15_fsany_Pgh5       0.0859 [0.0240, 0.1477] 0.009 0.111 | 0.0078 | 0
+   r27k_usplit15_fsany_Pgh5_d1    0.1289 [0.0622, 0.1955] 0.009 0.169 | 0.0117 | 0
+   r27k_usplit15_fsany_Pgh5_d2    0.2481 [0.1940, 0.3022] 0.009 0.328 | 0.0172 | 0
+   r27k_usplit15_fsany_Pgh5_r1    0.0950 [0.0284, 0.1617] 0.009 0.123 | 0.0079 | 0
+   r27k_usplit15_fsany_Pgh5_r2    0.1056 [0.0369, 0.1742] 0.009 0.137 | 0.0082 | 0
+   r27k_vbase_none                0.0000 [0.0000, 0.0000] 0.000 0.000 | 0.0000 | 0
+   r27k_vdist_fsany_S             0.0026 [0.0012, 0.0041] 0.012 -0.001 | 0.0006 | 0
+   r27k_vdist_fsany_S_d1          0.0780 [0.0734, 0.0826] 0.372 -0.020 | 0.0168 | 0
+   r27k_vdist_fsany_S_d2          0.1722 [0.1657, 0.1788] 0.372 0.106 | 0.0371 | 0
+   r27k_vdist_fsany_Pgh5          0.0780 [0.0734, 0.0826] 0.372 -0.020 | 0.0168 | 0
+   r27k_vdist_fsany_Pgh5_d1       0.1722 [0.1657, 0.1788] 0.372 0.106 | 0.0371 | 0
+   r27k_vdist_fsany_Pgh5_d2       0.2653 [0.2576, 0.2730] 0.372 0.230 | 0.0572 | 0
+   r27k_vdist_fsany_Pgh5_r1       0.1263 [0.1202, 0.1324] 0.372 0.044 | 0.0273 | 0
+   r27k_vdist_fsany_Pgh5_r2       0.1700 [0.1624, 0.1777] 0.372 0.103 | 0.0367 | 0
+   r27k_vsplit15_fsany_S          0.0122 [0.0082, 0.0162] 0.007 0.014 | 0.0027 | 0
+   r27k_vsplit15_fsany_S_d1       0.0796 [0.0726, 0.0865] 0.007 0.104 | 0.0172 | 0
+   r27k_vsplit15_fsany_S_d2       0.1463 [0.1372, 0.1554] 0.007 0.193 | 0.0316 | 0
+   r27k_vsplit15_fsany_Pgh5       0.0958 [0.0735, 0.1181] 0.007 0.126 | 0.0205 | 0
+   r27k_vsplit15_fsany_Pgh5_d1    0.1597 [0.1401, 0.1792] 0.007 0.211 | 0.0343 | 0
+   r27k_vsplit15_fsany_Pgh5_d2    0.2243 [0.2054, 0.2433] 0.007 0.297 | 0.0479 | 0
+   r27k_vsplit15_fsany_Pgh5_r1    0.1024 [0.0805, 0.1244] 0.007 0.135 | 0.0219 | 0
+   r27k_vsplit15_fsany_Pgh5_r2    0.1064 [0.0825, 0.1303] 0.007 0.140 | 0.0223 | 0

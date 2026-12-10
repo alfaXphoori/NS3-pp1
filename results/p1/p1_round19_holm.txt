@@ -1,0 +1,17 @@
+# Holm adjustment over 3 distinct paired contrasts used by R19-1 and R19-2 (plan section 6, as campaign 17); familywise alpha 0.025 one-sided
+# every contrast a verdict rests on is tested one-sided in the direction the rule text states, whatever its own result: ni = membership in W_s^0.02 / non-inferiority, H0 delta >= +0.02 (alternative less); gt02 = exclusion from W_s^0.02, H0 delta <= +0.02 (alternative greater); sup = 'beats', H0 delta >= -0.02 (alternative less); tost = 'equal', larger of the two one-sided p at +-0.02. Failed claims stay in the family.
+# contrasts (same metric) with identical per-seed difference vectors, or one the exact negation of the other for the mirrored hypothesis, are one member (duplicates listed after 'also'); contrasts identical to 0 on every seed are dropped and listed
+# contrast = A-B in CDR (kind cdr)
+# dropped (identical to 0 on every seed): r19n_n160u_thrppsc-r19n_n160u_none [cdr/ni] (R19-2a)
+# dropped (identical to 0 on every seed): r19n_n160v_thrppsc-r19n_n160v_none [cdr/ni] (R19-2a)
+# dropped (identical to 0 on every seed): r19n_n240u_thrppsc-r19n_n240u_none [cdr/ni] (R19-2a)
+# dropped (identical to 0 on every seed): r19n_n240v_thrppsc-r19n_n240v_none [cdr/ni] (R19-2a)
+# dropped (identical to 0 on every seed): r19n_n160u_ppsaclc-r19n_n160u_none [cdr/ni] (R19-2b)
+# dropped (identical to 0 on every seed): r19n_n160v_ppsaclc-r19n_n160v_none [cdr/ni] (R19-2b)
+# dropped (identical to 0 on every seed): r19n_n240u_ppsaclc-r19n_n240u_none [cdr/ni] (R19-2b)
+# dropped (identical to 0 on every seed): r19n_n240v_ppsaclc-r19n_n240v_none [cdr/ni] (R19-2b)
+# id | claim [kind/mode] | null | direction | estimate [95% CI] | raw p | Holm p | survives | (verdict tags) | also duplicates
+r19l_ub100_L30_fsanyfq_d10-r19l_ub100_L30_fsanyfq | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | +0.03969 [+0.03632, +0.04305] | 1 | 1 | no | (R19-1)
+r19l_ub1000_L30_fsanyfq_d10-r19l_ub1000_L30_fsanyfq | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | +0.18501 [+0.18001, +0.19001] | 1 | 1 | no | (R19-1)
+r19l_ub500_L30_fsanyfq_d10-r19l_ub500_L30_fsanyfq | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | +0.15616 [+0.15029, +0.16203] | 1 | 1 | no | (R19-1)
+# survive: 0 of 3

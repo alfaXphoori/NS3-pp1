@@ -4,7 +4,7 @@
 \begin{figure}[t]
 \centering
 \input{figs/diag_topology}
-\caption{The ns-3 dumbbell testbed. Every host has its own 100~Mb/s, 2~ms access link to the edge router, which runs the IDS and enforces mitigation in a \texttt{MitigationQueueDisc} on its egress into the 20~Mb/s, 1~ms bottleneck. The site router feeds Server1 (the victim) and Server2 (the background sink) over 1~ms links.}
+\caption{The ns-3 dumbbell testbed. Every host has its own 100~Mb/s, 2~ms access link to the edge router, which runs the IDS and enforces mitigation in a \texttt{MitigationQueueDisc} on its egress into the 20~Mb/s, 1~ms bottleneck. The site router feeds Server1 (the victim) and Server2 (the background sink) over 1~ms links. Campaign~20 inserts four access routers (100~Mb/s, one-way 2 to 50~ms) between the hosts and the edge router.}
 \label{fig:topology}
 \end{figure}
 
@@ -40,50 +40,21 @@ transport factor of Section~\ref{sec:res-crowd}.
 Decisions are made at the router, which sees every edge flow before the
 bottleneck. Packets are counted once, at the \texttt{Ipv4L3Protocol::Rx} trace of edge-facing interfaces.
 Evidence is accumulated per \emph{decision key} over a window $W = 1$~s. The
-decision key is an experimental factor. From round~7 the default key is the
-source IP alone, with all ports merged; (source IP, destination port) is kept
-only for continuity with earlier rounds. Neither is the full 5-tuple, which source-port randomisation would make unbounded. Mitigation is always enforced per
+decision key is the source IP alone, with all ports merged (an (IP, destination port) key, which port spreading
+evades, is evaluated in the supplement). Neither is the full 5-tuple, which source-port randomisation would make unbounded. Mitigation is always enforced per
 source IP, whichever key detects.
 
 \subsection{Feature Vector}
 \label{sec:model-features}
 
 Each window closes into a 9-dimensional feature vector $\mathbf{x} \in
-\mathbb{R}^9$ per key (Table~\ref{tab:features_def}); two features need totals
+\mathbb{R}^9$ per key (Supplementary Table~\ref{S-tab:features_def}); two features need totals
 across keys, so each window closes in two passes. Because \texttt{share\_of\_total} divides a key's packets by the router-wide
 total, it couples each key's features to the aggregate load;
 Section~\ref{sec:res-crowd} tests this by retraining without it. Three
 features (\texttt{iat\_cv}, \texttt{std\_pkt\_size},
 \texttt{dst\_port\_entropy}) are never split on by the trained forest
 (Supplementary Table~\ref{S-tab:features}).
-
-\begin{table}[t]
-\centering
-\caption{The 9-feature vector $\mathbf{x}$ extracted per key and window $W$.}
-\label{tab:features_def}
-\begin{tabular}{@{}clp{5.1cm}@{}}
-\toprule
-\# & Feature & Definition \\
-\midrule
-0 & \texttt{pkt\_rate} & $n / W$ \\
-1 & \texttt{byte\_rate} & bytes$/W$ \\
-2 & \texttt{mean\_pkt\_size} & bytes$/n$ \\
-3 & \texttt{std\_pkt\_size} & population standard deviation of packet sizes
-in the window ($0$ if $n<2$) \\
-4 & \texttt{iat\_mean} & $(t_{\text{last}} - t_{\text{first}})/(n-1)$ if
-$n \geq 2$, else $W$ \\
-5 & \texttt{iat\_cv} & $\mathrm{sd}(\text{iat})/\mathrm{mean}(\text{iat})$ if
-$n \geq 3$, else $0$ \\
-6 & \texttt{burstiness} & $\max(\text{sub-window count}) \cdot S / n$, with
-$S=10$ sub-windows of 100~ms each ($1.0$ = uniform, $S$ = all traffic in one
-sub-window) \\
-7 & \texttt{dst\_port\_entropy} & Shannon entropy (base 2) of the
-destination-port distribution of this source across the whole window \\
-8 & \texttt{share\_of\_total} & $n$ / total incoming packets across all keys
-in this window \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \subsection{Threat Model}
 \label{sec:model-threat}
@@ -99,9 +70,9 @@ Knowledge & Detector family (random forest on per-key features) and that a
 router-wide packet-rate trigger exists; not $\tau_{\text{low}}$ or the tree
 structure; it knows the users' on/off model and copies the Pareto parameters
 (a strong mimicry assumption) \\
-Capabilities & Up to 200 attacking hosts (100 and 200 in the out-of-grid cells; at most 250 by addressing); UDP
+Capabilities & Up to 1{,}000 attacking hosts (100 to 1{,}000 in the out-of-grid and scale cells); UDP
 flood with genuine source addresses (ingress filtering assumed); fixed nominal
-total rate; packet-size, port and on/off shaping options; constant-rate
+total rate (mostly 60~Mb/s, three times the bottleneck; 120~Mb/s in two overload cells); packet-size, port and on/off shaping options; constant-rate
 low-rate and pulse options \\
 Tactics & Splitting ladder; port, shape and size mimicry ($2^3$ ablation);
 split plus mimicry, with and without size spoofing (the 15$\times$4 split was
@@ -124,8 +95,8 @@ The primary metrics concern legitimate users
 and are computed over the attack window, $10 < t \leq 18$~s.
 \textbf{Legitimate throughput} is the mean of the 0.5~s legitimate throughput
 samples at the victim in the window. \textbf{Attack-window delay} is the mean
-of the 0.5~s one-way delay samples, weighted by the legitimate throughput of
-each sample (bytes, because no per-sample packet counts are logged). \textbf{Loss} is the run-level
+of the 0.5~s one-way delay samples that carry user traffic (some tables of earlier campaigns weight each
+sample by the users' throughput); it decides nothing. \textbf{Loss} is the run-level
 legitimate loss rate. \texttt{legit\_drops\_by\_mitigation} counts legitimate
 packets dropped by the defense's own enforcement, separately from congestion
 loss; drops of background traffic (\texttt{10.4.0.0/16}) are counted
@@ -143,7 +114,11 @@ to the undisturbed baseline:
 where $R_{\text{base}}$ is attack-window legitimate throughput with no defense
 and no attack at the same legitimate load, and $R_{\text{observed}}$ is that
 under the defense and attack. CDR is computed per seed against the same
-seed's baseline, so it is paired.
+seed's baseline, so it is paired. All rankings, winning sets and counts use this registered CDR. As a post-hoc
+sensitivity analysis, the \textbf{capped CDR} sums $R_{\text{observed}}$ over bins of width $w$ with each bin capped at
+the same seed's baseline bin, so throughput above the baseline after a shortfall earns no credit; at $w$ equal to the
+window it is the CDR. We report it at $w = 0.5$, 1, 2 and 4~s; rankings that change with $w$ reflect when a design
+acts, not how much it delivers (Supplementary Section~\ref{S-sec:s-capped}).
 
 The secondary metric is \textbf{attack traffic delivered} at the victim during
 the attack window. The tertiary metrics describe detection.

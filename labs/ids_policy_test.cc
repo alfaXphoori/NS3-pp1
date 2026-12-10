@@ -7,6 +7,7 @@
 #include "ids/mitigation-actuator.h"
 
 #include "ns3/core-module.h"
+#include "ns3/simulator.h"
 
 #include <cmath>
 #include <iostream>
@@ -195,6 +196,74 @@ TestExemptFrequency()
     CHECK(frac > 0.08 && frac < 0.12, "สัดส่วนที่ได้ยกเว้น " << frac << " ต้องอยู่ใน (0.08, 0.12)");
 }
 
+// campaign 21: per-view FlowSpec rule drops a matching packet only from sources of that view
+static void
+TestFlowspecPerView()
+{
+    Ptr<MitigationPolicy> p = MakePolicy(0.0);
+    const Ipv4Address v0("10.2.0.1");
+    const Ipv4Address v1("10.2.0.2");
+    const Ipv4Address unknown("10.9.9.9");
+    const Ipv4Address victim("10.1.0.1");
+    p->SetFlowspecViewCount(2);
+    p->SetSourceView(v0, 0);
+    p->SetSourceView(v1, 1);
+    CHECK(!p->FlowspecActive(), "per-view: no active rule at start");
+    p->SetFlowspecRuleView(1, victim, 0, 100, 120);
+    p->SetFlowspecActiveView(1, true);
+    CHECK(p->FlowspecActive(), "per-view: active when any view is active");
+    CHECK(!p->AdmitFlowspec(v1, victim, 17, 5000, 110), "per-view: view-1 source matching the rule must be dropped");
+    CHECK(p->AdmitFlowspec(v0, victim, 17, 5000, 110), "per-view: view-0 source must not match the view-1 rule");
+    CHECK(p->AdmitFlowspec(unknown, victim, 17, 5000, 110), "per-view: unknown source belongs to view 0");
+    CHECK(p->AdmitFlowspec(v1, victim, 17, 5000, 200), "per-view: length outside the rule is admitted");
+    CHECK(p->GetDropCount() == 1, "per-view: exactly one drop counted");
+    p->SetFlowspecActiveView(1, false);
+    CHECK(p->AdmitFlowspec(v1, victim, 17, 5000, 110), "per-view: inactive rule admits");
+}
+
+// campaign 22: FlowSpec rate action. 100 B packets, 100 per second for 2 s against 8000 bps (1000 B/s):
+// the bucket (depth floor 1500 B, starts full) admits 1500 + 2 * 1000 = 3500 B, i.e. about 35 packets;
+// with 0 bps (discard) every matched packet is dropped.
+static uint32_t
+RunFlowspecRate(uint64_t bps, uint64_t& drops)
+{
+    Ptr<MitigationPolicy> p = MakePolicy(0.0);
+    const Ipv4Address src("10.2.0.1");
+    const Ipv4Address victim("10.1.0.1");
+    p->SetFlowspecRule(victim, 0, 100, 120);
+    p->SetFlowspecRateLimit(bps);
+    p->SetFlowspecActive(true);
+    uint32_t admitted = 0;
+    for (uint32_t i = 0; i < 200; ++i)
+    {
+        Simulator::Schedule(Seconds(i * 0.01), [&]() {
+            if (p->AdmitFlowspec(src, victim, 17, 5000, 100))
+            {
+                ++admitted;
+            }
+        });
+    }
+    Simulator::Run();
+    Simulator::Destroy();
+    drops = p->GetDropCount();
+    return admitted;
+}
+
+static void
+TestFlowspecRateLimit()
+{
+    uint64_t drops = 0;
+    const uint32_t admitted = RunFlowspecRate(8000, drops);
+    std::cout << "flowspec rate 8000 bps: admitted " << admitted << " of 200 (expected about 35), dropped " << drops
+              << std::endl;
+    CHECK(admitted >= 33 && admitted <= 37, "rate action: admitted " << admitted << " packets, expected 33..37");
+    CHECK(admitted + drops == 200, "rate action: admitted + dropped must be 200");
+    const uint32_t admitted0 = RunFlowspecRate(0, drops);
+    std::cout << "flowspec rate 0 bps: admitted " << admitted0 << " of 200 (expected 0), dropped " << drops << std::endl;
+    CHECK(admitted0 == 0, "rate action with 0 bps: every matched packet must be dropped");
+    CHECK(drops == 200, "rate action with 0 bps: 200 drops expected");
+}
+
 int
 main(int argc, char* argv[])
 {
@@ -211,6 +280,8 @@ main(int argc, char* argv[])
     TestPropensityProduct();
     TestLegitExemptCounter();
     TestExemptFrequency();
+    TestFlowspecPerView();
+    TestFlowspecRateLimit();
 
     if (g_fail > 0)
     {

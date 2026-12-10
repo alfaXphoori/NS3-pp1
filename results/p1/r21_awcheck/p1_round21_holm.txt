@@ -1,0 +1,36 @@
+# Holm adjustment over 18 distinct paired contrasts used by R21-1 to R21-5 (plan section 3, as campaigns 17-20); familywise alpha 0.025 one-sided
+# every contrast a verdict rests on is tested one-sided in the direction the rule text states, whatever its own result: ni = membership in W_s^0.02(M) / non-inferiority, H0 delta >= +0.02 (alternative less); gt02 = exclusion from W_s^0.02(M), H0 delta <= +0.02 (alternative greater); sup = 'beats', H0 delta >= -0.02 (alternative less); tost = 'equal', larger of the two one-sided p at +-0.02. Failed claims stay in the family.
+# contrasts (same metric) with identical per-seed difference vectors, or one the exact negation of the other for the mirrored hypothesis, are one member (duplicates listed after 'also'); contrasts identical to 0 on every seed are dropped and listed
+# contrast = A-B in CDR (kind cdr)
+# dropped (identical to 0 on every seed): r21r_udist_fsanyfq_P-r21r_udist_fqhost [cdr/ni] (R21-3b)
+# dropped (identical to 0 on every seed): r21r_uoog40_fsanyfq_P-r21r_uoog40_fqhost [cdr/ni] (R21-3b)
+# dropped (identical to 0 on every seed): r21r_usplit15_fsanyfq_P-r21r_usplit15_fqhost [cdr/ni] (R21-3b)
+# dropped (identical to 0 on every seed): r21r_vdist_fsanyfq_P-r21r_vdist_fqhost [cdr/ni] (R21-3b)
+# dropped (identical to 0 on every seed): r21r_voog40_fsanyfq_P-r21r_voog40_fqhost [cdr/ni] (R21-3b)
+# dropped (identical to 0 on every seed): r21r_vsplit15_fsanyfq_P-r21r_vsplit15_fqhost [cdr/ni] (R21-3b)
+# dropped (identical to 0 on every seed): r21a_un100_thrppsc_Q-r21a_un100_ppsaclc [cdr/ni] (R21-4)
+# dropped (identical to 0 on every seed): r21a_vn100_thrppsc_Q-r21a_vn100_ppsaclc [cdr/ni] (R21-4)
+# dropped (identical to 0 on every seed): r21b_ubase_fsany_Q-r21b_ubase_none [cdr/ni] (R21-5)
+# dropped (identical to 0 on every seed): r21b_ubase_fsanyfq_Q-r21b_ubase_none [cdr/ni] (R21-5)
+# dropped (identical to 0 on every seed): r21b_ubase_thrppsc_Q-r21b_ubase_none [cdr/ni] (R21-5)
+# dropped (identical to 0 on every seed): r21b_vbase_thrppsc_Q-r21b_vbase_none [cdr/ni] (R21-5)
+# id | claim [kind/mode] | null | direction | estimate [95% CI] | raw p | Holm p | survives | (verdict tags) | also duplicates
+r21r_udist_fsany_P-r21r_udist_fsany | exclusion from W_s^0.02 [cdr/gt02] | H0 delta <= +0.02 | greater | +0.79174 [+0.78316, +0.80031] | 2.41e-46 | 4.33e-45 | yes | (R21-3a)
+r21r_uoog40_fsany_P-r21r_uoog40_fsany | exclusion from W_s^0.02 [cdr/gt02] | H0 delta <= +0.02 | greater | +0.53073 [+0.52185, +0.53961] | 1.02e-40 | 1.73e-39 | yes | (R21-3a)
+r21r_usplit15_fsany_P-r21r_usplit15_fsany | exclusion from W_s^0.02 [cdr/gt02] | H0 delta <= +0.02 | greater | +0.53063 [+0.52053, +0.54074] | 4.38e-39 | 7.01e-38 | yes | (R21-3a)
+r21r_vdist_fsany_P-r21r_vdist_fsany | exclusion from W_s^0.02 [cdr/gt02] | H0 delta <= +0.02 | greater | +0.62793 [+0.61428, +0.64158] | 1.67e-37 | 2.5e-36 | yes | (R21-3a)
+r21r_voog40_fsany_P-r21r_voog40_fsany | exclusion from W_s^0.02 [cdr/gt02] | H0 delta <= +0.02 | greater | +0.34916 [+0.34163, +0.35668] | 2.82e-37 | 3.95e-36 | yes | (R21-3a)
+r21a_vdistz_thrppsc_Q-r21a_vdistz_ppsaclc | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | +0.00053 [-0.00003, +0.00108] | 1.7e-34 | 2.21e-33 | yes | (R21-4)
+r21r_udist_fsany_Q-r21r_udist_fsany | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | +0.00024 [-0.00038, +0.00087] | 3.5e-33 | 4.19e-32 | yes | (R21-2)
+r21r_uoog40_fsany_Q-r21r_uoog40_fsany | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | -0.00082 [-0.00151, -0.00012] | 1.34e-32 | 1.47e-31 | yes | (R21-2)
+r21r_vsplit15_fsany_P-r21r_vsplit15_fsany | exclusion from W_s^0.02 [cdr/gt02] | H0 delta <= +0.02 | greater | +0.35395 [+0.34272, +0.36519] | 1.95e-32 | 1.95e-31 | yes | (R21-3a)
+r21r_usplit15_fsany_Q-r21r_usplit15_fsany | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | -0.00059 [-0.00156, +0.00039] | 3.72e-28 | 3.35e-27 | yes | (R21-2)
+r21b_vbase_fsany_Q-r21b_vbase_none | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | +0.00304 [+0.00042, +0.00565] | 3.91e-14 | 3.13e-13 | yes | (R21-5) | also r21b_vbase_fsanyfq_Q-r21b_vbase_none
+r21a_un100_thrppsc_P-r21a_un100_ppsaclc | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | +0.00613 [+0.00353, +0.00874] | 4.73e-12 | 3.31e-11 | yes | (R21-4)
+r21r_voog40_fsany_Q-r21r_voog40_fsany | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | -0.00223 [-0.00830, +0.00385] | 1.52e-08 | 9.11e-08 | yes | (R21-2)
+r21a_udistz_thrppsc_P-r21a_udistz_ppsaclc | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | +0.01112 [+0.00843, +0.01382] | 1.07e-07 | 5.33e-07 | yes | (R21-4)
+r21r_vsplit15_fsany_Q-r21r_vsplit15_fsany | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | +0.00088 [-0.00621, +0.00798] | 3.07e-06 | 1.23e-05 | yes | (R21-2)
+r21r_vdist_fsany_Q-r21r_vdist_fsany | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | +0.00573 [-0.00057, +0.01203] | 3.51e-05 | 0.000105 | yes | (R21-2)
+r21a_vn100_thrppsc_P-r21a_vn100_ppsaclc | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | +0.02456 [+0.02218, +0.02694] | 1 | 1 | no | (R21-4)
+r21a_vdistz_thrppsc_P-r21a_vdistz_ppsaclc | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | +0.04212 [+0.03670, +0.04753] | 1 | 1 | no | (R21-4)
+# survive: 16 of 18

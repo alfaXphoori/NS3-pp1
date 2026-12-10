@@ -1,0 +1,19 @@
+[queue] 03:54:54 job r 3 exit 0
+[queue] 03:56:29 job r 2 exit 0
+[queue] 03:56:56 job r 1 exit 0
+[queue] 03:57:09 job r 4 exit 0
+[queue] 03:57:50 job r 6 exit 0
+[queue] 03:57:55 job r 5 exit 0
+[queue] 04:14:22 job b 2 exit 0
+[queue] 04:14:29 job b 1 exit 0
+[queue] 04:30:30 job b 3 exit 0
+[queue] 04:31:14 job b 4 exit 0
+[queue] 04:33:53 job a 2 exit 0
+[queue] 04:34:27 job a 1 exit 0
+[queue] 04:44:36 job b 5 exit 0
+[queue] 04:45:03 job b 6 exit 0
+[queue] 05:24:14 job a 3 exit 0
+[queue] 05:25:57 job a 4 exit 0
+[queue] 05:26:12 job a 5 exit 0
+[queue] 05:26:17 job a 6 exit 0
+[queue] 05:26:17 ALL DONE

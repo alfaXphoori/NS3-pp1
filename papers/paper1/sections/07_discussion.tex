@@ -1,104 +1,147 @@
 \subsection{Reading the Map}
 \label{sec:disc-map}
 
-Table~\ref{tab:decision} turns the results into choices keyed to signals an
-operator can observe. The designs are those of Table~\ref{tab:designs}.
+Table~\ref{tab:decision} turns the results into choices keyed to what an operator can see in router
+telemetry (unsampled, or with enough samples per window): the packet-length histogram against its pre-attack baseline, the number of sources and their rates, the
+ports they use, and the users' transport.
 
 \begin{table}[t]
 \centering
-\caption{Operator decision table. Signals are router-observable except the
-victim-link loss share; each entry is the best simulated design, not a rule.}
+\caption{Conditions under which each design had the lowest CDR in our testbed (staggered starts, campaigns 9 to
+27; rows marked $\dagger$ rest on 80 users at half load, the last on crowds of 20 to 240 users): hypotheses for an
+operator to test on their own network, not validated rules. Forest
+entries assume local retraining (Section~\ref{sec:res-bccc}). With detection split over four routers, one detector on summed telemetry needed no scaling and led per-router rules, a lead lost with 2~s of collector delay (registered test; 70\% of attackers behind one router; campaign~27); unscaled per-router triggers cost the rule alone up to 0.79 and, under an even split, left the stack no better than FQ-host (Sections~\ref{sec:res-topo2}, \ref{sec:res-r22}); with 61 or fewer user samples per window the length rule dropped all-UDP users alone (Table~\ref{tab:ops}). Reflection floods \cite{rossow2014amplification} are out of scope.}
 \label{tab:decision}
 \footnotesize
-\begin{tabular}{@{}p{2.55cm}p{3.35cm}p{1.1cm}@{}}
+\begin{tabular}{@{}p{2.55cm}p{3.40cm}p{1.05cm}@{}}
 \toprule
-Observable signal & Recommended design & Evidence \\
+Signal & Best design in our runs & Evidence \\
 \midrule
-Trigger silent & Forest or Two-level (identical) & \S\ref{sec:designs-twolevel} \\
-Trigger firing, link saturated, few keys, light users & FQ-host or a site-calibrated Hashlimit; add Two-level if attack delivery matters & \S\ref{sec:res-link} \\
-Victim link (10~Mb/s) saturated & 1.4\% downstream loss: FQ-host on both links (CDR parity; passes 8.0 vs.\ 4.4~Mb/s attack); $\ge 21.8\%$ downstream loss (exploratory): Two-level & \S\ref{sec:res-victim} \\
-Crowd present, many keys with high per-user load & Forest; avoid Two-level and an uncalibrated Hashlimit & \S\ref{sec:res-crowd} \\
-Per-key rates above a limit set from the local benign profile & Hashlimit at that limit & \S\ref{sec:res-crowd} \\
-Hundreds of keys, each at a low rate close to the benign profile & No tested design works; FQ worsens users & \S\ref{sec:res-ood} \\
-Benign traffic unlike the training profile & Do not deploy directly; redesign features and validate locally & \S\ref{sec:res-bccc} \\
+A packet length the users do not send dominates$^\dagger$ & Length rule on any port in front of
+FQ-host (avoids the rule's 1--2~s onset shortfall; robust to 10~s of install latency against 15 to 40
+hosts, not 100 or more); not if the users are a UDP crowd & \S\ref{sec:res-length},
+\S\ref{sec:res-layer}, \S\ref{sec:res-delay} \\
+Same, at a 10~Mb/s victim link$^\dagger$ & Length rule on any port (FQ-host on both links over 0.5--4~s bins) & \S\ref{sec:res-victim} \\
+No length stands out; few sources above 1~Mb/s each$^\dagger$ & FQ-host (best on 15 sources; 0.011 above Hashlimit-1M on 6) &\S\ref{sec:res-length} \\
+No length stands out; tens to hundreds of sources$^\dagger$ & FQ-host behind a length rule (FQ-host alone within 0.006); hundreds of
+low-rate sources defeat every tested design & \S\ref{sec:res-length} \\
+30 to 300 sources on one port at its service's length, each above the per-source limit$^\dagger$ & Per-source
+packet-rate limit 10\% above the benign per-source peak (at 300 sources, with TCP users only), if no user exceeds it (users who speed up send the same
+signal and lose 0.23 to 0.56); with users of mixed sizes,
+or at 0.5~s resolution with TCP users, FQ-host or a length rule in front of it &\S\ref{sec:res-attrib} \\
+30 sources with on/off arrivals, or 40 spread over every port at each port's length$^\dagger$ & FQ-host (calibrated
+limit not tested) & \S\ref{sec:res-attrib} \\
+Aggregate above the trigger with no length, port or per-source anomaly (as in a crowd) & FQ-host (no mitigation drops);
+avoid length rules set without a baseline of the users' sizes (also in front of FQ-host), Hashlimit and Policer-sig, and per-source limits if users may speed up & \S\ref{sec:res-crowd} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Per-window cost is modest: at most 204 keys scored in 18 to 33~$\mu$s per window
-(Two-level+loop; Supplementary Table~\ref{S-tab:s-r7profile}). Note that the
-undefended victim-link loss share in Row~3 of Table~\ref{tab:decision} is not
-observable from an edge router alone and would require victim-side telemetry.
+The failures are complementary. Queueing cannot slow an attacker within its fair
+share, a signature cannot separate one that sends what the users send, attribution cannot spare a crowd it
+mislabels, and a detector that passes a mimicry flood looks safe only while the link has room. Layering
+covers two of these failures: a length rule in front of host-fair queueing removes what the signature matches, and
+the queue protects the users from what it misses and until the rule arrives. Per-source attribution adds the narrow
+band of C3: the baseline a learned per-source detector has to beat, not a recommendation.
 
-The failures are complementary: queueing cannot slow an attacker that respects its
-fair share, and attribution cannot spare a crowd it mislabels. Adversarial retraining covers only
-the tactics in its training data, the arms race of the adversarial-learning literature \cite{corona2013adversarial,biggio2018wild}.
+\subsection{A Rate Model of the Boundaries}
+\label{sec:disc-model}
+
+To first order the boundaries follow from rates (Supplementary Section~\ref{S-sec:s-model}). A per-source limit $\theta$ fires on a
+host iff $A/(N_a L) > \theta$ for a flood of volume $A$ over $N_a$ hosts of payload $L$, so it is inert above
+$N^\ast = A/(\theta L)$ (305 hosts for 60~Mb/s of 300~B at 82~pps, as campaign~18 found). A length rule's floor is the users' byte share at that length (0.148 to 0.151; observed 0.117 to 0.156). A
+detector fires iff its share of users and flood exceeds its trigger; it predicts no firing for views 8\% and at least
+14\% above the all-UDP users' peak, which fired on them in 18 and 23 of 30 runs. Host-fair queueing's max-min share overstates its loss
+by up to 0.10, and 1:$N$ sampling flags any user once $N/w$ exceeds a per-source limit. Poisson counts at the users'
+mean rate predict sampled firing in about 13 of 30 runs at 1:100, against 28 ($v$) and 0 ($u$) observed in campaign~22. The
+constants come from the calibration that set campaign~22's triggers, so agreement with four of its verdicts is
+explanation; campaign~23 was the model's prospective test, and three of its eight predictions missed (R23-2, R23-5,
+R23-6). The model misses the onset shortfall, install latency, synchronised starts and late split firing. The per-source and length parts carry over to an operator's rates; the sampling part does not yet.
 
 \subsection{Evaluation Artefacts}
 \label{sec:disc-artefacts}
 
-Eight artefacts changed our conclusions. Each is listed with the check that
-exposes it.
+Eight choices changed a conclusion during this study; each is listed with the check that exposes it. The first three
+reversed a ranking.
 
-\textbf{(a) The decision key.} A (source IP, port) key produced an apparent
-evasion channel: per-source ESR was 0.93 under that key and 0.00 under the IP key
-(round~3, Supplementary Table~\ref{S-tab:h2h}).
-Check: repeat with a second key.
+\textbf{(a) Synchronised attackers.} Constant-rate attackers that start at the same simulated instant phase-lock at the
+FIFO \cite{floyd1991phase,floyd1994sync}: None's CDR is 0.106 synchronised and 0.681 with starts spread over 10~ms,
+with no less attack traffic. Check: randomise the start of every source.
 
-\textbf{(b) Whole-run averages.} A 38~s active-traffic average (after the 2~s
-startup delay) dilutes an 8~s attack effect by up to $38/8=4.75\times$. Check: report attack-window metrics.
+\textbf{(b) Light users.} With 3 users offering 0.75~Mb/s, a detector that passes 82\% of a mimicry flood looked as
+good as a filter that drops it (CDR 0.018 each, campaign~11); with 80 users at half load its CDR is 0.384 while the any-port length
+rule has 0.002, and a per-source limit taken from those 3 users never fired against 60 or 100 hosts. Check: load the link with users before comparing designs, and calibrate every baseline on users like those it protects, including their size mix.
 
-\textbf{(c) Weak fixed baselines.} Baselines at $\lambda=0.5$ understate fixed
-mitigation and made the loop look useful. Check: add $\lambda=1$ baselines.
+\textbf{(c) Attackers with a size of their own.} An attack at a size no user sends lets a length rule win by
+construction, whether the users send fixed or diverse sizes. When the attacking hosts draw their sizes from the users'
+range, the rule falls close to None's level in nine of nine floods, and host-fair queueing, alone or behind the rule, is best
+or within 0.006 of the best in eight. Check: let the attacker copy the users' size distribution.
 
-\textbf{(d) ESR alone.} A design can alert in every run and still deliver the
-attack almost in full (Two-level on ood7). Check: report delivered attack traffic
-next to ESR.
+\textbf{(d) Latency for one design only, and window averages.} Delaying only the length rule made Two-level look
+better than it; with equal delays the rule wins again in four of five floods. A window-average CDR hid the 1 to 2~s
+onset shortfall of every design that acts when a window closes: over 0.5~s bins (post hoc) Two-level loses to FQ-host
+with TCP users in all four campaigns, and six of 22 claims fail at every bin width tested (Supplementary
+Table~\ref{S-tab:s-capped-claims}). 8~s attacks made FQ-host beat the forest with all-UDP users, where a per-source
+threshold wins at 30 and 120~s, and a 2~s ramp made a lower trigger look like a general fix. Check: delay every
+design, include an inline one, report the CDR at the time scale that matters, and vary the attack's duration.
 
-\textbf{(e) A margin measured on a crowd alone.} The design-time score margin was
-safe on a flash crowd alone (maximum benign score 0.019 on the discovery-block
-crowd and 0.020 on the training set, below $\tau_{\text{low}}=0.04$) and failed once an attack was inside it. Check: add an attack.
+\textbf{(e) A narrow signature baseline.} A rule tied to the busiest port made Two-level look uniquely robust to
+port-spreading floods; the same length matched on any port equals it. Check: give the signature baseline the strongest
+match the attack allows.
 
-\textbf{(f) One trained model.} The effect of removing \texttt{share\_of\_total}
-on split+mimicry depended on the forest. Check: train several models per
-feature set (eleven here).
+\textbf{(f) One trained model.} Ten replicate forests that differ only in the random seed range from matching the
+primary forest to being evaded (CDR 0.584 on 40$\times$1.5). Check: train several models per feature set.
 
-\textbf{(g) The weakest member of a family.} Policer-sig stops single-port
-attacks that Policer does not; Hashlimit-4M passes what Hashlimit-1M stops; FQ-host
-beats FQ-CoDel on split+mimicry. A conclusion about a family needs its strongest
-member. Check: include several members.
+\textbf{(g) Whole-run averages and the decision key.} A 38~s average dilutes an 8~s attack effect up to 4.75 times,
+and a (source IP, port) key produced an apparent evasion channel that the source-IP key does not have (supplement).
+Check: report attack-window and whole-run metrics and repeat with a second key.
 
-\textbf{(h) Memorisation of the training grid.} A forest missed 6$\times$2.5 and
-6$\times$3.0 floods but flagged 6$\times$2.0, a pocket traced to the narrow
-training rungs. Check: probe off-grid points between rungs.
+\textbf{(h) One user transport and TCP configuration, and a weak family member.} A UDP-only length rule drops a crowd
+of UDP users and, by construction, never one of TCP users; Two-level's advantage on service-size floods holds with TCP
+users but not with UDP users (on the same seeds). A 0.2~s timeout with ns-3's 200~ms delayed ACK fired
+spuriously, which we first reported as Two-level's advantage vanishing under Linux-like TCP. Policer-sig and Hashlimit-1M stop floods their siblings pass. Check: vary the user transport and TCP's
+timers, verify the attack-free reference after every change of a TCP setting, and include the strongest member of
+each family.
 
 \subsection{Threats to Validity}
 \label{sec:discussion-threats}
 
-\textbf{Topology and traffic.} All results come from one 20~Mb/s dumbbell, one
-victim (a link rate only), and synthetic Pareto on/off users, not
-real traces or application-level quality-of-service thresholds
-\cite{mirkovic2006measuring}. Attacks are UDP; TCP users are tested only in
-the TCP-users block of Supplementary Table~\ref{S-tab:s-r7full}
-and in round~3 (Supplementary Table~\ref{S-tab:tcp}).
+\textbf{Topology and traffic.} All results come from one 20~Mb/s bottleneck and one victim, reached through a dumbbell or four access routers behind one edge router (campaigns 20 to 27; 21 to 27 split detection over four static triggers, with own or network-wide rules emulated at the edge router and no export or distribution delay except in campaigns 25 to 27; border routers in different networks are untested), with synthetic Pareto on/off
+users (3 light users, or 80 users at half load), not real traces or application-level quality thresholds
+\cite{mirkovic2006measuring}. Each application sends one packet size; campaigns 13, 14 and 18 vary the
+size across hosts, not within a host's packets. Attacks are constant-rate or on/off UDP. Factors were varied one or two
+at a time. Scale was tested up to 1{,}000 attacking hosts against 80 users and at
+3$\times$ load, not with botnets of tens of thousands.
 
-\textbf{Detector.} One detector family, with eleven forests per feature set
-(Supplementary Table~\ref{S-tab:forests}). Training data contain no TCP users and
-no attack inside a crowd (Section~\ref{sec:res-ood}).
+\textbf{Sequential design.} The campaigns were designed one after another, each answering a review of the previous
+one's results, so the choice of scenarios is adaptive even though each campaign's cells and rules were fixed before
+its runs. Campaign~12's analysis script was run on 155 and on 10{,}070 of its 11{,}520 runs before the
+campaign finished; its rules, committed before any run, were not changed. Campaigns 13 to 27 had no interim
+analysis; campaign~22's model predictions were added to its plan while its runs proceeded, before its analysis. The capped CDR was defined after all runs and decides no ranking. Campaign~15's limit on attacking hosts was raised by a committed amendment before the affected runs
+(supplement); the pre-registrations' timing rests on the repository history.
 
-\textbf{Addressing.} The simulation has one user per IP. Behind NAT or CGNAT,
-per-IP enforcement punishes every user who shares the address. Spoofed or
-randomised sources blind every per-source attributor.
+\textbf{Signature baselines.} Our FlowSpec rules are automatic, match
+UDP only and discard (campaigns 22 and 23 also admit matches at 2.5~Mb/s); we did not test the narrower rules an operator
+who knows the service could write, and the static allow-list we tested covers two TCP-only ports.
+Telemetry is unsampled except in campaigns 22 and 23 (packet sampling up to 1:3000 \cite{rfc3176}), not the flow records with export
+timeouts operators use \cite{rfc7011}, which would delay one detector beyond campaign~27. The trigger levels were fixed from the training users (campaigns 21 to 23 scale them to
+each router's share, checked on one seed, 3 to 17\% above the users' peaks, so they dropped all-UDP users alone in 18
+to 23 of 30 runs and are not deployable as set); the 82 and 273~pps limits from
+benign traffic (82 is 39\% above the users' peak; speed-ups under 2 untested).
 
-\textbf{Not modelled.} ACC-Turbo-style pulse mitigation needs a programmable
-P4 pipeline \cite{alcoz2022acc}, and we did not model pushback
-\cite{mahajan2002aggregates}. The attacker is open-loop and does not optimise. All attackers share one /16, so prefix (HHH) aggregation would act as an
-oracle and was not evaluated. No design run on pulse-wave attacks (round~3, Supplementary
-Section~\ref{S-sec:s-sens}) mitigated them.
+\textbf{Detector and addressing.} One detector family with eleven forests per feature set, trained without TCP users
+or attacks inside crowds; detection out of grid depends on the forest, and the forest is trained on 1~s windows, so
+the 0.5~s-window cells use it out of its training. The simulation has one user per IP: behind NAT or CGNAT per-IP
+enforcement, FQ-host included (it hashes on the source address), punishes every user sharing the address, and
+spoofed sources blind every per-source attributor and FQ-host, but not a length rule or flow-fair queueing.
+Deployed, host-fair queueing would sit on the congested egress queue (as CAKE's per-host mode
+\cite{hoeilandjorgensen2018cake}) and PPS-82 at the access edge.
 
-\textbf{Ground truth and reproducibility.} Attacker identity is defined by source
-subnet outside feature computation, whereas a production IDS has no such oracle.
-The training features and the per-run time series are not committed (only summaries and attack-window files are) but are
-regenerated deterministically from recorded seeds, short of the practice urged
-for simulation studies
-\cite{pawlikowski2002credibility,kurkowski2005manet,bajpai2019dagstuhl}.
+\textbf{Not modelled.} The attacker is open-loop and does not react to the defense. Pushback \cite{ioannidis2002pushback}, data-plane aggregate scheduling
+\cite{alcoz2022acc} and hierarchical heavy hitters \cite{zhang2004hhh} were not evaluated (all attackers share a
+/16, so a prefix rule would be an oracle); Blackhole drops flagged sources, not the victim prefix as RTBH does
+\cite{king2016blackhole}; carpet bombing was not modelled. Replicates on other seed blocks differed by up to 0.09 (hold-down gap, campaigns 24, 25, 27; Table~\ref{tab:ops}).
+
+\textbf{Reproducibility.} Every cell, contrast and verdict of campaigns 9 to 27 is reproduced by committed
+scripts from committed per-run files; per-run time series are regenerated from the
+recorded seeds \cite{pawlikowski2002credibility,bajpai2019dagstuhl}; attacker identity never reaches the detector.

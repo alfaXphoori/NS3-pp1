@@ -18,6 +18,7 @@
 #include "ns3/nstime.h"
 #include "ns3/packet.h"
 #include "ns3/ptr.h"
+#include "ns3/random-variable-stream.h"
 #include "ns3/simple-ref-count.h"
 
 #include <cstdint>
@@ -82,6 +83,15 @@ class FlowFeatureExtractor : public SimpleRefCount<FlowFeatureExtractor>
      */
     void SetKeyBySourceOnly(bool enable);
 
+    /**
+     * campaign 22: sampled telemetry, 1:N packet sampling (as sFlow). n = 1 (default) = off, no random draw.
+     * With n > 1 each packet is seen with probability 1/n (one rv->GetValue(0,1) draw per packet after the
+     * ingress filter); a seen packet is accounted with weight n (counts by n, bytes by n*size, sums of squares
+     * by n*size^2) so pps/bps are estimates of the true rates. Timing statistics (IAT) use the seen packets only.
+     * Must be called before Start().
+     */
+    void SetSampling(uint32_t n, Ptr<UniformRandomVariable> rv);
+
     /** ตั้ง Callback ที่จะถูกเรียกทุกครั้งที่ปิดหน้าต่าง (แม้ไม่มีแพ็กเก็ตเลยก็ตาม) */
     void SetWindowCallback(Callback<void, const std::vector<FlowWindow>&> cb);
 
@@ -98,7 +108,8 @@ class FlowFeatureExtractor : public SimpleRefCount<FlowFeatureExtractor>
     /** สถานะสะสมของหนึ่งคีย์ภายในหน้าต่างปัจจุบัน (ผลรวมล้วนๆ ไม่มี Timestamp รายแพ็กเก็ต) */
     struct FlowAccumulator
     {
-        uint32_t n = 0;             //!< จำนวนแพ็กเก็ต
+        uint32_t n = 0;             //!< จำนวนแพ็กเก็ต (ที่เห็นจริง ใช้กับสถิติเวลา)
+        uint32_t nw = 0;            //!< จำนวนแพ็กเก็ตถ่วงน้ำหนัก 1:N (= n เมื่อไม่ sample)
         double sumBytes = 0.0;      //!< ผลรวมขนาดแพ็กเก็ต
         double sumSqBytes = 0.0;    //!< ผลรวมกำลังสองของขนาดแพ็กเก็ต
         double tFirst = 0.0;        //!< เวลาแพ็กเก็ตแรก
@@ -137,6 +148,8 @@ class FlowFeatureExtractor : public SimpleRefCount<FlowFeatureExtractor>
     double m_attackStart;
     double m_attackStop;
     bool m_keyBySourceOnly; //!< true = คีย์เป็น source IP อย่างเดียว (ค่าเริ่มต้น false)
+    uint32_t m_sampleN;     //!< campaign 22: 1:N sampling (1 = off)
+    Ptr<UniformRandomVariable> m_sampleRv; //!< draw for sampling (only used when m_sampleN > 1)
     Callback<void, const std::vector<FlowWindow>&> m_windowCb;
 
     double m_windowStart;    //!< เวลาเริ่มหน้าต่างปัจจุบัน

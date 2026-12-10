@@ -1,0 +1,20 @@
+[resume] found 0 stored runs
+[r16:h] cells: 16
+[r16:h] r16h_ubase_none                              seeds=2316..2320
+[r16:h] r16h_uood7_none                              seeds=2316..2320
+[r16:h] r16h_uood7_fqhost                            seeds=2316..2320
+[r16:h] r16h_uood7_fqhost64k                         seeds=2316..2320
+[r16:h] r16h_uood7_fsanyfq                           seeds=2316..2320
+[r16:h] r16h_uood7_fsanyfq64k                        seeds=2316..2320
+[r16:h] r16h_ub500_none                              seeds=2316..2320
+[r16:h] r16h_ub500_fqhost                            seeds=2316..2320
+[r16:h] r16h_ub500_fqhost64k                         seeds=2316..2320
+[r16:h] r16h_ub500_fsanyfq                           seeds=2316..2320
+[r16:h] r16h_ub500_fsanyfq64k                        seeds=2316..2320
+[r16:h] r16h_ub1000_none                             seeds=2316..2320
+[r16:h] r16h_ub1000_fqhost                           seeds=2316..2320
+[r16:h] r16h_ub1000_fqhost64k                        seeds=2316..2320
+[r16:h] r16h_ub1000_fsanyfq                          seeds=2316..2320
+[r16:h] r16h_ub1000_fsanyfq64k                       seeds=2316..2320
+[r16:h] DONE: 80 runs (new 80, skipped 0)
+[r16:h] results: results/p1/lab7_round16_b4_h_summary.csv

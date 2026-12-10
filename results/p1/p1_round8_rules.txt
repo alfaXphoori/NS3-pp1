@@ -1,0 +1,109 @@
+==============================================================================
+DECISION RULES (spec section 4, fixed before the campaign)
+== R8-1 loss location (G1): L = attack-induced downstream share of attack-induced loss under None; G = CDR(fqhost_sfqhost) - CDR(pablip)
+   cap  5 evade    L=0.1803 (down 82.7 - 0.0, lost 458.6 - 0.0, den 458.6) G -0.0186 [-0.0319, -0.0053] p=0.00783 n=30
+   cap 10 evade    L=0.0134 (down 5.1 - 0.0, lost 381.0 - 0.0, den 381.0) G -0.0131 [-0.0202, -0.0061] p=0.000668 n=30
+   cap 20 evade    L=0.0000 (down 0.0 - 0.0, lost 375.9 - 0.0, den 375.9) G -0.0080 [-0.0141, -0.0019] p=0.0121 n=30
+   cap  5 split15  L=0.4611 (down 281.9 - 0.0, lost 611.2 - 0.0, den 611.2) G +0.1902 [+0.1538, +0.2265] p=1.38e-11 n=30
+   cap 10 split15  L=0.1777 (down 71.2 - 0.0, lost 400.6 - 0.0, den 400.6) G +0.0244 [+0.0020, +0.0468] p=0.034 n=30
+   cap 20 split15  L=0.0000 (down 0.0 - 0.0, lost 329.4 - 0.0, den 329.4) G -0.0200 [-0.0295, -0.0106] p=0.00016 n=30
+   cap  5 oog40    L=0.5884 (down 470.3 - 0.0, lost 799.3 - 0.0, den 799.3) G -0.0142 [-0.0276, -0.0008] p=0.0388 n=30
+   cap 10 oog40    L=0.4221 (down 240.3 - 0.0, lost 569.3 - 0.0, den 569.3) G +0.0346 [+0.0185, +0.0507] p=0.000132 n=30
+   cap 20 oog40    L=0.0000 (down 0.0 - 0.0, lost 329.0 - 0.0, den 329.0) G +0.0898 [+0.0652, +0.1144] p=3.11e-08 n=30
+   cap  5 finplain L=-3.7049 (down 73666.0 - 83239.4, lost 100133.5 - 97549.5, den 2584.0) G +0.0890 [+0.0830, +0.0951] p=2.15e-23 n=30
+   cap 10 finplain L=-1.1119 (down 39957.4 - 46358.1, lost 66424.9 - 60668.3, den 5756.6) G +0.0854 [+0.0687, +0.1021] p=2.3e-11 n=30
+   cap 20 finplain L=0.0000 (down 0.0 - 0.0, lost 26467.5 - 14310.2, den 12157.3) G -0.1153 [-0.1460, -0.0845] p=1.9e-08 n=30
+   Spearman rho(L, G) over 12 non-NA (cap, scenario) cells: -0.0783 (need >= 0.6)
+   evade    G(5)=-0.0186 G(10)=-0.0131 G(20)=-0.0080 monotone: no
+   split15  G(5)=+0.1902 G(10)=+0.0244 G(20)=-0.0200 monotone: yes
+   oog40    G(5)=-0.0142 G(10)=+0.0346 G(20)=+0.0898 monotone: no
+   finplain G(5)=+0.0890 G(10)=+0.0854 G(20)=-0.1153 monotone: yes
+   scenarios with G(5) > G(10) > G(20): 2/4 (need >= 3)
+R8-1 verdict: FAIL
+
+== R8-2 attack duration (G2): sign at 8 s vs 30 s and 60 s, K = 4 contrasts x 5 attack scenarios = 20 pairs
+   evade pablip-fqhost                ref +0.0079 [+0.0018, +0.0140] p=0.0127 n=30 [>0] | +0.0024 [+0.0006, +0.0042] p=0.0105 n=30 [>0] | +0.0013 [+0.0004, +0.0022] p=0.00459 n=30 [>0] -> agrees: yes
+   evade pablip-fq                    ref +0.0079 [+0.0018, +0.0140] p=0.0127 n=30 [>0] | +0.0024 [+0.0006, +0.0042] p=0.0105 n=30 [>0] | +0.0013 [+0.0004, +0.0022] p=0.0046 n=30 [>0] -> agrees: yes
+   evade pablip-b2ip                  ref -0.0103 [-0.0194, -0.0012] p=0.0285 n=30 [<0] | -0.0017 [-0.0033, -0.0001] p=0.0433 n=30 [<0] | -0.0009 [-0.0018, -0.0000] p=0.0434 n=30 [<0] -> agrees: yes
+   evade pip-pablip                   ref +0.0471 [+0.0363, +0.0578] p=7.31e-10 n=30 [>0] | +0.0130 [+0.0101, +0.0160] p=4.78e-10 n=30 [>0] | +0.0064 [+0.0049, +0.0078] p=1.04e-09 n=30 [>0] -> agrees: yes
+   dist pablip-fqhost                 ref -0.0936 [-0.1103, -0.0768] p=2.84e-12 n=30 [<0] | -0.1012 [-0.1133, -0.0890] p=1.19e-16 n=30 [<0] | -0.1072 [-0.1143, -0.1001] p=8.53e-24 n=30 [<0] -> agrees: yes
+   dist pablip-fq                     ref -0.1047 [-0.1233, -0.0861] p=2.38e-12 n=30 [<0] | -0.1133 [-0.1271, -0.0995] p=1.74e-16 n=30 [<0] | -0.1196 [-0.1277, -0.1115] p=1.95e-23 n=30 [<0] -> agrees: yes
+   dist pablip-b2ip                   ref +0.0000 [+0.0000, +0.0000] p=1 n=30 [ns] not significant in reference -> excluded
+   dist pip-pablip                    ref +0.0151 [+0.0125, +0.0178] p=1.35e-12 n=30 [>0] | +0.0043 [+0.0034, +0.0052] p=1.56e-10 n=30 [>0] | +0.0021 [+0.0016, +0.0026] p=3.99e-10 n=30 [>0] -> agrees: yes
+   split15 pablip-fqhost              ref +0.0200 [+0.0105, +0.0294] p=0.000166 n=30 [>0] | +0.0084 [+0.0039, +0.0130] p=0.000716 n=30 [>0] | +0.0036 [+0.0022, +0.0049] p=8.75e-06 n=30 [>0] -> agrees: yes
+   split15 pablip-fq                  ref -0.1067 [-0.1428, -0.0705] p=1.46e-06 n=30 [<0] | -0.1479 [-0.1782, -0.1176] p=6.92e-11 n=30 [<0] | -0.1651 [-0.1870, -0.1432] p=1.62e-15 n=30 [<0] -> agrees: yes
+   split15 pablip-b2ip                ref -0.2632 [-0.2878, -0.2386] p=1.44e-19 n=30 [<0] | -0.3194 [-0.3333, -0.3056] p=5.98e-29 n=30 [<0] | -0.3276 [-0.3372, -0.3180] p=7.8e-34 n=30 [<0] -> agrees: yes
+   split15 pip-pablip                 ref +0.0374 [+0.0291, +0.0457] p=4.06e-10 n=30 [>0] | +0.0103 [+0.0082, +0.0125] p=9.88e-11 n=30 [>0] | +0.0051 [+0.0040, +0.0062] p=2.21e-10 n=30 [>0] -> agrees: yes
+   finplain pablip-fqhost             ref +0.1153 [+0.0845, +0.1461] p=1.9e-08 n=30 [>0] | +0.1449 [+0.1228, +0.1670] p=6.08e-14 n=30 [>0] | +0.1628 [+0.1459, +0.1797] p=2.43e-18 n=30 [>0] -> agrees: yes
+   finplain pablip-fq                 ref +0.1125 [+0.0818, +0.1431] p=2.81e-08 n=30 [>0] | +0.1411 [+0.1190, +0.1631] p=1.06e-13 n=30 [>0] | +0.1593 [+0.1428, +0.1759] p=2.56e-18 n=30 [>0] -> agrees: yes
+   finplain pablip-b2ip               ref +0.2812 [+0.2503, +0.3121] p=1.16e-17 n=30 [>0] | +0.3603 [+0.3369, +0.3838] p=5.94e-24 n=30 [>0] | +0.3870 [+0.3701, +0.4039] p=7.42e-29 n=30 [>0] -> agrees: yes
+   finplain pip-pablip                ref +0.0151 [-0.0007, +0.0309] p=0.0601 n=30 [ns] not significant in reference -> excluded
+   finevade pablip-fqhost             ref -0.0147 [-0.0472, +0.0179] p=0.364 n=30 [ns] not significant in reference -> excluded
+   finevade pablip-fq                 ref -0.1605 [-0.1923, -0.1287] p=3.11e-11 n=30 [<0] | -0.1517 [-0.1719, -0.1315] p=1.89e-15 n=30 [<0] | -0.1331 [-0.1494, -0.1167] p=2.29e-16 n=30 [<0] -> agrees: yes
+   finevade pablip-b2ip               ref +0.0571 [+0.0147, +0.0994] p=0.01 n=30 [>0] | +0.1325 [+0.1070, +0.1580] p=1.63e-11 n=30 [>0] | +0.1716 [+0.1507, +0.1926] p=1.77e-16 n=30 [>0] -> agrees: yes
+   finevade pip-pablip                ref +0.0493 [+0.0346, +0.0640] p=1.54e-07 n=30 [>0] | +0.0131 [+0.0092, +0.0170] p=1.67e-07 n=30 [>0] | +0.0064 [+0.0045, +0.0084] p=1.72e-07 n=30 [>0] -> agrees: yes
+   pairs significant in the reference condition: 17; agreeing: 17; fraction: 1.000 (need >= 0.8)
+R8-2 verdict: PASS
+
+== R8-3 attacker start jitter (G3 vs G2 8 s): K without pip (the jitter group has no pip cells) = 3 contrasts x 5 = 15 pairs
+   evade pablip-fqhost                ref +0.0079 [+0.0018, +0.0140] p=0.0127 n=30 [>0] | +0.0054 [-0.0022, +0.0131] p=0.158 n=30 [ns] -> agrees: no
+   evade pablip-fq                    ref +0.0079 [+0.0018, +0.0140] p=0.0127 n=30 [>0] | +0.0054 [-0.0022, +0.0131] p=0.158 n=30 [ns] -> agrees: no
+   evade pablip-b2ip                  ref -0.0103 [-0.0194, -0.0012] p=0.0285 n=30 [<0] | -0.0014 [-0.0030, +0.0001] p=0.0739 n=30 [ns] -> agrees: no
+   dist pablip-fqhost                 ref -0.0936 [-0.1103, -0.0768] p=2.84e-12 n=30 [<0] | -0.0259 [-0.0466, -0.0053] p=0.0157 n=30 [<0] -> agrees: yes
+   dist pablip-fq                     ref -0.1047 [-0.1233, -0.0861] p=2.38e-12 n=30 [<0] | -0.0346 [-0.0567, -0.0125] p=0.00326 n=30 [<0] -> agrees: yes
+   dist pablip-b2ip                   ref +0.0000 [+0.0000, +0.0000] p=1 n=30 [ns] not significant in reference -> excluded
+   split15 pablip-fqhost              ref +0.0200 [+0.0105, +0.0294] p=0.000166 n=30 [>0] | +0.0089 [+0.0012, +0.0166] p=0.0245 n=30 [>0] -> agrees: yes
+   split15 pablip-fq                  ref -0.1067 [-0.1428, -0.0705] p=1.46e-06 n=30 [<0] | -0.0982 [-0.1309, -0.0656] p=1.05e-06 n=30 [<0] -> agrees: yes
+   split15 pablip-b2ip                ref -0.2632 [-0.2878, -0.2386] p=1.44e-19 n=30 [<0] | -0.2248 [-0.2515, -0.1982] p=8.51e-17 n=30 [<0] -> agrees: yes
+   finplain pablip-fqhost             ref +0.1153 [+0.0845, +0.1461] p=1.9e-08 n=30 [>0] | +0.0840 [+0.0545, +0.1135] p=2.6e-06 n=30 [>0] -> agrees: yes
+   finplain pablip-fq                 ref +0.1125 [+0.0818, +0.1431] p=2.81e-08 n=30 [>0] | +0.0817 [+0.0523, +0.1111] p=3.76e-06 n=30 [>0] -> agrees: yes
+   finplain pablip-b2ip               ref +0.2812 [+0.2503, +0.3121] p=1.16e-17 n=30 [>0] | +0.1916 [+0.1579, +0.2253] p=1.93e-12 n=30 [>0] -> agrees: yes
+   finevade pablip-fqhost             ref -0.0147 [-0.0472, +0.0179] p=0.364 n=30 [ns] not significant in reference -> excluded
+   finevade pablip-fq                 ref -0.1605 [-0.1923, -0.1287] p=3.11e-11 n=30 [<0] | -0.1538 [-0.1804, -0.1272] p=1.29e-12 n=30 [<0] -> agrees: yes
+   finevade pablip-b2ip               ref +0.0571 [+0.0147, +0.0994] p=0.01 n=30 [>0] | +0.0202 [-0.0134, +0.0538] p=0.229 n=30 [ns] -> agrees: no
+   pairs significant in the reference condition: 13; agreeing: 9; fraction: 0.692 (need >= 0.8)
+R8-3 verdict: FAIL
+
+== R8-4 10 users (G4 vs G2 8 s, 3 users): K' = 3 contrasts x {evade, dist, split15} = 9 pairs
+   evade pablip-fqhost                ref +0.0079 [+0.0018, +0.0140] p=0.0127 n=30 [>0] | +0.0093 [+0.0043, +0.0143] p=0.000643 n=30 [>0] -> agrees: yes
+   evade pablip-fq                    ref +0.0079 [+0.0018, +0.0140] p=0.0127 n=30 [>0] | +0.0093 [+0.0043, +0.0143] p=0.000661 n=30 [>0] -> agrees: yes
+   evade pablip-b2ip                  ref -0.0103 [-0.0194, -0.0012] p=0.0285 n=30 [<0] | -0.0142 [-0.0242, -0.0041] p=0.00731 n=30 [<0] -> agrees: yes
+   dist pablip-fqhost                 ref -0.0936 [-0.1103, -0.0768] p=2.84e-12 n=30 [<0] | -0.1175 [-0.1279, -0.1071] p=3.28e-20 n=30 [<0] -> agrees: yes
+   dist pablip-fq                     ref -0.1047 [-0.1233, -0.0861] p=2.38e-12 n=30 [<0] | -0.2456 [-0.2568, -0.2345] p=2.04e-28 n=30 [<0] -> agrees: yes
+   dist pablip-b2ip                   ref +0.0000 [+0.0000, +0.0000] p=1 n=30 [ns] not significant in reference -> excluded
+   split15 pablip-fqhost              ref +0.0200 [+0.0105, +0.0294] p=0.000166 n=30 [>0] | +0.0131 [+0.0042, +0.0220] p=0.00528 n=30 [>0] -> agrees: yes
+   split15 pablip-fq                  ref -0.1067 [-0.1428, -0.0705] p=1.46e-06 n=30 [<0] | -0.0900 [-0.1053, -0.0747] p=8.42e-13 n=30 [<0] -> agrees: yes
+   split15 pablip-b2ip                ref -0.2632 [-0.2878, -0.2386] p=1.44e-19 n=30 [<0] | -0.3036 [-0.3192, -0.2881] p=6.62e-27 n=30 [<0] -> agrees: yes
+   pairs significant in the reference condition: 8; agreeing: 8; fraction: 1.000 (need >= 0.8)
+R8-4 verdict: PASS
+
+== R8-5 forest replicates at the 10 Mbps victim link (G5 vs G1 c10): wins = CI upper < 0 vs fqhost_sfqhost, same seeds
+   evade    primary pablip - fqhost_sfqhost (G1 c10) +0.0131 [+0.0061, +0.0202] p=0.000668 n=30; replicates winning: 0/10 (range of mean diffs +0.0071 .. +0.0362)
+      primary does not win in G1 -> scenario not applicable
+   split15  primary pablip - fqhost_sfqhost (G1 c10) -0.0244 [-0.0468, -0.0020] p=0.034 n=30; replicates winning: 4/10 (range of mean diffs -0.0298 .. +0.0947)
+      primary wins -> need >= 8/10: no
+   finplain primary pablip - fqhost_sfqhost (G1 c10) -0.0854 [-0.1021, -0.0687] p=2.3e-11 n=30; replicates winning: 10/10 (range of mean diffs -0.0860 .. -0.0618)
+      primary wins -> need >= 8/10: yes
+   applicable scenarios: 2
+R8-5 verdict: FAIL
+
+== R8-6 many low-rate hosts out of grid (G5b): pablip - fqhost wins (CI upper < 0) in oog40p and oog50p
+   oog40p pablip-fqhost -0.1777 [-0.2058, -0.1496] p=1.47e-13 n=30 wins: yes
+   oog50p pablip-fqhost -0.2939 [-0.3205, -0.2674] p=5.42e-20 n=30 wins: yes
+R8-6 verdict: STANDS
+
+== R8-7 TCP users (G7 vs G2 8 s UDP): K' = 3 contrasts x {evade, dist, split15, finplain} = 12 pairs
+   evade pablip-fqhost                ref +0.0079 [+0.0018, +0.0140] p=0.0127 n=30 [>0] | -0.0043 [-0.0062, -0.0024] p=7.14e-05 n=30 [<0] -> agrees: no
+   evade pablip-fq                    ref +0.0079 [+0.0018, +0.0140] p=0.0127 n=30 [>0] | -0.0043 [-0.0062, -0.0024] p=7.14e-05 n=30 [<0] -> agrees: no
+   evade pablip-b2ip                  ref -0.0103 [-0.0194, -0.0012] p=0.0285 n=30 [<0] | -0.0080 [-0.0154, -0.0007] p=0.0337 n=30 [<0] -> agrees: yes
+   dist pablip-fqhost                 ref -0.0936 [-0.1103, -0.0768] p=2.84e-12 n=30 [<0] | -0.0317 [-0.0463, -0.0170] p=0.000127 n=30 [<0] -> agrees: yes
+   dist pablip-fq                     ref -0.1047 [-0.1233, -0.0861] p=2.38e-12 n=30 [<0] | -0.0357 [-0.0518, -0.0197] p=8.92e-05 n=30 [<0] -> agrees: yes
+   dist pablip-b2ip                   ref +0.0000 [+0.0000, +0.0000] p=1 n=30 [ns] not significant in reference -> excluded
+   split15 pablip-fqhost              ref +0.0200 [+0.0105, +0.0294] p=0.000166 n=30 [>0] | +0.0019 [-0.0022, +0.0061] p=0.354 n=30 [ns] -> agrees: no
+   split15 pablip-fq                  ref -0.1067 [-0.1428, -0.0705] p=1.46e-06 n=30 [<0] | -0.0062 [-0.0143, +0.0018] p=0.125 n=30 [ns] -> agrees: no
+   split15 pablip-b2ip                ref -0.2632 [-0.2878, -0.2386] p=1.44e-19 n=30 [<0] | -0.5489 [-0.5899, -0.5078] p=2.92e-22 n=30 [<0] -> agrees: yes
+   finplain pablip-fqhost             ref +0.1153 [+0.0845, +0.1461] p=1.9e-08 n=30 [>0] | -0.0090 [-0.0274, +0.0094] p=0.326 n=30 [ns] -> agrees: no
+   finplain pablip-fq                 ref +0.1125 [+0.0818, +0.1431] p=2.81e-08 n=30 [>0] | -0.0090 [-0.0274, +0.0094] p=0.326 n=30 [ns] -> agrees: no
+   finplain pablip-b2ip               ref +0.2812 [+0.2503, +0.3121] p=1.16e-17 n=30 [>0] | +0.1065 [+0.0863, +0.1268] p=1.19e-11 n=30 [>0] -> agrees: yes
+   pairs significant in the reference condition: 11; agreeing: 5; fraction: 0.455 (need >= 0.8)
+R8-7 verdict: FAIL

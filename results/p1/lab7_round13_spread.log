@@ -1,0 +1,14 @@
+[r13:spread] r13s_ubase_none                          seeds=2001..2030
+[r13:spread] r13s_uspread_none                        seeds=2001..2030
+[r13:spread] r13s_uspread_fq                          seeds=2001..2030
+[r13:spread] r13s_uspread_fqhost                      seeds=2001..2030
+[r13:spread] r13s_uspread_hl1                         seeds=2001..2030
+[r13:spread] r13s_uspread_aggsig                      seeds=2001..2030
+[r13:spread] r13s_uspread_flowspec                    seeds=2001..2030
+[r13:spread] r13s_uspread_fsany                       seeds=2001..2030
+[r13:spread] r13s_uspread_b2ip                        seeds=2001..2030
+[r13:spread] r13s_uspread_pablip                      seeds=2001..2030
+[r13:spread] r13s_uspread_thrpps                      seeds=2001..2030
+[r13:spread] r13s_uspread_fsanyfq                     seeds=2001..2030
+[r13:spread] DONE: 360 runs (new 360, skipped 0)
+[r13:spread] results: results/p1/lab7_round13_spread_summary.csv

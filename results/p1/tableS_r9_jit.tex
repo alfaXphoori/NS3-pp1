@@ -1,0 +1,24 @@
+\begin{table*}[!t]
+\centering
+\caption{Round 9, attacker start jitter (seeds 1601--1630): CDR (mean $\pm$ 95\% CI) and attack ratio vs.\ None.}
+\label{tab:r9jit}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{30$\times$2} & \multicolumn{2}{c}{40$\times$1.5} & \multicolumn{2}{c}{50$\times$1.2} & \multicolumn{2}{c}{40$\times$1.5 mim.} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+Design & CDR & Atk & CDR & Atk & CDR & Atk & CDR & Atk \\
+\midrule
+None & 0.594 $\pm$ 0.027 & 1.00 & 0.595 $\pm$ 0.031 & 1.00 & 0.589 $\pm$ 0.029 & 1.00 & 0.247 $\pm$ 0.023 & 1.00 \\
+FQ-CoDel & 0.095 $\pm$ 0.013 & 0.96 & 0.197 $\pm$ 0.021 & 0.97 & 0.291 $\pm$ 0.022 & 0.97 & 0.297 $\pm$ 0.029 & 0.99 \\
+FQ-host & 0.085 $\pm$ 0.012 & 0.96 & 0.160 $\pm$ 0.020 & 0.97 & 0.259 $\pm$ 0.021 & 0.97 & 0.087 $\pm$ 0.015 & 0.99 \\
+FQ-host (64k) & 0.098 $\pm$ 0.014 & 0.96 & 0.201 $\pm$ 0.021 & 0.96 & 0.294 $\pm$ 0.022 & 0.97 & 0.111 $\pm$ 0.019 & 0.98 \\
+Hashlimit & 0.297 $\pm$ 0.015 & 0.95 & 0.445 $\pm$ 0.027 & 0.98 & 0.527 $\pm$ 0.029 & 0.99 & 0.213 $\pm$ 0.020 & 0.99 \\
+Policer-sig & 0.068 $\pm$ 0.014 & 0.94 & 0.069 $\pm$ 0.013 & 0.94 & 0.067 $\pm$ 0.012 & 0.94 & 0.253 $\pm$ 0.032 & 1.00 \\
+FlowSpec & 0.050 $\pm$ 0.013 & 0.27 & 0.051 $\pm$ 0.013 & 0.27 & 0.050 $\pm$ 0.012 & 0.28 & 0.093 $\pm$ 0.017 & 0.98 \\
+Forest & 0.105 $\pm$ 0.018 & 0.40 & 0.595 $\pm$ 0.031 & 1.00 & 0.589 $\pm$ 0.029 & 1.00 & 0.247 $\pm$ 0.023 & 1.00 \\
+Two-level & 0.050 $\pm$ 0.013 & 0.31 & 0.051 $\pm$ 0.013 & 0.31 & 0.082 $\pm$ 0.013 & 0.40 & 0.012 $\pm$ 0.006 & 0.81 \\
+\bottomrule
+\end{tabular}
+\end{table*}

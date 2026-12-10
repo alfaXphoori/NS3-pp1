@@ -1,0 +1,71 @@
+# POST HOC re-analysis of campaign 14's install-latency cells (NOT registered; written after campaign 17's review). Window (10, 40] s split at t_m = first_mitigate_time of each run (it includes the N one-second windows of delay): segment A = 10 < t <= t_m, segment B = t_m < t <= 40. CDR = 1 - legit throughput in the segment / the attacker-free reference's (r14l_ubase_L30_none, same seed, same bins), mean over 30 seeds (2101-2130).
+# FQ-host (inline) is cut at the segment boundary of the FS-any+FQ-host stack of the same seed and N; segment B of a run whose decision never took effect (first_mitigate_time = -1) is skipped; whole = whole-window CDR (reproduces papers/paper1/tables/table_r14_latency.tex).
+# columns: flood | design | N | whole CDR | segment-A CDR | segment-B CDR | mean segment-A length (s) | seeds A/B
+dist | fsany | 0 | +0.0002 | +0.0223 | -0.0016 | 2.03 | 30/30
+dist | pablip | 0 | +0.0059 | +0.2877 | -0.0148 | 2.03 | 30/30
+dist | aggsig | 0 | +0.0254 | +0.1831 | +0.0136 | 2.03 | 30/30
+dist | fsanyfq | 0 | +0.0000 | +0.0030 | -0.0002 | 2.03 | 30/30
+dist | fqhost | 0 | +0.0463 | +0.0450 | +0.0464 | 2.03 | 30/30
+dist | fsany | 5 | +0.0664 | +0.6370 | -0.1090 | 7.03 | 30/30
+dist | pablip | 5 | +0.0866 | +0.7676 | -0.1226 | 7.03 | 30/30
+dist | aggsig | 5 | +0.1983 | +0.7257 | +0.0362 | 7.03 | 30/30
+dist | fsanyfq | 5 | +0.0007 | +0.0607 | -0.0179 | 7.03 | 30/30
+dist | fqhost | 5 | +0.0463 | +0.0624 | +0.0412 | 7.03 | 30/30
+dist | fsany | 10 | +0.2319 | +0.7654 | -0.1279 | 12.03 | 30/30
+dist | pablip | 10 | +0.2606 | +0.8425 | -0.1318 | 12.03 | 30/30
+dist | aggsig | 10 | +0.5350 | +0.8181 | +0.3439 | 12.03 | 30/30
+dist | fsanyfq | 10 | +0.0037 | +0.0461 | -0.0250 | 12.03 | 30/30
+dist | fqhost | 10 | +0.0463 | +0.0582 | +0.0381 | 12.03 | 30/30
+oog40 | fsany | 0 | +0.0008 | +0.0300 | -0.0039 | 3.93 | 30/30
+oog40 | pablip | 0 | +0.4791 | +0.2144 | +0.5193 | 3.93 | 30/30
+oog40 | aggsig | 0 | +0.7429 | +0.2468 | +0.8187 | 3.93 | 30/30
+oog40 | fsanyfq | 0 | +0.0001 | +0.0008 | -0.0001 | 3.93 | 30/30
+oog40 | fqhost | 0 | +0.0614 | +0.0568 | +0.0620 | 3.93 | 30/30
+oog40 | fsany | 5 | +0.0455 | +0.4574 | -0.1301 | 8.93 | 30/30
+oog40 | pablip | 5 | +0.5809 | +0.5611 | +0.5890 | 8.93 | 30/30
+oog40 | aggsig | 5 | +0.7567 | +0.5639 | +0.8386 | 8.93 | 30/30
+oog40 | fsanyfq | 5 | +0.0007 | +0.0180 | -0.0067 | 8.93 | 30/30
+oog40 | fqhost | 5 | +0.0614 | +0.0725 | +0.0564 | 8.93 | 30/30
+oog40 | fsany | 10 | +0.1720 | +0.6081 | -0.2089 | 13.93 | 30/30
+oog40 | pablip | 10 | +0.6380 | +0.6747 | +0.6052 | 13.93 | 30/30
+oog40 | aggsig | 10 | +0.7660 | +0.6761 | +0.8441 | 13.93 | 30/30
+oog40 | fsanyfq | 10 | +0.0054 | +0.0342 | -0.0201 | 13.93 | 30/30
+oog40 | fqhost | 10 | +0.0614 | +0.0691 | +0.0540 | 13.93 | 30/30
+split15 | fsany | 0 | +0.0007 | +0.0247 | -0.0031 | 3.80 | 30/30
+split15 | pablip | 0 | +0.0052 | +0.1169 | -0.0119 | 3.80 | 30/30
+split15 | aggsig | 0 | +0.7379 | +0.2333 | +0.8117 | 3.80 | 30/30
+split15 | fsanyfq | 0 | +0.0000 | +0.0049 | -0.0007 | 3.80 | 30/30
+split15 | fqhost | 0 | +0.0114 | +0.0138 | +0.0110 | 3.80 | 30/30
+split15 | fsany | 5 | +0.0444 | +0.4544 | -0.1264 | 8.80 | 30/30
+split15 | pablip | 5 | +0.0561 | +0.5309 | -0.1414 | 8.80 | 30/30
+split15 | aggsig | 5 | +0.7537 | +0.5620 | +0.8331 | 8.80 | 30/30
+split15 | fsanyfq | 5 | +0.0003 | +0.0111 | -0.0043 | 8.80 | 30/30
+split15 | fqhost | 5 | +0.0114 | +0.0124 | +0.0110 | 8.80 | 30/30
+split15 | fsany | 10 | +0.1689 | +0.6093 | -0.2087 | 13.80 | 30/30
+split15 | pablip | 10 | +0.1845 | +0.6583 | -0.2215 | 13.80 | 30/30
+split15 | aggsig | 10 | +0.7650 | +0.6781 | +0.8392 | 13.80 | 30/30
+split15 | fsanyfq | 10 | +0.0022 | +0.0089 | -0.0035 | 13.80 | 30/30
+split15 | fqhost | 10 | +0.0114 | +0.0113 | +0.0115 | 13.80 | 30/30
+
+# key comparison: FS-any+FQ-host minus FQ-host, same bins, paired by seed (mean [95% t CI]); negative = the stack has the lower CDR
+dist | N=0 | stack seg-A CDR +0.0030 vs FQ-host +0.0450 | A: -0.0421 [-0.0471, -0.0371] (n=30) | B: -0.0466 [-0.0521, -0.0412] (n=30) | whole: -0.0463 [-0.0515, -0.0412] (n=30)
+dist | N=5 | stack seg-A CDR +0.0607 vs FQ-host +0.0624 | A: -0.0017 [-0.0024, -0.0011] (n=30) | B: -0.0591 [-0.0657, -0.0525] (n=30) | whole: -0.0457 [-0.0508, -0.0406] (n=30)
+dist | N=10 | stack seg-A CDR +0.0461 vs FQ-host +0.0582 | A: -0.0121 [-0.0128, -0.0114] (n=30) | B: -0.0631 [-0.0712, -0.0550] (n=30) | whole: -0.0426 [-0.0474, -0.0378] (n=30)
+oog40 | N=0 | stack seg-A CDR +0.0008 vs FQ-host +0.0568 | A: -0.0560 [-0.0610, -0.0511] (n=30) | B: -0.0620 [-0.0690, -0.0550] (n=30) | whole: -0.0614 [-0.0676, -0.0551] (n=30)
+oog40 | N=5 | stack seg-A CDR +0.0180 vs FQ-host +0.0725 | A: -0.0544 [-0.0578, -0.0510] (n=30) | B: -0.0632 [-0.0715, -0.0548] (n=30) | whole: -0.0607 [-0.0668, -0.0545] (n=30)
+oog40 | N=10 | stack seg-A CDR +0.0342 vs FQ-host +0.0691 | A: -0.0349 [-0.0373, -0.0325] (n=30) | B: -0.0742 [-0.0844, -0.0640] (n=30) | whole: -0.0561 [-0.0615, -0.0506] (n=30)
+split15 | N=0 | stack seg-A CDR +0.0049 vs FQ-host +0.0138 | A: -0.0089 [-0.0109, -0.0069] (n=30) | B: -0.0118 [-0.0139, -0.0096] (n=30) | whole: -0.0114 [-0.0133, -0.0095] (n=30)
+split15 | N=5 | stack seg-A CDR +0.0111 vs FQ-host +0.0124 | A: -0.0013 [-0.0020, -0.0005] (n=30) | B: -0.0152 [-0.0179, -0.0125] (n=30) | whole: -0.0111 [-0.0130, -0.0093] (n=30)
+split15 | N=10 | stack seg-A CDR +0.0089 vs FQ-host +0.0113 | A: -0.0023 [-0.0032, -0.0015] (n=30) | B: -0.0150 [-0.0181, -0.0120] (n=30) | whole: -0.0092 [-0.0108, -0.0076] (n=30)
+
+# reproduction check: 39 whole-window cells vs papers/paper1/tables/table_r14_latency.tex (3 decimals): max |difference| = 0.000
+# stack-vs-FQ-host boundary check: share of (seed, N) with identical first_mitigate_time across FS-any, Two-level, Pol-sig and the stack
+dist | N=0 | 30 of 30 seeds identical
+dist | N=5 | 30 of 30 seeds identical
+dist | N=10 | 30 of 30 seeds identical
+oog40 | N=0 | 30 of 30 seeds identical
+oog40 | N=5 | 30 of 30 seeds identical
+oog40 | N=10 | 30 of 30 seeds identical
+split15 | N=0 | 30 of 30 seeds identical
+split15 | N=5 | 30 of 30 seeds identical
+split15 | N=10 | 30 of 30 seeds identical

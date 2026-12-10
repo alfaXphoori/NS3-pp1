@@ -1,0 +1,55 @@
+== Non-attack traffic alone (seed 9001, 80 users + 4 background nodes, windows 3-38 s); users = 10.2/16 only
+  u users only: offered 10.11 Mb/s; per-source mean 32.8, peak 59 pps
+  u: offered 10.54 Mb/s; packet rate mean 1903, max 2610 pps; per-source peak 74 pps; 328 B class 1.54 Mb/s mean, 2.24 max
+  v users only: offered 10.19 Mb/s; per-source mean 34.0, peak 59 pps
+  v: offered 10.33 Mb/s; packet rate mean 1895, max 2394 pps; per-source peak 74 pps; 328 B class 1.54 Mb/s mean, 2.24 max
+
+== M1 per-source limit (theta = 82 pps; also 515 pps): host rate A / (N_a L) and N* = A / (theta L)
+  60 Mb/s of 300 B payloads, theta 515: N* = 49 hosts; pps per host 30: 833, 60: 417, 100: 250, 300: 83, 500: 50, 1000: 25
+  60 Mb/s of 300 B payloads, theta 82: N* = 305 hosts; pps per host 30: 833, 60: 417, 100: 250, 300: 83, 500: 50, 1000: 25
+  60 Mb/s of 1024 B payloads, theta 515: N* = 14 hosts; pps per host 30: 244, 60: 122, 100: 73, 300: 24, 500: 15, 1000: 7
+  60 Mb/s of 1024 B payloads, theta 82: N* = 89 hosts; pps per host 30: 244, 60: 122, 100: 73, 300: 24, 500: 15, 1000: 7
+  u: non-attack peak 74 pps (theta = 1.1 x this, rounded up); users' peak 59 pps -> users blocked iff speed-up x > 1.39
+  v: non-attack peak 74 pps (theta = 1.1 x this, rounded up); users' peak 59 pps -> users blocked iff speed-up x > 1.39
+
+== M2 length rule floor: users' 328 B byte share (users only, as CDR)
+  u: 0.148
+  v: 0.151
+
+== M3 FQ-host (max-min over measured user demands and N_a hosts at A / N_a, C = 20 Mb/s)
+  u: 15: 0.000, 30: 0.080, 40: 0.153, 60: 0.279, 100: 0.432, 300: 0.725, 500: 0.819, 1000: 0.902
+  v: 15: 0.000, 30: 0.070, 40: 0.141, 60: 0.268, 100: 0.425, 300: 0.721, 500: 0.817, 1000: 0.902
+
+== M4 trigger per view (even four-way split; mean / max pps per view over 12-18 s, flood + users)
+  dist     views [2132, 2159, 1853, 1903] (max 2325): at 3000 never, at 750 fires
+  distz    views [6682, 6714, 5838, 5885] (max 7033): at 3000 fires, at 750 fires
+  n100     views [6298, 6305, 6223, 6224] (max 6668): at 3000 fires, at 750 fires
+  oog40    views [1166, 1139, 1113, 1028] (max 1492): at 3000 never, at 750 fires
+  split15  views [1105, 1220, 1134, 975] (max 1690): at 3000 never, at 750 fires
+  ubase_even       per-view mean [450, 413, 446, 434], max [708, 652, 685, 583]; views firing (F mean above, p peaks only, - never) P ---- Q ---- H --pF
+  ubase_w4321      per-view mean [697, 556, 341, 153], max [1026, 781, 584, 263]; views firing (F mean above, p peaks only, - never) P ---- Q pp-- H ----
+  udist_a7111      per-view mean [5218, 984, 908, 922], max [5374, 1137, 1026, 1011]; views firing (F mean above, p peaks only, - never) P F--- Q FFFF H FFFF
+  udist_w4321      per-view mean [3103, 2476, 1609, 834], max [3260, 2613, 1740, 886]; views firing (F mean above, p peaks only, - never) P F--- Q FFFF H FFFF
+  usplit15_a7111   per-view mean [2689, 668, 501, 578], max [3572, 846, 799, 897]; views firing (F mean above, p peaks only, - never) P p--- Q Fppp H F-pF
+  usplit15_w4321   per-view mean [1618, 1576, 846, 386], max [2026, 2057, 1330, 595]; views firing (F mean above, p peaks only, - never) P ---- Q FFF- H FFFF
+  vbase_even       per-view mean [480, 391, 398, 462], max [647, 558, 549, 696]; views firing (F mean above, p peaks only, - never) P ---- Q ---- H ---F
+  vbase_w4321      per-view mean [716, 520, 341, 156], max [1028, 721, 528, 252]; views firing (F mean above, p peaks only, - never) P ---- Q p--- H ----
+  vdist_a7111      per-view mean [5473, 1252, 1155, 1214], max [5648, 1344, 1365, 1340]; views firing (F mean above, p peaks only, - never) P F--- Q FFFF H FFFF
+  vdist_w4321      per-view mean [3591, 2727, 1805, 971], max [3833, 2873, 2035, 1052]; views firing (F mean above, p peaks only, - never) P F--- Q FFFF H FFFF
+  vsplit15_a7111   per-view mean [2851, 862, 680, 795], max [3788, 1146, 1100, 1012]; views firing (F mean above, p peaks only, - never) P p--- Q FFpF H FpFF
+  vsplit15_w4321   per-view mean [1944, 1752, 994, 497], max [2464, 2359, 1469, 746]; views firing (F mean above, p peaks only, - never) P ---- Q FFF- H FFFF
+  share-scaled 1200/900/600/300 vs users' 4:3:2:1 peaks (u 1026/781/584/263, v 1028/721/528/252): headroom u +17%, +15%, +3%, +14%
+
+== M5 sampled telemetry (users alone; trigger 3000 pps; per-source theta 82 pps)
+  u 1:100 w=1s: P(users fire the trigger) per window 0.018, in a 30 s window 0.43; per-user flag probability per window 0.279 (mean user 33 pps)
+  u 1:1000 w=1s: P(users fire the trigger) per window 0.133, in a 30 s window 0.99; per-user flag probability per window 0.032 (mean user 33 pps)
+  u 1:1000 w=5s: P(users fire the trigger) per window 0.036, in a 30 s window 0.20; per-user flag probability per window 0.151 (mean user 33 pps)
+  v 1:100 w=1s: P(users fire the trigger) per window 0.017, in a 30 s window 0.41; per-user flag probability per window 0.288 (mean user 34 pps)
+  v 1:1000 w=1s: P(users fire the trigger) per window 0.132, in a 30 s window 0.99; per-user flag probability per window 0.033 (mean user 34 pps)
+  v 1:1000 w=5s: P(users fire the trigger) per window 0.037, in a 30 s window 0.20; per-user flag probability per window 0.156 (mean user 34 pps)
+  distz host (833 pps): flagged per 1 s window at 1:100 1.000, at 1:1000 0.565
+  n100 host (250 pps): flagged per 1 s window at 1:100 0.918, at 1:1000 0.221
+
+== M6 rate action (R = 2.5 Mb/s on the 328 B class; users only, as CDR)
+  u: users' 328 B class 1.54 Mb/s; kept 0.062 Mb/s; floor 0.146 (discard 0.152)
+  v: users' 328 B class 1.54 Mb/s; kept 0.062 Mb/s; floor 0.145 (discard 0.151)

@@ -22,6 +22,7 @@
 #include <cstdint>
 #include <map>
 #include <set>
+#include <vector>
 
 namespace ns3
 {
@@ -236,6 +237,81 @@ class MitigationPolicy : public Object
     /** อัตราเติม token (bit/s) ของ signature limiter ปัจจุบัน (ใช้บันทึก CSV) */
     double GetSignatureRateBps() const;
 
+    // ---- FlowSpec-style discard rule (round 8) ค่าเริ่มต้นปิด ----
+
+    /**
+     * controller เรียกทุก window ที่ trigger ยิง เพื่อกำหนดกฎทิ้งแบบ FlowSpec:
+     * dst + UDP (โปรโตคอล 17) + พอร์ตปลายทาง + ความยาว IP ในช่วง [lenLo, lenHi] (รวมปลายทั้งสอง)
+     */
+    void SetFlowspecRule(Ipv4Address dst, uint16_t dstPort, uint32_t lenLo, uint32_t lenHi);
+
+    /**
+     * campaign 22: FlowSpec traffic-rate action. bps > 0: a packet that matches the active rule is admitted while
+     * a token bucket (rate bps, depth max(bps * 0.1 s / 8, 1500) bytes, one bucket for the global rule and one per
+     * view in per-view mode, full when the rule becomes active) has tokens for it, and dropped otherwise (drop
+     * counters as for discard). 0 (default) = discard action, behaviour unchanged. Call before the run starts.
+     */
+    void SetFlowspecRateLimit(uint64_t bps);
+
+    /** controller เรียกทุก window เพื่อเปิด/ปิดกฎ FlowSpec */
+    void SetFlowspecActive(bool active);
+
+    /** กฎ FlowSpec ทำงานอยู่ใน window ปัจจุบันหรือไม่ */
+    bool FlowspecActive() const;
+
+    /**
+     * เรียกโดยคิวกับทุกแพ็กเก็ตที่ผ่านด่านก่อนหน้า คืน false (= ทิ้ง) เมื่อแพ็กเก็ตตรงกฎทุกเงื่อนไข
+     * การทิ้งนับแบบเดียวกับ AdmitSignature (deterministic ไม่ใช้ RNG)
+     * \param ipLen ความยาวแพ็กเก็ตระดับ IP (รวม IP header)
+     */
+    bool AdmitFlowspec(Ipv4Address src,
+                       Ipv4Address dst,
+                       uint8_t proto,
+                       uint16_t dstPort,
+                       uint32_t ipLen);
+
+    // ---- Per-view FlowSpec rules (campaign 21) default off (view count 0 = single rule above) ----
+
+    /** Number of ingress views; 0 (default) = use the single FlowSpec rule. Resets all per-view rules. */
+    void SetFlowspecViewCount(uint32_t k);
+
+    /** Map a source address to its view index (sources not in the map belong to view 0). */
+    void SetSourceView(Ipv4Address src, uint32_t view);
+
+    /** Install the rule of view k (same fields as SetFlowspecRule). */
+    void SetFlowspecRuleView(uint32_t k, Ipv4Address dst, uint16_t dstPort, uint32_t lenLo, uint32_t lenHi);
+
+    /** Switch the rule of view k on or off. */
+    void SetFlowspecActiveView(uint32_t k, bool active);
+
+    /** campaign 23: true = each active view rule is installed at every ingress (network-wide FlowSpec);
+     *  a packet is checked against every active rule, the lowest-index match applies, and the rate action
+     *  uses one bucket per (rule, ingress of the source). false (default) = only the source view's rule. */
+    void SetFlowspecGlobalScope(bool global);
+
+    /** campaign 27: the copy of view k's rule seen at the OTHER ingresses (network-wide scope only). Once called,
+     *  remote mode is on: a packet from view v is checked against view v's own current rule and against the remote
+     *  copies of every other view's rule. Never called (default) = every ingress sees the current rules (unchanged). */
+    void SetFlowspecRemoteView(uint32_t k, Ipv4Address dst, uint16_t dstPort, uint32_t lenLo, uint32_t lenHi,
+                               bool active);
+
+    // ---- Port allow-list (round 15) always-on, detector-free; default off ----
+
+    /**
+     * Activate the port ACL: drop every UDP packet to dst whose destination port is in ports.
+     * Always on once set (no detector involved).
+     */
+    void SetPortAcl(Ipv4Address dst, std::vector<uint16_t> ports);
+
+    /** Whether the port ACL has been set */
+    bool PortAclActive() const;
+
+    /**
+     * Called by the queue for each packet that passed the earlier stages; returns false (= drop) when
+     * the packet is UDP to the ACL destination on a listed port. Drops are counted like AdmitFlowspec.
+     */
+    bool AdmitPortAcl(Ipv4Address src, Ipv4Address dst, uint8_t proto, uint16_t dstPort);
+
   private:
     double m_lambda;                     //!< ความก้าวร้าวของมาตรการตอบโต้ [0,1]
     std::set<Ipv4Address> m_flagged;     //!< ต้นทางที่ถูกตราหน้าอยู่ในหน้าต่างปัจจุบัน
@@ -292,6 +368,43 @@ class MitigationPolicy : public Object
     bool m_sigActive;         //!< limiter ทำงานใน window ปัจจุบันหรือไม่
     double m_sigTokens;       //!< token คงเหลือ (byte)
     double m_sigLastSec;      //!< เวลา (วินาที) ที่อัปเดต token ล่าสุด
+
+    // ---- FlowSpec rule ----
+    Ipv4Address m_fsDst;      //!< ปลายทางของกฎ
+    uint16_t m_fsPort;        //!< พอร์ตปลายทางของกฎ (UDP)
+    uint32_t m_fsLenLo;       //!< ความยาว IP ต่ำสุด (byte) รวมค่านี้
+    uint32_t m_fsLenHi;       //!< ความยาว IP สูงสุด (byte) รวมค่านี้
+    bool m_fsActive;          //!< กฎทำงานใน window ปัจจุบันหรือไม่
+    double m_fsRateBps;       //!< campaign 22: rate action (bit/s), 0 = discard
+    double m_fsDepth;         //!< campaign 22: bucket depth (byte)
+    double m_fsTokens;        //!< campaign 22: bucket of the global rule (byte)
+    double m_fsLastSec;       //!< campaign 22: time of the last update of the global bucket (s)
+
+    // ---- Per-view FlowSpec rules ----
+    /** one FlowSpec rule per ingress view */
+    struct ViewRule
+    {
+        Ipv4Address dst;  //!< rule destination
+        uint16_t port;    //!< rule destination port (0 = any)
+        uint32_t lenLo;   //!< minimum IP length (inclusive)
+        uint32_t lenHi;   //!< maximum IP length (inclusive)
+        bool active;      //!< rule on in the current window
+        double tokens = 0.0;  //!< campaign 22: rate-action bucket (byte)
+        double lastSec = 0.0; //!< campaign 22: time of the last bucket update (s)
+    };
+
+    std::vector<ViewRule> m_fsViews;                //!< empty = per-view mode off
+    bool m_fsGlobal = false;                        //!< campaign 23: per-view rules installed network-wide
+    bool m_fsRemoteOn = false;                      //!< campaign 27: other ingresses use m_fsRemote
+    std::vector<ViewRule> m_fsRemote;               //!< campaign 27: delayed copy of each view rule
+    std::vector<double> m_fsgTokens;                //!< campaign 23: bucket per (rule k, ingress v), index k*K+v
+    std::vector<double> m_fsgLast;                  //!< campaign 23: last update per (rule k, ingress v)
+    std::map<Ipv4Address, uint32_t> m_srcView;      //!< source -> view index
+
+    // ---- Port ACL ----
+    Ipv4Address m_paDst;                //!< ACL destination
+    std::vector<uint16_t> m_paPorts;    //!< dropped UDP destination ports
+    bool m_paActive;                    //!< ACL set (always-on)
 };
 
 /**

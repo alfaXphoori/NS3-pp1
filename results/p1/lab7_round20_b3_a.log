@@ -1,0 +1,28 @@
+[resume] found 0 stored runs
+[r20:a] cells: 24
+[r20:a] r20a_udistz_none                             seeds=2711..2715
+[r20:a] r20a_udistz_fqhost                           seeds=2711..2715
+[r20:a] r20a_udistz_fsanyfq                          seeds=2711..2715
+[r20:a] r20a_udistz_pablip                           seeds=2711..2715
+[r20:a] r20a_udistz_thrppsc                          seeds=2711..2715
+[r20:a] r20a_udistz_ppsaclc                          seeds=2711..2715
+[r20:a] r20a_un100_none                              seeds=2711..2715
+[r20:a] r20a_un100_fqhost                            seeds=2711..2715
+[r20:a] r20a_un100_fsanyfq                           seeds=2711..2715
+[r20:a] r20a_un100_pablip                            seeds=2711..2715
+[r20:a] r20a_un100_thrppsc                           seeds=2711..2715
+[r20:a] r20a_un100_ppsaclc                           seeds=2711..2715
+[r20:a] r20a_vdistz_none                             seeds=2711..2715
+[r20:a] r20a_vdistz_fqhost                           seeds=2711..2715
+[r20:a] r20a_vdistz_fsanyfq                          seeds=2711..2715
+[r20:a] r20a_vdistz_pablip                           seeds=2711..2715
+[r20:a] r20a_vdistz_thrppsc                          seeds=2711..2715
+[r20:a] r20a_vdistz_ppsaclc                          seeds=2711..2715
+[r20:a] r20a_vn100_none                              seeds=2711..2715
+[r20:a] r20a_vn100_fqhost                            seeds=2711..2715
+[r20:a] r20a_vn100_fsanyfq                           seeds=2711..2715
+[r20:a] r20a_vn100_pablip                            seeds=2711..2715
+[r20:a] r20a_vn100_thrppsc                           seeds=2711..2715
+[r20:a] r20a_vn100_ppsaclc                           seeds=2711..2715
+[r20:a] DONE: 120 runs (new 120, skipped 0)
+[r20:a] results: results/p1/lab7_round20_b3_a_summary.csv

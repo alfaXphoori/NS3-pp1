@@ -1,0 +1,20 @@
+[resume] found 0 stored runs
+[r20:l] cells: 16
+[r20:l] r20l_ubase_L30_none                          seeds=2711..2715
+[r20:l] r20l_usplit15_L30_none                       seeds=2711..2715
+[r20:l] r20l_usplit15_L30_fqhost                     seeds=2711..2715
+[r20:l] r20l_usplit15_L30_fsanyfq                    seeds=2711..2715
+[r20:l] r20l_usplit15_L30_fsanyfq_d10                seeds=2711..2715
+[r20:l] r20l_usplit15_L30_fsany_d10                  seeds=2711..2715
+[r20:l] r20l_uoog40_L30_none                         seeds=2711..2715
+[r20:l] r20l_uoog40_L30_fqhost                       seeds=2711..2715
+[r20:l] r20l_uoog40_L30_fsanyfq                      seeds=2711..2715
+[r20:l] r20l_uoog40_L30_fsanyfq_d10                  seeds=2711..2715
+[r20:l] r20l_uoog40_L30_fsany_d10                    seeds=2711..2715
+[r20:l] r20l_ub100_L30_none                          seeds=2711..2715
+[r20:l] r20l_ub100_L30_fqhost                        seeds=2711..2715
+[r20:l] r20l_ub100_L30_fsanyfq                       seeds=2711..2715
+[r20:l] r20l_ub100_L30_fsanyfq_d10                   seeds=2711..2715
+[r20:l] r20l_ub100_L30_fsany_d10                     seeds=2711..2715
+[r20:l] DONE: 80 runs (new 80, skipped 0)
+[r20:l] results: results/p1/lab7_round20_b3_l_summary.csv

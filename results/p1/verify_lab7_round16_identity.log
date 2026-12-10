@@ -1,0 +1,12 @@
+# round 16 harness change (child FqCoDel takes --fqFlows); old = binary of e86baec, new = working tree; seed 1901, simTime 40
+# A: flowspec-any + fqhost, u distz 8 s; B: fq_host --fqFlows=65536; C: A with --fqFlows=65536 (new only)
+A_old rc=0
+A_new rc=0
+B_old rc=0
+B_new rc=0
+C_new rc=0
+A summary byte-identical
+A timeseries byte-identical
+B summary byte-identical
+B timeseries byte-identical
+C: --fqFlows=65536 changes fsanyfq output (flag reaches the child FqCoDel)

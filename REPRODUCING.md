@@ -13,9 +13,9 @@ There are three levels. Each one builds confidence in a different layer:
 |---|---|---|---|
 | 1. Analysis | statistics, Tables I–II, Figs. 1–6, the PDF | committed CSVs and model files only | minutes |
 | 2. Spot check | seed 1 (or 301) of **every** campaign cell, compared row-by-row | a built Lab 7 binary | about 30 minutes |
-| 3. Full rerun | training data, both models, all 6,630 campaign runs, then level 1 | a built Lab 7 binary | many hours (see §6) |
+| 3. Full rerun | training data, both models, all campaign runs (§6, §14, §15), then level 1 | a built Lab 7 binary | many hours (see §6) |
 
-The top summary table covers rounds 1–3; Round 7 main-paper tables, figures, and addenda (the primary dataset for `main.pdf`) are detailed in §14. Paper 2 (feedback-induced shift) has its own campaign and gates; see §8.
+The top summary table covers rounds 1–3; Round 7 main-paper tables, figures, and addenda (the primary dataset for `main.pdf`) are detailed in §14; round 8 (robustness checks) is in §15. Paper 2 (feedback-induced shift) has its own campaign and gates; see §8.
 
 Run all commands from the ns-3 root **inside the container**
 (`/workspace/ns-3-allinone/ns-3-dev`), unless a step says otherwise.
@@ -63,7 +63,7 @@ On 2026-10-17 Tables I, III and IV were regenerated with attack-window columns,
 so no earlier byte-identity record for them applies. Tables V and VI, the
 supplement tables and the round-3 campaign are new (§10).
 
-Not yet verified: a full rerun of all 6,630 campaign runs, and an image whose
+Not yet verified: a full rerun of all campaign runs (§6, §14, §15), and an image whose
 `ubuntu:24.04` base is pulled fresh from Docker Hub rather than taken from
 the reference image (§2.2).
 
@@ -470,109 +470,6 @@ result is a new check, not a reproduction.
 whereas CrossCheck/iThenticate, which TNSM runs at submission, has them. The
 check does not assess AI-generated text.
 
-
----
-
-## 8. Paper 2 — feedback-induced shift (branch `p2/feedback-shift`)
-
-Paper 2 extends the Lab 7 testbed behind flags whose defaults leave paper 1
-byte-identical. Design: `docs/specs/2026-10-08-feedback-induced-shift-design.md`.
-Plan: `docs/plans/2026-10-08-feedback-induced-shift.md` (Task 11 is
-the campaign). Pilot: `docs/research/P2_PILOT.md`.
-
-**Seed blocks** (disjoint from paper 1's 1-30, 101-130, 201-215 and 301-330):
-m0 401-430; round r 401+100r to 430+100r (r = 1..4); ε sensitivity 901-930;
-evaluation 1001-1030.
-
-**Gates.** `tools/verify_lab7.sh` runs gates 1-8 and 10-14 by default. Gate 9
-reruns seed 1 of all three paper 1 campaigns (about 9 minutes) and runs only
-with `GATE9=1`:
-
-| Gate | Checks |
-|---|---|
-| 9 | default flags reproduce seed 1 of Stage B, Stage C+D and RQ5 (85/85, 108/108, 28/28 cells) |
-| 10 | UDP + static attacker: featureCsv of `none` and oracle λ=1 identical byte-for-byte |
-| 11 | flagged TCP users send less (Σ`pkt_rate` flagged vs no mitigation < 0.9 over 3 seeds; measured 0.736) |
-| 12a-c | `--holdoutEps=0` equals no flag byte-for-byte; ε=1 gives zero mitigation drops; exempt attack packets at ε=0.1 stay within one host's share |
-| 13a-b | no mitigation keeps the attacker at stage 0; stages 1 and 2 keep the nominal total rate |
-| 14 | IPW weights with p=1 on every row give the same model as no weights, and pass the round-trip |
-
-`tools/test_lab7_p2_flags.sh` covers the flag-conflict checks (plan Review
-Focus 1-3).
-
-**Campaign, in order.** Every command resumes: rerun it after a crash. Round r
-needs the model from round r-1. Run inside the container:
-
-```bash
-GATE9=1 bash tools/verify_lab7.sh && bash tools/test_lab7_p2_flags.sh
-
-# Step 2: m0 (210 runs)
-bash tools/run_lab7_loop.sh m0
-
-# Step 3: rounds 1-4 x 6 regimes (5,040 runs)
-for r in 1 2 3 4; do for g in naive oracle proposed noipw est robust; do
-  bash tools/run_lab7_loop.sh round $r $g || exit 1; done; done
-
-# Step 4: evaluation and counterfactuals (round 0 is shared, so fewer than 2,520 + 180 runs)
-for g in static naive oracle proposed noipw est robust; do for r in 0 1 2 4; do
-  bash tools/run_lab7_loop.sh eval $g $r || exit 1; done; done
-bash tools/run_lab7_loop.sh cf
-
-# Step 5: ε sensitivity on block 901
-for e in 0.05 0.10 0.20; do d=results/p2/eps${e/./}
-  mkdir -p $d/models $d/data && cp results/p2/campaign/models/m0*.txt $d/models/ && cp results/p2/campaign/data/m0.csv $d/data/
-  WORK=$d EPS=$e ROUND_SEED_BASE=901 bash tools/run_lab7_loop.sh round 1 proposed
-  WORK=$d bash tools/run_lab7_loop.sh eval proposed 1; done
-
-# Step 6: UDP control (paper 1 model as m0)
-U="WORK=results/p2/udp LEGIT_TRANSPORT=udp ATTACKER_MODE=static M0_OVERRIDE=results/p1/ids_model.txt"
-for g in static naive; do for r in 1 2; do env $U bash tools/run_lab7_loop.sh round $r $g; done; done
-env $U bash tools/run_lab7_loop.sh eval static 0
-env $U bash tools/run_lab7_loop.sh eval naive 2
-env $U bash tools/run_lab7_loop.sh cf
-
-# Step 7: gate 9 again, so the campaign ran on a binary that still gives paper 1
-GATE9=1 bash tools/verify_lab7.sh
-```
-
-On the reference machine (JOBS=4, code `e46a028`) the campaign took 9 h 08 min
-(2026-10-08 16:53 to 2026-10-09 02:01 UTC). Step 3 took 4 h 25 min and Step 4
-2 h 55 min. JOBS=8 is not faster (`P2_PILOT.md`).
-
-**Analysis.**
-
-```bash
-# pre-registered spiral criterion (spec §7) -> spiral.csv, spiral_verdict.csv
-python3 tools/p2_stats.py --work results/p2/campaign --out results/p2/campaign/spiral.csv
-
-# RQ1 shift: merge the per-run featureCsv of each label, then compare
-python3 tools/shift_metrics.py compare --treated <m0__sc> --control <cfnone__sc> --out results/p2/campaign/shift_<sc>_cfnone.csv [--impute]
-```
-
-The plan's Task 11 Step 8 has the full RQ1 loop: m0 against CF-none and
-against CF-frozen, CF-frozen against CF-none (`_user`), each with and without
-`--impute`, for both `results/p2/campaign` and `results/p2/udp`. That is 36 comparisons
-at the default `--boot 1000 --perm 200`. Run serially they take more than
-15 minutes each; 7 in parallel finished in about 1 h 50 min.
-
-The post-hoc FPR analysis, which excludes the window (attack_stop,
-attack_stop + 1] and was not pre-registered (see `HANDOFF.md` §11):
-
-```bash
-python3 tools/p2_posthoc.py --work results/p2/campaign --out results/p2/campaign/posthoc_fpr_boundary.csv
-```
-
-Before computing FPR it rebuilds each per-row TwoLevel decision. It stops if
-the counts differ from tp/fp/tn/fn in any run's summary.
-
-**What is committed** (`ef536a8`, `git add -f`, because `results/` is ignored):
-all models, `results/p2/campaign/{eval,cf}_summary.csv`, `spiral*.csv`, `shift_*.csv`,
-`data/*_summary.csv`, `results/p2/eps*/eval_summary.csv`,
-`results/p2/udp/*.csv` and `results/p2/campaign/posthoc_fpr_boundary.csv`. The per-run
-files under `runs/` and the merged training data `data/<regime>_r<r>.csv` are
-not committed. `p2_stats.py` needs the training data for the M criterion,
-while `shift_metrics.py` and `p2_posthoc.py` need the per-run featureCsv, so
-all three need Steps 2-6 rerun on a fresh clone.
 
 ---
 
@@ -1025,3 +922,916 @@ the supplement (twice if the labels changed):
 cd papers/paper1 && latexmk -pdf main.tex
 cd supplement && latexmk -pdf supplement.tex
 ```
+
+---
+
+## 15. Paper 1 round 8 (seeds 1501-1530)
+
+Round 8 answers the review panel after round 7: victim-link capacity, attack duration, attack-start jitter,
+10 legitimate users, forest replicates on the 10 Mb/s victim link, more out-of-grid attacks, a FlowSpec-style
+rule and TCP users. 262 cells x 30 seeds = 7,860 runs on a block no earlier analysis used. The cells and
+decision rules are fixed in `docs/plans/2026-12-02-p1-round8.md`, committed before any run (commit 4542af8).
+Do not change them after seeing results.
+
+**What changed in `labs/`.** `labs/lab7_closed_loop_ids.cc` gained `--attackJitter=<s>` (RNG stream 7000, drawn
+once per attacking node) and the defense `flowspec`. `labs/ids/mitigation-actuator.{h,cc}` gained the FlowSpec
+rule. With default flags the binary's output is byte-identical to round 7 (checked against round-7 seed 1401,
+row `r7_split15_none`). `tools/attack_window_metrics.py` gained `--win-hi` (default 18; the default output is
+unchanged).
+
+**Build.** In `/workspace/ns-3-allinone/ns-3-dev` of `ns3_container`:
+
+```bash
+cmake --build cmake-cache --target scratch_labs_lab7_closed_loop_ids -j 4
+```
+
+**Forests.** The runner stops if a model is missing: `results/p1/ids_model_adv.txt`,
+`results/p1/ids_model_adv_noshare.txt` and the replicate forests `results/p1/replicates/ids_model_adv_rs2.txt`
+to `ids_model_adv_rs11.txt` (training in §13).
+
+**Run.** One process per group, 10 groups; each writes its own
+`results/p1/lab7_round8_<group>_{summary,timeseries}.csv`:
+
+```bash
+GROUP=<group> bash tools/run_p1_round8.sh
+#   <group> = victimcap duration8 duration30 duration60 jitter users replicates oog flowspec tcp
+LIST=1 GROUP=<group> bash tools/run_p1_round8.sh   # prints the cells without running; no binary needed
+```
+
+Other env vars: `SEEDS=30`, `SEED_BASE=1500`, `PREFIX_BASE=results/p1/lab7_round8`, `SIMTIME=40`, `RESUME=1`
+(resumes without repeating finished `(scenario, seed)` pairs). Do not edit the script while it runs (§10).
+Running all 10 groups in parallel took about 3 hours on the author's 16 GB machine; memory ran low, so run
+fewer groups at a time on smaller machines.
+
+| Group | Cells | Content |
+|---|---:|---|
+| victimcap | 54 | `--serverRate` 5, 10, 20 Mb/s x (base, flash) none, and {evade, split15, oog40, finplain} x {none, pablip, b2ip, fqhost + `--serverQdisc=fqhost`} |
+| duration8, duration30, duration60 | 32 each | `--attackStop` 18, 40, 70 (simTime 40, 62, 92): base, flash none, and 5 attacks x {none, fq, fqhost, b2ip, pablip, pip} |
+| jitter | 25 | `--attackJitter=2` x 5 attacks x {none, fq, fqhost, b2ip, pablip} |
+| users | 16 | `--numClients=10`: base none, and {evade, dist, split15} x {none, fq, fqhost, b2ip, pablip} |
+| replicates | 30 | 10 Mb/s victim link x {evade, split15, finplain} x pablip with forests rs2..rs11 |
+| oog | 10 | {oog40p, oog50p} x {none, fqhost, hl1, b2ip, pablip} |
+| flowspec | 9 | six scenarios x flowspec, and 10 Mb/s victim link x {evade, split15, finplain} x flowspec |
+| tcp | 22 | `--legitTransport=tcp`: base, flash none, and {evade, dist, split15, finplain} x {none, fq, fqhost, b2ip, pablip} |
+
+**Analysis.**
+
+```bash
+python3 tools/p1_round8_analysis.py > results/p1/p1_round8_analysis.txt
+```
+
+It writes `results/p1/p1_round8_cells.csv`, `p1_round8_rules.txt`, `p1_round8_holm.txt`,
+`p1_round8_tost_r75.txt` and the supplement tables `tableS_r8_victimcap.tex`, `tableS_r8_robust.tex` and
+`tableS_r8_misc.tex`.
+
+---
+
+## 16. Paper 1 round 9 (seeds 1601-1630)
+
+Round 9 answers the review panel after round 8: synchronized attacker starts, signature baselines on the
+many-host cells, the FQ-host bucket count and TCP users. 135 cells x 30 seeds = 4,050 runs on a block no earlier
+analysis used. The cells and decision rules (R9-1 to R9-6) are fixed in `docs/plans/2026-12-03-p1-round9.md`,
+committed before any run (commit 93d06aa). No pilot ran on the block. Do not change them after seeing results.
+
+**What changed in `labs/`.** `labs/lab7_closed_loop_ids.cc` gained `--fqFlows=<n>` (FqCoDel Flows; default 1024).
+With default flags the binary's output is byte-identical to round 8 (harness check: seed 1501, 2 runs). A smoke
+test on seed 9001 (54 runs) was discarded. Neither is in any analysis.
+
+**Build.** In `/workspace/ns-3-allinone/ns-3-dev` of `ns3_container`:
+
+```bash
+cmake --build cmake-cache --target scratch_labs_lab7_closed_loop_ids -j 4
+```
+
+**Run.** One process per group, 4 groups; each writes its own
+`results/p1/lab7_round9_<group>_{summary,timeseries}.csv`:
+
+```bash
+GROUP=<group> bash tools/run_p1_round9.sh
+#   <group> = jit sync ingrid tcp
+```
+
+| Group | Cells | Content |
+|---|---:|---|
+| jit | 37 | attacker start jitter 2 s: base none, and {dist, oog40p, oog50p, oog40} x {none, fq, fqhost, fqhost64k, hl1, aggsig, flowspec, b2ip, pablip} |
+| sync | 36 | the same nine designs on the four scenarios, no jitter |
+| ingrid | 45 | jitter: flash crowd, evade, split15, finplain, finevade x nine designs |
+| tcp | 17 | jitter and `--legitTransport=tcp`: base none, and {dist, oog40p} x {none, fq, fqhost, hl1, aggsig, flowspec, b2ip, pablip} |
+
+**Analysis.**
+
+```bash
+python3 tools/p1_round9_analysis.py > results/p1/p1_round9_analysis.txt
+```
+
+It writes `results/p1/p1_round9_cells.csv`, `p1_round9_rules.txt`, `p1_round9_holm.txt` and the supplement tables
+`tableS_r9_jit.tex`, `tableS_r9_sync.tex`, `tableS_r9_ingrid.tex` and `tableS_r9_tcp.tex`.
+
+Without the time series (they are not committed), the same outputs come from the committed attack-window file:
+
+```bash
+python3 tools/p1_round9_analysis.py --aw-csv results/p1/lab7_round9_attackwindow.csv > results/p1/p1_round9_analysis.txt
+```
+
+## 17. Paper 1 round 10 (seeds 1701-1730)
+
+Plan, rules and cells: `docs/plans/2026-12-03-p1-round10.md` (committed in 8933d27 before any run on the block; no
+pilot). Harness flag added for this round: `--flowspecAnyPort=1` (FlowSpec-any; default 0 is byte-identical to
+round 8 on seed 1501). 438 cells x 30 seeds = 13,140 runs.
+
+**Runs.** As for round 9 (build first), one group per process (8 groups):
+
+```bash
+for g in spread reps phase long crowd victim matrix ood; do GROUP=$g bash tools/run_p1_round10.sh; done
+```
+
+Each group writes `results/p1/lab7_round10_<group>_{summary,timeseries}.csv` and a log ending in
+`[r10:<group>] DONE`.
+
+**Analysis and tables.**
+
+```bash
+python3 tools/p1_round10_analysis.py > results/p1/p1_round10_analysis.txt      # from the time series
+python3 tools/p1_round10_analysis.py --aw-csv results/p1/lab7_round10_attackwindow.csv   # from committed files only
+python3 tools/p1_round10_tables.py
+```
+
+The analysis writes `p1_round10_cells.csv`, `p1_round10_rules.txt`, `p1_round10_holm.txt` (362 contrasts),
+`p1_round10_onset.csv` (time series only) and `lab7_round10_attackwindow.csv`. R10-6 reads the round-7 attack-window
+files `lab7_round7_attackwindow.csv` and `lab7_round7_addenda_attackwindow.csv`. Both modes give identical cells,
+Holm results and verdicts. The table script writes `papers/paper1/tables/table_r10_*.tex` and
+`papers/paper1/supplement/tables/tableS_r10_*.tex`.
+
+## 18. Paper 1 round 11 / campaign 11 (seeds 1801-1830)
+
+Plan: `docs/plans/2026-12-03-p1-round11.md` (sections 0-4 committed in c61213f before any run; addendum R11-4, section 5,
+committed in 7efc3b7 after the R11-1..R11-3 results and before any udistz run). Runner: `tools/run_p1_round11.sh`
+(no harness change). 183 cells + 19 addendum cells, 6,060 runs, none failed.
+
+```bash
+# inside ns3_container, /workspace/ns-3-allinone/ns-3-dev
+for g in core1 core2 reps users1 users2; do
+  GROUP=$g bash tools/run_p1_round11.sh > results/p1/lab7_round11_$g.log 2>&1 &
+done; wait
+# addendum R11-4, split by seed into six processes (same cells, different file prefixes)
+for i in 0 1 2 3 4 5; do
+  GROUP=users3 SEED_BASE=$((1800+5*i)) SEEDS=5 PREFIX_BASE=results/p1/lab7_round11_p$i     bash tools/run_p1_round11.sh > results/p1/lab7_round11_p${i}_users3.log 2>&1 &
+done; wait
+```
+
+Analysis and tables (host):
+
+```bash
+python tools/p1_round11_analysis.py > results/p1/p1_round11_analysis.txt   # from the time series (also onset)
+python tools/p1_round11_analysis.py --aw-csv results/p1/lab7_round11_attackwindow.csv --out-dir /tmp/r11
+python tools/p1_round11_tables.py
+```
+
+The `--aw-csv` run reproduces `p1_round11_cells.csv`, `p1_round11_holm.txt` and every rule verdict byte for byte from
+committed files; onset (`p1_round11_onset.csv`, seed-bootstrap CIs) needs the per-run time series, which are not
+committed and are regenerated by the runner from the recorded seeds.
+
+## 19. Paper 1 campaign 12 (seeds 1901-1930)
+
+Plan: `docs/plans/2026-12-03-p1-round12.md`, committed with the runner `tools/run_p1_round12.sh` and the harness flag
+`--flowspecDelay` (default 0, byte-identical with campaign 11) in 7f4852b before any run. 384 cells, 11,520 runs, none
+failed. Six groups (a3, a80a, a80b, load1, load2, reps) were split mid-campaign by seed block with
+`scratch/r12_rebalance.sh`; the helpers write `results/p1/lab7_round12_s2_*` and `_s3_*` with the same runner and cells.
+
+```bash
+# inside ns3_container, /workspace/ns-3-allinone/ns-3-dev (rebuild first: the harness changed)
+for g in a3 a80a a80b reps load1 load2 victim ramp trig80 delay; do
+  GROUP=$g bash tools/run_p1_round12.sh > results/p1/lab7_round12_$g.log 2>&1 &
+done; wait
+```
+
+Analysis and tables (host):
+
+```bash
+python tools/p1_round12_analysis.py                       # from the time series (also onset)
+python tools/p1_round12_analysis.py --aw-csv results/p1/lab7_round12_attackwindow.csv --out-dir /tmp/r12
+python tools/p1_round12_tables.py
+```
+
+The `--aw-csv` run reproduces `p1_round12_cells.csv`, `p1_round12_holm.txt` and `p1_round12_rules.txt` (all but its
+onset block) byte for byte from committed files; onset needs the per-run time series, regenerated by the runner from the recorded seeds.
+
+## 20. Paper 1 campaign 13 (seeds 2001-2030)
+
+Plan: `docs/plans/2026-12-04-p1-round13.md`, committed in 0e58f36 before any run, with the runner `tools/run_p1_round13.sh`.
+244 cells, 7,320 runs. New harness flags in `labs/lab7_closed_loop_ids.cc`: `--legitSizeMix`, `--attackSizeMix`,
+`--actDelay`, `--flowspecHold` and `--innerQdisc=fqhost` (with the flowspec defense); at their defaults the output is
+byte-identical with campaign 12. Six groups: `mix1`, `mix2`, `udp`, `spread`, `delay`, `long`. Options: `SEED_BASE`
+(default 2000), `SEEDS` (30), `PREFIX_BASE` (`results/p1/lab7_round13`); `LIST=1` prints the cells without running. `mix1` and `udp` were
+run as two seed blocks, the second with `PREFIX_BASE=results/p1/lab7_round13_s2_`.
+
+```bash
+# inside ns3_container, /workspace/ns-3-allinone/ns-3-dev (rebuild first: the harness changed)
+for g in mix2 spread delay long; do
+  GROUP=$g bash tools/run_p1_round13.sh > results/p1/lab7_round13_$g.log 2>&1 &
+done
+# mix1 and udp ran as two seed blocks: 2001-2015 under the default prefix, 2016-2030 under ..._s2
+for g in mix1 udp; do
+  GROUP=$g SEEDS=15 SEED_BASE=2000 bash tools/run_p1_round13.sh > results/p1/lab7_round13_$g.log 2>&1 &
+  GROUP=$g SEEDS=15 SEED_BASE=2015 PREFIX_BASE=results/p1/lab7_round13_s2 \
+    bash tools/run_p1_round13.sh > results/p1/lab7_round13_s2_$g.log 2>&1 &
+done; wait
+```
+
+Analysis and tables (host):
+
+```bash
+python tools/p1_round13_analysis.py                       # from the time series
+python tools/p1_round13_analysis.py --aw-csv results/p1/lab7_round13_attackwindow.csv --out-dir /tmp/r13
+python tools/p1_round13_tables.py
+python tools/p1_round10_ablation_table.py                 # supplement/tables/tableS_r10_ablations.tex from results/p1/p1_round10_cells.csv
+```
+
+The `--aw-csv` run reproduces `p1_round13_cells.csv`, `p1_round13_holm.txt` and `p1_round13_rules.txt` byte for byte
+(verified) from committed files. `p1_round13_tables.py` writes `papers/paper1/tables/table_r13_main.tex` and
+`table_r13_delay.tex` and the supplement tables `tableS_r13_long.tex` and `tableS_r13_cells.tex`.
+
+## 21. Paper 1 campaign 14 (seeds 2101-2130)
+
+Plan: `docs/plans/2026-12-04-p1-round14.md`, committed in d44ba87 before any run, with the runner `tools/run_p1_round14.sh`
+and the analysis `tools/p1_round14_analysis.py`. 290 cells, 8,700 runs, none failed. One new measurement in
+`labs/lab7_closed_loop_ids.cc` (application goodput of legitimate users, new last columns); every existing column is
+byte-identical with campaign 13. Harness gate: `results/p1/verify_lab7_round14.log` (31 of 31). Three groups: `t`
+(180 cells), `s` (67), `l` (43). Options: `SEED_BASE` (default 2100), `SEEDS` (30), `PREFIX_BASE`
+(`results/p1/lab7_round14`); `LIST=1` prints the cells without running. Time series (about 55 MB) are not committed;
+the runs regenerate them.
+
+From scratch, one runner per group is enough; the results are seed-deterministic, so run order and splitting do not matter:
+
+```bash
+# inside ns3_container, /workspace/ns-3-allinone/ns-3-dev (rebuild first: the harness changed)
+for g in t s l; do
+  GROUP=$g bash tools/run_p1_round14.sh > results/p1/lab7_round14_$g.log 2>&1 &
+done; wait
+```
+
+How the campaign was actually launched. First, with `tools/run_p1_round14.sh` (each line a background runner; `_s2` etc.
+are the helper prefixes `results/p1/lab7_round14_s2_<group>`):
+
+```bash
+GROUP=t SEEDS=8  SEED_BASE=2100 bash tools/run_p1_round14.sh                                        # prefix lab7_round14_t
+GROUP=t SEEDS=8  SEED_BASE=2108 PREFIX_BASE=results/p1/lab7_round14_s2 bash tools/run_p1_round14.sh
+GROUP=t SEEDS=7  SEED_BASE=2116 PREFIX_BASE=results/p1/lab7_round14_s3 bash tools/run_p1_round14.sh
+GROUP=t SEEDS=7  SEED_BASE=2123 PREFIX_BASE=results/p1/lab7_round14_s4 bash tools/run_p1_round14.sh
+GROUP=s SEEDS=15 SEED_BASE=2100 bash tools/run_p1_round14.sh
+GROUP=s SEEDS=15 SEED_BASE=2115 PREFIX_BASE=results/p1/lab7_round14_s2 bash tools/run_p1_round14.sh
+GROUP=l SEEDS=15 SEED_BASE=2100 bash tools/run_p1_round14.sh
+GROUP=l SEEDS=15 SEED_BASE=2115 PREFIX_BASE=results/p1/lab7_round14_s2 bash tools/run_p1_round14.sh
+```
+
+Mid-campaign the four group-T runners were stopped after their current run and relaunched with
+`tools/run_p1_round14_pop.sh` (a copy that adds `POP`, default `u v`; committed in c087abb before use): `POP=u` on the same
+four prefixes (the resume logic skips stored runs) and `POP=v` on new prefixes `_s5` (seeds 2101-2108), `_s6`
+(2109-2116), `_s7` (2117-2123), `_s8` (2124-2130):
+
+```bash
+POP=u GROUP=t SEEDS=8 SEED_BASE=2100 bash tools/run_p1_round14_pop.sh                               # also 2108/8 _s2, 2116/7 _s3, 2123/7 _s4
+POP=v GROUP=t SEEDS=8 SEED_BASE=2100 PREFIX_BASE=results/p1/lab7_round14_s5 bash tools/run_p1_round14_pop.sh
+POP=v GROUP=t SEEDS=8 SEED_BASE=2108 PREFIX_BASE=results/p1/lab7_round14_s6 bash tools/run_p1_round14_pop.sh
+POP=v GROUP=t SEEDS=7 SEED_BASE=2116 PREFIX_BASE=results/p1/lab7_round14_s7 bash tools/run_p1_round14_pop.sh
+POP=v GROUP=t SEEDS=7 SEED_BASE=2123 PREFIX_BASE=results/p1/lab7_round14_s8 bash tools/run_p1_round14_pop.sh
+```
+
+Later the `v` runners were split again with `tools/run_p1_round14_split.sh` (a further copy that adds `ALSO_DONE`, a list of
+summary files whose (cell, seed) rows count as done; committed in 945b57c before use). Each old runner kept the first
+half of its seed block, a new runner took the second half:
+
+```bash
+POP=v GROUP=t SEEDS=4 SEED_BASE=2100 PREFIX_BASE=results/p1/lab7_round14_s5  bash tools/run_p1_round14_split.sh
+POP=v GROUP=t SEEDS=4 SEED_BASE=2104 PREFIX_BASE=results/p1/lab7_round14_s9  ALSO_DONE=results/p1/lab7_round14_s5_t_summary.csv bash tools/run_p1_round14_split.sh
+POP=v GROUP=t SEEDS=4 SEED_BASE=2108 PREFIX_BASE=results/p1/lab7_round14_s6  bash tools/run_p1_round14_split.sh
+POP=v GROUP=t SEEDS=4 SEED_BASE=2112 PREFIX_BASE=results/p1/lab7_round14_s10 ALSO_DONE=results/p1/lab7_round14_s6_t_summary.csv bash tools/run_p1_round14_split.sh
+POP=v GROUP=t SEEDS=4 SEED_BASE=2116 PREFIX_BASE=results/p1/lab7_round14_s7  bash tools/run_p1_round14_split.sh
+POP=v GROUP=t SEEDS=3 SEED_BASE=2120 PREFIX_BASE=results/p1/lab7_round14_s11 ALSO_DONE=results/p1/lab7_round14_s7_t_summary.csv bash tools/run_p1_round14_split.sh
+POP=v GROUP=t SEEDS=4 SEED_BASE=2123 PREFIX_BASE=results/p1/lab7_round14_s8  bash tools/run_p1_round14_split.sh
+POP=v GROUP=t SEEDS=3 SEED_BASE=2127 PREFIX_BASE=results/p1/lab7_round14_s12 ALSO_DONE=results/p1/lab7_round14_s8_t_summary.csv bash tools/run_p1_round14_split.sh
+```
+
+The cells and seeds are unchanged by the splits and no (cell, seed) run was executed twice.
+
+Analysis and tables (host):
+
+```bash
+python tools/p1_round14_analysis.py                       # from the time series; writes results/p1/lab7_round14_attackwindow.csv,
+                                                          # p1_round14_cells.csv, p1_round14_holm.txt, p1_round14_rules.txt, p1_round14_posthoc.txt
+python tools/p1_round14_analysis.py --aw-csv results/p1/lab7_round14_attackwindow.csv --out-dir <dir> --prefix <dir>/none
+python tools/p1_round14_tables.py
+python tools/p1_round13_tables.py                         # now also writes supplement/tables/tableS_r13_main.tex and tableS_r13_delay.tex
+```
+
+The `--aw-csv` run (committed attack-window file) reproduces `p1_round14_cells.csv`, `p1_round14_holm.txt`,
+`p1_round14_posthoc.txt` and every verdict of `p1_round14_rules.txt` byte for byte; only the descriptive "legitimate
+packets dropped" lines of R14-4 print `nan`, because the drop counts are in the summary files, not in the attack-window
+file. Results commit: bf84240.
+
+## 22. Paper 1 campaign 15 (seeds 2201-2230)
+
+Plan: `docs/plans/2026-12-05-p1-round15.md`, committed in a63a9ad before any run, with the runner `tools/run_p1_round15.sh`
+and the analysis `tools/p1_round15_analysis.py`. 210 cells, 6,300 runs. New in `labs/lab7_closed_loop_ids.cc` and
+`labs/ids/mitigation-actuator.{h,cc}`: `--defense=portacl` (a detector-free UDP port allow-list) and `--fqMaxSize`.
+Harness gate: `results/p1/verify_lab7_round15.log` (31 of 31). Five groups: `d` (42 cells), `c` (53), `k` (48), `s` (41),
+`p` (26). Options as in campaign 14 (`SEED_BASE` default 2200). Time series are not committed; the runs regenerate them.
+
+Amendment A1 (plan section 9, d8726c9 and 2ffb7c5): the first group-S runner stopped at the 500-attacker cell because the
+harness capped the attacker count at 250. The cap was raised to 2,000 for non-reactive attackers; above 250 attacker nodes
+the attackers get /30 subnets and a second random-stream block. Runs with at most 250 attackers are byte-identical with the
+unamended binary (`results/p1/verify_lab7_round15_amend1.log`); the gate re-run on the amended binary passes 31 of 31
+(`results/p1/verify_lab7_round15_amend1_gate.log`). Rebuild before running.
+
+From scratch, one runner per group is enough; the results are seed-deterministic, so run order and splitting do not matter:
+
+```bash
+# inside ns3_container, /workspace/ns-3-allinone/ns-3-dev (rebuild first: the harness changed)
+for g in d c k s p; do
+  GROUP=$g bash tools/run_p1_round15.sh > results/p1/lab7_round15_$g.log 2>&1 &
+done; wait
+```
+
+How the campaign was actually launched (`R=results/p1/lab7_round15`; each line a background runner):
+
+```bash
+GROUP=d SEEDS=15 SEED_BASE=2200 bash tools/run_p1_round15.sh                       # also c and k the same way
+GROUP=d SEEDS=15 SEED_BASE=2215 PREFIX_BASE=${R}_s2 bash tools/run_p1_round15.sh    # also c and k
+GROUP=s bash tools/run_p1_round15.sh
+GROUP=p bash tools/run_p1_round15.sh
+```
+
+Groups D and S were later split across more cores with `tools/run_p1_round15_split.sh` (a copy that adds `ALSO_DONE`, a
+list of summary files whose (cell, seed) rows count as done; committed in e3bc97b). Each split stopped the runners,
+removed the time-series rows of the run each had been killed in (`python3 tools/p1_ts_prune_orphans.py <prefix>`, which
+drops rows without a summary row and keeps a `.bak`; committed in e0276f3), and relaunched:
+
+```bash
+# first split
+GROUP=d SEEDS=8  SEED_BASE=2200 bash tools/run_p1_round15_split.sh
+GROUP=d SEEDS=7  SEED_BASE=2208 PREFIX_BASE=${R}_s3 ALSO_DONE=${R}_d_summary.csv    bash tools/run_p1_round15_split.sh
+GROUP=d SEEDS=8  SEED_BASE=2215 PREFIX_BASE=${R}_s2 bash tools/run_p1_round15_split.sh
+GROUP=d SEEDS=7  SEED_BASE=2223 PREFIX_BASE=${R}_s4 ALSO_DONE=${R}_s2_d_summary.csv bash tools/run_p1_round15_split.sh
+GROUP=s SEEDS=10 SEED_BASE=2200 bash tools/run_p1_round15_split.sh
+GROUP=s SEEDS=10 SEED_BASE=2210 PREFIX_BASE=${R}_s5 ALSO_DONE=${R}_s_summary.csv    bash tools/run_p1_round15_split.sh
+GROUP=s SEEDS=10 SEED_BASE=2220 PREFIX_BASE=${R}_s6 ALSO_DONE=${R}_s_summary.csv    bash tools/run_p1_round15_split.sh
+# second split of D: six runners of five seeds, each with ALSO_DONE = the _d, _s2, _s3 and _s4 summaries
+A="${R}_d_summary.csv ${R}_s2_d_summary.csv ${R}_s3_d_summary.csv ${R}_s4_d_summary.csv"
+GROUP=d SEEDS=5 SEED_BASE=2200 ALSO_DONE="$A" bash tools/run_p1_round15_split.sh
+GROUP=d SEEDS=5 SEED_BASE=2205 PREFIX_BASE=${R}_s7  ALSO_DONE="$A" bash tools/run_p1_round15_split.sh
+GROUP=d SEEDS=5 SEED_BASE=2210 PREFIX_BASE=${R}_s8  ALSO_DONE="$A" bash tools/run_p1_round15_split.sh
+GROUP=d SEEDS=5 SEED_BASE=2215 PREFIX_BASE=${R}_s2  ALSO_DONE="$A" bash tools/run_p1_round15_split.sh
+GROUP=d SEEDS=5 SEED_BASE=2220 PREFIX_BASE=${R}_s9  ALSO_DONE="$A" bash tools/run_p1_round15_split.sh
+GROUP=d SEEDS=5 SEED_BASE=2225 PREFIX_BASE=${R}_s10 ALSO_DONE="$A" bash tools/run_p1_round15_split.sh
+```
+
+The cells and seeds are unchanged by the splits and no (cell, seed) run was executed twice (each pair has exactly one
+summary row across all `lab7_round15_*_summary.csv` files, and every time-series (cell, seed) has a summary row).
+
+Analysis and tables (host):
+
+```bash
+python tools/p1_round15_analysis.py                       # from the time series; writes results/p1/lab7_round15_attackwindow.csv,
+                                                          # p1_round15_cells.csv, p1_round15_holm.txt, p1_round15_rules.txt
+python tools/p1_round15_analysis.py --aw-csv results/p1/lab7_round15_attackwindow.csv --out-dir <dir> --prefix <dir>/none
+python tools/p1_round15_tables.py
+```
+
+The `--aw-csv` run reproduces `p1_round15_holm.txt` byte for byte, and `p1_round15_cells.csv` and every line of
+`p1_round15_rules.txt` except the "legit packets dropped" counts, which come from the summary files and print `nan` (or
+an empty column). The two identity checks for Forest (`b2ip`) print "SKIPPED (incomplete)" because group K has no Forest
+cell; the other 19 identity checks are identical on 30 of 30 seeds. Results commit: a0bb7fa.
+
+## 23. Paper 1 campaign 16 (seeds 2301-2330)
+
+Plan: `docs/plans/2026-12-05-p1-round16.md`, committed in 341601a before any run, with the runner `tools/run_p1_round16.sh`,
+the dispatcher `tools/run_p1_round16_queue.sh` and the analysis `tools/p1_round16_analysis.py`. 116 cells, 3,480 runs.
+Three groups: `t` (36 cells), `h` (16), `n` (64). One change in `labs/lab7_closed_loop_ids.cc`: the child FqCoDel behind a
+policy (`--innerQdisc`) now takes `--fqFlows` (before, only the root FqCoDel of `--defense=fq|fq_host` did).
+
+Harness check (before the runs): `bash tools/verify_lab7_round16_identity.sh` writes
+`results/p1/verify_lab7_round16_identity.log` (seed 1901: default runs are byte-identical between the old and the new
+binary; `--fqFlows=65536` changes the FS-any+FQ-host output). Gate: `GATE9=1 bash tools/verify_lab7.sh` writes
+`results/p1/verify_lab7_round16.log` (31 of 31). Rebuild in the container first (Git Bash: prefix `MSYS_NO_PATHCONV=1`):
+
+```bash
+docker exec ns3_container bash -c "cd /workspace/ns-3-allinone/ns-3-dev && ./ns3 build lab7_closed_loop_ids"
+```
+
+From scratch, the queue runs groups t, n, h, each in six 5-seed blocks (`SEED_BASE` 2300, 2305, ..., 2325; `SEEDS=5`;
+`PREFIX_BASE=results/p1/lab7_round16_b<k>`), 8 jobs at a time. This is how the campaign was launched; wall time is about
+12 h on 8 cores:
+
+```bash
+docker exec -d ns3_container bash -c "cd /workspace/ns-3-allinone/ns-3-dev && nohup bash tools/run_p1_round16_queue.sh > results/p1/lab7_round16_queue.log 2>&1 &"
+```
+
+One unsplit group can also be run alone (prefix `results/p1/lab7_round16_t`); `DRYRUN=1` lists the labels without running:
+
+```bash
+# inside ns3_container, /workspace/ns-3-allinone/ns-3-dev
+GROUP=t bash tools/run_p1_round16.sh > results/p1/lab7_round16_t.log 2>&1
+DRYRUN=1 GROUP=t bash tools/run_p1_round16.sh
+```
+
+Results are seed-deterministic, so run order and splitting do not matter. Integrity check: 3,480 summary rows, 116 cells x
+30 seeds, no duplicate (scenario, seed) pair, and each runner log ends with `DONE`. Time series are not committed (about
+28 MB); the runs regenerate them.
+
+Analysis and tables (host):
+
+```bash
+python tools/p1_round16_analysis.py                       # globs results/p1/lab7_round16_*_summary.csv; writes
+                                                          # results/p1/lab7_round16_attackwindow.csv, p1_round16_cells.csv,
+                                                          # p1_round16_holm.txt, p1_round16_rules.txt
+python tools/p1_round16_analysis.py --selfcheck           # compares the analysis labels with the runner's
+python tools/p1_round16_tables.py                         # papers/paper1/supplement/tables/tableS_r16_{tcp,hash,hosts,cells}.tex
+```
+
+Reproduction from the committed attack-window file (no time series needed):
+
+```bash
+python tools/p1_round16_analysis.py --prefix <empty dir>/none --aw-csv results/p1/lab7_round16_attackwindow.csv --out-dir <dir>
+```
+
+The `--aw-csv` run reproduces `p1_round16_holm.txt` byte for byte, and `p1_round16_cells.csv` and every line of
+`p1_round16_rules.txt` except the "legit packets dropped" counts, which come from the summary files and are n/a without
+them. Verdicts (`results/p1/p1_round16_rules.txt`): R16-1 the per-source result is stated for the 1 s RTO only (at
+`rto02buf250`, 30 s, W_s^0.02 = {fqhost}); R16-2 (a) FQ-host's fall with the number of hosts is not a hash-collision
+artefact, (b) FQ-host is worse than no defence at 1000 hosts; R16-3 (a) holds, (b) not shown; R16-4 replicated. Holm
+(corrected definition): 23 of 23 contrasts survive. Results commit: 7da88d8.
+
+Post hoc (not registered, labelled as such): `python tools/p1_round15_holm_posthoc.py` writes
+`results/p1/p1_round15_holm_posthoc.txt`, campaign 15's Holm family recomputed with the corrected definition (plan round16
+section 7): 62 distinct contrasts, all survive. Committed in 55e0086.
+
+## 24. Paper 1 campaign 17 (seeds 2401-2430)
+
+Plan: `docs/plans/2026-12-06-p1-round17.md`, committed in 1da7a14 before any run, with the runner `tools/run_p1_round17.sh`,
+the dispatcher `tools/run_p1_round17_queue.sh` and the analysis `tools/p1_round17_analysis.py`. 196 cells, 5,880 runs, all
+exit 0. Four groups: `t` (36 cells), `c` (88), `s` (52), `x` (20). No change to `labs/lab7_closed_loop_ids.cc`: the binary is
+the one gated for campaign 16 (`results/p1/verify_lab7_round16.log`, 31 of 31). The delayed-ACK timeout is set with ns-3's
+own attribute syntax (`--ns3::TcpSocket::DelAckTimeout=40ms`); Two-level-pps-82 (`thrppsc`) and PPS-82 (`ppsaclc`) use the
+existing `--ppsLevel2Low=82` and, for PPS-82, `--threshold=0`; the 3x scale uses `--coreRate=60Mbps --numClients=240
+--queueMaxSize=3000p`.
+
+From scratch, the queue runs groups t, c, s, x, each in six 5-seed blocks (`SEED_BASE` 2400, 2405, ..., 2425; `SEEDS=5`;
+`PREFIX_BASE=results/p1/lab7_round17_b<k>`), 8 jobs at a time. This is how the campaign was launched:
+
+```bash
+docker exec -d ns3_container bash -c "cd /workspace/ns-3-allinone/ns-3-dev && nohup bash tools/run_p1_round17_queue.sh > results/p1/lab7_round17_queue.log 2>&1 &"
+```
+
+One unsplit group can also be run alone (prefix `results/p1/lab7_round17_t`); `DRYRUN=1` lists the labels without running:
+
+```bash
+# inside ns3_container, /workspace/ns-3-allinone/ns-3-dev
+GROUP=t bash tools/run_p1_round17.sh > results/p1/lab7_round17_t.log 2>&1
+DRYRUN=1 GROUP=t bash tools/run_p1_round17.sh
+```
+
+Results are seed-deterministic, so run order and splitting do not matter. Integrity check: 5,880 summary rows, 196 cells x
+30 seeds, no duplicate (scenario, seed) pair, and each runner log ends with `DONE`. Time series are not committed; the runs
+regenerate them.
+
+Analysis and tables (host). The analysis runs once, after all 5,880 runs:
+
+```bash
+python tools/p1_round17_analysis.py                       # globs results/p1/lab7_round17_*_summary.csv; writes
+                                                          # results/p1/lab7_round17_attackwindow.csv, p1_round17_cells.csv,
+                                                          # p1_round17_holm.txt, p1_round17_rules.txt
+python tools/p1_round17_analysis.py --selfcheck           # compares the analysis labels with the runner's
+python tools/p1_round17_tables.py                         # papers/paper1/supplement/tables/tableS_r17_{tcp,cal,shaped,scale,cells}.tex
+```
+
+Reproduction from the committed attack-window file (no time series needed):
+
+```bash
+python tools/p1_round17_analysis.py --prefix <empty dir>/none --aw-csv results/p1/lab7_round17_attackwindow.csv --out-dir <dir>
+```
+
+The `--aw-csv` run reproduced `p1_round17_cells.csv`, `p1_round17_holm.txt` and `p1_round17_rules.txt` byte for byte.
+Verdicts (`results/p1/p1_round17_rules.txt`): R17-1 (a) Two-level's 8 s win with TCP users holds under Linux-like TCP and
+(b) a per-source detector wins 30 s and 120 s attacks, in both conditions (40 ms delayed ACK); R17-2 (a) Two-level-pps-82
+matches the forest in 12 of 12 sets, (b) PPS-82 needs no trigger (12 of 12; identical CDR on every seed), (c) "only the
+forest" not to be written (0 of 8); R17-3 per-source attribution survives on/off shaping (7 of 8 sets); R17-4 (i) the
+layered stack and (ii) Two-level's 8 s win with TCP users hold at 3x scale, (iii) FQ-host's 8 s win with all-UDP users is
+not shown. Holm (revised definition): 29 distinct contrasts, 20 dropped as identical to zero, 0 merged, 21 survive; R17-3
+does not hold after Holm (its failed set's contrast stays in the family). Results commit: faa994b.
+
+## 25. Paper 1 campaign 18 (seeds 2501-2530)
+
+Plan: `docs/plans/2026-12-07-p1-round18.md`, committed in 7a3f0eb before any run, with the runner `tools/run_p1_round18.sh`,
+the dispatcher `tools/run_p1_round18_queue.sh` and the analysis `tools/p1_round18_analysis.py`. 116 cells, 3,480 runs, all
+exit 0. Three groups: `e` (72 cells), `m` (32), `r` (12). No change to `labs/lab7_closed_loop_ids.cc`: the binary is the one
+gated for campaign 16 (`results/p1/verify_lab7_round16.log`, 31 of 31). New designs use existing flags: Hashlimit-463k
+(`hlc`: `--defense=hashlimit --hlRate=463kbps`) and Two-level-pps-273 (`thrppsw`: `--ppsLevel2Low=273`); users with mixed
+packet sizes use `--legitSizeMix=1` (populations `w` = `v` + mix, `x` = `u` + mix). Flag checks before the campaign used
+seed 9001 (`tools/p1_calibrate_users_r18.sh`, `results/p1/calib_r18/`).
+
+From scratch, the queue runs groups e, m, r, each in six 5-seed blocks (`SEED_BASE` 2500, 2505, ..., 2525; `SEEDS=5`;
+`PREFIX_BASE=results/p1/lab7_round18_b<k>`), 8 jobs at a time:
+
+```bash
+docker exec -d ns3_container bash -c "cd /workspace/ns-3-allinone/ns-3-dev && nohup bash tools/run_p1_round18_queue.sh > results/p1/lab7_round18_queue.log 2>&1 &"
+```
+
+One unsplit group can also be run alone (prefix `results/p1/lab7_round18_e`); `DRYRUN=1` lists the labels without running:
+
+```bash
+# inside ns3_container, /workspace/ns-3-allinone/ns-3-dev
+GROUP=e bash tools/run_p1_round18.sh > results/p1/lab7_round18_e.log 2>&1
+DRYRUN=1 GROUP=e bash tools/run_p1_round18.sh
+```
+
+Results are seed-deterministic, so run order and splitting do not matter. Integrity check: 3,480 summary rows, 116 cells x
+30 seeds, no duplicate (scenario, seed) pair, and each runner log ends with `DONE`.
+
+Analysis and tables (host). The analysis runs once, after all 3,480 runs:
+
+```bash
+python tools/p1_round18_analysis.py                       # globs results/p1/lab7_round18_*_summary.csv; writes
+                                                          # results/p1/lab7_round18_attackwindow.csv, p1_round18_cells.csv,
+                                                          # p1_round18_holm.txt, p1_round18_rules.txt
+python tools/p1_round18_analysis.py --selfcheck           # compares the analysis labels with the runner's
+python tools/p1_round18_tables.py                         # papers/paper1/supplement/tables/tableS_r18_{spread,mixed,crowds,onset,cells}.tex
+```
+
+Reproduction from the committed attack-window file (no time series needed):
+
+```bash
+python tools/p1_round18_analysis.py --prefix <empty dir>/none --aw-csv results/p1/lab7_round18_attackwindow.csv --out-dir <dir>
+```
+
+The `--aw-csv` run reproduced `p1_round18_cells.csv`, `p1_round18_holm.txt` and `p1_round18_rules.txt` byte for byte.
+Verdicts (`results/p1/p1_round18_rules.txt`): R18-1 (a) the calibrated threshold is not shown to survive spreading the flood
+over 300 to 1,000 hosts (1 of 6 sets), (b) below its limit it is no defence (equal to None at n500 and n1000, both
+populations); R18-2 campaign 17's copied-size result replicates (4 of 4 sets); R18-3 a per-source policer is not shown to
+substitute for the threshold (0 of 4 sets non-inferior); R18-4 neither the 82 pps nor the recalibrated 273 pps threshold is
+shown to stay in the winning set with mixed-size users (0 of 4 sets each); R18-5 the threshold is not shown safe on crowds
+(0 of 3). Holm: 20 distinct contrasts, 9 dropped as identical to zero, 0 merged, 0 survive; R18-1b and R18-2 hold after
+Holm (0 of 0 contrasts survive), the other verdicts do not hold. Results commit: cc253f8.
+
+## 26. Paper 1 post-hoc time-scale sensitivity of the CDR (campaigns 12-18; not registered)
+
+Post hoc, written after review r19, not registered. The registered CDR sums, per seed, the design's legitimate throughput over the
+0.5 s bins of the attack window and divides by the reference cell's sum on the same seed. The capped CDR replaces each design bin by
+`min(design bin, reference bin)` (same seed, same bin) before summing. The 0.5 s bins are first merged into bins of width w = 0.5, 1, 2
+or 4 s aligned to the window start (w equal to the window length gives the registered CDR); window, reference cell, seeds and the `W_s^0.02` rule are those of
+each campaign's registered analysis. It needs no simulator run: it reads the committed time series
+`results/p1/lab7_round{12..18}_*_timeseries.csv` (about 260 MB) and imports `tools/p1_round{12..18}_analysis.py` for the cells, references,
+windows and winning-set definitions (campaign 12: the rows of `table_r12_attr.tex` and `table_r12_loaded.tex`; campaign 13: the 15
+scenario sets of `p1_round13_rules.txt`; `W_s^0.02` post hoc for both).
+
+```bash
+python tools/p1_posthoc_capped.py --selfcheck   # validation only: uncapped means from the time series vs results/p1/p1_round{12..18}_cells.csv
+                                                # (tolerance 1e-4; observed max 5.0e-9 over 1,556 cells); exit status 1 on a mismatch
+python tools/p1_posthoc_capped.py               # results/p1/p1_posthoc_capped.txt and papers/paper1/supplement/tables/tableS_capped_sets.tex and tableS_capped_example.tex
+python tools/p1_posthoc_capped.py --claims      # results/p1/p1_posthoc_capped_claims.txt and
+                                                # papers/paper1/supplement/tables/tableS_capped_{claims,contrasts,catchup,example}.tex
+cd papers/paper1/supplement && latexmk -pdf supplement.tex   # Section "Post-Hoc: Time-Scale Sensitivity of the CDR" (sec:s-capped)
+```
+
+Each run takes under a minute on the host and needs `scipy`. Outputs are deterministic; the runs print the validation per campaign first.
+`p1_posthoc_capped.txt` holds the definition, the validation, the summary counts (sets, best-design changes, winning-set changes, by
+campaign and by TCP+UDP versus all-UDP users), one example of late delivery (`r14t_vdist_fsany`), then for each w a block with the summary, the list of changed sets, the paired contrasts of
+campaigns 14 to 18 and the per-set and per-cell values with the catch-up share, outage share and maximum cumulative shortfall. `p1_posthoc_capped_claims.txt` holds the headline claims of the paper evaluated on both
+metrics (registered and w = 0.5, 1, 2, 4 s), each with its criterion and per-set lines. Results (generated 2026-12-07): 143 sets; at w = 0.5 s
+the best design changes in 40, the member set in 72, either in 79 (at w = 4 s: 18, 34, 42); of 22 claim rows, 21 hold on the registered CDR and
+11, 12, 14 and 16 hold at w = 0.5, 1, 2 and 4 s.
+
+## 27. Paper 1 campaign 19 (seeds 2601-2630)
+
+Plan: `docs/plans/2026-12-07-p1-round19.md`, committed in 740d49b before any run, with the runner `tools/run_p1_round19.sh`,
+the dispatcher `tools/run_p1_round19_queue.sh` and the analysis `tools/p1_round19_analysis.py`. 56 cells, 1,680 runs, all
+exit 0. Two groups: `l` (28 cells: install latency at 100, 500 and 1,000 hosts, 30 s attack, `--actDelay` 0/5/10) and `n`
+(28 cells: crowds of 160 and 240 new users at 1 Mb/s, no attacker). No change to `labs/lab7_closed_loop_ids.cc`: the binary is
+the one gated for campaign 16 (`results/p1/verify_lab7_round16.log`, 31 of 31); every cell uses existing flags. Flag checks
+before the campaign used seed 9001 (`results/p1/calib_r19/`).
+
+From scratch, the queue runs groups l and n, each in six 5-seed blocks (`SEED_BASE` 2600, 2605, ..., 2625; `SEEDS=5`;
+`PREFIX_BASE=results/p1/lab7_round19_b<k>`), 8 jobs at a time:
+
+```bash
+docker exec -d ns3_container bash -c "cd /workspace/ns-3-allinone/ns-3-dev && nohup bash tools/run_p1_round19_queue.sh > results/p1/lab7_round19_queue.log 2>&1 &"
+```
+
+One unsplit group can also be run alone (prefix `results/p1/lab7_round19_l`); `DRYRUN=1` lists the labels without running:
+
+```bash
+# inside ns3_container, /workspace/ns-3-allinone/ns-3-dev
+GROUP=l bash tools/run_p1_round19.sh > results/p1/lab7_round19_l.log 2>&1
+DRYRUN=1 GROUP=l bash tools/run_p1_round19.sh
+```
+
+Results are seed-deterministic, so run order and splitting do not matter. Integrity check: 1,680 summary rows, 56 cells x 30
+seeds, no duplicate (scenario, seed) pair, and each runner log ends with `DONE`.
+
+Analysis and tables (host). The analysis runs once, after all 1,680 runs:
+
+```bash
+python tools/p1_round19_analysis.py                       # globs results/p1/lab7_round19_*_summary.csv; writes
+                                                          # results/p1/lab7_round19_attackwindow.csv, p1_round19_cells.csv,
+                                                          # p1_round19_holm.txt, p1_round19_rules.txt
+python tools/p1_round19_analysis.py --selfcheck           # compares the analysis labels with the runner's
+python tools/p1_round19_tables.py                         # papers/paper1/supplement/tables/tableS_r19_{latency,crowds}.tex
+```
+
+Reproduction from the committed attack-window file (no time series needed):
+
+```bash
+python tools/p1_round19_analysis.py --prefix <empty dir>/none --aw-csv results/p1/lab7_round19_attackwindow.csv --out-dir <dir>
+```
+
+The `--aw-csv` run reproduced `p1_round19_holm.txt` byte for byte, and `p1_round19_cells.csv` and `p1_round19_rules.txt` in every
+column and line except the mean number of user packets dropped by the mitigation (`legit_drops_mean`, `legit drops`), which the
+attack-window file does not carry. Verdicts (`results/p1/p1_round19_rules.txt`): R19-1 the length rule in front of FQ-host is
+not shown robust to 10 s of install latency at 100 to 1,000 hosts (0 of 3 floods non-inferior: +0.040, +0.156, +0.185); R19-2
+(a) the calibrated threshold and (b) the always-on 82 pps limit are safe on a crowd of new users at the usual rate (4 of 4
+crowds each; every contrast is exactly 0 on all 30 seeds). Holm: 3 distinct contrasts, 8 dropped as identical to zero, 0
+merged, 0 survive; R19-2a and R19-2b hold after Holm (0 of 0 contrasts survive), R19-1 does not hold. Results commit: 252ba1c.
+
+
+## 28. Paper 1 campaign 20 (seeds 2701-2730)
+
+Plan: `docs/plans/2026-12-08-p1-round20.md`, committed in 2f1c157 before any run, with the runner `tools/run_p1_round20.sh`,
+the dispatcher `tools/run_p1_round20_queue.sh` and the analysis `tools/p1_round20_analysis.py`. 78 cells, 2,340 runs, all
+exit 0. Three groups: `r` (38 cells: length rule; u and v x dist, oog40, split15 x none, fqhost, fsany, fsanyfq, pablip,
+thrppsc, plus the references ubase and vbase), `a` (24 cells: u and v x distz, n100 x none, fqhost, fsanyfq, pablip, thrppsc,
+ppsaclc) and `l` (16 cells: install latency, u x split15, oog40, b100 at 30 s x none, fqhost, fsanyfq, fsanyfq_d10,
+fsany_d10, plus the reference ubase_L30). Label form `r20<g>_<pop><scen>[_L30]_<design>[_dN]`. Totals: twelve staggered
+campaigns (9 to 20), 2,465 cells, 73,950 runs.
+
+Topology. Campaign 20 changes `labs/lab7_closed_loop_ids.cc` (commit 35a1215): optional `--accessRouters=K` (default 0 = the
+existing dumbbell), `--accessRate`, `--accessDelays`. Every cell runs `--accessRouters=4 --accessRate=100Mbps
+--accessDelays=2,10,25,50` (four access routers, one-way 2/10/25/50 ms links at 100 Mb/s, hosts attached round-robin, FIFO of
+100,000 packets on the access devices). Gate log `results/p1/verify_lab7_round20.log`: with K=0 the output is byte-identical
+to the old harness on five cells; with K=4 traffic crosses all four access routers with 0 access-layer drops.
+
+From scratch, the queue runs groups r, a and l, each in six 5-seed blocks (`SEED_BASE` 2700, 2705, ..., 2725; `SEEDS=5`;
+`PREFIX_BASE=results/p1/lab7_round20_b<k>`), 8 jobs at a time (18 jobs):
+
+```bash
+docker exec -d ns3_container bash -c "cd /workspace/ns-3-allinone/ns-3-dev && nohup bash tools/run_p1_round20_queue.sh > results/p1/lab7_round20_queue.log 2>&1 &"
+```
+
+One unsplit group can also be run alone (prefix `results/p1/lab7_round20_<g>`); `DRYRUN=1` lists the labels without running:
+
+```bash
+# inside ns3_container, /workspace/ns-3-allinone/ns-3-dev
+GROUP=l bash tools/run_p1_round20.sh > results/p1/lab7_round20_l.log 2>&1
+DRYRUN=1 GROUP=l bash tools/run_p1_round20.sh
+```
+
+Results are seed-deterministic, so run order and splitting do not matter. Integrity check: 2,340 summary rows, 78 cells x 30
+seeds, no duplicate (scenario, seed) pair, and each runner log ends with `DONE`.
+
+Analysis and tables (host). The analysis runs once, after all 2,340 runs:
+
+```bash
+python tools/p1_round20_analysis.py                       # globs results/p1/lab7_round20_*_summary.csv; writes
+                                                          # results/p1/lab7_round20_attackwindow.csv, p1_round20_cells.csv,
+                                                          # p1_round20_holm.txt, p1_round20_rules.txt
+python tools/p1_round20_analysis.py --selfcheck           # compares the analysis labels with the runner's
+python tools/p1_round20_tables.py                         # papers/paper1/supplement/tables/tableS_r20_{sets,latency}.tex
+                                                          # (W_s^0.02 membership is parsed from p1_round20_analysis_stdout.txt)
+```
+
+Reproduction from the committed attack-window file (no time series needed):
+
+```bash
+python tools/p1_round20_analysis.py --prefix <empty dir>/none --aw-csv results/p1/lab7_round20_attackwindow.csv --out-dir <dir>
+```
+
+The `--aw-csv` run reproduced `p1_round20_cells.csv`, `p1_round20_holm.txt` and `p1_round20_rules.txt` byte for byte.
+Verdicts (`results/p1/p1_round20_rules.txt`): R20-1 holds, 6 of 6 sets (FS-any+FQ-host is the best design in every group-R
+set); R20-2 holds, 5 of 6 (FS-any misses only v split15: +0.0159 [+0.0110, +0.0209]); R20-3 holds, 4 of 4 (Two-level-pps-82
+is identical to PPS-82 on every seed in all four group-A sets); R20-4a holds (fsanyfq_d10 - fsanyfq: +0.0016 on split15,
++0.0063 on oog40) and R20-4b holds (+0.0437 on b100, upper bound +0.0469). Holm: 9 distinct contrasts, 4 dropped as
+identical to zero (R20-3), 0 merged, 8 of 9 survive (the one that does not is R20-2 on v split15, p = 0.0514); all rules
+hold after Holm (R20-2 with the registered slack of 1). Reported only: Two-level - FQ-host on distz, -0.0482 (u) and +0.0224
+(v); fsany_d10 - fsanyfq, +0.175 to +0.178. Results commit: 0a5c374.
+
+## 29. Paper 1 campaign 21 (seeds 2801-2830)
+
+Plan: `docs/plans/2026-12-08-p1-round21.md`, committed in cbe0f57 before any run, with the runner `tools/run_p1_round21.sh`,
+the dispatcher `tools/run_p1_round21_queue.sh` and the analysis `tools/p1_round21_analysis.py` (commit 279de8d). 96 cells,
+2,880 runs, all exit 0 (the queue log records each job's own exit code from this campaign on; in the queue logs of campaigns
+17 to 20 the "exit" field is that of `date`, and success there rests on complete rows and no `FAILED` line in the runner
+logs). Three groups: `r` (48 cells: u and v x dist, oog40, split15 x none, fqhost, fsany, fsanyfq, fsany_P, fsanyfq_P,
+fsany_Q, fsanyfq_Q), `a` (36 cells: u and v x distz, n100 x none, fqhost, ppsaclc, fsanyfq, thrppsc, fsanyfq_P, thrppsc_P,
+fsanyfq_Q, thrppsc_Q) and `b` (12 cells: ubase and vbase x none, fsany, fsany_P, fsany_Q, fsanyfq_Q, thrppsc_Q; the
+`none` cells are the references of every group). Label form `r21<g>_<pop><scen>_<design>[_P|_Q]`. Totals: thirteen
+staggered campaigns (9 to 21), 2,561 cells, 76,830 runs.
+
+Views. Campaign 21 changes `labs/lab7_closed_loop_ids.cc` and `labs/ids/mitigation-actuator.{h,cc}` (commit 6b78396):
+optional `--ingressViews=0|1` (default 0), `--viewThreshold=<pps>` (default `--threshold`) and `--viewLog=0|1`. Every cell
+runs campaign 20's topology (`--accessRouters=4 --accessRate=100Mbps --accessDelays=2,10,25,50`); `_P` adds
+`--ingressViews=1` (four views, each with the 3,000 pps trigger), `_Q` adds `--ingressViews=1 --viewThreshold=750`. View k
+holds the hosts of access router k (host i of each class -> i mod 4; other sources -> view 0); each view has its own
+detector, trigger, streak, hold, FlowSpec rule and per-source limit; enforcement stays at the bottleneck queue. Gate log
+`results/p1/verify_lab7_round21.log` (22 identical, 0 differing): views off byte-identical to the old harness, one view
+identical to no views, four views identical for none and fqhost; the policy unit test `TestFlowspecPerView` passes.
+
+From scratch, the queue runs groups r, a and b, each in six 5-seed blocks (`SEED_BASE` 2800, 2805, ..., 2825; `SEEDS=5`;
+`PREFIX_BASE=results/p1/lab7_round21_b<k>`), 8 jobs at a time (18 jobs):
+
+```bash
+docker exec -d ns3_container bash -c "cd /workspace/ns-3-allinone/ns-3-dev && nohup bash tools/run_p1_round21_queue.sh > results/p1/lab7_round21_queue.log 2>&1 &"
+```
+
+`DRYRUN=1 GROUP=<g> bash tools/run_p1_round21.sh` lists the labels without running. Integrity check: 2,880 summary rows,
+96 cells x 30 seeds, no duplicate (scenario, seed) pair, no `FAILED` line, every queue job `exit 0`.
+
+Analysis and table (host). The analysis runs once, after all 2,880 runs:
+
+```bash
+python tools/p1_round21_analysis.py                       # globs results/p1/lab7_round21_*_summary.csv; writes
+                                                          # results/p1/lab7_round21_attackwindow.csv, p1_round21_cells.csv,
+                                                          # p1_round21_holm.txt, p1_round21_rules.txt (stdout ->
+                                                          # p1_round21_analysis_stdout.txt)
+python tools/p1_round21_analysis.py --selfcheck           # compares the analysis labels with the runner's
+python tools/p1_round21_tables.py                         # papers/paper1/supplement/tables/tableS_r21_sets.tex
+```
+
+Reproduction from the committed attack-window file:
+
+```bash
+python tools/p1_round21_analysis.py --aw-csv results/p1/lab7_round21_attackwindow.csv --out-dir <dir>
+```
+
+The `--aw-csv` run reproduced `p1_round21_cells.csv`, `p1_round21_holm.txt` and `p1_round21_rules.txt` byte for byte
+(`results/p1/r21_awcheck/`). Verdicts (`results/p1/p1_round21_rules.txt`): R21-1 holds, 6 of 6 (FS-any+FQ-host at 750 pps is
+the best design of W_Q in every group-R set); R21-2 holds, 6 of 6 (fsany_Q - fsany -0.0022 to +0.0057, upper bounds at most
++0.0120); R21-3 holds, both parts (fsany_P equals none and fsanyfq_P equals fqhost on every seed; fsany_P - fsany +0.349 to
++0.792); R21-4 fails (thrppsc_P in W_P in 2 of 4 sets: +0.0421 on v distz and +0.0246 on v n100; thrppsc_Q in W_Q in 4 of
+4); R21-5 holds, 6 of 6 (the length rule at 750 pps fired on the v users alone in 18 of 30 runs, CDR +0.0030 [+0.0004,
++0.0057]; never on u). Holm: 18 distinct contrasts, 12 dropped as identical to zero, 1 merged, 16 of 18 survive (the two
+that do not are the failed R21-4 contrasts). Results commit: 0909d6a.
+
+## 30. Paper 1 campaign 22 (seeds 2901-2930)
+
+Plan: `docs/plans/2026-12-08-p1-round22.md`, committed in 0ca597b before any run with the seed-9001 calibration
+(`scratch/r22_calib/calib.sh`, `calib2.sh`, `analyze.py`, `analyze2.py`, `analysis.txt`, `analysis2.txt`); runner
+`tools/run_p1_round22.sh` and dispatcher `tools/run_p1_round22_queue.sh` (bab28b6); analysis `tools/p1_round22_analysis.py`
+(2522f31; fake-data generator `scratch/r22_fake/make_fake.py`). The plan's Section 6 (closed-form model predictions, from
+`tools/p1_boundary_model.py` and `scratch/r22_calib/calib3.sh` / `out3/`) was added in 2895004 and corrected in 2d54ef7 while
+the runs proceeded, before the analysis. 214 cells, 6,420 runs, 24 queue jobs, each exit 0. Four groups: `t` (102 cells,
+sampled telemetry, dumbbell, attack 10-40 s, sim 62 s, window (10, 40]), `f` (38, FlowSpec rate action, dumbbell), `w` (40,
+users and attackers 4:3:2:1 over four access routers) and `c` (34, attackers 7:1:1:1, users even); the `<pop>base_none` cell
+of each group is the reference of that group. Label form `r22<g>_<pop><scen>_<design>`. Totals: fourteen staggered
+campaigns (9 to 22), 2,775 cells, 83,250 runs.
+
+Harness (commit 3a7806b; gate `results/p1/verify_lab7_round22.log`, 28 identical, defaults byte-identical; unit test
+`TestFlowspecRateLimit`): `--telemetrySample=N` (detector sees each packet with probability 1/N, RNG stream 7200, counts it
+N times; `0` exits 1), `--flowspecAction=discard|rate` with `--flowspecRate=<rate>` (token bucket, depth max(R x 0.1 s,
+1500 B), full at rule activation, one per view), `--accessWeights` / `--attackAccessWeights` (smooth weighted round-robin;
+equal weights reproduce i mod K; printed as `[access] hosts per access router: ...`) and `--viewThresholds=t0,..,t3`.
+Design suffixes: `_n1`, `_n100`, `_n1000` (`--telemetrySample`), `_n1000w5` (plus `--idsWindow=5`); `rl` =
+`--flowspecAction=rate --flowspecRate=2.5Mbps`; `_S` one detector, `_P` `--ingressViews=1`, `_Q` plus
+`--viewThreshold=750`, `_H` plus `--viewThresholds=1200,900,600,300`.
+
+From scratch (groups t, f, w, c, each in six 5-seed blocks, `SEED_BASE` 2900, ..., 2925; 8 jobs at a time):
+
+```bash
+docker exec -d ns3_container bash -c "cd /workspace/ns-3-allinone/ns-3-dev && bash tools/run_p1_round22_queue.sh > results/p1/lab7_round22_queue.log 2>&1"
+```
+
+Analysis, tables and model (host); the analysis ran once, after all 6,420 runs:
+
+```bash
+python tools/p1_round22_analysis.py > results/p1/p1_round22_analysis_stdout.txt
+python tools/p1_round22_analysis.py --selfcheck
+python tools/p1_round22_tables.py        # supplement/tables/tableS_r22_t.tex, tableS_r22_fwc.tex
+python tools/p1_boundary_model.py        # Supplementary Section sec:s-model
+python tools/p1_round22_analysis.py --prefix scratch/r22_fake/nomatch \
+    --aw-csv results/p1/lab7_round22_attackwindow.csv --out-dir <dir>
+```
+
+With `--aw-csv`, pass a `--prefix` that matches no file, or the raw summaries are globbed as well. The `--aw-csv` run
+reproduced rules, Holm, cells and standard output byte for byte (`results/p1/r22_awcheck/`). Verdicts
+(`results/p1/p1_round22_rules.txt`): all seven hold. R22-1 6/6 (fsanyfq_n100 best in each T R set); R22-2a vbase
+fsany_n1000 +0.1455 [+0.1309, +0.1602], R22-2b ubase +0.0031 [+0.0016, +0.0045]; R22-3 thrppsc_n100 - ppsaclc +0.0458,
++0.0504, +0.2373, +0.2376; R22-4a fsanyfqrl - fsanyfq -0.0043, -0.0044, -0.0042, -0.0017; R22-4b fsanyrl - fsany +0.0002,
++0.0004; R22-5a W vbase fsany_Q +0.1847 [+0.1621, +0.2074], R22-5b fsany_H +0.0031 [+0.0010, +0.0053]; R22-6 4/4
+(fsanyfq_H best); R22-7a fsany_P - fsany_S +0.6316, +0.3629, +0.3830, +0.2236; R22-7b 4/4 (fsanyfq_P best). Holm: 18
+distinct contrasts, none dropped, 18 survive. In the analysis stdout the line "fsanyfq_n1000w5 CDR (vs none)" prints the
+contrast against None, not the CDR (the per-cell lines give the CDR). Results commit: 0516d32.
+
+
+## 31. Paper 1 campaign 23 (seeds 3001-3030)
+
+Plan: `docs/plans/2026-12-08-p1-round23.md` with the harness flag `--flowspecScope=view|global` (commit 4c6353b, before
+any run; identity check: `r22c_vdist_fsany_P` seed 2901 with `view` reproduces the campaign-22 summary row in every
+column, smoke files in `scratch/r23_smoke/`); runner `tools/run_p1_round23.sh` and dispatcher
+`tools/run_p1_round23_queue.sh` (f3e8b87); analysis `tools/p1_round23_analysis.py` (d8d288d; fake-data generator
+`scratch/r23_fake/make_fake.py`). 134 cells, 4,020 runs, 18 queue jobs, each exit 0. Groups `w` (56 cells, 4:3:2:1),
+`c` (38, attackers 7:1:1:1) and `s` (40, dumbbell sampling sweep, attack 10-40 s, sim 62 s). Label form
+`r23<g>_<pop><scen>_<design>`. New design suffixes: `g` = `--flowspecScope=global` (every active view rule installed at
+all four access routers; rate action keeps one bucket per rule and router), `rl` = rate action, `_nN` for
+N in 1, 10, 30, 100, 300, 1000, 3000. Totals: fifteen staggered campaigns (9 to 23), 2,909 cells, 87,270 runs.
+
+```bash
+docker exec -d ns3_container bash -c "cd /workspace/ns-3-allinone/ns-3-dev && bash tools/run_p1_round23_queue.sh > results/p1/lab7_round23_queue.log 2>&1"
+python tools/p1_round23_analysis.py --selfcheck
+python tools/p1_round23_analysis.py > results/p1/p1_round23_analysis_stdout.txt
+python tools/p1_round23_tables.py        # supplement/tables/tableS_r23.tex
+python tools/p1_round23_analysis.py --prefix scratch/r23_fake/nomatch     --aw-csv results/p1/lab7_round23_attackwindow.csv --out-dir <dir>
+```
+
+The analysis ran once, after all runs (results commit 4e7d314): R23-1, 3, 4, 7, 8 hold; R23-2 fails (it holds in 1 of 4 sets); R23-5 and
+R23-6 fail on part (a); Holm 17 of 22 (2 contrasts identical to zero dropped). The `--aw-csv` rerun is byte-identical
+(`results/p1/r23_awcheck/`).
+
+Post hoc (decides nothing): `python tools/p1_round23_posthoc.py > results/p1/p1_round23_posthoc.txt` gives the split15 first-mitigation
+times, runs never mitigating and late-window attack throughput (Section VI-H, Supplementary sec:s-r23) and the users'
+attack-window delay under the rate action.
+
+## 32. Paper 1 campaign 24 (seeds 3031-3060)
+
+Rule hold-down under 7:1:1:1 split detection (answers review r27, C S1). Plan `docs/plans/2026-12-09-p1-round24.md`;
+38 cells, 1,140 runs; no harness change (`--flowspecHold=5` on campaign 23's group C designs).
+
+```bash
+# inside ns3_container, /workspace/ns-3-allinone/ns-3-dev
+bash tools/run_p1_round24_queue.sh > results/p1/lab7_round24_queue.log 2>&1   # 6 jobs, GROUP=h, 5-seed blocks
+# host, repository root
+python tools/p1_round24_analysis.py > results/p1/p1_round24_analysis_stdout.txt
+```
+
+Outputs `results/p1/p1_round24_rules.txt` (verdicts, Holm, reported items and the post-hoc first-mitigation diagnostic),
+`p1_round24_cells.csv`, `lab7_round24_attackwindow.csv`. Verdicts: R24-1 fails (+0.177, +0.089), R24-2 to R24-5 hold;
+Holm 4 of 6. Totals: sixteen staggered campaigns (9 to 24), 2,947 cells, 88,410 runs.
+
+## 33. Paper 1 campaign 25 (seeds 3061-3090)
+
+Central detection with export delay against per-router rules (answers review r28, C S2). Plan
+`docs/plans/2026-12-09-p1-round25.md`; 26 cells, 780 runs; no harness change (`--actDelay=1,2` on one detector,
+per-router triggers with `--flowspecScope=global --flowspecHold=5`, attackers 7:1:1:1).
+
+```bash
+# inside ns3_container, /workspace/ns-3-allinone/ns-3-dev
+bash tools/run_p1_round25_queue.sh > results/p1/lab7_round25_queue.log 2>&1   # 6 jobs, GROUP=e, 5-seed blocks
+# host, repository root
+python tools/p1_round25_analysis.py > results/p1/p1_round25_analysis_stdout.txt
+```
+
+Outputs `results/p1/p1_round25_rules.txt`, `p1_round25_cells.csv`, `lab7_round25_attackwindow.csv`. Verdicts: R25-1 fails
+(1/2; -0.086 u, -0.021 v n.s.), R25-2 fails (0/2), R25-3 holds; Holm 3 of 6. Totals: seventeen staggered campaigns
+(9 to 25), 2,973 cells, 89,190 runs.
+
+## 34. Paper 1 campaign 26 (seeds 3091-3120)
+
+Equal decision delay on both paths (answers review r29). Plan `docs/plans/2026-12-09-p1-round26.md`; 18 cells,
+540 runs; no harness change (`--actDelay=1,2` on one detector and on per-router triggers with network-wide rules and
+`--flowspecHold=5`, attackers 7:1:1:1).
+
+```bash
+# inside ns3_container, /workspace/ns-3-allinone/ns-3-dev
+bash tools/run_p1_round26_queue.sh > results/p1/lab7_round26_queue.log 2>&1   # 6 jobs, GROUP=q, 5-seed blocks
+# host, repository root
+python tools/p1_round26_analysis.py > results/p1/p1_round26_analysis_stdout.txt
+```
+
+Outputs `results/p1/p1_round26_rules.txt`, `p1_round26_cells.csv`, `lab7_round26_attackwindow.csv`. Verdicts: R26-1,
+R26-2, R26-3 hold; Holm 6 of 6. Totals: eighteen staggered campaigns (9 to 26), 2,991 cells, 89,730 runs.
+
+## 35. Paper 1 campaign 27 (seeds 3121-3150)
+
+Delay only on the network-wide copies of per-router rules (answers review r30). Plan
+`docs/plans/2026-12-09-p1-round27.md`; 34 cells, 1,020 runs. Harness flag `--remoteDelay=N` (commit d56bf3d; needs
+`--flowspecScope=global`): each view's rule acts at its own ingress at once and at the other ingresses N decisions later.
+Identity: `--remoteDelay=100` equals `--flowspecScope=view` on every summary column (seed 3091;
+`bash tools/p1_round27_identity_test.sh` in the container writes `results/p1/p1_round27_identity_summary.csv`).
+
+```bash
+# inside ns3_container, /workspace/ns-3-allinone/ns-3-dev (rebuild first: ./ns3 build lab7_closed_loop_ids)
+bash tools/run_p1_round27_queue.sh > results/p1/lab7_round27_queue.log 2>&1   # 6 jobs, GROUP=k, 5-seed blocks
+# host, repository root
+python tools/p1_round27_analysis.py > results/p1/p1_round27_analysis_stdout.txt
+```
+
+Verdicts: R27-1 fails (1/2), R27-2 fails (0/2), R27-3 holds; Holm 2 of 6. Totals: nineteen staggered campaigns
+(9 to 27), 3,025 cells, 90,750 runs.
+
+## 36. Post-hoc bootstrap check of campaigns 25-27
+
+`python tools/p1_bootstrap_check_r25_27.py > results/p1/p1_bootstrap_check_r25_27.txt` (host, repository root; reads the
+committed campaign 25-27 files). BCa seed bootstrap (10,000 resamples, fixed RNG seed) against the registered t
+intervals of the 18 registered contrasts: verdicts agree on 15; R25-1 v, R27-1 v and R27-2 u are t failures the
+bootstrap would pass. Registered verdicts are unchanged.
+
+## 37. Evidence files committed after the r35 numeric audit
+
+Files behind numbers in the paper that were previously untracked:
+
+- `results/p1/calib_r18/` — per-window feature rows of the seed-9001 calibration runs. The maximum non-attack per-source
+  rate is 74 pps (background node 10.4.1.1); the 80 users (10.2.x) peak at 59 pps in both populations. The 82 pps limit is
+  74 x 1.1, i.e. 10% above the non-attack peak.
+- `scratch/r22_calib/out/` — campaign-22 trigger calibration runs (per-view user peaks, same 74/59 pps split).
+- `scratch/r12_partial/`, `scratch/r12_partial2/` — the 155-run and 10,070-run partial campaign-12 results the analysis
+  script was run on before the full campaign (paper VII).
+- `results/p1/lab7_round17_b*_c_timeseries.csv` — campaign-17 time series behind the results figure, panel (a).
+- `results/p1/ids_model_adv_golden.csv` and `results/p1/ids_model_adv_roundtrip.log` — the adversarial-model golden file
+  regenerated by the step-3 retrain (the retrained model is byte-identical to `results/p1/ids_model_adv.txt`, md5
+  3fccde19e440430957fcf474208e31d0) and the step-4 round-trip gate passing 22,059/22,059 rows within 1e-6.

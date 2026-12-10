@@ -1,0 +1,24 @@
+[resume] found 0 stored runs
+[r17:x] cells: 20
+[r17:x] r17x_Ubase_none                              seeds=2426..2430
+[r17:x] r17x_Udistz3_none                            seeds=2426..2430
+[r17:x] r17x_Udistz3_fqhost                          seeds=2426..2430
+[r17:x] r17x_Udistz3_pablip                          seeds=2426..2430
+[r17:x] r17x_Udistz3_thrppsc                         seeds=2426..2430
+[r17:x] r17x_Udistz3_fsany                           seeds=2426..2430
+[r17:x] r17x_Udistz3_fsanyfq                         seeds=2426..2430
+[r17:x] r17x_Uood73_none                             seeds=2426..2430
+[r17:x] r17x_Uood73_fqhost                           seeds=2426..2430
+[r17:x] r17x_Uood73_pablip                           seeds=2426..2430
+[r17:x] r17x_Uood73_thrppsc                          seeds=2426..2430
+[r17:x] r17x_Uood73_fsany                            seeds=2426..2430
+[r17:x] r17x_Uood73_fsanyfq                          seeds=2426..2430
+[r17:x] r17x_Vbase_none                              seeds=2426..2430
+[r17:x] r17x_Vdistz3_none                            seeds=2426..2430
+[r17:x] r17x_Vdistz3_fqhost                          seeds=2426..2430
+[r17:x] r17x_Vdistz3_pablip                          seeds=2426..2430
+[r17:x] r17x_Vdistz3_thrppsc                         seeds=2426..2430
+[r17:x] r17x_Vdistz3_fsany                           seeds=2426..2430
+[r17:x] r17x_Vdistz3_fsanyfq                         seeds=2426..2430
+[r17:x] DONE: 100 runs (new 100, skipped 0)
+[r17:x] results: results/p1/lab7_round17_b6_x_summary.csv

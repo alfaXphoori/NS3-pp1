@@ -1,0 +1,3 @@
+# Holm adjustment over 0 distinct paired CDR contrasts used by R12-1..R12-6 (0 contrasts with identical aw_legit on every seed removed); alpha 0.05
+# id (rules) | estimate [95% CI] | raw p | Holm p | survives
+# survive: 0 of 0
