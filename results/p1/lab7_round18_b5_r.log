@@ -1,0 +1,16 @@
+[resume] found 0 stored runs
+[r18:r] cells: 12
+[r18:r] r18r_c20uflash_none                          seeds=2521..2525
+[r18:r] r18r_c20uflash_fqhost                        seeds=2521..2525
+[r18:r] r18r_c20uflash_thrppsc                       seeds=2521..2525
+[r18:r] r18r_c20uflash_ppsaclc                       seeds=2521..2525
+[r18:r] r18r_c20tflash_none                          seeds=2521..2525
+[r18:r] r18r_c20tflash_fqhost                        seeds=2521..2525
+[r18:r] r18r_c20tflash_thrppsc                       seeds=2521..2525
+[r18:r] r18r_c20tflash_ppsaclc                       seeds=2521..2525
+[r18:r] r18r_c80uflash_none                          seeds=2521..2525
+[r18:r] r18r_c80uflash_fqhost                        seeds=2521..2525
+[r18:r] r18r_c80uflash_thrppsc                       seeds=2521..2525
+[r18:r] r18r_c80uflash_ppsaclc                       seeds=2521..2525
+[r18:r] DONE: 60 runs (new 60, skipped 0)
+[r18:r] results: results/p1/lab7_round18_b5_r_summary.csv

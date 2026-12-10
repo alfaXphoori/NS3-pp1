@@ -1,0 +1,39 @@
+== C1: users' traffic at 300 +- 8 B (feature rows; one 1 s window = one row per key)
+  u: 300B-class Mb/s per window: mean 1.504 max 2.241  (all users mean 10.511)
+  v: 300B-class Mb/s per window: mean 1.504 max 2.241  (all users mean 10.298)
+== C2: sampled telemetry, 30 s attacks; CDR over (10,40] and onset (10,12] vs c2_<p>base_none
+  udist: none=0.906/ld0  fqhost=0.039/ld0  ppsaclc=0.002/ld328  fsany_n1=0.000/ld0  fsany_n100=0.000/ld0  fsany_n1000=0.005/ld1096  fsany_n1000w5=0.045/ld0  fsanyfq_n1=0.000/ld0  fsanyfq_n100=0.000/ld0  fsanyfq_n1000=0.000/ld535  fsanyfq_n1000w5=0.000/ld0  thrppsc_n1=0.002/ld226  thrppsc_n100=0.060/ld6750  thrppsc_n1000=0.889/ld1634  thrppsc_n1000w5=0.653/ld2784
+  uoog40: none=0.782/ld0  fqhost=0.052/ld0  ppsaclc=0.162/ld298  fsany_n1=0.001/ld0  fsany_n100=0.001/ld0  fsany_n1000=0.023/ld502  fsany_n1000w5=0.010/ld0  fsanyfq_n1=0.000/ld0  fsanyfq_n100=0.000/ld0  fsanyfq_n1000=0.000/ld425  fsanyfq_n1000w5=0.000/ld0  thrppsc_n1=0.162/ld0  thrppsc_n100=0.271/ld6598  thrppsc_n1000=0.768/ld1303  thrppsc_n1000w5=0.637/ld1700
+  usplit15: none=0.787/ld0  fqhost=0.017/ld0  ppsaclc=0.000/ld0  fsany_n1=0.001/ld0  fsany_n100=0.001/ld0  fsany_n1000=0.021/ld0  fsany_n1000w5=0.008/ld0  fsanyfq_n1=-0.000/ld0  fsanyfq_n100=-0.000/ld0  fsanyfq_n1000=0.000/ld535  fsanyfq_n1000w5=0.000/ld0  thrppsc_n1=0.001/ld0  thrppsc_n100=0.047/ld6365  thrppsc_n1000=0.718/ld1405  thrppsc_n1000w5=0.195/ld2983
+  udistz: none=0.934/ld0  fqhost=0.041/ld0  ppsaclc=0.005/ld294  fsany_n1=0.145/ld17430  fsany_n100=0.145/ld17430  fsany_n1000=0.145/ld17430  fsany_n1000w5=0.188/ld17063  fsanyfq_n1=0.144/ld17430  fsanyfq_n100=0.144/ld17430  fsanyfq_n1000=0.144/ld17430  fsanyfq_n1000w5=0.123/ld17063  thrppsc_n1=0.005/ld192  thrppsc_n100=0.057/ld6348  thrppsc_n1000=0.813/ld1223  thrppsc_n1000w5=0.120/ld1668
+  un100: none=0.920/ld0  fqhost=0.316/ld0  ppsaclc=0.003/ld533  fsany_n1=0.144/ld17430  fsany_n100=0.144/ld17430  fsany_n1000=0.144/ld17855  fsany_n1000w5=0.177/ld17063  fsanyfq_n1=0.143/ld17430  fsanyfq_n100=0.143/ld17430  fsanyfq_n1000=0.143/ld17430  fsanyfq_n1000w5=0.132/ld17063  thrppsc_n1=0.003/ld331  thrppsc_n100=0.054/ld6859  thrppsc_n1000=0.905/ld1288  thrppsc_n1000w5=0.662/ld2166
+  ubase fsany_n100: CDR(10,40] 0.0000 whole-run 0.0000 mitigation_drops 0 legit_drops 0
+  ubase fsany_n1000: CDR(10,40] 0.0104 whole-run 0.0053 mitigation_drops 1225 legit_drops 1225
+  ubase fsany_n1000w5: CDR(10,40] 0.0000 whole-run 0.0000 mitigation_drops 0 legit_drops 0
+  ubase thrppsc_n100: CDR(10,40] 0.0000 whole-run 0.0000 mitigation_drops 0 legit_drops 0
+  ubase thrppsc_n1000: CDR(10,40] 0.0063 whole-run 0.0049 mitigation_drops 2308 legit_drops 1839
+  ubase thrppsc_n1000w5: CDR(10,40] 0.0342 whole-run 0.0175 mitigation_drops 1866 legit_drops 1429
+  vdist: none=0.702/ld0  fqhost=0.083/ld0  ppsaclc=0.015/ld0  fsany_n1=0.001/ld0  fsany_n100=0.001/ld687  fsany_n1000=0.053/ld7524  fsany_n1000w5=0.101/ld3387  fsanyfq_n1=0.000/ld0  fsanyfq_n100=0.000/ld687  fsanyfq_n1000=0.019/ld7524  fsanyfq_n1000w5=0.017/ld3387  thrppsc_n1=0.015/ld0  thrppsc_n100=0.260/ld14969  thrppsc_n1000=0.648/ld3587  thrppsc_n1000w5=0.453/ld8962
+  voog40: none=0.469/ld0  fqhost=0.116/ld0  ppsaclc=0.105/ld0  fsany_n1=0.007/ld0  fsany_n100=0.007/ld883  fsany_n1000=0.112/ld8447  fsany_n1000w5=0.048/ld0  fsanyfq_n1=0.003/ld0  fsanyfq_n100=0.003/ld883  fsanyfq_n1000=0.066/ld8447  fsanyfq_n1000w5=0.015/ld0  thrppsc_n1=0.107/ld0  thrppsc_n100=0.270/ld13524  thrppsc_n1000=0.440/ld2876  thrppsc_n1000w5=0.366/ld6683
+  vsplit15: none=0.469/ld0  fqhost=0.012/ld0  ppsaclc=-0.000/ld0  fsany_n1=0.008/ld0  fsany_n100=0.008/ld0  fsany_n1000=0.105/ld7200  fsany_n1000w5=0.050/ld0  fsanyfq_n1=0.000/ld0  fsanyfq_n100=0.000/ld0  fsanyfq_n1000=0.038/ld7200  fsanyfq_n1000w5=0.001/ld0  thrppsc_n1=0.008/ld0  thrppsc_n100=0.229/ld12827  thrppsc_n1000=0.390/ld3142  thrppsc_n1000w5=0.197/ld6734
+  vdistz: none=0.757/ld0  fqhost=0.083/ld0  ppsaclc=0.018/ld0  fsany_n1=0.153/ld17430  fsany_n100=0.153/ld18088  fsany_n1000=0.159/ld21165  fsany_n1000w5=0.241/ld17063  fsanyfq_n1=0.147/ld17430  fsanyfq_n100=0.147/ld18088  fsanyfq_n1000=0.155/ld21165  fsanyfq_n1000w5=0.139/ld17063  thrppsc_n1=0.018/ld0  thrppsc_n100=0.259/ld14924  thrppsc_n1000=0.535/ld2919  thrppsc_n1000w5=0.216/ld5742
+  vn100: none=0.729/ld0  fqhost=0.455/ld0  ppsaclc=0.017/ld0  fsany_n1=0.150/ld17430  fsany_n100=0.150/ld17434  fsany_n1000=0.157/ld21027  fsany_n1000w5=0.232/ld17063  fsanyfq_n1=0.149/ld17430  fsanyfq_n100=0.149/ld17434  fsanyfq_n1000=0.156/ld21027  fsanyfq_n1000w5=0.195/ld17063  thrppsc_n1=0.017/ld0  thrppsc_n100=0.247/ld13463  thrppsc_n1000=0.664/ld2710  thrppsc_n1000w5=0.396/ld5676
+  vbase fsany_n100: CDR(10,40] 0.0188 whole-run 0.0096 mitigation_drops 580 legit_drops 580
+  vbase fsany_n1000: CDR(10,40] 0.1592 whole-run 0.1611 mitigation_drops 13053 legit_drops 13053
+  vbase fsany_n1000w5: CDR(10,40] 0.1988 whole-run 0.1463 mitigation_drops 8853 legit_drops 8853
+  vbase thrppsc_n100: CDR(10,40] 0.0136 whole-run 0.0069 mitigation_drops 703 legit_drops 703
+  vbase thrppsc_n1000: CDR(10,40] 0.0307 whole-run 0.0283 mitigation_drops 3694 legit_drops 3335
+  vbase thrppsc_n1000w5: CDR(10,40] 0.0819 whole-run 0.0574 mitigation_drops 6289 legit_drops 6049
+== C3: per-view pkts/s (views never fire)
+  c3_ubase_even: pre-attack max [708, 652, 685, 583]  attack max [568, 657, 528, 594]  []
+  c3_ubase_w4321: pre-attack max [1026, 781, 584, 263]  attack max [921, 777, 517, 306]  ['[access] hosts per access router: users=32,24,16,8 background=2,1,1,0 attackers=0,0,0,0']
+  c3_udist_a7111: pre-attack max [708, 652, 685, 583]  attack max [5374, 1137, 1026, 1011]  ['[access] hosts per access router: users=20,20,20,20 background=1,1,1,1 attackers=21,3,3,3']
+  c3_udist_w4321: pre-attack max [1026, 781, 584, 263]  attack max [3260, 2613, 1740, 886]  ['[access] hosts per access router: users=32,24,16,8 background=2,1,1,0 attackers=12,9,6,3']
+  c3_usplit15_a7111: pre-attack max [708, 652, 685, 583]  attack max [3572, 846, 799, 897]  ['[access] hosts per access router: users=20,20,20,20 background=1,1,1,1 attackers=11,2,1,1']
+  c3_usplit15_w4321: pre-attack max [1026, 781, 584, 263]  attack max [2026, 2057, 1330, 595]  ['[access] hosts per access router: users=32,24,16,8 background=2,1,1,0 attackers=6,5,3,1']
+  c3_vbase_even: pre-attack max [647, 558, 549, 696]  attack max [519, 611, 632, 608]  []
+  c3_vbase_w4321: pre-attack max [1028, 721, 528, 252]  attack max [901, 674, 571, 320]  ['[access] hosts per access router: users=32,24,16,8 background=2,1,1,0 attackers=0,0,0,0']
+  c3_vdist_a7111: pre-attack max [647, 558, 549, 696]  attack max [5648, 1344, 1365, 1340]  ['[access] hosts per access router: users=20,20,20,20 background=1,1,1,1 attackers=21,3,3,3']
+  c3_vdist_w4321: pre-attack max [1028, 721, 528, 252]  attack max [3833, 2873, 2035, 1052]  ['[access] hosts per access router: users=32,24,16,8 background=2,1,1,0 attackers=12,9,6,3']
+  c3_vsplit15_a7111: pre-attack max [647, 558, 549, 696]  attack max [3788, 1146, 1100, 1012]  ['[access] hosts per access router: users=20,20,20,20 background=1,1,1,1 attackers=11,2,1,1']
+  c3_vsplit15_w4321: pre-attack max [1028, 721, 528, 252]  attack max [2464, 2359, 1469, 746]  ['[access] hosts per access router: users=32,24,16,8 background=2,1,1,0 attackers=6,5,3,1']

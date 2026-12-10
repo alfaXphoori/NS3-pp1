@@ -1,0 +1,79 @@
+### (a) K=0 regression: OLD (git HEAD) vs NEW binary, seed 9001, simTime 40, u + distz, flags as tools/run_p1_round18.sh
+# old binary = build of 'git show HEAD:labs/lab7_closed_loop_ids.cc' copied to /tmp/lab7_old_r20
+$ OLD/NEW --scenario=a_none --RngRun=9001 --simTime=40 --round7Csv=1 --defense=none --threshold=1000 --numClients=80 --legitRate=1Mbps --legitTransport=tcp --numAttackers=30 --attackRate=2Mbps --evadeSize=1 --attackJitter=2
+a_none_old rc=0 wall=12164 ms
+a_none_new rc=0 wall=12155 ms
+  none summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  none timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+$ OLD/NEW --scenario=a_fqhost --RngRun=9001 --simTime=40 --round7Csv=1 --defense=fq_host --numClients=80 --legitRate=1Mbps --legitTransport=tcp --numAttackers=30 --attackRate=2Mbps --evadeSize=1 --attackJitter=2
+a_fqhost_old rc=0 wall=14159 ms
+a_fqhost_new rc=0 wall=13611 ms
+  fqhost summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  fqhost timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+$ OLD/NEW --scenario=a_fsanyfq --RngRun=9001 --simTime=40 --round7Csv=1 --defense=flowspec --threshold=3000 --flowspecAnyPort=1 --innerQdisc=fqhost --numClients=80 --legitRate=1Mbps --legitTransport=tcp --numAttackers=30 --attackRate=2Mbps --evadeSize=1 --attackJitter=2
+a_fsanyfq_old rc=0 wall=12402 ms
+a_fsanyfq_new rc=0 wall=12354 ms
+  fsanyfq summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  fsanyfq timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+$ OLD/NEW --scenario=a_thrppsc --RngRun=9001 --simTime=40 --round7Csv=1 --defense=twolevel_thr --threshold=3000 --ppsLevel2=1000 --ppsLevel2Low=82 --lambda=1.0 --lambdaStep=0 --decisionKey=srcip --numClients=80 --legitRate=1Mbps --legitTransport=tcp --numAttackers=30 --attackRate=2Mbps --evadeSize=1 --attackJitter=2
+a_thrppsc_old rc=0 wall=12284 ms
+a_thrppsc_new rc=0 wall=12425 ms
+  thrppsc summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  thrppsc timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+$ OLD/NEW --scenario=a_pablip --RngRun=9001 --simTime=40 --round7Csv=1 --defense=twolevel --threshold=3000 --lambda=1.0 --decisionKey=srcip --modelFile=results/p1/ids_model_adv.txt --numClients=80 --legitRate=1Mbps --legitTransport=tcp --numAttackers=30 --attackRate=2Mbps --evadeSize=1 --attackJitter=2
+a_pablip_old rc=0 wall=12316 ms
+a_pablip_new rc=0 wall=12355 ms
+  pablip summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  pablip timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+
+### (b) K=4 (--accessRouters=4 --accessRate=100Mbps --accessDelays=2,10,25,50), seed 9001, simTime 40
+# K=0 base for delay reference
+b_base_k0 rc=0 wall=5240 ms
+$ --scenario=b_base_k4 --RngRun=9001 --simTime=40 --round7Csv=1 --defense=none --threshold=1000 --numClients=80 --legitRate=1Mbps --legitTransport=tcp --numAttackers=0 --attackJitter=2 --accessRouters=4 --accessRate=100Mbps --accessDelays=2,10,25,50
+b_base_k4 rc=0 wall=5248 ms
+    [access] router=0 delay_ms=2 fwd_to_edge_pkts=17951 fwd_from_edge_pkts=6004 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] router=1 delay_ms=10 fwd_to_edge_pkts=18938 fwd_from_edge_pkts=6072 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] router=2 delay_ms=25 fwd_to_edge_pkts=17495 fwd_from_edge_pkts=5626 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] router=3 delay_ms=50 fwd_to_edge_pkts=18024 fwd_from_edge_pkts=5851 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] hostfacing_qdisc_drops=0 device_queue_drops=0 total_qdisc_drops=0
+$ --scenario=b_dist_none_k4 --RngRun=9001 --simTime=40 --round7Csv=1 --defense=none --threshold=1000 --numClients=80 --legitRate=1Mbps --legitTransport=tcp --numAttackers=30 --attackRate=2Mbps --attackJitter=2 --accessRouters=4 --accessRate=100Mbps --accessDelays=2,10,25,50
+b_dist_none_k4 rc=0 wall=6980 ms
+    [access] router=0 delay_ms=2 fwd_to_edge_pkts=30555 fwd_from_edge_pkts=5473 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] router=1 delay_ms=10 fwd_to_edge_pkts=31432 fwd_from_edge_pkts=5469 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] router=2 delay_ms=25 fwd_to_edge_pkts=28638 fwd_from_edge_pkts=4999 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] router=3 delay_ms=50 fwd_to_edge_pkts=28502 fwd_from_edge_pkts=4955 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] hostfacing_qdisc_drops=0 device_queue_drops=0 total_qdisc_drops=0
+$ --scenario=b_dist_fsanyfq_k4 --RngRun=9001 --simTime=40 --round7Csv=1 --defense=flowspec --threshold=3000 --flowspecAnyPort=1 --innerQdisc=fqhost --numClients=80 --legitRate=1Mbps --legitTransport=tcp --numAttackers=30 --attackRate=2Mbps --attackJitter=2 --accessRouters=4 --accessRate=100Mbps --accessDelays=2,10,25,50
+b_dist_fsanyfq_k4 rc=0 wall=7191 ms
+    [access] router=0 delay_ms=2 fwd_to_edge_pkts=31592 fwd_from_edge_pkts=6010 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] router=1 delay_ms=10 fwd_to_edge_pkts=32615 fwd_from_edge_pkts=6072 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] router=2 delay_ms=25 fwd_to_edge_pkts=29879 fwd_from_edge_pkts=5631 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] router=3 delay_ms=50 fwd_to_edge_pkts=30288 fwd_from_edge_pkts=5851 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] hostfacing_qdisc_drops=0 device_queue_drops=0 total_qdisc_drops=0
+$ --scenario=b_distz_thrppsc_k4 --RngRun=9001 --simTime=40 --round7Csv=1 --defense=twolevel_thr --threshold=3000 --ppsLevel2=1000 --ppsLevel2Low=82 --lambda=1.0 --lambdaStep=0 --decisionKey=srcip --numClients=80 --legitRate=1Mbps --legitTransport=tcp --numAttackers=30 --attackRate=2Mbps --evadeSize=1 --attackJitter=2 --accessRouters=4 --accessRate=100Mbps --accessDelays=2,10,25,50
+b_distz_thrppsc_k4 rc=0 wall=10860 ms
+    [access] router=0 delay_ms=2 fwd_to_edge_pkts=64499 fwd_from_edge_pkts=6037 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] router=1 delay_ms=10 fwd_to_edge_pkts=65599 fwd_from_edge_pkts=6103 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] router=2 delay_ms=25 fwd_to_edge_pkts=59753 fwd_from_edge_pkts=5658 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] router=3 delay_ms=50 fwd_to_edge_pkts=59857 fwd_from_edge_pkts=5899 up_qdisc_drops=0 down_qdisc_drops=0
+    [access] hostfacing_qdisc_drops=0 device_queue_drops=0 total_qdisc_drops=0
+# K=4 base with equal delays 2,2,2,2 (RTT-difference check)
+b_base_k4eq rc=0 wall=5035 ms
+
+### summary columns
+a_thrppsc_new {'legit_mean_delay_ms': '8.94934', 'legit_throughput_mbps': '10.0311', 'legit_loss_pct': '1.16735', 'attack_throughput_mbps': '0.783609', 'attack_tx_pkts': '177319', 'attack_rx_pkts': '11348', 'ids_alerts': '8', 'mitigation_drops': '160956', 'legit_drops_by_mitigation': '72', 'first_detect_time': '11', 'first_mitigate_time': '12', 'tp': '223', 'fp': '7', 'tn': '2197', 'fn': '3', 'legit_drops_by_queue': '728', 'bg_drops_by_queue': '56', 'attack_drops_by_queue': '5087', 'legit_goodput_mbps': '9.39643'}
+b_base_k0 {'legit_mean_delay_ms': '4.61534', 'legit_throughput_mbps': '10.0731', 'legit_loss_pct': '0', 'attack_throughput_mbps': '0', 'attack_tx_pkts': '0', 'attack_rx_pkts': '0', 'ids_alerts': '0', 'mitigation_drops': '0', 'legit_drops_by_mitigation': '0', 'first_detect_time': '-1', 'first_mitigate_time': '-1', 'tp': '0', 'fp': '0', 'tn': '0', 'fn': '0', 'legit_drops_by_queue': '0', 'bg_drops_by_queue': '0', 'attack_drops_by_queue': '0', 'legit_goodput_mbps': '9.43211'}
+b_base_k4 {'legit_mean_delay_ms': '26.2345', 'legit_throughput_mbps': '10.064', 'legit_loss_pct': '0', 'attack_throughput_mbps': '0', 'attack_tx_pkts': '0', 'attack_rx_pkts': '0', 'ids_alerts': '0', 'mitigation_drops': '0', 'legit_drops_by_mitigation': '0', 'first_detect_time': '-1', 'first_mitigate_time': '-1', 'tp': '0', 'fp': '0', 'tn': '0', 'fn': '0', 'legit_drops_by_queue': '0', 'bg_drops_by_queue': '0', 'attack_drops_by_queue': '0', 'legit_goodput_mbps': '9.42308'}
+b_base_k4eq {'legit_mean_delay_ms': '6.66848', 'legit_throughput_mbps': '10.0718', 'legit_loss_pct': '0', 'attack_throughput_mbps': '0', 'attack_tx_pkts': '0', 'attack_rx_pkts': '0', 'ids_alerts': '0', 'mitigation_drops': '0', 'legit_drops_by_mitigation': '0', 'first_detect_time': '-1', 'first_mitigate_time': '-1', 'tp': '0', 'fp': '0', 'tn': '0', 'fn': '0', 'legit_drops_by_queue': '0', 'bg_drops_by_queue': '0', 'attack_drops_by_queue': '0', 'legit_goodput_mbps': '9.43091'}
+b_dist_none_k4 {'legit_mean_delay_ms': '50.7646', 'legit_throughput_mbps': '9.10035', 'legit_loss_pct': '6.17229', 'attack_throughput_mbps': '3.89838', 'attack_tx_pkts': '51962', 'attack_rx_pkts': '17602', 'ids_alerts': '0', 'mitigation_drops': '0', 'legit_drops_by_mitigation': '0', 'first_detect_time': '-1', 'first_mitigate_time': '-1', 'tp': '0', 'fp': '0', 'tn': '0', 'fn': '0', 'legit_drops_by_queue': '3907', 'bg_drops_by_queue': '552', 'attack_drops_by_queue': '34360', 'legit_goodput_mbps': '8.54263'}
+b_dist_fsanyfq_k4 {'legit_mean_delay_ms': '27.4952', 'legit_throughput_mbps': '10.064', 'legit_loss_pct': '0.0058355', 'attack_throughput_mbps': '0.364767', 'attack_tx_pkts': '51962', 'attack_rx_pkts': '1647', 'ids_alerts': '8', 'mitigation_drops': '49925', 'legit_drops_by_mitigation': '0', 'first_detect_time': '11', 'first_mitigate_time': '12', 'tp': '226', 'fp': '458', 'tn': '1727', 'fn': '0', 'legit_drops_by_queue': '4', 'bg_drops_by_queue': '7', 'attack_drops_by_queue': '390', 'legit_goodput_mbps': '9.42308'}
+b_distz_thrppsc_k4 {'legit_mean_delay_ms': '31.1739', 'legit_throughput_mbps': '10.0383', 'legit_loss_pct': '1.1456', 'attack_throughput_mbps': '0.806259', 'attack_tx_pkts': '177319', 'attack_rx_pkts': '11676', 'ids_alerts': '8', 'mitigation_drops': '160655', 'legit_drops_by_mitigation': '84', 'first_detect_time': '11', 'first_mitigate_time': '12', 'tp': '222', 'fp': '8', 'tn': '2191', 'fn': '4', 'legit_drops_by_queue': '701', 'bg_drops_by_queue': '50', 'attack_drops_by_queue': '5072', 'legit_goodput_mbps': '9.40331'}
+
+### failure paths
+$ --accessRouters=4 --accessDelays=1,2,3 -> rc=1 lab7_closed_loop_ids: --accessDelays ต้องมี 4 ค่า (ได้ 3)
+$ --accessRouters=2 --accessDelays=1,x -> rc=1 lab7_closed_loop_ids: --accessDelays ต้องเป็นรายการเลข ms >= 0 คั่นด้วยจุลภาค (ได้ "1,x")
+$ --accessRouters=4 --accessDelays=2,10,25,50,60 -> rc=1 lab7_closed_loop_ids: --accessDelays ต้องมี 4 ค่า (ได้ 5)
+
+### notes (appended by hand)
+# gate script: scratch/r20_gate/gate.sh (run inside ns3_container); old binary = HEAD source built as scratch_labs_lab7_closed_loop_ids then copied to /tmp/lab7_old_r20
+# thrppsc K=4 distz vs K=0 distz (a_thrppsc_new): tp/fp/fn 222/8/4 vs 223/7/3, mitigation_drops 160655 vs 160956, flagged_sources at t=14: 33 vs 31

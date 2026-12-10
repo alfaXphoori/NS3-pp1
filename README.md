@@ -1,6 +1,8 @@
 # Closed-Loop Evaluation of DDoS Mitigation Designs (Paper 1 Artifact)
 
-Artifact repository for *"Where Per-Source Attribution Pays: A Closed-Loop Evaluation of DDoS Mitigation Designs"* by Phoori Chantima (Department of Computer Engineering, Faculty of Engineering and Industrial Technology, Kalasin University, Thailand). Covers `16` mitigation designs (`22` configurations) across `276` primary Round-7 cells (`8,280` runs) plus `20` addendum cells (`R7-6`, `R7-7`, and post-audit source-IP `Two-level-bytes` `thrip`; `600` runs) on seeds `1401–1430`.
+Artifact repository for *"A Closed-Loop Evaluation of DDoS Mitigation Designs: Length Rules, Host-Fair Queueing and Per-Source Attribution"* (submitted to IEEE TNSM) by Phoori Chantima (Department of Computer Engineering, Kalasin University, Thailand). The paper compares 22 mitigations in closed-loop ns-3 over nineteen pre-registered campaigns (9 to 27; 3,025 cells, 90,750 runs). Every cell, contrast and verdict is reproduced by committed scripts from committed per-run files; see [`REPRODUCING.md`](REPRODUCING.md) (sections 16 onward cover campaigns 9 to 27, section 36 the post-hoc bootstrap check, section 37 the evidence files behind audited numbers). Pre-registrations are under `docs/plans/` (`*-p1-round*.md`), committed before each campaign's runs.
+
+Earlier versions of this repository (Round 7, seeds 1401-1430) remain in the history.
 
 ## Repository Layout
 

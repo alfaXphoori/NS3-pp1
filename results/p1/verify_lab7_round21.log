@@ -1,0 +1,108 @@
+### md5 of sources and binaries
+90b1a715b13545ca1d24b54a49a9f6ea  scratch/labs/lab7_closed_loop_ids.cc
+74d6ffa8e332d5fde34dc9414281be1c  scratch/labs/ids/mitigation-actuator.cc
+e0987101c7880b8f7f4f1c54b59c2fc7  scratch/labs/ids/mitigation-actuator.h
+32c69f0195d731232bfe04bbc03e69cb  /tmp/lab7_old_r21
+47beb9b42c70b9c1ccce890598f72d87  build/scratch/labs/ns3-dev-lab7_closed_loop_ids-default
+
+### (a) mode off: OLD (git HEAD binary, /tmp/lab7_old_r21) vs NEW, seed 9001, simTime 40, --round7Csv=1, u users + dist (30 x 2Mbps) + jitter 2, K=4 access
+$ OLD/NEW --scenario=a_none --RngRun=9001 --simTime=40 --round7Csv=1 --defense=none --threshold=1000 --numClients=80 --legitRate=1Mbps --legitTransport=tcp --numAttackers=30 --attackRate=2Mbps --attackJitter=2 --accessRouters=4 --accessRate=100Mbps --accessDelays=2,10,25,50
+a_none_old rc=0 wall=7068 ms
+a_none_new rc=0 wall=7984 ms
+  none summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  none timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+$ OLD/NEW --scenario=a_fqhost --RngRun=9001 --simTime=40 --round7Csv=1 --defense=fq_host --numClients=80 --legitRate=1Mbps --legitTransport=tcp --numAttackers=30 --attackRate=2Mbps --attackJitter=2 --accessRouters=4 --accessRate=100Mbps --accessDelays=2,10,25,50
+a_fqhost_old rc=0 wall=8612 ms
+a_fqhost_new rc=0 wall=8454 ms
+  fqhost summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  fqhost timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+$ OLD/NEW --scenario=a_fsany --RngRun=9001 --simTime=40 --round7Csv=1 --defense=flowspec --threshold=3000 --flowspecAnyPort=1 --numClients=80 --legitRate=1Mbps --legitTransport=tcp --numAttackers=30 --attackRate=2Mbps --attackJitter=2 --accessRouters=4 --accessRate=100Mbps --accessDelays=2,10,25,50
+a_fsany_old rc=0 wall=7692 ms
+a_fsany_new rc=0 wall=7213 ms
+  fsany summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  fsany timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+$ OLD/NEW --scenario=a_fsanyfq --RngRun=9001 --simTime=40 --round7Csv=1 --defense=flowspec --threshold=3000 --flowspecAnyPort=1 --innerQdisc=fqhost --numClients=80 --legitRate=1Mbps --legitTransport=tcp --numAttackers=30 --attackRate=2Mbps --attackJitter=2 --accessRouters=4 --accessRate=100Mbps --accessDelays=2,10,25,50
+a_fsanyfq_old rc=0 wall=7308 ms
+a_fsanyfq_new rc=0 wall=7190 ms
+  fsanyfq summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  fsanyfq timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+$ OLD/NEW --scenario=a_thrppsc --RngRun=9001 --simTime=40 --round7Csv=1 --defense=twolevel_thr --threshold=3000 --ppsLevel2=1000 --ppsLevel2Low=82 --lambda=1.0 --lambdaStep=0 --decisionKey=srcip --numClients=80 --legitRate=1Mbps --legitTransport=tcp --numAttackers=30 --attackRate=2Mbps --attackJitter=2 --accessRouters=4 --accessRate=100Mbps --accessDelays=2,10,25,50
+a_thrppsc_old rc=0 wall=7157 ms
+a_thrppsc_new rc=0 wall=7212 ms
+  thrppsc summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  thrppsc timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+# K=0 cell (no access flags), fsany
+a_k0_old rc=0 wall=7851 ms
+a_k0_new rc=0 wall=7802 ms
+  fsany_K0 summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  fsany_K0 timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+
+### (b) K=1 (--accessRouters=1): --ingressViews=1 vs no --ingressViews (one view sees everything)
+b_fsany_off rc=0 wall=9118 ms
+b_fsany_on rc=0 wall=8909 ms
+    [views] K=1 threshold=3000
+  fsany K1 summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  fsany K1 timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+b_fsanyfq_off rc=0 wall=9080 ms
+b_fsanyfq_on rc=0 wall=9117 ms
+    [views] K=1 threshold=3000
+  fsanyfq K1 summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  fsanyfq K1 timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+b_thrppsc_off rc=0 wall=8955 ms
+b_thrppsc_on rc=0 wall=9005 ms
+    [views] K=1 threshold=3000
+  thrppsc K1 summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  thrppsc K1 timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+
+### (c) K=4: --ingressViews=1 vs 0 for none and fqhost
+c_none_off rc=0 wall=6689 ms
+c_none_on rc=0 wall=6796 ms
+  none K4 summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  none K4 timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+c_fqhost_off rc=0 wall=7676 ms
+c_fqhost_on rc=0 wall=7620 ms
+  fqhost K4 summary: IDENTICAL (cmp, scenario label normalised; 2 lines)
+  fqhost K4 timeseries: IDENTICAL (cmp, scenario label normalised; 82 lines)
+
+### (d) K=4 calibration runs, --viewLog=1 (fsany; threshold 3000 and --viewThreshold=750; and --ingressViews=0 whole-router rate)
+d_unone_t3000_on rc=0 wall=5249 ms
+d_unone_t750_on rc=0 wall=4971 ms
+d_unone_off rc=0 wall=5131 ms
+d_udist_t3000_on rc=0 wall=6723 ms
+d_udist_t750_on rc=0 wall=7124 ms
+d_udist_off rc=0 wall=7105 ms
+d_uoog40_t3000_on rc=0 wall=6465 ms
+d_uoog40_t750_on rc=0 wall=6344 ms
+d_uoog40_off rc=0 wall=6326 ms
+d_usplit15_t3000_on rc=0 wall=5975 ms
+d_usplit15_t750_on rc=0 wall=5993 ms
+d_usplit15_off rc=0 wall=5963 ms
+d_udistz_t3000_on rc=0 wall=10660 ms
+d_udistz_t750_on rc=0 wall=10504 ms
+d_udistz_off rc=0 wall=10576 ms
+d_vnone_t750_on rc=0 wall=2706 ms
+d_vdist_t750_on rc=0 wall=4433 ms
+
+### (e) failure paths
+$ --ingressViews=1 --defense=flowspec -> rc=1 lab7_closed_loop_ids: --ingressViews=1 ต้องใช้ร่วมกับ --accessRouters >= 1 (requires --accessRouters >= 1)
+$ --ingressViews=1 --accessRouters=4 --accessRate=100Mbps --accessDelays=2,10,25,50 --defense=twolevel --modelFile=results/p1/ids_model_adv.txt -> rc=1 lab7_closed_loop_ids: --ingressViews=1 รองรับเฉพาะ --defense=none|fq_host|flowspec|twolevel_thr (ได้ "twolevel")
+
+### (d) table
+tag | max pps in (10,18] per view | max pps t<=10 | fired per view (whole run) | legit_throughput_mbps legit_mean_delay_ms legit_loss_pct legit_drops_by_mitigation mitigation_drops first_mitigate_time tp fp fn
+d_udist_off | k0:9553 | k0:2611 | 1 | 10.0623 34.5769 0.12402 0 49925 12 226 460 0
+d_udist_t3000_on | k0:2204 k1:2325 k2:2026 k3:1986 | k0:708 k1:652 k2:685 k3:583 | 0000 | 9.10035 50.7646 6.17229 0 0 -1 0 0 226
+d_udist_t750_on | k0:2498 k1:2613 k2:2238 k3:2302 | k0:708 k1:652 k2:685 k3:583 | 1111 | 10.0623 34.5769 0.12402 0 49925 12 226 486 0
+d_udistz_off | k0:27226 | k0:2611 | 1 | 9.69944 27.7659 7.979 5098 175480 12 226 462 0
+d_udistz_t3000_on | k0:7359 k1:7322 k2:6456 k3:6426 | k0:708 k1:652 k2:685 k3:583 | 1111 | 9.71141 28.8401 7.96953 4505 159619 12 215 430 11
+d_udistz_t750_on | k0:7211 k1:7322 k2:6360 k3:6428 | k0:708 k1:652 k2:685 k3:583 | 1111 | 9.69944 27.7659 7.979 5098 175480 12 226 488 0
+d_unone_off | k0:2227 | k0:2611 | 0 | 10.064 26.2345 0 0 0 -1 0 0 0
+d_unone_t3000_on | k0:568 k1:657 k2:528 k3:594 | k0:708 k1:652 k2:685 k3:583 | 0000 | 10.064 26.2345 0 0 0 -1 0 0 0
+d_unone_t750_on | k0:568 k1:657 k2:528 k3:594 | k0:708 k1:652 k2:685 k3:583 | 0000 | 10.064 26.2345 0 0 0 -1 0 0 0
+d_uoog40_off | k0:5921 | k0:2611 | 1 | 10.0585 35.2572 0.35023 0 18946 14 515 351 29
+d_uoog40_t3000_on | k0:1488 k1:1357 k2:1492 k3:1229 | k0:708 k1:652 k2:685 k3:583 | 0000 | 9.59243 51.8012 3.84238 0 0 -1 0 0 544
+d_uoog40_t750_on | k0:1599 k1:1661 k2:1639 k3:1457 | k0:708 k1:652 k2:685 k3:583 | 1111 | 10.0585 35.2572 0.35023 0 18946 14 515 384 29
+d_usplit15_off | k0:6322 | k0:2611 | 1 | 10.0526 35.0619 0.58985 0 18663 14 193 351 13
+d_usplit15_t3000_on | k0:1333 k1:1690 k2:1448 k3:1256 | k0:708 k1:652 k2:685 k3:583 | 0000 | 9.58891 54.7246 3.78187 0 0 -1 0 0 206
+d_usplit15_t750_on | k0:1616 k1:1958 k2:1599 k3:1381 | k0:708 k1:652 k2:685 k3:583 | 1111 | 10.0526 35.0619 0.58985 0 18663 14 193 351 13
+d_vdist_t750_on | k0:2473 k1:2567 k2:2342 k3:2316 | k0:647 k1:558 k2:549 k3:696 | 1111 | 9.85253 32.875 0.06752 0 49925 12 226 461 0
+d_vnone_t750_on | k0:519 k1:611 k2:632 k3:608 | k0:647 k1:558 k2:549 k3:696 | 0000 | 9.85888 26.0657 0 0 0 -1 0 0 0

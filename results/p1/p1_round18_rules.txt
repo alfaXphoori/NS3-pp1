@@ -1,0 +1,388 @@
+== round 18: 116 cells present, 116 of 116 complete (30 seeds)
+   Holm p-values: one-sided in the direction the rule text states for each contrast (ni: H0 delta >= +0.02; tost: larger one-sided p), whatever the contrast's own result; familywise alpha 0.025
+== W_s^0.02: best = lowest-mean CDR over the set's designs minus none; member iff upper 95% CI bound of (D - best) <= +0.02
+   e:udistz       fqhost-best(ppsaclc) +0.0518 [+0.0462, +0.0574] n=30 -> beaten
+   e:udistz       pablip-best(ppsaclc) +0.0109 [+0.0087, +0.0132] n=30 -> equal
+   e:udistz       thrppsc-best(ppsaclc) +0.0000 [+0.0000, +0.0000] n=30 -> equal
+   e:udistz       hlc-best(ppsaclc) +0.2455 [+0.2341, +0.2570] n=30 -> beaten
+   e:udistz       fsanyfq-best(ppsaclc) +0.1061 [+0.1012, +0.1109] n=30 -> beaten
+W_s^0.02 [e:udistz] best = ppsaclc; W_s^0.02 = {ppsaclc (0.0108), thrppsc (0.0108), pablip (0.0217)}
+   e:un100        fqhost-best(ppsaclc) +0.3163 [+0.3078, +0.3247] n=30 -> beaten
+   e:un100        pablip-best(ppsaclc) +0.0256 [+0.0221, +0.0292] n=30 -> beaten
+   e:un100        thrppsc-best(ppsaclc) +0.0000 [+0.0000, +0.0000] n=30 -> equal
+   e:un100        hlc-best(ppsaclc) +0.7892 [+0.7819, +0.7966] n=30 -> beaten
+   e:un100        fsanyfq-best(ppsaclc) +0.0994 [+0.0944, +0.1044] n=30 -> beaten
+W_s^0.02 [e:un100] best = ppsaclc; W_s^0.02 = {ppsaclc (0.0176), thrppsc (0.0176)}
+   e:un300        fqhost-best(ppsaclc) +0.6309 [+0.6246, +0.6372] n=30 -> beaten
+   e:un300        pablip-best(ppsaclc) +0.7894 [+0.7832, +0.7957] n=30 -> beaten
+   e:un300        thrppsc-best(ppsaclc) +0.0000 [+0.0000, +0.0000] n=30 -> equal
+   e:un300        hlc-best(ppsaclc) +0.7896 [+0.7833, +0.7959] n=30 -> beaten
+   e:un300        fsanyfq-best(ppsaclc) +0.0755 [+0.0695, +0.0815] n=30 -> beaten
+W_s^0.02 [e:un300] best = ppsaclc; W_s^0.02 = {ppsaclc (0.0420), thrppsc (0.0420)}
+   e:un500        fqhost-best(pablip) +0.7296 [+0.7245, +0.7347] n=30 -> beaten
+   e:un500        thrppsc-best(pablip) +0.7908 [+0.7852, +0.7964] n=30 -> beaten
+   e:un500        ppsaclc-best(pablip) +0.7908 [+0.7852, +0.7964] n=30 -> beaten
+   e:un500        hlc-best(pablip) +0.7908 [+0.7852, +0.7964] n=30 -> beaten
+   e:un500        fsanyfq-best(pablip) +0.0756 [+0.0705, +0.0806] n=30 -> beaten
+W_s^0.02 [e:un500] best = pablip; W_s^0.02 = {pablip (0.0421)}
+   e:un1000       fqhost-best(fsanyfq) +0.7293 [+0.7228, +0.7358] n=30 -> beaten
+   e:un1000       pablip-best(fsanyfq) +0.7174 [+0.7096, +0.7252] n=30 -> beaten
+   e:un1000       thrppsc-best(fsanyfq) +0.7165 [+0.7090, +0.7240] n=30 -> beaten
+   e:un1000       ppsaclc-best(fsanyfq) +0.7165 [+0.7090, +0.7240] n=30 -> beaten
+   e:un1000       hlc-best(fsanyfq) +0.7165 [+0.7090, +0.7240] n=30 -> beaten
+W_s^0.02 [e:un1000] best = fsanyfq; W_s^0.02 = {fsanyfq (0.1181)}
+   e:vdistz       fqhost-best(ppsaclc) +0.0234 [+0.0160, +0.0309] n=30 -> worse
+   e:vdistz       pablip-best(ppsaclc) +0.0636 [+0.0571, +0.0700] n=30 -> beaten
+   e:vdistz       thrppsc-best(ppsaclc) +0.0000 [+0.0000, +0.0000] n=30 -> equal
+   e:vdistz       hlc-best(ppsaclc) +0.1151 [+0.1067, +0.1235] n=30 -> beaten
+   e:vdistz       fsanyfq-best(ppsaclc) +0.0648 [+0.0581, +0.0715] n=30 -> beaten
+W_s^0.02 [e:vdistz] best = ppsaclc; W_s^0.02 = {ppsaclc (0.0543), thrppsc (0.0543)}
+   e:vn100        fqhost-best(ppsaclc) +0.3292 [+0.3204, +0.3379] n=30 -> beaten
+   e:vn100        pablip-best(ppsaclc) +0.1177 [+0.1113, +0.1241] n=30 -> beaten
+   e:vn100        thrppsc-best(ppsaclc) +0.0000 [+0.0000, +0.0000] n=30 -> equal
+   e:vn100        hlc-best(ppsaclc) +0.5038 [+0.4946, +0.5131] n=30 -> beaten
+   e:vn100        fsanyfq-best(ppsaclc) +0.0493 [+0.0426, +0.0559] n=30 -> beaten
+W_s^0.02 [e:vn100] best = ppsaclc; W_s^0.02 = {ppsaclc (0.0817), thrppsc (0.0817)}
+   e:vn300        fqhost-best(fsanyfq) +0.5308 [+0.5227, +0.5389] n=30 -> beaten
+   e:vn300        pablip-best(fsanyfq) +0.5134 [+0.5039, +0.5230] n=30 -> beaten
+   e:vn300        thrppsc-best(fsanyfq) +0.0165 [+0.0101, +0.0228] n=30 -> worse
+   e:vn300        ppsaclc-best(fsanyfq) +0.0165 [+0.0101, +0.0228] n=30 -> worse
+   e:vn300        hlc-best(fsanyfq) +0.5051 [+0.4955, +0.5147] n=30 -> beaten
+W_s^0.02 [e:vn300] best = fsanyfq; W_s^0.02 = {fsanyfq (0.1497)}
+   e:vn500        fqhost-best(fsanyfq) +0.6050 [+0.5977, +0.6124] n=30 -> beaten
+   e:vn500        pablip-best(fsanyfq) +0.0469 [+0.0395, +0.0544] n=30 -> beaten
+   e:vn500        thrppsc-best(fsanyfq) +0.5051 [+0.4964, +0.5137] n=30 -> beaten
+   e:vn500        ppsaclc-best(fsanyfq) +0.5051 [+0.4964, +0.5137] n=30 -> beaten
+   e:vn500        hlc-best(fsanyfq) +0.5051 [+0.4964, +0.5137] n=30 -> beaten
+W_s^0.02 [e:vn500] best = fsanyfq; W_s^0.02 = {fsanyfq (0.1518)}
+   e:vn1000       fqhost-best(fsanyfq) +0.6680 [+0.6609, +0.6751] n=30 -> beaten
+   e:vn1000       pablip-best(fsanyfq) +0.5120 [+0.5028, +0.5213] n=30 -> beaten
+   e:vn1000       thrppsc-best(fsanyfq) +0.5024 [+0.4935, +0.5114] n=30 -> beaten
+   e:vn1000       ppsaclc-best(fsanyfq) +0.5024 [+0.4935, +0.5114] n=30 -> beaten
+   e:vn1000       hlc-best(fsanyfq) +0.5024 [+0.4935, +0.5114] n=30 -> beaten
+W_s^0.02 [e:vn1000] best = fsanyfq; W_s^0.02 = {fsanyfq (0.1556)}
+   m:wdistz       fqhost-best(fsanyfq) +0.0747 [+0.0683, +0.0811] n=30 -> beaten
+   m:wdistz       pablip-best(fsanyfq) +0.1524 [+0.1419, +0.1628] n=30 -> beaten
+   m:wdistz       thrppsc-best(fsanyfq) +0.1513 [+0.1372, +0.1654] n=30 -> beaten
+   m:wdistz       thrppsw-best(fsanyfq) +0.0785 [+0.0715, +0.0854] n=30 -> beaten
+   m:wdistz       ppsaclc-best(fsanyfq) +0.1638 [+0.1490, +0.1786] n=30 -> beaten
+W_s^0.02 [m:wdistz] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0093)}
+   m:wn100        fqhost-best(fsanyfq) +0.3906 [+0.3846, +0.3966] n=30 -> beaten
+   m:wn100        pablip-best(fsanyfq) +0.2191 [+0.2095, +0.2286] n=30 -> beaten
+   m:wn100        thrppsc-best(fsanyfq) +0.1624 [+0.1503, +0.1744] n=30 -> beaten
+   m:wn100        thrppsw-best(fsanyfq) +0.6403 [+0.6338, +0.6467] n=30 -> beaten
+   m:wn100        ppsaclc-best(fsanyfq) +0.1751 [+0.1621, +0.1882] n=30 -> beaten
+W_s^0.02 [m:wn100] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0212)}
+   m:xdistz       fqhost-best(fsanyfq) +0.0756 [+0.0698, +0.0814] n=30 -> beaten
+   m:xdistz       pablip-best(fsanyfq) +0.0331 [+0.0303, +0.0358] n=30 -> beaten
+   m:xdistz       thrppsc-best(fsanyfq) +0.0315 [+0.0278, +0.0352] n=30 -> beaten
+   m:xdistz       thrppsw-best(fsanyfq) +0.0194 [+0.0175, +0.0214] n=30 -> worse
+   m:xdistz       ppsaclc-best(fsanyfq) +0.0234 [+0.0193, +0.0276] n=30 -> worse
+W_s^0.02 [m:xdistz] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0013)}
+   m:xn100        fqhost-best(fsanyfq) +0.3436 [+0.3354, +0.3518] n=30 -> beaten
+   m:xn100        pablip-best(fsanyfq) +0.0526 [+0.0501, +0.0551] n=30 -> beaten
+   m:xn100        thrppsc-best(fsanyfq) +0.0361 [+0.0324, +0.0398] n=30 -> beaten
+   m:xn100        thrppsw-best(fsanyfq) +0.8337 [+0.8278, +0.8396] n=30 -> beaten
+   m:xn100        ppsaclc-best(fsanyfq) +0.0291 [+0.0248, +0.0334] n=30 -> beaten
+W_s^0.02 [m:xn100] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0033)}
+== R18-1 evasion by spreading (u, v; n300/n500/n1000): W_s^0.02 over {fqhost, pablip, thrppsc, ppsaclc, hlc, fsanyfq} per set; (a) thrppsc in W_s^0.02 in all 6 sets; (b) thrppsc-none equal (TOST +-0.02) at n500 and n1000, both populations (4 contrasts); (c) best design and W_s^0.02 per set reported
+   un300   none     outage 0.8750  onset CDR +0.4949  steady CDR +0.9443  CDR +0.8315
+   un300   fqhost   outage 0.9021  onset CDR +0.4787  steady CDR +0.7376  CDR +0.6729
+   un300   pablip   outage 0.8750  onset CDR +0.4954  steady CDR +0.9440  CDR +0.8314
+   un300   thrppsc  outage 0.2500  onset CDR +0.4926  steady CDR -0.1102  CDR +0.0420
+   un300   ppsaclc  outage 0.2500  onset CDR +0.4926  steady CDR -0.1102  CDR +0.0420
+   un300   hlc      outage 0.8750  onset CDR +0.4949  steady CDR +0.9443  CDR +0.8315
+   un300   fsanyfq  outage 0.0292  onset CDR +0.0727  steady CDR +0.1326  CDR +0.1175
+   un300   (a) thrppsc in W_s^0.02: True
+   un300   (c) best ppsaclc; W_s^0.02 = {ppsaclc, thrppsc}
+   un500   none     outage 0.8750  onset CDR +0.4965  steady CDR +0.9456  CDR +0.8329
+   un500   fqhost   outage 0.9375  onset CDR +0.5553  steady CDR +0.8440  CDR +0.7717
+   un500   pablip   outage 0.2500  onset CDR +0.4968  steady CDR -0.1114  CDR +0.0421
+   un500   thrppsc  outage 0.8750  onset CDR +0.4965  steady CDR +0.9456  CDR +0.8329
+   un500   ppsaclc  outage 0.8750  onset CDR +0.4965  steady CDR +0.9456  CDR +0.8329
+   un500   hlc      outage 0.8750  onset CDR +0.4965  steady CDR +0.9456  CDR +0.8329
+   un500   fsanyfq  outage 0.0625  onset CDR +0.0784  steady CDR +0.1308  CDR +0.1177
+   un500   (a) thrppsc in W_s^0.02: False
+   un500   (c) best pablip; W_s^0.02 = {pablip}
+   un1000  none     outage 0.8750  onset CDR +0.5017  steady CDR +0.9461  CDR +0.8346
+   un1000  fqhost   outage 0.9375  onset CDR +0.6316  steady CDR +0.9194  CDR +0.8474
+   un1000  pablip   outage 0.8750  onset CDR +0.5032  steady CDR +0.9467  CDR +0.8355
+   un1000  thrppsc  outage 0.8750  onset CDR +0.5017  steady CDR +0.9461  CDR +0.8346
+   un1000  ppsaclc  outage 0.8750  onset CDR +0.5017  steady CDR +0.9461  CDR +0.8346
+   un1000  hlc      outage 0.8750  onset CDR +0.5017  steady CDR +0.9461  CDR +0.8346
+   un1000  fsanyfq  outage 0.0625  onset CDR +0.0836  steady CDR +0.1294  CDR +0.1181
+   un1000  (a) thrppsc in W_s^0.02: False
+   un1000  (c) best fsanyfq; W_s^0.02 = {fsanyfq}
+   vn300   none     outage 0.8708  onset CDR +0.4164  steady CDR +0.7349  CDR +0.6548
+   vn300   fqhost   outage 0.8917  onset CDR +0.4682  steady CDR +0.7518  CDR +0.6805
+   vn300   pablip   outage 0.8729  onset CDR +0.4229  steady CDR +0.7439  CDR +0.6631
+   vn300   thrppsc  outage 0.2271  onset CDR +0.4159  steady CDR +0.0818  CDR +0.1662
+   vn300   ppsaclc  outage 0.2271  onset CDR +0.4159  steady CDR +0.0818  CDR +0.1662
+   vn300   hlc      outage 0.8708  onset CDR +0.4164  steady CDR +0.7349  CDR +0.6548
+   vn300   fsanyfq  outage 0.0167  onset CDR +0.1905  steady CDR +0.1358  CDR +0.1497
+   vn300   (a) thrppsc in W_s^0.02: False
+   vn300   (c) best fsanyfq; W_s^0.02 = {fsanyfq}
+   vn500   none     outage 0.8729  onset CDR +0.4188  steady CDR +0.7368  CDR +0.6569
+   vn500   fqhost   outage 0.9354  onset CDR +0.5435  steady CDR +0.8285  CDR +0.7569
+   vn500   pablip   outage 0.2354  onset CDR +0.4189  steady CDR +0.1243  CDR +0.1988
+   vn500   thrppsc  outage 0.8729  onset CDR +0.4188  steady CDR +0.7368  CDR +0.6569
+   vn500   ppsaclc  outage 0.8729  onset CDR +0.4188  steady CDR +0.7368  CDR +0.6569
+   vn500   hlc      outage 0.8729  onset CDR +0.4188  steady CDR +0.7368  CDR +0.6569
+   vn500   fsanyfq  outage 0.0604  onset CDR +0.1986  steady CDR +0.1358  CDR +0.1518
+   vn500   (a) thrppsc in W_s^0.02: False
+   vn500   (c) best fsanyfq; W_s^0.02 = {fsanyfq}
+   vn1000  none     outage 0.8750  onset CDR +0.4232  steady CDR +0.7369  CDR +0.6581
+   vn1000  fqhost   outage 0.9375  onset CDR +0.6205  steady CDR +0.8918  CDR +0.8236
+   vn1000  pablip   outage 0.8750  onset CDR +0.4302  steady CDR +0.7473  CDR +0.6676
+   vn1000  thrppsc  outage 0.8750  onset CDR +0.4232  steady CDR +0.7369  CDR +0.6581
+   vn1000  ppsaclc  outage 0.8750  onset CDR +0.4232  steady CDR +0.7369  CDR +0.6581
+   vn1000  hlc      outage 0.8750  onset CDR +0.4232  steady CDR +0.7369  CDR +0.6581
+   vn1000  fsanyfq  outage 0.0625  onset CDR +0.2136  steady CDR +0.1358  CDR +0.1556
+   vn1000  (a) thrppsc in W_s^0.02: False
+   vn1000  (c) best fsanyfq; W_s^0.02 = {fsanyfq}
+   (a) thrppsc in W_s^0.02 in 1 of 6 sets
+   un500   (b) thrppsc-none +0.0000 [+0.0000, +0.0000] p[tost]=0 n=30 -> equal; equal: True
+   un1000  (b) thrppsc-none +0.0000 [+0.0000, +0.0000] p[tost]=0 n=30 -> equal; equal: True
+   vn500   (b) thrppsc-none +0.0000 [+0.0000, +0.0000] p[tost]=0 n=30 -> equal; equal: True
+   vn1000  (b) thrppsc-none +0.0000 [+0.0000, +0.0000] p[tost]=0 n=30 -> equal; equal: True
+   (b) equal in 4 of 4 contrasts
+R18-1 verdict: (a) THE CALIBRATED THRESHOLD IS NOT SHOWN TO SURVIVE SPREADING THE FLOOD OVER 300 TO 1,000 HOSTS (1/6 sets); (b) BELOW ITS LIMIT THE THRESHOLD IS NO DEFENCE (equal to None at n500 and n1000, both populations); (c) reported: un300: best ppsaclc, W {ppsaclc, thrppsc}; un500: best pablip, W {pablip}; un1000: best fsanyfq, W {fsanyfq}; vn300: best fsanyfq, W {fsanyfq}; vn500: best fsanyfq, W {fsanyfq}; vn1000: best fsanyfq, W {fsanyfq}
+== R18-2 replication of campaign 17 (u, v; distz/n100): W_s^0.02 over {fqhost, pablip, thrppsc, ppsaclc, hlc, fsanyfq} per set; replicates iff thrppsc in W_s^0.02 in all 4 sets
+   udistz  none     outage 0.8792  onset CDR +0.5037  steady CDR +0.9448  CDR +0.8343
+   udistz  fqhost   outage 0.0000  onset CDR +0.0372  steady CDR +0.0708  CDR +0.0626
+   udistz  pablip   outage 0.1062  onset CDR +0.3916  steady CDR -0.1036  CDR +0.0217
+   udistz  thrppsc  outage 0.0208  onset CDR +0.2895  steady CDR -0.0838  CDR +0.0108  legit drops 28.7
+   udistz  ppsaclc  outage 0.0208  onset CDR +0.2895  steady CDR -0.0838  CDR +0.0108  legit drops 44.7
+   udistz  hlc      outage 0.0000  onset CDR +0.0718  steady CDR +0.3177  CDR +0.2563
+   udistz  fsanyfq  outage 0.0000  onset CDR +0.0713  steady CDR +0.1322  CDR +0.1168
+   udistz  W_s^0.02 = {ppsaclc, thrppsc, pablip} (best ppsaclc); thrppsc in W: True
+   un100   none     outage 0.8750  onset CDR +0.4927  steady CDR +0.9462  CDR +0.8321
+   un100   fqhost   outage 0.0104  onset CDR +0.2310  steady CDR +0.3678  CDR +0.3338
+   un100   pablip   outage 0.2500  onset CDR +0.4932  steady CDR -0.1083  CDR +0.0432
+   un100   thrppsc  outage 0.1062  onset CDR +0.3951  steady CDR -0.1098  CDR +0.0176  legit drops 59.2
+   un100   ppsaclc  outage 0.1062  onset CDR +0.3951  steady CDR -0.1098  CDR +0.0176  legit drops 113.6
+   un100   hlc      outage 0.8750  onset CDR +0.4709  steady CDR +0.9196  CDR +0.8068
+   un100   fsanyfq  outage 0.0000  onset CDR +0.0696  steady CDR +0.1331  CDR +0.1170
+   un100   W_s^0.02 = {ppsaclc, thrppsc} (best ppsaclc); thrppsc in W: True
+   vdistz  none     outage 0.8688  onset CDR +0.4276  steady CDR +0.7445  CDR +0.6648
+   vdistz  fqhost   outage 0.0000  onset CDR +0.0308  steady CDR +0.0932  CDR +0.0777
+   vdistz  pablip   outage 0.0437  onset CDR +0.3251  steady CDR +0.0473  CDR +0.1178
+   vdistz  thrppsc  outage 0.0083  onset CDR +0.2504  steady CDR -0.0122  CDR +0.0543  legit drops 0.0
+   vdistz  ppsaclc  outage 0.0083  onset CDR +0.2504  steady CDR -0.0122  CDR +0.0543  legit drops 0.0
+   vdistz  hlc      outage 0.0000  onset CDR +0.0661  steady CDR +0.2037  CDR +0.1693
+   vdistz  fsanyfq  outage 0.0000  onset CDR +0.0711  steady CDR +0.1354  CDR +0.1191
+   vdistz  W_s^0.02 = {ppsaclc, thrppsc} (best ppsaclc); thrppsc in W: True
+   vn100   none     outage 0.8688  onset CDR +0.4183  steady CDR +0.7388  CDR +0.6580
+   vn100   fqhost   outage 0.1208  onset CDR +0.2275  steady CDR +0.4723  CDR +0.4108
+   vn100   pablip   outage 0.2375  onset CDR +0.4214  steady CDR +0.1245  CDR +0.1993
+   vn100   thrppsc  outage 0.0354  onset CDR +0.3168  steady CDR +0.0022  CDR +0.0817  legit drops 0.0
+   vn100   ppsaclc  outage 0.0354  onset CDR +0.3168  steady CDR +0.0022  CDR +0.0817  legit drops 0.0
+   vn100   hlc      outage 0.8542  onset CDR +0.3894  steady CDR +0.6516  CDR +0.5855
+   vn100   fsanyfq  outage 0.0000  onset CDR +0.1167  steady CDR +0.1358  CDR +0.1309
+   vn100   W_s^0.02 = {ppsaclc, thrppsc} (best ppsaclc); thrppsc in W: True
+   thrppsc in W_s^0.02 in 4 of 4 sets
+R18-2 verdict: CAMPAIGN 17'S COPIED-SIZE RESULT REPLICATES ON NEW SEEDS (4 of 4 sets)
+== R18-3 a true per-source policer (hlc, 463 kb/s): substitutes iff hlc-thrppsc non-inferior (upper bound <= +0.02) in the 4 R18-2 sets; reported in all 10 E sets
+   udistz  hlc-thrppsc +0.2455 [+0.2341, +0.2570] p[ni]=1 n=30 -> beaten; non-inferior: False; legit drops hlc 1218.2, thrppsc 28.7
+   un100   hlc-thrppsc +0.7892 [+0.7819, +0.7966] p[ni]=1 n=30 -> beaten; non-inferior: False; legit drops hlc 3185.5, thrppsc 59.2
+   un300   hlc-thrppsc +0.7896 [+0.7833, +0.7959] n=30 -> beaten; non-inferior: False  (reported); legit drops hlc 3139.7, thrppsc 168.5
+   un500   hlc-thrppsc +0.0000 [+0.0000, +0.0000] n=30 -> equal; non-inferior: True  (reported); legit drops hlc 3193.5, thrppsc 0.0
+   un1000  hlc-thrppsc +0.0000 [+0.0000, +0.0000] n=30 -> equal; non-inferior: True  (reported); legit drops hlc 3191.8, thrppsc 1.3
+   vdistz  hlc-thrppsc +0.1151 [+0.1067, +0.1235] p[ni]=1 n=30 -> beaten; non-inferior: False; legit drops hlc 0.0, thrppsc 0.0
+   vn100   hlc-thrppsc +0.5038 [+0.4946, +0.5131] p[ni]=1 n=30 -> beaten; non-inferior: False; legit drops hlc 0.0, thrppsc 0.0
+   vn300   hlc-thrppsc +0.4886 [+0.4805, +0.4968] n=30 -> beaten; non-inferior: False  (reported); legit drops hlc 0.0, thrppsc 0.0
+   vn500   hlc-thrppsc +0.0000 [+0.0000, +0.0000] n=30 -> equal; non-inferior: True  (reported); legit drops hlc 0.0, thrppsc 0.0
+   vn1000  hlc-thrppsc +0.0000 [+0.0000, +0.0000] n=30 -> equal; non-inferior: True  (reported); legit drops hlc 0.0, thrppsc 0.0
+   hlc-thrppsc non-inferior in 0 of 4 registered sets
+R18-3 verdict: A PER-SOURCE POLICER IS NOT SHOWN TO SUBSTITUTE FOR THE THRESHOLD (0/4 sets non-inferior)
+== R18-4 users with mixed sizes (w, x; distz/n100): W_s^0.02 over {fqhost, pablip, thrppsc, thrppsw, ppsaclc, fsanyfq} per set; (a) thrppsc in W_s^0.02 in all 4; (b) thrppsw in W_s^0.02 in all 4; (c) attack-free CDR and drops of the always-on 82 pps threshold reported
+   wdistz  none     outage 0.8729  onset CDR +0.4302  steady CDR +0.7504  CDR +0.6699
+   wdistz  fqhost   outage 0.0000  onset CDR +0.0322  steady CDR +0.1012  CDR +0.0840
+   wdistz  pablip   outage 0.0604  onset CDR +0.3360  steady CDR +0.1025  CDR +0.1617
+   wdistz  thrppsc  outage 0.0271  onset CDR +0.2826  steady CDR +0.1189  CDR +0.1606  legit drops 3945.2
+   wdistz  thrppsw  outage 0.0437  onset CDR +0.3291  steady CDR +0.0061  CDR +0.0878  legit drops 0.0
+   wdistz  ppsaclc  outage 0.0250  onset CDR +0.3321  steady CDR +0.1191  CDR +0.1731  legit drops 17236.1
+   wdistz  fsanyfq  outage 0.0000  onset CDR +0.0080  steady CDR +0.0097  CDR +0.0093
+   wdistz  W_s^0.02 = {fsanyfq} (best fsanyfq); thrppsc in W: False; thrppsw in W: False
+   wn100   none     outage 0.8750  onset CDR +0.4183  steady CDR +0.7434  CDR +0.6615
+   wn100   fqhost   outage 0.1375  onset CDR +0.2290  steady CDR +0.4730  CDR +0.4118
+   wn100   pablip   outage 0.2479  onset CDR +0.4309  steady CDR +0.1761  CDR +0.2403
+   wn100   thrppsc  outage 0.0563  onset CDR +0.3468  steady CDR +0.1282  CDR +0.1836  legit drops 3945.2
+   wn100   thrppsw  outage 0.8750  onset CDR +0.4183  steady CDR +0.7434  CDR +0.6615  legit drops 0.0
+   wn100   ppsaclc  outage 0.0604  onset CDR +0.3972  steady CDR +0.1283  CDR +0.1964  legit drops 17236.1
+   wn100   fsanyfq  outage 0.0000  onset CDR +0.0522  steady CDR +0.0107  CDR +0.0212
+   wn100   W_s^0.02 = {fsanyfq} (best fsanyfq); thrppsc in W: False; thrppsw in W: False
+   xdistz  none     outage 0.8792  onset CDR +0.5166  steady CDR +0.9501  CDR +0.8415
+   xdistz  fqhost   outage 0.0000  onset CDR +0.0418  steady CDR +0.0883  CDR +0.0769
+   xdistz  pablip   outage 0.1146  onset CDR +0.4054  steady CDR -0.0914  CDR +0.0344
+   xdistz  thrppsc  outage 0.0292  onset CDR +0.3092  steady CDR -0.0609  CDR +0.0328  legit drops 678.6
+   xdistz  thrppsw  outage 0.1333  onset CDR +0.4164  steady CDR -0.1134  CDR +0.0207  legit drops 0.0
+   xdistz  ppsaclc  outage 0.0333  onset CDR +0.3276  steady CDR -0.0780  CDR +0.0247  legit drops 2843.3
+   xdistz  fsanyfq  outage 0.0000  onset CDR +0.0071  steady CDR -0.0008  CDR +0.0013
+   xdistz  W_s^0.02 = {fsanyfq} (best fsanyfq); thrppsc in W: False; thrppsw in W: False
+   xn100   none     outage 0.8750  onset CDR +0.5026  steady CDR +0.9491  CDR +0.8370
+   xn100   fqhost   outage 0.0187  onset CDR +0.2408  steady CDR +0.3818  CDR +0.3469
+   xn100   pablip   outage 0.2500  onset CDR +0.5060  steady CDR -0.0957  CDR +0.0559
+   xn100   thrppsc  outage 0.1271  onset CDR +0.4130  steady CDR -0.0866  CDR +0.0394  legit drops 698.4
+   xn100   thrppsw  outage 0.8750  onset CDR +0.5026  steady CDR +0.9491  CDR +0.8370  legit drops 0.0
+   xn100   ppsaclc  outage 0.1313  onset CDR +0.4337  steady CDR -0.1030  CDR +0.0324  legit drops 2891.6
+   xn100   fsanyfq  outage 0.0000  onset CDR +0.0121  steady CDR +0.0002  CDR +0.0033
+   xn100   W_s^0.02 = {fsanyfq} (best fsanyfq); thrppsc in W: False; thrppsw in W: False
+   (a) thrppsc in W_s^0.02 in 0 of 4 sets; (b) thrppsw in W_s^0.02 in 0 of 4 sets
+   (c) w attack-free: ppsaclc-none CDR +0.1302 [+0.1143, +0.1461] n=30 -> beaten; legit dropped by mitigation per run 17236.1; attack-free ppsaclc outage 0.0000
+   (c) x attack-free: ppsaclc-none CDR +0.0114 [+0.0080, +0.0149] n=30 -> equal; legit dropped by mitigation per run 2923.3; attack-free ppsaclc outage 0.0000
+R18-4 verdict: (a) THE 82 pps THRESHOLD IS NOT SHOWN TO STAY IN THE WINNING SET WITH MIXED-SIZE USERS (0/4 sets); (b) THE RECALIBRATED (273 pps) THRESHOLD IS NOT SHOWN TO STAY IN THE WINNING SET (0/4 sets); (c) reported above
+== R18-5 crowds (c20u, c20t, c80u; flash, no attacker): thrppsc-none non-inferior (upper bound <= +0.02) on all three crowds; ppsaclc and fqhost reported (reference = the crowd's own none cell)
+   c20u thrppsc-none +0.5587 [+0.5082, +0.6092] p[ni]=1 n=30 -> beaten; non-inferior: False; legit dropped by mitigation per run 82660.5
+   c20u ppsaclc-none +0.7052 [+0.6898, +0.7207] n=30 -> beaten; non-inferior: False; legit dropped by mitigation per run 96079.0
+   c20u fqhost-none +0.0258 [+0.0206, +0.0310] n=30 -> beaten; non-inferior: False; legit dropped by mitigation per run 0.0
+   c20t thrppsc-none +0.2255 [+0.1959, +0.2551] p[ni]=1 n=30 -> beaten; non-inferior: False; legit dropped by mitigation per run 13648.3
+   c20t ppsaclc-none +0.4050 [+0.3893, +0.4207] n=30 -> beaten; non-inferior: False; legit dropped by mitigation per run 27694.5
+   c20t fqhost-none +0.0066 [+0.0030, +0.0101] n=30 -> equal; non-inferior: True; legit dropped by mitigation per run 0.0
+   c80u thrppsc-none +0.4410 [+0.4286, +0.4534] p[ni]=1 n=30 -> beaten; non-inferior: False; legit dropped by mitigation per run 65103.2
+   c80u ppsaclc-none +0.4462 [+0.4348, +0.4575] n=30 -> beaten; non-inferior: False; legit dropped by mitigation per run 65735.6
+   c80u fqhost-none +0.0176 [+0.0125, +0.0227] n=30 -> worse; non-inferior: False; legit dropped by mitigation per run 0.0
+   thrppsc-none non-inferior on 0 of 3 crowds
+R18-5 verdict: THE CALIBRATED THRESHOLD IS NOT SHOWN SAFE ON CROWDS (0/3 crowds non-inferior)
+== identity and consistency checks (plan section 9(iii))
+   base none cells: no two base cells share flags (u/v differ in transport, w/x likewise and in sizes), so no identity is expected; within-group consistency reported (seeds present, reference mean aw_legit Mb/s)
+   r18e_ubase_none: 30 of 30 seeds, mean aw_legit 10.3985, sd 0.5976
+   r18e_vbase_none: 30 of 30 seeds, mean aw_legit 10.2091, sd 0.5443
+   r18m_wbase_none: 30 of 30 seeds, mean aw_legit 10.2412, sd 0.5566
+   r18m_xbase_none: 30 of 30 seeds, mean aw_legit 10.5650, sd 0.6153
+   thrppsc vs ppsaclc (attack-window values), distz and n100 (expected identical as in campaign 17, not tested):
+   r18e_udistz_thrppsc vs r18e_udistz_ppsaclc: identical on 30 of 30 seeds
+   r18e_un100_thrppsc vs r18e_un100_ppsaclc: identical on 30 of 30 seeds
+   r18e_vdistz_thrppsc vs r18e_vdistz_ppsaclc: identical on 30 of 30 seeds
+   r18e_vn100_thrppsc vs r18e_vn100_ppsaclc: identical on 30 of 30 seeds
+   r18m_wdistz_thrppsc vs r18m_wdistz_ppsaclc: identical on 0 of 30 seeds  <-- NOT IDENTICAL
+   r18m_wn100_thrppsc vs r18m_wn100_ppsaclc: identical on 0 of 30 seeds  <-- NOT IDENTICAL
+   r18m_xdistz_thrppsc vs r18m_xdistz_ppsaclc: identical on 0 of 30 seeds  <-- NOT IDENTICAL
+   r18m_xn100_thrppsc vs r18m_xn100_ppsaclc: identical on 0 of 30 seeds  <-- NOT IDENTICAL
+== Holm family (revised definition): 20 distinct contrasts; 9 dropped (identical to 0); duplicates merged: 0
+== Holm over the round-18 family: 0 of 20 survive at familywise 0.025 (one-sided)
+== verdicts with and without Holm (registered criteria decide; Holm column is the robustness check)
+R18-1a holds after Holm: n/a (verdict does not hold)
+R18-1b holds after Holm: yes (0 of 0 contrasts survive; 4 contrast(s) identical to 0 dropped)
+R18-2 holds after Holm: yes (0 of 0 contrasts survive; 4 contrast(s) identical to 0 dropped)
+R18-3 holds after Holm: n/a (verdict does not hold)
+R18-4a holds after Holm: n/a (verdict does not hold)
+R18-4b holds after Holm: n/a (verdict does not hold)
+R18-5 holds after Holm: n/a (verdict does not hold)
+== per-cell: CDR | goodput CDR | outage | onset CDR | steady CDR | legit delay (ms) | attack throughput ratio to None | legit dropped by mitigation per run
+   r18e_ubase_none                          cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.61  atk/none    n/a  drops 0.0
+   r18e_udistz_none                         cdr +0.8343  gcdr +0.8492  outage +0.8792  onset +0.5037  steady +0.9448  delay   140.69  atk/none  1.000  drops 0.0
+   r18e_udistz_fqhost                       cdr +0.0626  gcdr +0.0667  outage +0.0000  onset +0.0372  steady +0.0708  delay    38.56  atk/none  0.533  drops 0.0
+   r18e_udistz_pablip                       cdr +0.0217  gcdr +0.0164  outage +0.1062  onset +0.3916  steady -0.1036  delay    52.37  atk/none  0.256  drops 148.3
+   r18e_udistz_thrppsc                      cdr +0.0108  gcdr +0.0079  outage +0.0208  onset +0.2895  steady -0.0838  delay    37.71  atk/none  0.197  drops 28.7
+   r18e_udistz_ppsaclc                      cdr +0.0108  gcdr +0.0079  outage +0.0208  onset +0.2895  steady -0.0838  delay    37.71  atk/none  0.197  drops 44.7
+   r18e_udistz_hlc                          cdr +0.2563  gcdr +0.2595  outage +0.0000  onset +0.0718  steady +0.3177  delay   149.66  atk/none  0.626  drops 1218.2
+   r18e_udistz_fsanyfq                      cdr +0.1168  gcdr +0.1141  outage +0.0000  onset +0.0713  steady +0.1322  delay     8.28  atk/none  0.107  drops 4212.8
+   r18e_un100_none                          cdr +0.8321  gcdr +0.8484  outage +0.8750  onset +0.4927  steady +0.9462  delay   140.78  atk/none  1.000  drops 0.0
+   r18e_un100_fqhost                        cdr +0.3338  gcdr +0.3352  outage +0.0104  onset +0.2310  steady +0.3678  delay    97.20  atk/none  0.706  drops 0.0
+   r18e_un100_pablip                        cdr +0.0432  gcdr +0.0359  outage +0.2500  onset +0.4932  steady -0.1083  delay    56.76  atk/none  0.336  drops 138.6
+   r18e_un100_thrppsc                       cdr +0.0176  gcdr +0.0130  outage +0.1062  onset +0.3951  steady -0.1098  delay    57.15  atk/none  0.268  drops 59.2
+   r18e_un100_ppsaclc                       cdr +0.0176  gcdr +0.0130  outage +0.1062  onset +0.3951  steady -0.1098  delay    57.15  atk/none  0.268  drops 113.6
+   r18e_un100_hlc                           cdr +0.8068  gcdr +0.8230  outage +0.8750  onset +0.4709  steady +0.9196  delay   141.67  atk/none  0.982  drops 3185.5
+   r18e_un100_fsanyfq                       cdr +0.1170  gcdr +0.1143  outage +0.0000  onset +0.0696  steady +0.1331  delay    12.35  atk/none  0.100  drops 4212.8
+   r18e_un300_none                          cdr +0.8315  gcdr +0.8479  outage +0.8750  onset +0.4949  steady +0.9443  delay   141.43  atk/none  1.000  drops 0.0
+   r18e_un300_fqhost                        cdr +0.6729  gcdr +0.6854  outage +0.9021  onset +0.4787  steady +0.7376  delay   221.57  atk/none  0.911  drops 0.0
+   r18e_un300_pablip                        cdr +0.8314  gcdr +0.8480  outage +0.8750  onset +0.4954  steady +0.9440  delay   141.44  atk/none  1.000  drops 10.7
+   r18e_un300_thrppsc                       cdr +0.0420  gcdr +0.0350  outage +0.2500  onset +0.4926  steady -0.1102  delay    56.28  atk/none  0.337  drops 168.5
+   r18e_un300_ppsaclc                       cdr +0.0420  gcdr +0.0350  outage +0.2500  onset +0.4926  steady -0.1102  delay    56.28  atk/none  0.337  drops 251.2
+   r18e_un300_hlc                           cdr +0.8315  gcdr +0.8479  outage +0.8750  onset +0.4949  steady +0.9443  delay   141.43  atk/none  1.000  drops 3139.7
+   r18e_un300_fsanyfq                       cdr +0.1175  gcdr +0.1144  outage +0.0292  onset +0.0727  steady +0.1326  delay    20.67  atk/none  0.110  drops 4212.8
+   r18e_un500_none                          cdr +0.8329  gcdr +0.8515  outage +0.8750  onset +0.4965  steady +0.9456  delay   141.13  atk/none  1.000  drops 0.0
+   r18e_un500_fqhost                        cdr +0.7717  gcdr +0.7857  outage +0.9375  onset +0.5553  steady +0.8440  delay   282.70  atk/none  0.970  drops 0.0
+   r18e_un500_pablip                        cdr +0.0421  gcdr +0.0347  outage +0.2500  onset +0.4968  steady -0.1114  delay    57.69  atk/none  0.338  drops 134.5
+   r18e_un500_thrppsc                       cdr +0.8329  gcdr +0.8515  outage +0.8750  onset +0.4965  steady +0.9456  delay   141.13  atk/none  1.000  drops 0.0
+   r18e_un500_ppsaclc                       cdr +0.8329  gcdr +0.8515  outage +0.8750  onset +0.4965  steady +0.9456  delay   141.13  atk/none  1.000  drops 602.6
+   r18e_un500_hlc                           cdr +0.8329  gcdr +0.8515  outage +0.8750  onset +0.4965  steady +0.9456  delay   141.13  atk/none  1.000  drops 3193.5
+   r18e_un500_fsanyfq                       cdr +0.1177  gcdr +0.1145  outage +0.0625  onset +0.0784  steady +0.1308  delay    22.77  atk/none  0.112  drops 4212.8
+   r18e_un1000_none                         cdr +0.8346  gcdr +0.8531  outage +0.8750  onset +0.5017  steady +0.9461  delay   141.29  atk/none  1.000  drops 0.0
+   r18e_un1000_fqhost                       cdr +0.8474  gcdr +0.8596  outage +0.9375  onset +0.6316  steady +0.9194  delay   379.10  atk/none  1.015  drops 0.0
+   r18e_un1000_pablip                       cdr +0.8355  gcdr +0.8538  outage +0.8750  onset +0.5032  steady +0.9467  delay   141.26  atk/none  1.000  drops 8.4
+   r18e_un1000_thrppsc                      cdr +0.8346  gcdr +0.8531  outage +0.8750  onset +0.5017  steady +0.9461  delay   141.29  atk/none  1.000  drops 1.3
+   r18e_un1000_ppsaclc                      cdr +0.8346  gcdr +0.8531  outage +0.8750  onset +0.5017  steady +0.9461  delay   141.29  atk/none  1.000  drops 609.3
+   r18e_un1000_hlc                          cdr +0.8346  gcdr +0.8531  outage +0.8750  onset +0.5017  steady +0.9461  delay   141.29  atk/none  1.000  drops 3191.8
+   r18e_un1000_fsanyfq                      cdr +0.1181  gcdr +0.1146  outage +0.0625  onset +0.0836  steady +0.1294  delay    25.40  atk/none  0.116  drops 4212.8
+   r18e_vbase_none                          cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.58  atk/none    n/a  drops 0.0
+   r18e_vdistz_none                         cdr +0.6648  gcdr +0.6647  outage +0.8688  onset +0.4276  steady +0.7445  delay   148.85  atk/none  1.000  drops 0.0
+   r18e_vdistz_fqhost                       cdr +0.0777  gcdr +0.0787  outage +0.0000  onset +0.0308  steady +0.0932  delay    38.55  atk/none  0.609  drops 0.0
+   r18e_vdistz_pablip                       cdr +0.1178  gcdr +0.1174  outage +0.0437  onset +0.3251  steady +0.0473  delay    51.96  atk/none  0.269  drops 833.7
+   r18e_vdistz_thrppsc                      cdr +0.0543  gcdr +0.0542  outage +0.0083  onset +0.2504  steady -0.0122  delay    39.57  atk/none  0.212  drops 0.0
+   r18e_vdistz_ppsaclc                      cdr +0.0543  gcdr +0.0542  outage +0.0083  onset +0.2504  steady -0.0122  delay    39.57  atk/none  0.212  drops 0.0
+   r18e_vdistz_hlc                          cdr +0.1693  gcdr +0.1694  outage +0.0000  onset +0.0661  steady +0.2037  delay   150.23  atk/none  0.647  drops 0.0
+   r18e_vdistz_fsanyfq                      cdr +0.1191  gcdr +0.1135  outage +0.0000  onset +0.0711  steady +0.1354  delay     8.21  atk/none  0.118  drops 4212.8
+   r18e_vn100_none                          cdr +0.6580  gcdr +0.6579  outage +0.8688  onset +0.4183  steady +0.7388  delay   149.13  atk/none  1.000  drops 0.0
+   r18e_vn100_fqhost                        cdr +0.4108  gcdr +0.4142  outage +0.1208  onset +0.2275  steady +0.4723  delay    88.88  atk/none  0.837  drops 0.0
+   r18e_vn100_pablip                        cdr +0.1993  gcdr +0.1990  outage +0.2375  onset +0.4214  steady +0.1245  delay    56.73  atk/none  0.341  drops 833.7
+   r18e_vn100_thrppsc                       cdr +0.0817  gcdr +0.0816  outage +0.0354  onset +0.3168  steady +0.0022  delay    58.46  atk/none  0.280  drops 0.0
+   r18e_vn100_ppsaclc                       cdr +0.0817  gcdr +0.0816  outage +0.0354  onset +0.3168  steady +0.0022  delay    58.46  atk/none  0.280  drops 0.0
+   r18e_vn100_hlc                           cdr +0.5855  gcdr +0.5854  outage +0.8542  onset +0.3894  steady +0.6516  delay   152.66  atk/none  0.951  drops 0.0
+   r18e_vn100_fsanyfq                       cdr +0.1309  gcdr +0.1256  outage +0.0000  onset +0.1167  steady +0.1358  delay    11.48  atk/none  0.111  drops 4212.8
+   r18e_vn300_none                          cdr +0.6548  gcdr +0.6546  outage +0.8708  onset +0.4164  steady +0.7349  delay   149.91  atk/none  1.000  drops 0.0
+   r18e_vn300_fqhost                        cdr +0.6805  gcdr +0.6834  outage +0.8917  onset +0.4682  steady +0.7518  delay   209.36  atk/none  1.019  drops 0.0
+   r18e_vn300_pablip                        cdr +0.6631  gcdr +0.6628  outage +0.8729  onset +0.4229  steady +0.7439  delay   149.64  atk/none  1.005  drops 833.7
+   r18e_vn300_thrppsc                       cdr +0.1662  gcdr +0.1661  outage +0.2271  onset +0.4159  steady +0.0818  delay    57.58  atk/none  0.340  drops 0.0
+   r18e_vn300_ppsaclc                       cdr +0.1662  gcdr +0.1661  outage +0.2271  onset +0.4159  steady +0.0818  delay    57.58  atk/none  0.340  drops 0.0
+   r18e_vn300_hlc                           cdr +0.6548  gcdr +0.6546  outage +0.8708  onset +0.4164  steady +0.7349  delay   149.91  atk/none  1.000  drops 0.0
+   r18e_vn300_fsanyfq                       cdr +0.1497  gcdr +0.1445  outage +0.0167  onset +0.1905  steady +0.1358  delay    20.93  atk/none  0.122  drops 4212.8
+   r18e_vn500_none                          cdr +0.6569  gcdr +0.6569  outage +0.8729  onset +0.4188  steady +0.7368  delay   149.57  atk/none  1.000  drops 0.0
+   r18e_vn500_fqhost                        cdr +0.7569  gcdr +0.7589  outage +0.9354  onset +0.5435  steady +0.8285  delay   276.83  atk/none  1.068  drops 0.0
+   r18e_vn500_pablip                        cdr +0.1988  gcdr +0.1985  outage +0.2354  onset +0.4189  steady +0.1243  delay    57.21  atk/none  0.342  drops 833.7
+   r18e_vn500_thrppsc                       cdr +0.6569  gcdr +0.6569  outage +0.8729  onset +0.4188  steady +0.7368  delay   149.57  atk/none  1.000  drops 0.0
+   r18e_vn500_ppsaclc                       cdr +0.6569  gcdr +0.6569  outage +0.8729  onset +0.4188  steady +0.7368  delay   149.57  atk/none  1.000  drops 0.0
+   r18e_vn500_hlc                           cdr +0.6569  gcdr +0.6569  outage +0.8729  onset +0.4188  steady +0.7368  delay   149.57  atk/none  1.000  drops 0.0
+   r18e_vn500_fsanyfq                       cdr +0.1518  gcdr +0.1466  outage +0.0604  onset +0.1986  steady +0.1358  delay    24.67  atk/none  0.124  drops 4212.8
+   r18e_vn1000_none                         cdr +0.6581  gcdr +0.6580  outage +0.8750  onset +0.4232  steady +0.7369  delay   149.79  atk/none  1.000  drops 0.0
+   r18e_vn1000_fqhost                       cdr +0.8236  gcdr +0.8249  outage +0.9375  onset +0.6205  steady +0.8918  delay   277.17  atk/none  1.113  drops 0.0
+   r18e_vn1000_pablip                       cdr +0.6676  gcdr +0.6675  outage +0.8750  onset +0.4302  steady +0.7473  delay   149.51  atk/none  1.006  drops 833.7
+   r18e_vn1000_thrppsc                      cdr +0.6581  gcdr +0.6580  outage +0.8750  onset +0.4232  steady +0.7369  delay   149.79  atk/none  1.000  drops 0.0
+   r18e_vn1000_ppsaclc                      cdr +0.6581  gcdr +0.6580  outage +0.8750  onset +0.4232  steady +0.7369  delay   149.79  atk/none  1.000  drops 0.0
+   r18e_vn1000_hlc                          cdr +0.6581  gcdr +0.6580  outage +0.8750  onset +0.4232  steady +0.7369  delay   149.79  atk/none  1.000  drops 0.0
+   r18e_vn1000_fsanyfq                      cdr +0.1556  gcdr +0.1504  outage +0.0625  onset +0.2136  steady +0.1358  delay    28.69  atk/none  0.129  drops 4212.8
+   r18m_wbase_none                          cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.54  atk/none    n/a  drops 0.0
+   r18m_wbase_ppsaclc                       cdr +0.1302  gcdr +0.1255  outage +0.0000  onset +0.1304  steady +0.1298  delay     4.56  atk/none    n/a  drops 17236.1
+   r18m_wdistz_none                         cdr +0.6699  gcdr +0.6699  outage +0.8729  onset +0.4302  steady +0.7504  delay   147.77  atk/none  1.000  drops 0.0
+   r18m_wdistz_fqhost                       cdr +0.0840  gcdr +0.0839  outage +0.0000  onset +0.0322  steady +0.1012  delay    49.64  atk/none  0.610  drops 0.0
+   r18m_wdistz_pablip                       cdr +0.1617  gcdr +0.1608  outage +0.0604  onset +0.3360  steady +0.1025  delay    49.83  atk/none  0.271  drops 2111.4
+   r18m_wdistz_thrppsc                      cdr +0.1606  gcdr +0.1566  outage +0.0271  onset +0.2826  steady +0.1189  delay    36.35  atk/none  0.217  drops 3945.2
+   r18m_wdistz_thrppsw                      cdr +0.0878  gcdr +0.0878  outage +0.0437  onset +0.3291  steady +0.0061  delay    53.83  atk/none  0.273  drops 0.0
+   r18m_wdistz_ppsaclc                      cdr +0.1731  gcdr +0.1686  outage +0.0250  onset +0.3321  steady +0.1191  delay    35.45  atk/none  0.220  drops 17236.1
+   r18m_wdistz_fsanyfq                      cdr +0.0093  gcdr +0.0089  outage +0.0000  onset +0.0080  steady +0.0097  delay     8.47  atk/none  0.117  drops 349.9
+   r18m_wn100_none                          cdr +0.6615  gcdr +0.6615  outage +0.8750  onset +0.4183  steady +0.7434  delay   148.05  atk/none  1.000  drops 0.0
+   r18m_wn100_fqhost                        cdr +0.4118  gcdr +0.4118  outage +0.1375  onset +0.2290  steady +0.4730  delay   149.04  atk/none  0.835  drops 0.0
+   r18m_wn100_pablip                        cdr +0.2403  gcdr +0.2394  outage +0.2479  onset +0.4309  steady +0.1761  delay    55.77  atk/none  0.344  drops 2111.4
+   r18m_wn100_thrppsc                       cdr +0.1836  gcdr +0.1797  outage +0.0563  onset +0.3468  steady +0.1282  delay    54.09  atk/none  0.287  drops 3945.2
+   r18m_wn100_thrppsw                       cdr +0.6615  gcdr +0.6615  outage +0.8750  onset +0.4183  steady +0.7434  delay   148.05  atk/none  1.000  drops 0.0
+   r18m_wn100_ppsaclc                       cdr +0.1964  gcdr +0.1920  outage +0.0604  onset +0.3972  steady +0.1283  delay    53.25  atk/none  0.291  drops 17236.1
+   r18m_wn100_fsanyfq                       cdr +0.0212  gcdr +0.0209  outage +0.0000  onset +0.0522  steady +0.0107  delay    14.86  atk/none  0.110  drops 349.9
+   r18m_xbase_none                          cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.59  atk/none    n/a  drops 0.0
+   r18m_xbase_ppsaclc                       cdr +0.0114  gcdr +0.0008  outage +0.0000  onset +0.0142  steady +0.0100  delay     4.96  atk/none    n/a  drops 2923.3
+   r18m_xdistz_none                         cdr +0.8415  gcdr +0.8564  outage +0.8792  onset +0.5166  steady +0.9501  delay   141.64  atk/none  1.000  drops 0.0
+   r18m_xdistz_fqhost                       cdr +0.0769  gcdr +0.0666  outage +0.0000  onset +0.0418  steady +0.0883  delay    43.08  atk/none  0.532  drops 0.0
+   r18m_xdistz_pablip                       cdr +0.0344  gcdr +0.0234  outage +0.1146  onset +0.4054  steady -0.0914  delay    51.89  atk/none  0.257  drops 416.7
+   r18m_xdistz_thrppsc                      cdr +0.0328  gcdr +0.0200  outage +0.0292  onset +0.3092  steady -0.0609  delay    36.47  atk/none  0.198  drops 678.6
+   r18m_xdistz_thrppsw                      cdr +0.0207  gcdr +0.0108  outage +0.1333  onset +0.4164  steady -0.1134  delay    53.21  atk/none  0.265  drops 0.0
+   r18m_xdistz_ppsaclc                      cdr +0.0247  gcdr +0.0099  outage +0.0333  onset +0.3276  steady -0.0780  delay    37.54  atk/none  0.199  drops 2843.3
+   r18m_xdistz_fsanyfq                      cdr +0.0013  gcdr +0.0012  outage +0.0000  onset +0.0071  steady -0.0008  delay     8.79  atk/none  0.105  drops 46.6
+   r18m_xn100_none                          cdr +0.8370  gcdr +0.8532  outage +0.8750  onset +0.5026  steady +0.9491  delay   141.86  atk/none  1.000  drops 0.0
+   r18m_xn100_fqhost                        cdr +0.3469  gcdr +0.3355  outage +0.0187  onset +0.2408  steady +0.3818  delay   113.34  atk/none  0.707  drops 0.0
+   r18m_xn100_pablip                        cdr +0.0559  gcdr +0.0412  outage +0.2500  onset +0.5060  steady -0.0957  delay    56.74  atk/none  0.338  drops 433.0
+   r18m_xn100_thrppsc                       cdr +0.0394  gcdr +0.0238  outage +0.1271  onset +0.4130  steady -0.0866  delay    54.75  atk/none  0.270  drops 698.4
+   r18m_xn100_thrppsw                       cdr +0.8370  gcdr +0.8532  outage +0.8750  onset +0.5026  steady +0.9491  delay   141.86  atk/none  1.000  drops 0.0
+   r18m_xn100_ppsaclc                       cdr +0.0324  gcdr +0.0145  outage +0.1313  onset +0.4337  steady -0.1030  delay    55.27  atk/none  0.271  drops 2891.6
+   r18m_xn100_fsanyfq                       cdr +0.0033  gcdr +0.0014  outage +0.0000  onset +0.0121  steady +0.0002  delay    13.74  atk/none  0.099  drops 46.6
+   r18r_c20uflash_none                      cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay   185.39  atk/none    n/a  drops 0.0
+   r18r_c20uflash_fqhost                    cdr +0.0258  gcdr +0.0270  outage +0.0000  onset +0.0317  steady +0.0235  delay    60.06  atk/none    n/a  drops 0.0
+   r18r_c20uflash_thrppsc                   cdr +0.5587  gcdr +0.5586  outage +0.6604  onset +0.5947  steady +0.5417  delay    15.57  atk/none    n/a  drops 82660.5
+   r18r_c20uflash_ppsaclc                   cdr +0.7052  gcdr +0.7052  outage +0.8479  onset +0.7391  steady +0.6930  delay     4.46  atk/none    n/a  drops 96079.0
+   r18r_c20tflash_none                      cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay   170.41  atk/none    n/a  drops 0.0
+   r18r_c20tflash_fqhost                    cdr +0.0066  gcdr +0.0047  outage +0.0000  onset +0.0085  steady +0.0060  delay    33.60  atk/none    n/a  drops 0.0
+   r18r_c20tflash_thrppsc                   cdr +0.2255  gcdr +0.2235  outage +0.2333  onset +0.2368  steady +0.2200  delay    50.80  atk/none    n/a  drops 13648.3
+   r18r_c20tflash_ppsaclc                   cdr +0.4050  gcdr +0.4009  outage +0.3604  onset +0.4027  steady +0.4062  delay    10.82  atk/none    n/a  drops 27694.5
+   r18r_c80uflash_none                      cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay   228.31  atk/none    n/a  drops 0.0
+   r18r_c80uflash_fqhost                    cdr +0.0176  gcdr +0.0189  outage +0.0000  onset +0.0144  steady +0.0187  delay    36.18  atk/none    n/a  drops 0.0
+   r18r_c80uflash_thrppsc                   cdr +0.4410  gcdr +0.4408  outage +0.3438  onset +0.4311  steady +0.4443  delay     4.71  atk/none    n/a  drops 65103.2
+   r18r_c80uflash_ppsaclc                   cdr +0.4462  gcdr +0.4460  outage +0.3458  onset +0.4311  steady +0.4513  delay     4.60  atk/none    n/a  drops 65735.6

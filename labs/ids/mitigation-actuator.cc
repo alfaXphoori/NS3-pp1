@@ -17,6 +17,7 @@
 #include "ns3/udp-header.h"
 
 #include <algorithm>
+#include <utility>
 
 namespace ns3
 {
@@ -70,7 +71,17 @@ MitigationPolicy::MitigationPolicy()
       m_sigBurst(0),
       m_sigActive(false),
       m_sigTokens(0.0),
-      m_sigLastSec(0.0)
+      m_sigLastSec(0.0),
+      m_fsDst(Ipv4Address::GetAny()),
+      m_fsPort(0),
+      m_fsLenLo(0),
+      m_fsLenHi(0),
+      m_fsActive(false),
+      m_fsRateBps(0.0),
+      m_fsDepth(0.0),
+      m_fsTokens(0.0),
+      m_fsLastSec(0.0),
+      m_paActive(false)
 {
     NS_LOG_FUNCTION(this);
     // ต้องเป็น UniformRandomVariable ของ ns-3 เท่านั้น (ห้าม rand()/std::random) เพราะสตรีมนี้
@@ -360,6 +371,246 @@ MitigationPolicy::AdmitSignature(Ipv4Address src, Ipv4Address dst, uint16_t dstP
     return false;
 }
 
+void
+MitigationPolicy::SetFlowspecRule(Ipv4Address dst, uint16_t dstPort, uint32_t lenLo, uint32_t lenHi)
+{
+    NS_LOG_FUNCTION(this << dst << dstPort << lenLo << lenHi);
+    m_fsDst = dst;
+    m_fsPort = dstPort;
+    m_fsLenLo = lenLo;
+    m_fsLenHi = lenHi;
+}
+
+void
+MitigationPolicy::SetFlowspecRateLimit(uint64_t bps)
+{
+    NS_LOG_FUNCTION(this << bps);
+    m_fsRateBps = static_cast<double>(bps);
+    m_fsDepth = std::max(m_fsRateBps * 0.1 / 8.0, 1500.0);
+}
+
+void
+MitigationPolicy::SetFlowspecActive(bool active)
+{
+    NS_LOG_FUNCTION(this << active);
+    if (active && !m_fsActive)
+    {
+        // rule (re)activated: the rate-action bucket starts full
+        m_fsTokens = m_fsDepth;
+        m_fsLastSec = Simulator::Now().GetSeconds();
+    }
+    m_fsActive = active;
+}
+
+bool
+MitigationPolicy::FlowspecActive() const
+{
+    if (!m_fsViews.empty())
+    {
+        for (const auto& r : m_fsViews)
+        {
+            if (r.active)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+    return m_fsActive;
+}
+
+void
+MitigationPolicy::SetFlowspecViewCount(uint32_t k)
+{
+    NS_LOG_FUNCTION(this << k);
+    m_fsViews.assign(k, ViewRule{Ipv4Address::GetAny(), 0, 0, 0, false});
+    m_fsgTokens.assign(static_cast<size_t>(k) * k, 0.0);
+    m_fsgLast.assign(static_cast<size_t>(k) * k, 0.0);
+}
+
+void
+MitigationPolicy::SetFlowspecGlobalScope(bool global)
+{
+    m_fsGlobal = global;
+}
+
+void
+MitigationPolicy::SetFlowspecRemoteView(uint32_t k,
+                                        Ipv4Address dst,
+                                        uint16_t dstPort,
+                                        uint32_t lenLo,
+                                        uint32_t lenHi,
+                                        bool active)
+{
+    NS_ABORT_MSG_IF(k >= m_fsViews.size(), "FlowSpec view index out of range");
+    if (m_fsRemote.size() != m_fsViews.size())
+    {
+        m_fsRemote.assign(m_fsViews.size(), ViewRule{Ipv4Address::GetAny(), 0, 0, 0, false});
+    }
+    m_fsRemoteOn = true;
+    m_fsRemote[k].dst = dst;
+    m_fsRemote[k].port = dstPort;
+    m_fsRemote[k].lenLo = lenLo;
+    m_fsRemote[k].lenHi = lenHi;
+    m_fsRemote[k].active = active;
+}
+
+void
+MitigationPolicy::SetSourceView(Ipv4Address src, uint32_t view)
+{
+    m_srcView[src] = view;
+}
+
+void
+MitigationPolicy::SetFlowspecRuleView(uint32_t k,
+                                      Ipv4Address dst,
+                                      uint16_t dstPort,
+                                      uint32_t lenLo,
+                                      uint32_t lenHi)
+{
+    NS_LOG_FUNCTION(this << k << dst << dstPort << lenLo << lenHi);
+    NS_ABORT_MSG_IF(k >= m_fsViews.size(), "FlowSpec view index out of range");
+    m_fsViews[k].dst = dst;
+    m_fsViews[k].port = dstPort;
+    m_fsViews[k].lenLo = lenLo;
+    m_fsViews[k].lenHi = lenHi;
+}
+
+void
+MitigationPolicy::SetFlowspecActiveView(uint32_t k, bool active)
+{
+    NS_LOG_FUNCTION(this << k << active);
+    NS_ABORT_MSG_IF(k >= m_fsViews.size(), "FlowSpec view index out of range");
+    if (active && !m_fsViews[k].active)
+    {
+        m_fsViews[k].tokens = m_fsDepth; // rate-action bucket starts full
+        m_fsViews[k].lastSec = Simulator::Now().GetSeconds();
+        const size_t K = m_fsViews.size();
+        for (size_t v = 0; v < K && k * K + v < m_fsgTokens.size(); ++v)
+        {
+            m_fsgTokens[k * K + v] = m_fsDepth; // campaign 23: every ingress bucket of rule k starts full
+            m_fsgLast[k * K + v] = Simulator::Now().GetSeconds();
+        }
+    }
+    m_fsViews[k].active = active;
+}
+
+bool
+MitigationPolicy::AdmitFlowspec(Ipv4Address src,
+                                Ipv4Address dst,
+                                uint8_t proto,
+                                uint16_t dstPort,
+                                uint32_t ipLen)
+{
+    double* tokens = &m_fsTokens;
+    double* lastSec = &m_fsLastSec;
+    if (!m_fsViews.empty())
+    {
+        // per-view mode: match only against the rule of the packet source's view (unknown source -> view 0)
+        auto it = m_srcView.find(src);
+        const uint32_t v = (it != m_srcView.end() && it->second < m_fsViews.size()) ? it->second : 0;
+        if (m_fsGlobal)
+        {
+            // campaign 23: network-wide scope: every active rule is installed at every ingress
+            const size_t K = m_fsViews.size();
+            bool matched = false;
+            for (size_t k = 0; k < K; ++k)
+            {
+                // campaign 27: in remote mode another view's rule is seen as its delayed copy
+                const ViewRule& r = (m_fsRemoteOn && k != v) ? m_fsRemote[k] : m_fsViews[k];
+                if (r.active && proto == 17 && dst == r.dst && (r.port == 0 || dstPort == r.port) &&
+                    ipLen >= r.lenLo && ipLen <= r.lenHi)
+                {
+                    tokens = &m_fsgTokens[k * K + v];
+                    lastSec = &m_fsgLast[k * K + v];
+                    matched = true;
+                    break;
+                }
+            }
+            if (!matched)
+            {
+                return true;
+            }
+        }
+        else
+        {
+            ViewRule& r = m_fsViews[v];
+            tokens = &r.tokens;
+            lastSec = &r.lastSec;
+            if (!r.active || proto != 17 || dst != r.dst || (r.port != 0 && dstPort != r.port) || ipLen < r.lenLo ||
+                ipLen > r.lenHi)
+            {
+                return true;
+            }
+        }
+    }
+    else if (!m_fsActive || proto != 17 || dst != m_fsDst || (m_fsPort != 0 && dstPort != m_fsPort) ||
+             ipLen < m_fsLenLo || ipLen > m_fsLenHi)
+    {
+        return true;
+    }
+
+    // campaign 22: traffic-rate action (the packet matched the rule): token bucket, admit within the rate
+    if (m_fsRateBps > 0.0)
+    {
+        const double nowSec = Simulator::Now().GetSeconds();
+        *tokens = std::min(m_fsDepth, *tokens + (nowSec - *lastSec) * m_fsRateBps / 8.0);
+        *lastSec = nowSec;
+        if (*tokens >= static_cast<double>(ipLen))
+        {
+            *tokens -= static_cast<double>(ipLen);
+            return true;
+        }
+    }
+
+    ++m_dropCount;
+    if (src.CombineMask(m_legitMask) == m_legitNet)
+    {
+        ++m_legitDropCount;
+    }
+    if (m_bgPrefixSet && src.CombineMask(m_bgMask) == m_bgNet)
+    {
+        ++m_bgDropCount;
+    }
+    return false;
+}
+
+void
+MitigationPolicy::SetPortAcl(Ipv4Address dst, std::vector<uint16_t> ports)
+{
+    NS_LOG_FUNCTION(this << dst);
+    m_paDst = dst;
+    m_paPorts = std::move(ports);
+    m_paActive = true;
+}
+
+bool
+MitigationPolicy::PortAclActive() const
+{
+    return m_paActive;
+}
+
+bool
+MitigationPolicy::AdmitPortAcl(Ipv4Address src, Ipv4Address dst, uint8_t proto, uint16_t dstPort)
+{
+    if (!m_paActive || proto != 17 || dst != m_paDst ||
+        std::find(m_paPorts.begin(), m_paPorts.end(), dstPort) == m_paPorts.end())
+    {
+        return true;
+    }
+
+    ++m_dropCount;
+    if (src.CombineMask(m_legitMask) == m_legitNet)
+    {
+        ++m_legitDropCount;
+    }
+    if (m_bgPrefixSet && src.CombineMask(m_bgMask) == m_bgNet)
+    {
+        ++m_bgDropCount;
+    }
+    return false;
+}
+
 uint16_t
 MitigationPolicy::GetSignaturePort() const
 {
@@ -565,7 +816,7 @@ PeekDstPort(Ptr<Ipv4QueueDiscItem> ipItem)
 
 /**
  * ลำดับการตัดสินของนโยบายที่ใช้ร่วมกันทั้งสองคิว: ShouldDrop -> AdmitAggregate ->
- * AdmitPerSource -> AdmitSignature (หยุดที่ด่านแรกที่ตัดสินทิ้ง)
+ * AdmitPerSource -> AdmitSignature -> AdmitFlowspec -> AdmitPortAcl (หยุดที่ด่านแรกที่ตัดสินทิ้ง)
  * \return true เมื่อต้องทิ้ง พร้อมเหตุผลใน *why (ใช้เฉพาะ log)
  */
 bool
@@ -597,6 +848,28 @@ PolicyDrops(Ptr<MitigationPolicy> policy,
         if (!policy->AdmitSignature(src, dst, port, size))
         {
             *why = "Signature limiter exceeded for source";
+            return true;
+        }
+    }
+    if (policy->FlowspecActive())
+    {
+        const Ipv4Header& hdr = ipItem->GetHeader();
+        if (!policy->AdmitFlowspec(src,
+                                   hdr.GetDestination(),
+                                   hdr.GetProtocol(),
+                                   PeekDstPort(ipItem),
+                                   size))
+        {
+            *why = "FlowSpec rule matched";
+            return true;
+        }
+    }
+    if (policy->PortAclActive())
+    {
+        const Ipv4Header& hdr = ipItem->GetHeader();
+        if (!policy->AdmitPortAcl(src, hdr.GetDestination(), hdr.GetProtocol(), PeekDstPort(ipItem)))
+        {
+            *why = "Port ACL matched";
             return true;
         }
     }

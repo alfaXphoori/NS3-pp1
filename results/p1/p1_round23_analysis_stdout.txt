@@ -1,0 +1,257 @@
+== round 23: 134 cells present, 134 of 134 complete (30 seeds)
+   Holm p-values: one-sided in the direction the rule text states for each contrast (ni: H0 delta >= +0.02; gt02: H0 delta <= +0.02; sup: H0 delta >= -0.02), whatever the contrast's own result; familywise alpha 0.025
+== R23-1 (a network-wide rule beats a view-local one; group c) fsany_Pg - fsany_P upper 95% bound < -0.02 [sup] in all 4 C attack sets (u,v x dist,split15)
+   udist      fsany_Pg-fsany_P -0.6146 [-0.6268, -0.6023] p[sup]=1.34e-38 n=30 -> beats; beats (upper bound < -0.02): True
+   usplit15   fsany_Pg-fsany_P -0.1264 [-0.1674, -0.0854] p[sup]=5.47e-06 n=30 -> beats; beats (upper bound < -0.02): True
+   vdist      fsany_Pg-fsany_P -0.2967 [-0.3068, -0.2867] p[sup]=1.81e-31 n=30 -> beats; beats (upper bound < -0.02): True
+   vsplit15   fsany_Pg-fsany_P -0.0473 [-0.0587, -0.0360] p[sup]=1.54e-05 n=30 -> beats; beats (upper bound < -0.02): True
+R23-1 verdict: fsany_Pg beats fsany_P in all 4 sets: HOLDS (4/4)
+== R23-2 (global scope is not worse than one detector; group c) fsany_Pg - fsany_S upper bound <= +0.02 [ni] in the same 4 sets
+   udist      fsany_Pg-fsany_S +0.0106 [+0.0094, +0.0117] p[ni]=9.05e-17 n=30 -> equal; non-inferior (upper bound <= +0.02): True
+   usplit15   fsany_Pg-fsany_S +0.2400 [+0.1599, +0.3200] p[ni]=1 n=30 -> beaten; non-inferior (upper bound <= +0.02): False
+   vdist      fsany_Pg-fsany_S +0.0749 [+0.0685, +0.0814] p[ni]=1 n=30 -> beaten; non-inferior (upper bound <= +0.02): False
+   vsplit15   fsany_Pg-fsany_S +0.1428 [+0.1169, +0.1686] p[ni]=1 n=30 -> beaten; non-inferior (upper bound <= +0.02): False
+R23-2 verdict: fsany_Pg is non-inferior to fsany_S in all 4 sets: FAILS (1/4)
+== R23-3 (scope under share-scaled triggers; group w) fsany_Hg - fsany_H upper bound <= +0.02 [ni] in all 4 W attack sets (u,v x dist,split15)
+   udist      fsany_Hg-fsany_H -0.0017 [-0.0027, -0.0006] p[ni]=4.43e-28 n=30 -> equal; non-inferior (upper bound <= +0.02): True
+   usplit15   fsany_Hg-fsany_H -0.0005 [-0.0009, -0.0002] p[ni]=1.08e-39 n=30 -> equal; non-inferior (upper bound <= +0.02): True
+   vdist      fsany_Hg-fsany_H -0.0073 [-0.0139, -0.0007] p[ni]=1.3e-09 n=30 -> equal; non-inferior (upper bound <= +0.02): True
+   vsplit15   fsany_Hg-fsany_H +0.0049 [-0.0009, +0.0107] p[ni]=4.84e-06 n=30 -> equal; non-inferior (upper bound <= +0.02): True
+R23-3 verdict: fsany_Hg is non-inferior to fsany_H in all 4 sets: HOLDS (4/4)
+== R23-4 (false firing spreads; group w, vbase) fsany_Qg - none (CDR) lower bound > +0.02 [gt02]
+   vbase      fsany_Qg CDR vs none +0.3890 [+0.3440, +0.4340] p[gt02]=9.32e-17 n=30 -> beaten; lower bound > +0.02: True
+R23-4 verdict: global scope spreads the false firing (fsany_Qg CDR lower bound > +0.02): HOLDS (1/1)
+== R23-5 (rate action on false firing; group w, vbase) (a) fsany_Qrl - none upper <= +0.02 [ni]; (b) fsany_Qrl - fsany_Q upper < -0.02 [sup]
+   vbase      fsany_Qrl CDR vs none +0.0186 [+0.0109, +0.0263] p[ni]=0.356 n=30 -> worse; upper bound <= +0.02: False
+   vbase      fsany_Qrl-fsany_Q -0.1703 [-0.1914, -0.1492] p[sup]=3.46e-15 n=30 -> beats; beats (upper bound < -0.02): True
+R23-5a verdict: the rate action does not cost the users (CDR upper bound <= +0.02): FAILS (0/1)
+R23-5b verdict: the rate action beats the drop action on false firing: HOLDS (1/1)
+R23-5 verdict: THE RATE ACTION ON FALSE FIRING (w) (a and b): FAILS (1/2 parts)
+== R23-6 (rate action on false firing; group s, vbase) (a) fsany_n1000rl - none upper <= +0.02 [ni]; (b) fsany_n1000rl - fsany_n1000 upper < -0.02 [sup]
+   vbase      fsany_n1000rl CDR vs none +0.0659 [+0.0571, +0.0747] p[ni]=1 n=30 -> beaten; upper bound <= +0.02: False
+   vbase      fsany_n1000rl-fsany_n1000 -0.0814 [-0.0889, -0.0739] p[sup]=8.16e-17 n=30 -> beats; beats (upper bound < -0.02): True
+R23-6a verdict: the rate action does not cost the users (CDR upper bound <= +0.02): FAILS (0/1)
+R23-6b verdict: the rate action beats the drop action on false firing: HOLDS (1/1)
+R23-6 verdict: THE RATE ACTION ON FALSE FIRING (s) (a and b): FAILS (1/2 parts)
+== R23-7 (samples per window; group s, vbase) fsany_n1, n10, n30 each - none upper <= +0.02 [ni]; fsany_n1000, n3000 each - none lower > +0.02 [gt02]; holds if all five hold
+   vbase      fsany_n1 CDR vs none +0.0000 [+0.0000, +0.0000] p[ni]=0 n=30 -> equal; upper bound <= +0.02: True
+   vbase      fsany_n10 CDR vs none +0.0000 [+0.0000, +0.0000] p[ni]=0 n=30 -> equal; upper bound <= +0.02: True
+   vbase      fsany_n30 CDR vs none +0.0021 [-0.0001, +0.0042] p[ni]=4.03e-17 n=30 -> equal; upper bound <= +0.02: True
+   vbase      fsany_n1000 CDR vs none +0.1473 [+0.1320, +0.1626] p[gt02]=6.04e-17 n=30 -> beaten; lower bound > +0.02: True
+   vbase      fsany_n3000 CDR vs none +0.1717 [+0.1575, +0.1859] p[gt02]=7.35e-20 n=30 -> beaten; lower bound > +0.02: True
+R23-7 verdict: n1, n10, n30 do not cost the users and n1000, n3000 do: HOLDS (5/5)
+== R23-8 (the rate action keeps protection; group s) fsany_n100rl - fsany_n100 upper bound <= +0.02 [ni] in s udistz and vdistz
+   udistz     fsany_n100rl-fsany_n100 -0.0046 [-0.0049, -0.0042] p[ni]=4.4e-43 n=30 -> equal; non-inferior (upper bound <= +0.02): True
+   vdistz     fsany_n100rl-fsany_n100 -0.0049 [-0.0056, -0.0042] p[ni]=1.21e-34 n=30 -> equal; non-inferior (upper bound <= +0.02): True
+R23-8 verdict: fsany_n100rl is non-inferior to fsany_n100 in both sets: HOLDS (2/2)
+== Holm family (revised definition): 22 distinct contrasts; 2 dropped (identical to 0); duplicates merged: 0
+== Holm over the round-23 family: 17 of 22 survive at familywise 0.025 (one-sided)
+== verdicts with and without Holm (registered criteria decide; Holm column is the robustness check)
+R23-1 holds after Holm: yes (4 of 4 contrasts survive)
+R23-2 holds after Holm: n/a (verdict does not hold)
+R23-3 holds after Holm: yes (4 of 4 contrasts survive)
+R23-4 holds after Holm: yes (1 of 1 contrasts survive)
+R23-5a holds after Holm: n/a (verdict does not hold)
+R23-5b holds after Holm: yes (1 of 1 contrasts survive)
+R23-6a holds after Holm: n/a (verdict does not hold)
+R23-6b holds after Holm: yes (1 of 1 contrasts survive)
+R23-7 holds after Holm: yes (3 of 3 contrasts survive; 2 contrast(s) identical to 0 dropped)
+R23-8 holds after Holm: yes (2 of 2 contrasts survive)
+== REPORTED (not registered; decides nothing; plan section 4)
+-- w: fsany_Qg - fsany_Q (all sets that have both)
+   ubase      fsany_Qg-fsany_Q +0.0000 [+0.0000, +0.0000] n=30 -> equal
+   udist      fsany_Qg-fsany_Q -0.0023 [-0.0032, -0.0014] n=30 -> equal
+   usplit15   fsany_Qg-fsany_Q -0.0007 [-0.0012, -0.0003] n=30 -> equal
+   vbase      fsany_Qg-fsany_Q +0.2001 [+0.1787, +0.2215] n=30 -> beaten
+   vdist      fsany_Qg-fsany_Q +0.0242 [+0.0151, +0.0333] n=30 -> worse
+   vsplit15   fsany_Qg-fsany_Q +0.0734 [+0.0609, +0.0859] n=30 -> beaten
+-- w: fsany_Hg - fsany_S (attack sets)
+   udist      fsany_Hg-fsany_S -0.0007 [-0.0017, +0.0003] n=30 -> equal
+   usplit15   fsany_Hg-fsany_S -0.0016 [-0.0024, -0.0008] n=30 -> equal
+   vdist      fsany_Hg-fsany_S +0.0009 [-0.0085, +0.0102] n=30 -> equal
+   vsplit15   fsany_Hg-fsany_S -0.0006 [-0.0135, +0.0122] n=30 -> equal
+-- w: fsanyfq_Hg - fsanyfq_H (attack sets)
+   udist      fsanyfq_Hg-fsanyfq_H -0.0000 [-0.0000, +0.0000] n=30 -> equal
+   usplit15   fsanyfq_Hg-fsanyfq_H -0.0001 [-0.0003, +0.0001] n=30 -> equal
+   vdist      fsanyfq_Hg-fsanyfq_H +0.0016 [-0.0014, +0.0046] n=30 -> equal
+   vsplit15   fsanyfq_Hg-fsanyfq_H +0.0072 [+0.0015, +0.0129] n=30 -> equal
+-- c: fsanyfq_Pg - fsanyfq_P (attack sets)
+   udist      fsanyfq_Pg-fsanyfq_P -0.0044 [-0.0047, -0.0040] n=30 -> equal
+   usplit15   fsanyfq_Pg-fsanyfq_P -0.0029 [-0.0039, -0.0019] n=30 -> equal
+   vdist      fsanyfq_Pg-fsanyfq_P -0.0063 [-0.0069, -0.0057] n=30 -> equal
+   vsplit15   fsanyfq_Pg-fsanyfq_P -0.0027 [-0.0034, -0.0020] n=30 -> equal
+-- s-group sampling table (group s). pkts/s = mean over the 30 seeds of legit_tx_pkts / (sim_time - 2) in r23s_<pop>base_none (users' packets per second at the detector; sim_time - 2 as the fixed 2 s offset of legit_throughput_mbps); samples/window = pkts/s x 1 s / N; firing = fraction of the 30 runs of fsany_nN on <pop>base with legit_drops_by_mitigation > 0; base CDR = CDR of fsany_nN on <pop>base (vs none); distz CDR = CDR of fsany_nN on <pop>distz (vs none)
+   pop  N      pkts/s   samples/window  firing   base CDR   distz CDR
+   u  1        1848.3        1848.335   0.000  +0.0000  +0.1282
+   u  10       1848.3         184.834   0.000  +0.0000  +0.1282
+   u  30       1848.3          61.611   0.000  +0.0000  +0.1282
+   u  100      1848.3          18.483   0.000  +0.0000  +0.1282
+   u  300      1848.3           6.161   0.133  +0.0005  +0.1281
+   u  1000     1848.3           1.848   0.900  +0.0041  +0.1282
+   u  3000     1848.3           0.616   1.000  +0.0160  +0.1283
+   v  1        1843.6        1843.564   0.000  +0.0000  +0.1355
+   v  10       1843.6         184.356   0.000  +0.0000  +0.1355
+   v  30       1843.6          61.452   0.233  +0.0021  +0.1363
+   v  100      1843.6          18.436   0.833  +0.0210  +0.1360
+   v  300      1843.6           6.145   1.000  +0.0733  +0.1390
+   v  1000     1843.6           1.844   1.000  +0.1473  +0.1466
+   v  3000     1843.6           0.615   1.000  +0.1717  +0.1497
+-- W_s^0.02 per set over the designs other than none: best = lowest-mean CDR; member iff upper 95% CI bound of (D - best) <= +0.02
+   W^0.02 [w:ubase] best = fsany_H; W^0.02 = {fsany_H (0.0000), fsany_Hg (0.0000), fsany_Q (0.0000), fsany_Qg (0.0000), fsany_Qgrl (0.0000), fsany_Qrl (0.0000), fsany_S (0.0000)}
+   W^0.02 [w:udist] best = fsanyfq_Hg; W^0.02 = {fsanyfq_Hg (0.0000), fsanyfq_H (0.0000), fsany_Hg (0.0003), fsany_Qg (0.0007), fsany_S (0.0010), fsany_H (0.0020), fsany_Q (0.0029)}
+   W^0.02 [w:usplit15] best = fsanyfq_Hg; W^0.02 = {fsanyfq_Hg (0.0000), fsanyfq_H (0.0001), fsany_Qg (0.0005), fsany_Hg (0.0006), fsany_H (0.0011), fsany_Q (0.0013), fsany_S (0.0021), fqhost (0.0134)}
+   W^0.02 [w:vbase] best = fsany_S; W^0.02 = {fsany_S (0.0000), fsany_H (0.0034)}
+   W^0.02 [w:vdist] best = fsanyfq_H; W^0.02 = {fsanyfq_H (0.0034), fsanyfq_Hg (0.0050), fsany_S (0.0064), fsany_Hg (0.0072), fsany_H (0.0145)}
+   W^0.02 [w:vsplit15] best = fsanyfq_H; W^0.02 = {fsanyfq_H (0.0050), fsany_H (0.0097), fsanyfq_Hg (0.0122), fqhost (0.0126), fsany_Hg (0.0146), fsany_S (0.0152)}
+   W^0.02 [c:ubase] best = fsany_P; W^0.02 = {fsany_P (0.0000), fsany_Pg (0.0000)}
+   W^0.02 [c:udist] best = fsanyfq_Pg; W^0.02 = {fsanyfq_Pg (0.0002), fsany_Qg (0.0003), fsany_S (0.0006), fsany_Q (0.0017), fsanyfq_P (0.0045), fsany_Pg (0.0112)}
+   W^0.02 [c:usplit15] best = fsany_Qg; W^0.02 = {fsany_Qg (0.0003), fsany_Q (0.0006), fsany_S (0.0022), fsanyfq_Pg (0.0046), fsanyfq_P (0.0075)}
+   W^0.02 [c:vbase] best = fsany_P; W^0.02 = {fsany_P (0.0000), fsany_Pg (0.0000)}
+   W^0.02 [c:vdist] best = fsany_S; W^0.02 = {fsany_S (0.0042), fsanyfq_Pg (0.0119), fsany_Q (0.0142), fsanyfq_P (0.0183)}
+   W^0.02 [c:vsplit15] best = fsanyfq_Pg; W^0.02 = {fsanyfq_Pg (0.0056), fsanyfq_P (0.0083), fsany_S (0.0155), fsany_Q (0.0170)}
+   W^0.02 [s:ubase] best = fsany_n1; W^0.02 = {fsany_n1 (0.0000), fsany_n10 (0.0000), fsany_n100 (0.0000), fsany_n1000rl (0.0000), fsany_n100rl (0.0000), fsany_n30 (0.0000), fsany_n300 (0.0005), fsany_n1000 (0.0041), fsany_n3000 (0.0160)}
+   W^0.02 [s:udistz] best = fsany_n100rl; W^0.02 = {fsany_n100rl (0.1236), fsany_n1000rl (0.1236), fsany_n300 (0.1281), fsany_n100 (0.1282), fsany_n1 (0.1282), fsany_n10 (0.1282), fsany_n30 (0.1282), fsany_n1000 (0.1282), fsany_n3000 (0.1283)}
+   W^0.02 [s:vbase] best = fsany_n1; W^0.02 = {fsany_n1 (0.0000), fsany_n10 (0.0000), fsany_n30 (0.0021), fsany_n100rl (0.0096)}
+   W^0.02 [s:vdistz] best = fsany_n100rl; W^0.02 = {fsany_n100rl (0.1311), fsany_n1 (0.1355), fsany_n10 (0.1355), fsany_n100 (0.1360), fsany_n30 (0.1363), fsany_n1000rl (0.1381), fsany_n300 (0.1390)}
+-- consistency checks
+   r23w_ubase_none: 30 of 30 seeds, mean aw_legit 10.8201, sd 0.5170; mean legit_throughput_mbps 10.3347
+   r23w_vbase_none: 30 of 30 seeds, mean aw_legit 10.4904, sd 0.6231; mean legit_throughput_mbps 10.0745
+   r23c_ubase_none: 30 of 30 seeds, mean aw_legit 10.8184, sd 0.5181; mean legit_throughput_mbps 10.3298
+   r23c_vbase_none: 30 of 30 seeds, mean aw_legit 10.4912, sd 0.6241; mean legit_throughput_mbps 10.0745
+   r23s_ubase_none: 30 of 30 seeds, mean aw_legit 10.7520, sd 0.4075; mean legit_throughput_mbps 10.4851
+   r23s_vbase_none: 30 of 30 seeds, mean aw_legit 10.4647, sd 0.4268; mean legit_throughput_mbps 10.2124
+-- per-cell: CDR | whole-run loss | onset CDR | steady CDR | outage | capped CDR 0.5 s | capped CDR 2 s | legit dropped by mitigation per run (mean) | runs with legit_drops_by_mitigation > 0 (goodput CDR, delay and attack ratio are in p1_round23_cells.csv)
+   r23w_ubase_none                cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23w_ubase_fsany_S             cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23w_ubase_fsany_Q             cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23w_ubase_fsany_Qg            cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23w_ubase_fsany_Qrl           cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23w_ubase_fsany_Qgrl          cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23w_ubase_fsany_H             cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23w_ubase_fsany_Hg            cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23w_udist_none                cdr +0.7922  wloss +0.0895  onset +0.3743  steady +0.9307  outage +0.8354  cap05 +0.7922  cap2 +0.7922  drops 0.0  drop-runs 0
+   r23w_udist_fqhost              cdr +0.0658  wloss +0.0014  onset +0.0403  steady +0.0740  outage +0.0000  cap05 +0.0698  cap2 +0.0666  drops 0.0  drop-runs 0
+   r23w_udist_fsany_S             cdr +0.0010  wloss +0.0002  onset +0.0362  steady -0.0110  outage +0.0083  cap05 +0.0414  cap2 +0.0092  drops 0.0  drop-runs 0
+   r23w_udist_fsany_Q             cdr +0.0029  wloss +0.0006  onset +0.1845  steady -0.0582  outage +0.0146  cap05 +0.0665  cap2 +0.0464  drops 0.0  drop-runs 0
+   r23w_udist_fsany_Qg            cdr +0.0007  wloss +0.0001  onset +0.0247  steady -0.0081  outage +0.0042  cap05 +0.0375  cap2 +0.0066  drops 0.0  drop-runs 0
+   r23w_udist_fsany_Qrl           cdr +0.2050  wloss +0.0076  onset +0.2769  steady +0.1799  outage +0.0417  cap05 +0.2098  cap2 +0.2070  drops 0.0  drop-runs 0
+   r23w_udist_fsany_H             cdr +0.0020  wloss +0.0004  onset +0.1275  steady -0.0405  outage +0.0042  cap05 +0.0534  cap2 +0.0322  drops 0.0  drop-runs 0
+   r23w_udist_fsany_Hg            cdr +0.0003  wloss +0.0001  onset +0.0151  steady -0.0051  outage +0.0000  cap05 +0.0341  cap2 +0.0040  drops 0.0  drop-runs 0
+   r23w_udist_fsanyfq_H           cdr +0.0000  wloss +0.0000  onset +0.0121  steady -0.0040  outage +0.0000  cap05 +0.0060  cap2 +0.0030  drops 0.0  drop-runs 0
+   r23w_udist_fsanyfq_Hg          cdr +0.0000  wloss +0.0000  onset +0.0001  steady -0.0000  outage +0.0000  cap05 +0.0050  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23w_usplit15_none             cdr +0.5312  wloss +0.0399  onset +0.0196  steady +0.7012  outage +0.6021  cap05 +0.5312  cap2 +0.5312  drops 0.0  drop-runs 0
+   r23w_usplit15_fqhost           cdr +0.0134  wloss +0.0003  onset +0.0105  steady +0.0144  outage +0.0000  cap05 +0.0160  cap2 +0.0139  drops 0.0  drop-runs 0
+   r23w_usplit15_fsany_S          cdr +0.0021  wloss +0.0005  onset +0.0196  steady -0.0037  outage +0.0000  cap05 +0.0521  cap2 +0.0150  drops 0.0  drop-runs 0
+   r23w_usplit15_fsany_Q          cdr +0.0013  wloss +0.0003  onset +0.0196  steady -0.0049  outage +0.0000  cap05 +0.0385  cap2 +0.0174  drops 0.0  drop-runs 0
+   r23w_usplit15_fsany_Qg         cdr +0.0005  wloss +0.0001  onset +0.0196  steady -0.0059  outage +0.0000  cap05 +0.0204  cap2 +0.0073  drops 0.0  drop-runs 0
+   r23w_usplit15_fsany_Qrl        cdr +0.1049  wloss +0.0022  onset +0.0196  steady +0.1327  outage +0.0021  cap05 +0.1151  cap2 +0.1105  drops 0.0  drop-runs 0
+   r23w_usplit15_fsany_H          cdr +0.0011  wloss +0.0002  onset +0.0196  steady -0.0051  outage +0.0000  cap05 +0.0415  cap2 +0.0174  drops 0.0  drop-runs 0
+   r23w_usplit15_fsany_Hg         cdr +0.0006  wloss +0.0001  onset +0.0196  steady -0.0058  outage +0.0000  cap05 +0.0233  cap2 +0.0081  drops 0.0  drop-runs 0
+   r23w_usplit15_fsanyfq_H        cdr +0.0001  wloss +0.0000  onset +0.0105  steady -0.0033  outage +0.0000  cap05 +0.0054  cap2 +0.0037  drops 0.0  drop-runs 0
+   r23w_usplit15_fsanyfq_Hg       cdr +0.0000  wloss +0.0000  onset +0.0105  steady -0.0035  outage +0.0000  cap05 +0.0041  cap2 +0.0029  drops 0.0  drop-runs 0
+   r23w_vbase_none                cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23w_vbase_fsany_S             cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23w_vbase_fsany_Q             cdr +0.1889  wloss +0.1776  onset +0.1814  steady +0.1903  outage +0.0000  cap05 +0.1889  cap2 +0.1889  drops 7716.7  drop-runs 30
+   r23w_vbase_fsany_Qg            cdr +0.3890  wloss +0.3716  onset +0.3837  steady +0.3885  outage +0.4500  cap05 +0.3890  cap2 +0.3890  drops 16172.1  drop-runs 30
+   r23w_vbase_fsany_Qrl           cdr +0.0186  wloss +0.0141  onset +0.0139  steady +0.0200  outage +0.0000  cap05 +0.0186  cap2 +0.0186  drops 556.0  drop-runs 30
+   r23w_vbase_fsany_Qgrl          cdr +0.0187  wloss +0.0144  onset +0.0145  steady +0.0200  outage +0.0000  cap05 +0.0187  cap2 +0.0187  drops 566.3  drop-runs 30
+   r23w_vbase_fsany_H             cdr +0.0034  wloss +0.0037  onset +0.0000  steady +0.0045  outage +0.0000  cap05 +0.0034  cap2 +0.0034  drops 173.3  drop-runs 22
+   r23w_vbase_fsany_Hg            cdr +0.0118  wloss +0.0197  onset +0.0000  steady +0.0157  outage +0.0104  cap05 +0.0118  cap2 +0.0118  drops 949.2  drop-runs 22
+   r23w_vdist_none                cdr +0.6399  wloss +0.1377  onset +0.3713  steady +0.7310  outage +0.8375  cap05 +0.6399  cap2 +0.6399  drops 0.0  drop-runs 0
+   r23w_vdist_fqhost              cdr +0.0817  wloss +0.0170  onset +0.0389  steady +0.0960  outage +0.0000  cap05 +0.0821  cap2 +0.0817  drops 0.0  drop-runs 0
+   r23w_vdist_fsany_S             cdr +0.0064  wloss +0.0014  onset +0.0329  steady -0.0025  outage +0.0063  cap05 +0.0400  cap2 +0.0083  drops 0.0  drop-runs 0
+   r23w_vdist_fsany_Q             cdr +0.0410  wloss +0.1392  onset +0.2570  steady -0.0326  outage +0.0292  cap05 +0.0843  cap2 +0.0654  drops 5961.0  drop-runs 30
+   r23w_vdist_fsany_Qg            cdr +0.0652  wloss +0.2885  onset +0.2543  steady -0.0007  outage +0.0958  cap05 +0.0822  cap2 +0.0658  drops 12598.4  drop-runs 30
+   r23w_vdist_fsany_Qrl           cdr +0.1432  wloss +0.0320  onset +0.2734  steady +0.0987  outage +0.0229  cap05 +0.1499  cap2 +0.1463  drops 379.9  drop-runs 30
+   r23w_vdist_fsany_H             cdr +0.0145  wloss +0.0062  onset +0.1277  steady -0.0239  outage +0.0063  cap05 +0.0555  cap2 +0.0324  drops 165.8  drop-runs 21
+   r23w_vdist_fsany_Hg            cdr +0.0072  wloss +0.0198  onset +0.0296  steady -0.0012  outage +0.0021  cap05 +0.0369  cap2 +0.0081  drops 925.5  drop-runs 21
+   r23w_vdist_fsanyfq_H           cdr +0.0034  wloss +0.0038  onset +0.0214  steady -0.0031  outage +0.0000  cap05 +0.0084  cap2 +0.0057  drops 165.8  drop-runs 21
+   r23w_vdist_fsanyfq_Hg          cdr +0.0050  wloss +0.0193  onset +0.0176  steady +0.0000  outage +0.0042  cap05 +0.0093  cap2 +0.0050  drops 925.5  drop-runs 21
+   r23w_vsplit15_none             cdr +0.3674  wloss +0.0756  onset +0.0193  steady +0.4851  outage +0.3896  cap05 +0.3674  cap2 +0.3674  drops 0.0  drop-runs 0
+   r23w_vsplit15_fqhost           cdr +0.0126  wloss +0.0019  onset +0.0095  steady +0.0137  outage +0.0000  cap05 +0.0141  cap2 +0.0128  drops 0.0  drop-runs 0
+   r23w_vsplit15_fsany_S          cdr +0.0152  wloss +0.0034  onset +0.0193  steady +0.0138  outage +0.0083  cap05 +0.0473  cap2 +0.0194  drops 43.0  drop-runs 2
+   r23w_vsplit15_fsany_Q          cdr +0.0700  wloss +0.1456  onset +0.1912  steady +0.0282  outage +0.0083  cap05 +0.0938  cap2 +0.0797  drops 6328.3  drop-runs 30
+   r23w_vsplit15_fsany_Qg         cdr +0.1434  wloss +0.3058  onset +0.3895  steady +0.0585  outage +0.1646  cap05 +0.1492  cap2 +0.1435  drops 13331.8  drop-runs 30
+   r23w_vsplit15_fsany_Qrl        cdr +0.0806  wloss +0.0200  onset +0.0320  steady +0.0964  outage +0.0021  cap05 +0.0952  cap2 +0.0890  drops 416.6  drop-runs 30
+   r23w_vsplit15_fsany_H          cdr +0.0097  wloss +0.0051  onset +0.0193  steady +0.0064  outage +0.0021  cap05 +0.0385  cap2 +0.0172  drops 176.1  drop-runs 23
+   r23w_vsplit15_fsany_Hg         cdr +0.0146  wloss +0.0203  onset +0.0193  steady +0.0129  outage +0.0125  cap05 +0.0308  cap2 +0.0182  drops 913.4  drop-runs 23
+   r23w_vsplit15_fsanyfq_H        cdr +0.0050  wloss +0.0040  onset +0.0095  steady +0.0035  outage +0.0000  cap05 +0.0099  cap2 +0.0075  drops 176.1  drop-runs 23
+   r23w_vsplit15_fsanyfq_Hg       cdr +0.0122  wloss +0.0198  onset +0.0095  steady +0.0131  outage +0.0125  cap05 +0.0154  cap2 +0.0141  drops 913.4  drop-runs 23
+   r23c_ubase_none                cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 -0.0000  drops 0.0  drop-runs 0
+   r23c_ubase_fsany_P             cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 -0.0000  drops 0.0  drop-runs 0
+   r23c_ubase_fsany_Pg            cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 -0.0000  drops 0.0  drop-runs 0
+   r23c_udist_none                cdr +0.7965  wloss +0.0912  onset +0.3782  steady +0.9348  outage +0.8354  cap05 +0.7965  cap2 +0.7965  drops 0.0  drop-runs 0
+   r23c_udist_fsany_S             cdr +0.0006  wloss +0.0001  onset +0.0253  steady -0.0079  outage +0.0042  cap05 +0.0379  cap2 +0.0065  drops 0.0  drop-runs 0
+   r23c_udist_fsany_P             cdr +0.6258  wloss +0.0502  onset +0.3782  steady +0.7073  outage +0.8333  cap05 +0.6258  cap2 +0.6258  drops 0.0  drop-runs 0
+   r23c_udist_fsany_Pg            cdr +0.0112  wloss +0.0025  onset +0.3782  steady -0.1116  outage +0.1479  cap05 +0.1367  cap2 +0.0946  drops 0.0  drop-runs 0
+   r23c_udist_fsany_Q             cdr +0.0017  wloss +0.0004  onset +0.1776  steady -0.0579  outage +0.0063  cap05 +0.0539  cap2 +0.0449  drops 0.0  drop-runs 0
+   r23c_udist_fsany_Qg            cdr +0.0003  wloss +0.0001  onset +0.0155  steady -0.0052  outage +0.0000  cap05 +0.0344  cap2 +0.0041  drops 0.0  drop-runs 0
+   r23c_udist_fsanyfq_P           cdr +0.0045  wloss +0.0000  onset +0.0399  steady -0.0074  outage +0.0000  cap05 +0.0233  cap2 +0.0126  drops 0.0  drop-runs 0
+   r23c_udist_fsanyfq_Pg          cdr +0.0002  wloss +0.0000  onset +0.0399  steady -0.0132  outage +0.0000  cap05 +0.0205  cap2 +0.0102  drops 0.0  drop-runs 0
+   r23c_usplit15_none             cdr +0.5355  wloss +0.0416  onset +0.0195  steady +0.7066  outage +0.6083  cap05 +0.5355  cap2 +0.5355  drops 0.0  drop-runs 0
+   r23c_usplit15_fsany_S          cdr +0.0022  wloss +0.0005  onset +0.0195  steady -0.0036  outage +0.0021  cap05 +0.0530  cap2 +0.0155  drops 0.0  drop-runs 0
+   r23c_usplit15_fsany_P          cdr +0.3685  wloss +0.0213  onset +0.0195  steady +0.4839  outage +0.4042  cap05 +0.3824  cap2 +0.3749  drops 0.0  drop-runs 0
+   r23c_usplit15_fsany_Pg         cdr +0.2421  wloss +0.0165  onset +0.0195  steady +0.3153  outage +0.3708  cap05 +0.3315  cap2 +0.2907  drops 0.0  drop-runs 0
+   r23c_usplit15_fsany_Q          cdr +0.0006  wloss +0.0001  onset +0.0195  steady -0.0057  outage +0.0000  cap05 +0.0214  cap2 +0.0144  drops 0.0  drop-runs 0
+   r23c_usplit15_fsany_Qg         cdr +0.0003  wloss +0.0001  onset +0.0195  steady -0.0062  outage +0.0000  cap05 +0.0158  cap2 +0.0058  drops 0.0  drop-runs 0
+   r23c_usplit15_fsanyfq_P        cdr +0.0075  wloss +0.0001  onset +0.0106  steady +0.0065  outage +0.0000  cap05 +0.0129  cap2 +0.0105  drops 0.0  drop-runs 0
+   r23c_usplit15_fsanyfq_Pg       cdr +0.0046  wloss +0.0001  onset +0.0106  steady +0.0026  outage +0.0000  cap05 +0.0136  cap2 +0.0105  drops 0.0  drop-runs 0
+   r23c_vbase_none                cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23c_vbase_fsany_P             cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23c_vbase_fsany_Pg            cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23c_vdist_none                cdr +0.6515  wloss +0.1403  onset +0.3756  steady +0.7449  outage +0.8417  cap05 +0.6515  cap2 +0.6515  drops 0.0  drop-runs 0
+   r23c_vdist_fsany_S             cdr +0.0042  wloss +0.0009  onset +0.0230  steady -0.0019  outage +0.0021  cap05 +0.0369  cap2 +0.0057  drops 0.0  drop-runs 0
+   r23c_vdist_fsany_P             cdr +0.3759  wloss +0.0759  onset +0.3756  steady +0.3760  outage +0.1542  cap05 +0.3759  cap2 +0.3759  drops 0.0  drop-runs 0
+   r23c_vdist_fsany_Pg            cdr +0.0792  wloss +0.0173  onset +0.3756  steady -0.0210  outage +0.1292  cap05 +0.1278  cap2 +0.0948  drops 0.0  drop-runs 0
+   r23c_vdist_fsany_Q             cdr +0.0142  wloss +0.0067  onset +0.1714  steady -0.0387  outage +0.0042  cap05 +0.0536  cap2 +0.0431  drops 205.9  drop-runs 22
+   r23c_vdist_fsany_Qg            cdr +0.0185  wloss +0.0163  onset +0.0744  steady -0.0010  outage +0.0042  cap05 +0.0433  cap2 +0.0192  drops 686.6  drop-runs 22
+   r23c_vdist_fsanyfq_P           cdr +0.0183  wloss +0.0031  onset +0.0391  steady +0.0111  outage +0.0000  cap05 +0.0225  cap2 +0.0190  drops 0.0  drop-runs 0
+   r23c_vdist_fsanyfq_Pg          cdr +0.0119  wloss +0.0026  onset +0.0391  steady +0.0027  outage +0.0000  cap05 +0.0193  cap2 +0.0132  drops 0.0  drop-runs 0
+   r23c_vsplit15_none             cdr +0.3730  wloss +0.0768  onset +0.0197  steady +0.4924  outage +0.4146  cap05 +0.3730  cap2 +0.3730  drops 0.0  drop-runs 0
+   r23c_vsplit15_fsany_S          cdr +0.0155  wloss +0.0035  onset +0.0197  steady +0.0140  outage +0.0083  cap05 +0.0480  cap2 +0.0198  drops 42.7  drop-runs 2
+   r23c_vsplit15_fsany_P          cdr +0.2056  wloss +0.0390  onset +0.0197  steady +0.2678  outage +0.1500  cap05 +0.2264  cap2 +0.2119  drops 0.0  drop-runs 0
+   r23c_vsplit15_fsany_Pg         cdr +0.1582  wloss +0.0334  onset +0.0197  steady +0.2045  outage +0.1500  cap05 +0.2165  cap2 +0.1730  drops 0.0  drop-runs 0
+   r23c_vsplit15_fsany_Q          cdr +0.0170  wloss +0.0074  onset +0.0211  steady +0.0155  outage +0.0000  cap05 +0.0304  cap2 +0.0236  drops 291.2  drop-runs 23
+   r23c_vsplit15_fsany_Qg         cdr +0.0528  wloss +0.0242  onset +0.0267  steady +0.0611  outage +0.0688  cap05 +0.0599  cap2 +0.0558  drops 977.7  drop-runs 23
+   r23c_vsplit15_fsanyfq_P        cdr +0.0083  wloss +0.0010  onset +0.0097  steady +0.0078  outage +0.0000  cap05 +0.0113  cap2 +0.0092  drops 0.0  drop-runs 0
+   r23c_vsplit15_fsanyfq_Pg       cdr +0.0056  wloss +0.0010  onset +0.0097  steady +0.0041  outage +0.0000  cap05 +0.0115  cap2 +0.0091  drops 0.0  drop-runs 0
+   r23s_ubase_none                cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23s_ubase_fsany_n1            cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23s_ubase_fsany_n10           cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23s_ubase_fsany_n30           cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23s_ubase_fsany_n100          cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23s_ubase_fsany_n300          cdr +0.0005  wloss +0.0003  onset +0.0028  steady +0.0004  outage +0.0000  cap05 +0.0005  cap2 +0.0005  drops 81.5  drop-runs 4
+   r23s_ubase_fsany_n1000         cdr +0.0041  wloss +0.0037  onset +0.0059  steady +0.0041  outage +0.0000  cap05 +0.0041  cap2 +0.0041  drops 876.7  drop-runs 27
+   r23s_ubase_fsany_n3000         cdr +0.0160  wloss +0.0143  onset +0.0175  steady +0.0159  outage +0.0000  cap05 +0.0160  cap2 +0.0160  drops 3406.2  drop-runs 30
+   r23s_ubase_fsany_n100rl        cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23s_ubase_fsany_n1000rl       cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23s_udistz_none               cdr +0.9249  wloss +0.4576  onset +0.4904  steady +0.9560  outage +0.9661  cap05 +0.9249  cap2 +0.9249  drops 0.0  drop-runs 0
+   r23s_udistz_fsany_n1           cdr +0.1282  wloss +0.0680  onset +0.0870  steady +0.1312  outage +0.0017  cap05 +0.1316  cap2 +0.1282  drops 16213.1  drop-runs 30
+   r23s_udistz_fsany_n10          cdr +0.1282  wloss +0.0680  onset +0.0870  steady +0.1312  outage +0.0017  cap05 +0.1316  cap2 +0.1282  drops 16213.1  drop-runs 30
+   r23s_udistz_fsany_n30          cdr +0.1282  wloss +0.0680  onset +0.0870  steady +0.1312  outage +0.0017  cap05 +0.1316  cap2 +0.1282  drops 16213.1  drop-runs 30
+   r23s_udistz_fsany_n100         cdr +0.1282  wloss +0.0680  onset +0.1121  steady +0.1291  outage +0.0033  cap05 +0.1330  cap2 +0.1293  drops 16181.3  drop-runs 30
+   r23s_udistz_fsany_n300         cdr +0.1281  wloss +0.0681  onset +0.1348  steady +0.1273  outage +0.0050  cap05 +0.1341  cap2 +0.1299  drops 16161.6  drop-runs 30
+   r23s_udistz_fsany_n1000        cdr +0.1282  wloss +0.0706  onset +0.1922  steady +0.1235  outage +0.0089  cap05 +0.1364  cap2 +0.1316  drops 16697.3  drop-runs 30
+   r23s_udistz_fsany_n3000        cdr +0.1283  wloss +0.0756  onset +0.1698  steady +0.1254  outage +0.0161  cap05 +0.1399  cap2 +0.1335  drops 17792.0  drop-runs 30
+   r23s_udistz_fsany_n100rl       cdr +0.1236  wloss +0.0633  onset +0.1114  steady +0.1242  outage +0.0033  cap05 +0.1280  cap2 +0.1247  drops 15052.7  drop-runs 30
+   r23s_udistz_fsany_n1000rl      cdr +0.1236  wloss +0.0634  onset +0.1910  steady +0.1187  outage +0.0089  cap05 +0.1313  cap2 +0.1271  drops 14965.4  drop-runs 30
+   r23s_vbase_none                cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23s_vbase_fsany_n1            cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23s_vbase_fsany_n10           cdr +0.0000  wloss +0.0000  onset +0.0000  steady +0.0000  outage +0.0000  cap05 +0.0000  cap2 +0.0000  drops 0.0  drop-runs 0
+   r23s_vbase_fsany_n30           cdr +0.0021  wloss +0.0021  onset +0.0000  steady +0.0022  outage +0.0022  cap05 +0.0021  cap2 +0.0021  drops 138.9  drop-runs 7
+   r23s_vbase_fsany_n100          cdr +0.0210  wloss +0.0205  onset +0.0135  steady +0.0215  outage +0.0211  cap05 +0.0210  cap2 +0.0210  drops 1472.8  drop-runs 25
+   r23s_vbase_fsany_n300          cdr +0.0733  wloss +0.0718  onset +0.0643  steady +0.0738  outage +0.0706  cap05 +0.0733  cap2 +0.0733  drops 5700.0  drop-runs 30
+   r23s_vbase_fsany_n1000         cdr +0.1473  wloss +0.1414  onset +0.2046  steady +0.1430  outage +0.1500  cap05 +0.1473  cap2 +0.1473  drops 11823.2  drop-runs 30
+   r23s_vbase_fsany_n3000         cdr +0.1717  wloss +0.1647  onset +0.1691  steady +0.1718  outage +0.1189  cap05 +0.1717  cap2 +0.1717  drops 17375.6  drop-runs 30
+   r23s_vbase_fsany_n100rl        cdr +0.0096  wloss +0.0095  onset +0.0051  steady +0.0099  outage +0.0000  cap05 +0.0096  cap2 +0.0096  drops 640.4  drop-runs 25
+   r23s_vbase_fsany_n1000rl       cdr +0.0659  wloss +0.0632  onset +0.0983  steady +0.0634  outage +0.0000  cap05 +0.0659  cap2 +0.0659  drops 4550.2  drop-runs 30
+   r23s_vdistz_none               cdr +0.7310  wloss +0.3738  onset +0.4224  steady +0.7535  outage +0.9633  cap05 +0.7310  cap2 +0.7310  drops 0.0  drop-runs 0
+   r23s_vdistz_fsany_n1           cdr +0.1355  wloss +0.0718  onset +0.1304  steady +0.1359  outage +0.0011  cap05 +0.1362  cap2 +0.1355  drops 16213.1  drop-runs 30
+   r23s_vdistz_fsany_n10          cdr +0.1355  wloss +0.0722  onset +0.1304  steady +0.1359  outage +0.0011  cap05 +0.1362  cap2 +0.1355  drops 16235.2  drop-runs 30
+   r23s_vdistz_fsany_n30          cdr +0.1363  wloss +0.0735  onset +0.1418  steady +0.1359  outage +0.0022  cap05 +0.1370  cap2 +0.1363  drops 16292.4  drop-runs 30
+   r23s_vdistz_fsany_n100         cdr +0.1360  wloss +0.0807  onset +0.1377  steady +0.1359  outage +0.0022  cap05 +0.1367  cap2 +0.1360  drops 16864.1  drop-runs 30
+   r23s_vdistz_fsany_n300         cdr +0.1390  wloss +0.1057  onset +0.1822  steady +0.1358  outage +0.0072  cap05 +0.1395  cap2 +0.1390  drops 18909.1  drop-runs 30
+   r23s_vdistz_fsany_n1000        cdr +0.1466  wloss +0.1498  onset +0.2925  steady +0.1358  outage +0.0206  cap05 +0.1469  cap2 +0.1466  drops 22644.8  drop-runs 30
+   r23s_vdistz_fsany_n3000        cdr +0.1497  wloss +0.1584  onset +0.2471  steady +0.1427  outage +0.0233  cap05 +0.1501  cap2 +0.1497  drops 24989.4  drop-runs 30
+   r23s_vdistz_fsany_n100rl       cdr +0.1311  wloss +0.0710  onset +0.1321  steady +0.1310  outage +0.0011  cap05 +0.1316  cap2 +0.1311  drops 15353.2  drop-runs 30
+   r23s_vdistz_fsany_n1000rl      cdr +0.1381  wloss +0.1023  onset +0.2349  steady +0.1308  outage +0.0111  cap05 +0.1384  cap2 +0.1381  drops 17469.1  drop-runs 30

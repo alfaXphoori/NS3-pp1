@@ -11,14 +11,14 @@
 \definecolor{dgPs}{HTML}{B03A6E}
 \definecolor{dgFor}{HTML}{1F5FA9}
 \definecolor{dgFq}{HTML}{0F7B5F}
-\useasboundingbox (-60,-151) rectangle (184,34);
+\useasboundingbox (-60,-182) rectangle (184,34);
 % grid geometry: column centres and row centres
 \def\xa{0}\def\xb{48}\def\xc{96}\def\xd{153}
-\def\ya{-4}\def\yb{-34}\def\yc{-64}\def\yd{-94}
+\def\ya{-4}\def\yb{-44.5}\def\yc{-85}\def\yd{-115}
 % cell background (empty cells stay light grey)
 \begin{scope}[on background layer]
-  \foreach \x/\w in {\xa/24,\xb/24,\xc/24,\xd/33}{\foreach \y in {\ya,\yb,\yc,\yd}{
-    \draw[draw=black!25,fill=black!5,line width=0.3pt] (\x-\w,\y+14.5) rectangle (\x+\w,\y-14.5);}}
+  \foreach \x/\w in {\xa/24,\xb/24,\xc/24,\xd/33}{\foreach \y/\h in {\ya/14.5,\yb/25,\yc/14.5,\yd/14.5}{
+    \draw[draw=black!25,fill=black!5,line width=0.3pt] (\x-\w,\y+\h) rectangle (\x+\w,\y-\h);}}
 \end{scope}
 % column headers
 \node[hd] at (\xa,25) {Flow};
@@ -37,9 +37,12 @@
 \node[d=dgQue,minimum height=18pt] at (\xc,\ya) {CoDel\\[-1pt]{\scriptsize single queue}};
 % Rate-limit
 \node[d=dgPs] at (\xb,\yb) {Hashlimit};
-\node[d=dgAgg] at (\xc,\yb+6.5) {Policer};
-\node[d=dgAgg] at (\xc,\yb-6.5) {Policer-sig};
-\node[d=dgPs,minimum width=58pt] at (\xd,\yb) {Two-level-bytes};
+\node[d=dgAgg] at (\xc,\yb+17.25) {Policer};
+\node[d=dgAgg] at (\xc,\yb+5.75) {Policer-sig};
+\node[d=dgAgg] at (\xc,\yb-5.75) {FlowSpec};
+\node[d=dgAgg] at (\xc,\yb-17.25) {FlowSpec-any};
+\node[d=dgPs,minimum width=58pt] at (\xd,\yb+6.5) {Two-level-bytes};
+\node[d=dgPs,minimum width=58pt] at (\xd,\yb-6.5) {Two-level-pps};
 % Drop
 \node[d=dgFor] at (\xb,\yc) {Forest};
 \node[d=dgAgg] at (\xc,\yc+6.5) {Flag-all};
@@ -47,15 +50,14 @@
 \node[d=dgFor,minimum width=58pt] at (\xd,\yc+6.5) {Two-level};
 \node[d=dgFor,minimum width=58pt] at (\xd,\yc-6.5) {Two-level+loop};
 % FQ + drop
-\node[d=dgFq] at (\xb,\yd) {FQ+Forest};
-\node[d=dgFq,minimum width=58pt] at (\xd,\yd+6.5) {FQ+Two-level};
-\node[d=dgFq,minimum width=58pt] at (\xd,\yd-6.5) {FQ+Two-level+loop};
+\node[d=dgFq,minimum height=18pt] at (\xc,\yd) {FlowSpec-any\\[-1pt]+FQ-host};
+\node[d=dgFq,minimum width=58pt] at (\xd,\yd) {FQ+Two-level};
 % reference (outside grid)
-\node[anchor=east,font=\scriptsize\bfseries,text=dgInk,inner sep=0pt] at (-20,-122) {Reference};
-\node[d=dgRef,minimum width=66pt] at (14,-122) {None (FIFO 1000\,p)};
-\node[d=dgRef,dashed,minimum width=66pt] at (84,-122) {None (10240\,p)};
+\node[anchor=east,font=\scriptsize\bfseries,text=dgInk,inner sep=0pt] at (-20,-153) {Reference};
+\node[d=dgRef,minimum width=66pt] at (14,-153) {None (FIFO 1000\,p)};
+\node[d=dgRef,dashed,minimum width=66pt] at (84,-153) {None (10240\,p)};
 % legend
-\foreach \c/\n/\x/\y in {dgRef/Reference/-59/-140,dgQue/Queueing/-5/-140,dgAgg/Aggregate/50/-140,dgPs/Per-source rate/-59/-149,dgFor/Forest/20/-149,dgFq/FQ+forest/62/-149}{
+\foreach \c/\n/\x/\y in {dgRef/Reference/-59/-171,dgQue/Queueing/-5/-171,dgAgg/Aggregate/50/-171,dgPs/Per-source rate/-59/-180,dgFor/Forest/20/-180,dgFq/FQ+drop/62/-180}{
   \draw[fill=\c!14,draw=\c,line width=0.7pt,rounded corners=1pt] (\x,\y) rectangle ++(6,5);
   \node[anchor=west,inner sep=1pt,text=dgInk,font=\scriptsize] at (\x+6,\y+2.5) {\n};}
 \end{tikzpicture}

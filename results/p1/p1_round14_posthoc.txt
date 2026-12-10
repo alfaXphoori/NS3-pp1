@@ -1,0 +1,46 @@
+== POST HOC: W_s^0.02 for every attack scenario of campaign 12 with a full design set (file lab7_round12_attackwindow.csv; seeds 1901-1930; ref per the round-12 analysis)
+POST HOC r12a_dist: best flowspec (0.0541); W_s^0.02 = {flowspec (0.0541), fsany (0.0541), pablip (0.0541)}; old W_s = {flowspec, fsany, pablip}
+POST HOC r12a_distz: best pablip (0.0258); W_s^0.02 = {pablip (0.0258)}; old W_s = {pablip}
+POST HOC r12a_distz40: best pablip (0.0384); W_s^0.02 = {pablip (0.0384)}; old W_s = {pablip}
+POST HOC r12a_distzs: best hl1 (0.0021); W_s^0.02 = {hl1 (0.0021), fqhost (0.0063), fq (0.0101), pablip (0.0127)}; old W_s = {hl1}
+POST HOC r12a_evade: best hl1 (0.0000); W_s^0.02 = {hl1 (0.0000), fq (0.0049), pablip (0.0052), fqhost (0.0053), b2ip (0.0078)}; old W_s = {hl1, pablip}
+POST HOC r12a_oog40: best fsany (0.0194); W_s^0.02 = {fsany (0.0194), pablip (0.0197)}; old W_s = {fsany, pablip}
+POST HOC r12a_split15: best hl1 (0.0000); W_s^0.02 = {hl1 (0.0000), fqhost (0.0054)}; old W_s = {hl1}
+POST HOC r12a_udist: best flowspec (0.0007); W_s^0.02 = {flowspec (0.0007), fsany (0.0007), pablip (0.0147)}; old W_s = {flowspec, fsany}
+POST HOC r12a_udistz: best pablip (0.0222); W_s^0.02 = {pablip (0.0222), thrpps (0.0257), b2ip (0.0364)}; old W_s = {pablip}
+POST HOC r12a_udistz40: best pablip (0.0261); W_s^0.02 = {pablip (0.0261), thrpps (0.0320)}; old W_s = {pablip}
+POST HOC r12a_udistzs: best fqhost (0.0276); W_s^0.02 = {fqhost (0.0276), fq (0.0349)}; old W_s = {fqhost}
+POST HOC r12a_uevade: best hl1 (0.0001); W_s^0.02 = {hl1 (0.0001), fsany (0.0017), fq (0.0103), pablip (0.0103), fqhost (0.0106)}; old W_s = {hl1}
+POST HOC r12a_uoog40: best fsany (0.0025); W_s^0.02 = {fsany (0.0025)}; old W_s = {fsany}
+POST HOC r12a_usplit15: best fsany (0.0026); W_s^0.02 = {fsany (0.0026), fqhost (0.0116), pablip (0.0118)}; old W_s = {fsany}
+POST HOC r12l_uood1: best flowspec (0.0008); W_s^0.02 = {flowspec (0.0008), fsany (0.0008), pablip (0.0177)}; old W_s = {flowspec, fsany}
+POST HOC r12l_uood10: best hl1 (0.0002); W_s^0.02 = {hl1 (0.0002), flowspec (0.0004), fsany (0.0004), fq (0.0041), pablip (0.0097), aggsig (0.0113), fqhost (0.0120)}; old W_s = {hl1, flowspec, fsany}
+POST HOC r12l_uood2: best fsany (0.0027); W_s^0.02 = {fsany (0.0027)}; old W_s = {fsany}
+POST HOC r12l_uood3: best flowspec (0.0018); W_s^0.02 = {flowspec (0.0018), fsany (0.0018), hl1 (0.0059), fqhost (0.0135), pablip (0.0151), b2ip (0.0155), thrpps (0.0186)}; old W_s = {flowspec, fsany, hl1}
+POST HOC r12l_uood4: best hl1 (0.0012); W_s^0.02 = {hl1 (0.0012), fsany (0.0023), fqhost (0.0106), fq (0.0123), pablip (0.0124)}; old W_s = {hl1, fsany}
+POST HOC r12l_uood5: best fsany (0.0020); W_s^0.02 = {fsany (0.0020), fqhost (0.0117)}; old W_s = {fsany}
+POST HOC r12l_uood6: best fsany (0.0030); W_s^0.02 = {fsany (0.0030)}; old W_s = {fsany}
+POST HOC r12l_uood7: best fsany (0.0024); W_s^0.02 = {fsany (0.0024)}; old W_s = {fsany}
+POST HOC r12l_uood8: best fsany (0.0023); W_s^0.02 = {fsany (0.0023)}; old W_s = {fsany}
+POST HOC r12l_uood9: best flowspec (0.0000); W_s^0.02 = {flowspec (0.0000), fsany (0.0000), hl1 (0.0002), fq (0.0041), aggsig (0.0088), pablip (0.0093), fqhost (0.0114)}; old W_s = {flowspec, fsany, hl1}
+   POST HOC campaign 12: 24 scenarios ranked, 24 scenario groups skipped (incomplete design set or reference)
+== POST HOC: W_s^0.02 for every attack scenario of campaign 13 with a full design set (file lab7_round13_attackwindow.csv; seeds 2001-2030; ref per the round-13 analysis)
+POST HOC r13m_mdist: best fsanyfq (0.0011); W_s^0.02 = {fsanyfq (0.0011), flowspec (0.0021), fsany (0.0021)}; old W_s = {fsanyfq}
+POST HOC r13m_mdists: best fsanyfq (0.0689); W_s^0.02 = {fsanyfq (0.0689), fqhost (0.0750)}; old W_s = {fsanyfq}
+POST HOC r13m_mevades: best hl1 (0.0005); W_s^0.02 = {hl1 (0.0005), fq (0.0107), fqhost (0.0109), fsanyfq (0.0113)}; old W_s = {hl1}
+POST HOC r13m_mood7: best fsany (0.0028); W_s^0.02 = {fsany (0.0028), fsanyfq (0.0035)}; old W_s = {fsany}
+POST HOC r13m_mood7s: best fsanyfq (0.2588); W_s^0.02 = {fsanyfq (0.2588), fqhost (0.2624)}; old W_s = {fsanyfq}
+POST HOC r13m_mood8s: best fsanyfq (0.4130); W_s^0.02 = {fsanyfq (0.4130), fqhost (0.4167)}; old W_s = {fsanyfq}
+POST HOC r13m_moog40: best fsanyfq (0.0016); W_s^0.02 = {fsanyfq (0.0016), fsany (0.0028)}; old W_s = {fsanyfq}
+POST HOC r13m_moog40s: best fsanyfq (0.0823); W_s^0.02 = {fsanyfq (0.0823), fqhost (0.0863)}; old W_s = {fsanyfq}
+POST HOC r13m_msplit15s: best fsanyfq (0.0137); W_s^0.02 = {fsanyfq (0.0137), fqhost (0.0138)}; old W_s = {fsanyfq, fqhost}
+POST HOC r13s_uspread: best fqhost (0.0778); W_s^0.02 = {fqhost (0.0778)}; old W_s = {fqhost}
+POST HOC r13v_vdistz: best fqhost (0.0804); W_s^0.02 = {fqhost (0.0804)}; old W_s = {fqhost}
+POST HOC r13v_vdistz40: best fsanyfq (0.1209); W_s^0.02 = {fsanyfq (0.1209), aggsig (0.1248)}; old W_s = {fsanyfq}
+POST HOC r13v_vood7: best fsany (0.0174); W_s^0.02 = {fsany (0.0174), fsanyfq (0.0312)}; old W_s = {fsany}
+POST HOC r13v_voog40: best fsanyfq (0.0053); W_s^0.02 = {fsanyfq (0.0053), fsany (0.0175)}; old W_s = {fsanyfq}
+POST HOC r13v_vsplit15: best fsanyfq (0.0004); W_s^0.02 = {fsanyfq (0.0004), fqhost (0.0133), fsany (0.0154)}; old W_s = {fsanyfq}
+POST HOC r13w_udist: best fsany (0.0003); W_s^0.02 = {fsany (0.0003), pablip (0.0058)}; old W_s = {fsany}  [design set of 4]
+POST HOC r13w_udistz40: best thrpps (0.0084); W_s^0.02 = {thrpps (0.0084), pablip (0.0085)}; old W_s = {thrpps, pablip}  [design set of 4]
+POST HOC r13w_uoog40: best fsany (0.0006); W_s^0.02 = {fsany (0.0006)}; old W_s = {fsany}  [design set of 4]
+   POST HOC campaign 13: 18 scenarios ranked, 5 scenario groups skipped (incomplete design set or reference)

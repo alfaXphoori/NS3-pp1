@@ -1,0 +1,1545 @@
+POST HOC CLAIM CHECK: HEADLINE CLAIMS OF PAPER 1 UNDER THE REGISTERED CDR AND THE CAPPED CDR AT BIN WIDTHS w = 0.5, 1, 2, 4 s
+Generated 2026-12-07 by tools/p1_posthoc_capped.py --claims. POST HOC: not registered; the registered CDR is the primary metric, the capped CDR a time-scale sensitivity analysis.
+Capped CDR at bin width w: the 0.5 s bins of the attack window are summed in bins of w seconds aligned to the window start; the design's bin is capped at the same seed's reference bin
+(min(design, reference) per merged bin) before summing. w = 0.5 s is the cap of per 0.5 s bin; w = the window length (8 s) equals the registered CDR.
+Sets, designs, windows and references come from the registered analysis modules; W_s^0.02 = best (lowest mean CDR) + every design whose upper 95% t bound of (D - best) <= +0.02.
+Each claim's criterion for 'HOLDS' is stated with it; claims quoted to 2 or 3 decimals are tested at that precision. HOLDS/FAILS under 'registered' is the claim's truth on the
+registered metric (which can differ from the paper where this file shows it).
+
+COMPACT TABLE (verdicts)
+  id              registered     w=0.5 s       w=1 s       w=2 s       w=4 s
+  C2a                  HOLDS       FAILS       FAILS       FAILS       HOLDS
+  C2a-stack            HOLDS       FAILS       FAILS       HOLDS       HOLDS
+  C2a-stack-300        FAILS       FAILS       FAILS       FAILS       FAILS
+  C2b                  HOLDS       HOLDS       HOLDS       HOLDS       HOLDS
+  C2c-1                HOLDS       FAILS       FAILS       FAILS       FAILS
+  C2c-2                HOLDS       HOLDS       HOLDS       HOLDS       HOLDS
+  C2d-a                HOLDS       HOLDS       HOLDS       HOLDS       HOLDS
+  C2d-b                HOLDS       HOLDS       HOLDS       HOLDS       HOLDS
+  C3                   HOLDS       FAILS       FAILS       FAILS       FAILS
+  C3-s                 HOLDS       HOLDS       HOLDS       HOLDS       HOLDS
+  C6a                  HOLDS       FAILS       FAILS       FAILS       FAILS
+  C6b                  HOLDS       HOLDS       HOLDS       HOLDS       HOLDS
+  C6c                  HOLDS       FAILS       FAILS       FAILS       FAILS
+  C6d                  HOLDS       HOLDS       HOLDS       HOLDS       HOLDS
+  C6e                  HOLDS       HOLDS       HOLDS       HOLDS       HOLDS
+  C6f                  HOLDS       FAILS       FAILS       FAILS       HOLDS
+  C6g                  HOLDS       FAILS       FAILS       HOLDS       HOLDS
+  C7a                  HOLDS       HOLDS       HOLDS       HOLDS       HOLDS
+  C7b                  HOLDS       HOLDS       HOLDS       HOLDS       HOLDS
+  C7c                  HOLDS       FAILS       HOLDS       HOLDS       HOLDS
+  C7d                  HOLDS       HOLDS       HOLDS       HOLDS       HOLDS
+  Cv                   HOLDS       FAILS       FAILS       FAILS       FAILS
+
+COMPACT TABLE (results)
+  C2a            registered         fsany in W_s^0.02 on 39 of 40 floods (C12: 14/14, C13: 6/6, C14: 14/15, C15: 5/5); outside: R14 t:vsplit15 8 s
+  C2a            capped w=0.5 s     fsany in W_s^0.02 on 13 of 40 floods (C12: 5/14, C13: 0/6, C14: 6/15, C15: 2/5); outside: R12 r12a:usplit15; R12 r12a:uevade; R12 r12l:uood2; R12 r12l:uood3; R12 r12l:uood4; R12 r12l:uood5; R12 r12l:uood6; R12 r12l:uood9; R12 r12l:uood10; R13 r13:mdist; R13 r13:moog40; R13 r13:mood7; R13 r13:voog40; R13 r13:vood7; R13 r13:vsplit15; R14 t:udist 8 s; R14 t:uoog40 8 s; R14 t:usplit15 8 s; R14 t:vdist 8 s; R14 t:voog40 8 s; R14 t:vsplit15 8 s; R14 s:wdist 8 s; R14 s:woog40 8 s; R14 s:wood7 8 s; R15 s:uood7 8 s; R15 s:uo2 8 s; R15 s:uo2m 8 s
+  C2a            capped w=1 s       fsany in W_s^0.02 on 18 of 40 floods (C12: 6/14, C13: 2/6, C14: 7/15, C15: 3/5); outside: R12 r12a:usplit15; R12 r12a:uevade; R12 r12l:uood2; R12 r12l:uood3; R12 r12l:uood4; R12 r12l:uood5; R12 r12l:uood9; R12 r12l:uood10; R13 r13:mdist; R13 r13:moog40; R13 r13:voog40; R13 r13:vsplit15; R14 t:udist 8 s; R14 t:uoog40 8 s; R14 t:usplit15 8 s; R14 t:vdist 8 s; R14 t:voog40 8 s; R14 t:vsplit15 8 s; R14 s:wdist 8 s; R14 s:woog40 8 s; R15 s:uo2 8 s; R15 s:uo2m 8 s
+  C2a            capped w=2 s       fsany in W_s^0.02 on 35 of 40 floods (C12: 12/14, C13: 6/6, C14: 14/15, C15: 3/5); outside: R12 r12l:uood4; R12 r12l:uood10; R14 t:vsplit15 8 s; R15 s:uo2 8 s; R15 s:uo2m 8 s
+  C2a            capped w=4 s       fsany in W_s^0.02 on 39 of 40 floods (C12: 14/14, C13: 6/6, C14: 14/15, C15: 5/5); outside: R14 t:vsplit15 8 s
+  C2a-stack      registered         fsanyfq in W in 26 of 26 sets (C13 TCP+UDP 3/3; C13 all-UDP 3/3; C14 TCP+UDP 6/6; C14 all-UDP 9/9; C15 TCP+UDP 5/5); outside: none; max gap to best +0.0138 (R13 r13:vood7)
+  C2a-stack      capped w=0.5 s     fsanyfq in W in 24 of 26 sets (C13 TCP+UDP 3/3; C13 all-UDP 3/3; C14 TCP+UDP 6/6; C14 all-UDP 9/9; C15 TCP+UDP 3/5); outside: R15 s:ub500 8 s; R15 s:ub1000 8 s; max gap to best +0.0201 (R15 s:ub500 8 s)
+  C2a-stack      capped w=1 s       fsanyfq in W in 24 of 26 sets (C13 TCP+UDP 3/3; C13 all-UDP 3/3; C14 TCP+UDP 6/6; C14 all-UDP 9/9; C15 TCP+UDP 3/5); outside: R15 s:ub500 8 s; R15 s:ub1000 8 s; max gap to best +0.0291 (R15 s:ub500 8 s)
+  C2a-stack      capped w=2 s       fsanyfq in W in 26 of 26 sets (C13 TCP+UDP 3/3; C13 all-UDP 3/3; C14 TCP+UDP 6/6; C14 all-UDP 9/9; C15 TCP+UDP 5/5); outside: none; max gap to best +0.0115 (R13 r13:vood7)
+  C2a-stack      capped w=4 s       fsanyfq in W in 26 of 26 sets (C13 TCP+UDP 3/3; C13 all-UDP 3/3; C14 TCP+UDP 6/6; C14 all-UDP 9/9; C15 TCP+UDP 5/5); outside: none; max gap to best +0.0115 (R13 r13:vood7)
+  C2a-stack-300  registered         fsanyfq in W in 10 of 38 sets (C16 TCP+UDP 0/6; C16 all-UDP 2/6; C17 TCP+UDP 0/6; C17 all-UDP 0/6; C18 TCP+UDP 3/7; C18 all-UDP 5/7); outside: R16 n:udistz 8 s; R16 n:udistz 30 s; R16 n:un60 8 s; R16 n:un60 30 s; R16 n:un100 8 s; R16 n:un100 30 s; R16 n:vdistz 8 s; R16 n:vdistz 30 s; R16 n:vn60 30 s; R16 n:vn100 30 s; R17 c:udistz 8 s; R17 c:udistz 30 s; R17 c:un60 8 s; R17 c:un60 30 s; R17 c:un100 8 s; R17 c:un100 30 s; R17 c:vdistz 8 s; R17 c:vdistz 30 s; R17 c:vn60 8 s; R17 c:vn60 30 s; R17 c:vn100 8 s; R17 c:vn100 30 s; R18 e:udistz; R18 e:un100; R18 e:un300; R18 e:un500; R18 e:vdistz; R18 e:vn100; max gap to best +0.1210 (R17 c:udistz 30 s)
+  C2a-stack-300  capped w=0.5 s     fsanyfq in W in 17 of 38 sets (C16 TCP+UDP 2/6; C16 all-UDP 2/6; C17 TCP+UDP 2/6; C17 all-UDP 0/6; C18 TCP+UDP 6/7; C18 all-UDP 5/7); outside: R16 n:udistz 8 s; R16 n:udistz 30 s; R16 n:un60 30 s; R16 n:un100 30 s; R16 n:vdistz 8 s; R16 n:vdistz 30 s; R16 n:vn60 30 s; R16 n:vn100 30 s; R17 c:udistz 8 s; R17 c:udistz 30 s; R17 c:un60 30 s; R17 c:un100 30 s; R17 c:vdistz 8 s; R17 c:vdistz 30 s; R17 c:vn60 8 s; R17 c:vn60 30 s; R17 c:vn100 8 s; R17 c:vn100 30 s; R18 e:udistz; R18 e:vdistz; R18 e:vn100; max gap to best +0.1084 (R17 c:vdistz 30 s)
+  C2a-stack-300  capped w=1 s       fsanyfq in W in 17 of 38 sets (C16 TCP+UDP 2/6; C16 all-UDP 2/6; C17 TCP+UDP 2/6; C17 all-UDP 0/6; C18 TCP+UDP 6/7; C18 all-UDP 5/7); outside: R16 n:udistz 8 s; R16 n:udistz 30 s; R16 n:un60 30 s; R16 n:un100 30 s; R16 n:vdistz 8 s; R16 n:vdistz 30 s; R16 n:vn60 30 s; R16 n:vn100 30 s; R17 c:udistz 8 s; R17 c:udistz 30 s; R17 c:un60 30 s; R17 c:un100 30 s; R17 c:vdistz 8 s; R17 c:vdistz 30 s; R17 c:vn60 8 s; R17 c:vn60 30 s; R17 c:vn100 8 s; R17 c:vn100 30 s; R18 e:udistz; R18 e:vdistz; R18 e:vn100; max gap to best +0.1085 (R17 c:vdistz 30 s)
+  C2a-stack-300  capped w=2 s       fsanyfq in W in 15 of 38 sets (C16 TCP+UDP 2/6; C16 all-UDP 2/6; C17 TCP+UDP 1/6; C17 all-UDP 0/6; C18 TCP+UDP 5/7; C18 all-UDP 5/7); outside: R16 n:udistz 8 s; R16 n:udistz 30 s; R16 n:un60 30 s; R16 n:un100 30 s; R16 n:vdistz 8 s; R16 n:vdistz 30 s; R16 n:vn60 30 s; R16 n:vn100 30 s; R17 c:udistz 8 s; R17 c:udistz 30 s; R17 c:un60 8 s; R17 c:un60 30 s; R17 c:un100 30 s; R17 c:vdistz 8 s; R17 c:vdistz 30 s; R17 c:vn60 8 s; R17 c:vn60 30 s; R17 c:vn100 8 s; R17 c:vn100 30 s; R18 e:udistz; R18 e:un100; R18 e:vdistz; R18 e:vn100; max gap to best +0.1087 (R17 c:vdistz 30 s)
+  C2a-stack-300  capped w=4 s       fsanyfq in W in 14 of 38 sets (C16 TCP+UDP 2/6; C16 all-UDP 2/6; C17 TCP+UDP 0/6; C17 all-UDP 0/6; C18 TCP+UDP 5/7; C18 all-UDP 5/7); outside: R16 n:udistz 8 s; R16 n:udistz 30 s; R16 n:un60 30 s; R16 n:un100 30 s; R16 n:vdistz 8 s; R16 n:vdistz 30 s; R16 n:vn60 30 s; R16 n:vn100 30 s; R17 c:udistz 8 s; R17 c:udistz 30 s; R17 c:un60 8 s; R17 c:un60 30 s; R17 c:un100 8 s; R17 c:un100 30 s; R17 c:vdistz 8 s; R17 c:vdistz 30 s; R17 c:vn60 8 s; R17 c:vn60 30 s; R17 c:vn100 8 s; R17 c:vn100 30 s; R18 e:udistz; R18 e:un100; R18 e:vdistz; R18 e:vn100; max gap to best +0.1192 (R17 c:udistz 30 s)
+  C2b            registered         max mean cost +0.0085 at s:wood7 8 s (upper CI +0.0105); 22 floods; upper bound <= +0.02 in 22 of 22
+  C2b            capped w=0.5 s     max mean cost -0.0046 at t:udistz 30 s (upper CI -0.0036); 22 floods; upper bound <= +0.02 in 22 of 22
+  C2b            capped w=1 s       max mean cost -0.0028 at t:udistz 30 s (upper CI -0.0019); 22 floods; upper bound <= +0.02 in 22 of 22
+  C2b            capped w=2 s       max mean cost +0.0078 at s:wood7 8 s (upper CI +0.0097); 22 floods; upper bound <= +0.02 in 22 of 22
+  C2b            capped w=4 s       max mean cost +0.0078 at s:wood7 8 s (upper CI +0.0097); 22 floods; upper bound <= +0.02 in 22 of 22
+  C2c-1          registered         max over 3 floods of (d10 - d0) = +0.0053
+  C2c-1          capped w=0.5 s     max over 3 floods of (d10 - d0) = +0.0302
+  C2c-1          capped w=1 s       max over 3 floods of (d10 - d0) = +0.0296
+  C2c-1          capped w=2 s       max over 3 floods of (d10 - d0) = +0.0287
+  C2c-1          capped w=4 s       max over 3 floods of (d10 - d0) = +0.0288
+  C2c-2          registered         6 (design, flood) pairs; loss at 10 windows ranges 0.1682 (fsany usplit15) to 0.5096 (aggsig udist)
+  C2c-2          capped w=0.5 s     6 (design, flood) pairs; loss at 10 windows ranges 0.2721 (pablip usplit15) to 0.5104 (aggsig udist)
+  C2c-2          capped w=1 s       6 (design, flood) pairs; loss at 10 windows ranges 0.2748 (fsany usplit15) to 0.5093 (aggsig udist)
+  C2c-2          capped w=2 s       6 (design, flood) pairs; loss at 10 windows ranges 0.2781 (fsany usplit15) to 0.5072 (aggsig udist)
+  C2c-2          capped w=4 s       6 (design, flood) pairs; loss at 10 windows ranges 0.2546 (pablip usplit15) to 0.5089 (aggsig udist)
+  C2d-a          registered         fsany in W on 0 of 9; fsany CDR 0.363 to 0.809; min fsany/None ratio 0.890
+  C2d-a          capped w=0.5 s     fsany in W on 0 of 9; fsany CDR 0.363 to 0.809; min fsany/None ratio 0.890
+  C2d-a          capped w=1 s       fsany in W on 0 of 9; fsany CDR 0.363 to 0.809; min fsany/None ratio 0.890
+  C2d-a          capped w=2 s       fsany in W on 0 of 9; fsany CDR 0.363 to 0.809; min fsany/None ratio 0.890
+  C2d-a          capped w=4 s       fsany in W on 0 of 9; fsany CDR 0.363 to 0.809; min fsany/None ratio 0.890
+  C2d-b          registered         FQ-host best or within 0.006 of best in 8 of 9; outside: R13 r13:mevades
+  C2d-b          capped w=0.5 s     FQ-host best or within 0.006 of best in 8 of 9; outside: R13 r13:mevades
+  C2d-b          capped w=1 s       FQ-host best or within 0.006 of best in 8 of 9; outside: R13 r13:mevades
+  C2d-b          capped w=2 s       FQ-host best or within 0.006 of best in 8 of 9; outside: R13 r13:mevades
+  C2d-b          capped w=4 s       FQ-host best or within 0.006 of best in 8 of 9; outside: R13 r13:mevades
+  C3             registered         in W_s^0.02 in 19 of 20 (TCP+UDP users: 10/10; all-UDP users: 9/10); outside: R18 e:vn300
+  C3             capped w=0.5 s     in W_s^0.02 in 14 of 20 (TCP+UDP users: 5/10; all-UDP users: 9/10); outside: R17 c:udistz 8 s; R17 c:un100 8 s; R18 e:udistz; R18 e:un100; R18 e:un300; R18 e:vn300
+  C3             capped w=1 s       in W_s^0.02 in 14 of 20 (TCP+UDP users: 5/10; all-UDP users: 9/10); outside: R17 c:udistz 8 s; R17 c:un100 8 s; R18 e:udistz; R18 e:un100; R18 e:un300; R18 e:vn300
+  C3             capped w=2 s       in W_s^0.02 in 17 of 20 (TCP+UDP users: 8/10; all-UDP users: 9/10); outside: R17 c:udistz 8 s; R18 e:un300; R18 e:vn300
+  C3             capped w=4 s       in W_s^0.02 in 18 of 20 (TCP+UDP users: 9/10; all-UDP users: 9/10); outside: R18 e:un300; R18 e:vn300
+  C3-s           registered         in W in 7 of 8; outside: s:un100s 8 s
+  C3-s           capped w=0.5 s     in W in 7 of 8; outside: s:un100s 8 s
+  C3-s           capped w=1 s       in W in 7 of 8; outside: s:un100s 8 s
+  C3-s           capped w=2 s       in W in 7 of 8; outside: s:un100s 8 s
+  C3-s           capped w=4 s       in W in 7 of 8; outside: s:un100s 8 s
+  C6a            registered         claimed sign with CI excluding 0 in 4 of 4
+  C6a            capped w=0.5 s     claimed sign with CI excluding 0 in 0 of 4
+  C6a            capped w=1 s       claimed sign with CI excluding 0 in 0 of 4
+  C6a            capped w=2 s       claimed sign with CI excluding 0 in 0 of 4
+  C6a            capped w=4 s       claimed sign with CI excluding 0 in 3 of 4
+  C6b            registered         claimed sign with CI excluding 0 in 3 of 3
+  C6b            capped w=0.5 s     claimed sign with CI excluding 0 in 3 of 3
+  C6b            capped w=1 s       claimed sign with CI excluding 0 in 3 of 3
+  C6b            capped w=2 s       claimed sign with CI excluding 0 in 3 of 3
+  C6b            capped w=4 s       claimed sign with CI excluding 0 in 3 of 3
+  C6c            registered         satisfied in 4 of 4
+  C6c            capped w=0.5 s     satisfied in 2 of 4
+  C6c            capped w=1 s       satisfied in 2 of 4
+  C6c            capped w=2 s       satisfied in 3 of 4
+  C6c            capped w=4 s       satisfied in 2 of 4
+  C6d            registered         satisfied in 2 of 2
+  C6d            capped w=0.5 s     satisfied in 2 of 2
+  C6d            capped w=1 s       satisfied in 2 of 2
+  C6d            capped w=2 s       satisfied in 2 of 2
+  C6d            capped w=4 s       satisfied in 2 of 2
+  C6e            registered         satisfied in 1 of 1
+  C6e            capped w=0.5 s     satisfied in 1 of 1
+  C6e            capped w=1 s       satisfied in 1 of 1
+  C6e            capped w=2 s       satisfied in 1 of 1
+  C6e            capped w=4 s       satisfied in 1 of 1
+  C6f            registered         Two-level in W at 3 of 3 durations
+  C6f            capped w=0.5 s     Two-level in W at 1 of 3 durations
+  C6f            capped w=1 s       Two-level in W at 2 of 3 durations
+  C6f            capped w=2 s       Two-level in W at 2 of 3 durations
+  C6f            capped w=4 s       Two-level in W at 3 of 3 durations
+  C6g            registered         satisfied in 2 of 2
+  C6g            capped w=0.5 s     satisfied in 1 of 2
+  C6g            capped w=1 s       satisfied in 1 of 2
+  C6g            capped w=2 s       satisfied in 2 of 2
+  C6g            capped w=4 s       satisfied in 2 of 2
+  C7a            registered         2 of 6 flash cells with upper bound <= +0.02
+  C7a            capped w=0.5 s     2 of 6 flash cells with upper bound <= +0.02
+  C7a            capped w=1 s       2 of 6 flash cells with upper bound <= +0.02
+  C7a            capped w=2 s       2 of 6 flash cells with upper bound <= +0.02
+  C7a            capped w=4 s       2 of 6 flash cells with upper bound <= +0.02
+  C7b            registered         4 of 6 non-inferior
+  C7b            capped w=0.5 s     4 of 6 non-inferior
+  C7b            capped w=1 s       4 of 6 non-inferior
+  C7b            capped w=2 s       4 of 6 non-inferior
+  C7b            capped w=4 s       4 of 6 non-inferior
+  C7c            registered         C18 FQ-host cost on flash crowds 0.0066 to 0.0258
+  C7c            capped w=0.5 s     C18 FQ-host cost on flash crowds 0.0100 to 0.0267
+  C7c            capped w=1 s       C18 FQ-host cost on flash crowds 0.0094 to 0.0263
+  C7c            capped w=2 s       C18 FQ-host cost on flash crowds 0.0084 to 0.0259
+  C7c            capped w=4 s       C18 FQ-host cost on flash crowds 0.0079 to 0.0258
+  C7d            registered         thrppsc costs flash crowds 0.2255 to 0.5587; non-inferior on 0 of 3
+  C7d            capped w=0.5 s     thrppsc costs flash crowds 0.2354 to 0.5588; non-inferior on 0 of 3
+  C7d            capped w=1 s       thrppsc costs flash crowds 0.2332 to 0.5587; non-inferior on 0 of 3
+  C7d            capped w=2 s       thrppsc costs flash crowds 0.2306 to 0.5587; non-inferior on 0 of 3
+  C7d            capped w=4 s       thrppsc costs flash crowds 0.2257 to 0.5587; non-inferior on 0 of 3
+  Cv             registered         fsany better (CI below 0) than Two-level, FQ-host and FQ-host both on 2 of 2 victim-link floods; hevade best fsany; hsplit15 best fsany
+  Cv             capped w=0.5 s     fsany better (CI below 0) than Two-level, FQ-host and FQ-host both on 0 of 2 victim-link floods; hevade best fqhost_sfqhost; hsplit15 best fqhost_sfqhost
+  Cv             capped w=1 s       fsany better (CI below 0) than Two-level, FQ-host and FQ-host both on 0 of 2 victim-link floods; hevade best fqhost_sfqhost; hsplit15 best fqhost_sfqhost
+  Cv             capped w=2 s       fsany better (CI below 0) than Two-level, FQ-host and FQ-host both on 0 of 2 victim-link floods; hevade best fq; hsplit15 best fqhost_sfqhost
+  Cv             capped w=4 s       fsany better (CI below 0) than Two-level, FQ-host and FQ-host both on 0 of 2 victim-link floods; hevade best fq; hsplit15 best fqhost_sfqhost
+
+[C2a] CLAIM: A length rule that matches the attack on any port (FlowSpec-any) is in W_s^0.02 on all but one flood whose packet length no user sends (80 users; also users' sizes spread 200-1400 B; up to 1,000 hosts).
+   sets: 40 floods: C12 r12a udist/uoog40/usplit15/uevade + r12l uood1-10 (the paper's 'twelve' = uood1-10 + uevade + usplit15); C13 mdist, moog40, mood7 (diverse TCP+UDP), voog40, vood7, vsplit15 (all-UDP); C14 t u/v dist,oog40,split15 x 8/30 s and s wdist/woog40/wood7 (diverse all-UDP); C15 s uood7 (100 hosts), ub500, ub1000, uo2, uo2m. Excluded: 300 B floods (users send 300 B) and size-copying floods. W sets: C12 over the 9 table designs (no fsanyfq), C13 over D11 (post hoc W^0.02), C14/15 as registered.
+   criterion for HOLDS: at most one of the floods has fsany outside W_s^0.02
+   REGISTERED result: fsany in W_s^0.02 on 39 of 40 floods (C12: 14/14, C13: 6/6, C14: 14/15, C15: 5/5); outside: R14 t:vsplit15 8 s  -> HOLDS
+      R12 r12a:udist               fsany in W: yes best flowspec (0.0007)  fsany 0.0007
+      R12 r12a:uoog40              fsany in W: yes best fsany (0.0025)  fsany 0.0025
+      R12 r12a:usplit15            fsany in W: yes best fsany (0.0026)  fsany 0.0026
+      R12 r12a:uevade              fsany in W: yes best hl1 (0.0001)  fsany 0.0017
+      R12 r12l:uood1               fsany in W: yes best flowspec (0.0008)  fsany 0.0008
+      R12 r12l:uood2               fsany in W: yes best fsany (0.0027)  fsany 0.0027
+      R12 r12l:uood3               fsany in W: yes best flowspec (0.0018)  fsany 0.0018
+      R12 r12l:uood4               fsany in W: yes best hl1 (0.0012)  fsany 0.0023
+      R12 r12l:uood5               fsany in W: yes best fsany (0.0020)  fsany 0.0020
+      R12 r12l:uood6               fsany in W: yes best fsany (0.0030)  fsany 0.0030
+      R12 r12l:uood7               fsany in W: yes best fsany (0.0024)  fsany 0.0024
+      R12 r12l:uood8               fsany in W: yes best fsany (0.0023)  fsany 0.0023
+      R12 r12l:uood9               fsany in W: yes best flowspec (0.0000)  fsany 0.0000
+      R12 r12l:uood10              fsany in W: yes best hl1 (0.0002)  fsany 0.0004
+      R13 r13:mdist                fsany in W: yes best fsanyfq (0.0011)  fsany 0.0021
+      R13 r13:moog40               fsany in W: yes best fsanyfq (0.0016)  fsany 0.0028
+      R13 r13:mood7                fsany in W: yes best fsany (0.0028)  fsany 0.0028
+      R13 r13:voog40               fsany in W: yes best fsanyfq (0.0053)  fsany 0.0175
+      R13 r13:vood7                fsany in W: yes best fsany (0.0174)  fsany 0.0174
+      R13 r13:vsplit15             fsany in W: yes best fsanyfq (0.0004)  fsany 0.0154
+      R14 t:udist 8 s              fsany in W: yes best fsanyfq (0.0000)  fsany 0.0008
+      R14 t:udist 30 s             fsany in W: yes best fsanyfq (0.0000)  fsany 0.0002
+      R14 t:uoog40 8 s             fsany in W: yes best fsanyfq (0.0003)  fsany 0.0028
+      R14 t:uoog40 30 s            fsany in W: yes best fsanyfq (0.0001)  fsany 0.0008
+      R14 t:usplit15 8 s           fsany in W: yes best fsanyfq (0.0000)  fsany 0.0024
+      R14 t:usplit15 30 s          fsany in W: yes best fsanyfq (0.0000)  fsany 0.0007
+      R14 t:vdist 8 s              fsany in W: yes best fsanyfq (0.0005)  fsany 0.0077
+      R14 t:vdist 30 s             fsany in W: yes best fsanyfq (0.0001)  fsany 0.0021
+      R14 t:voog40 8 s             fsany in W: yes best fsanyfq (0.0055)  fsany 0.0174
+      R14 t:voog40 30 s            fsany in W: yes best fsanyfq (0.0015)  fsany 0.0047
+      R14 t:vsplit15 8 s           fsany in W: NO  best fsanyfq (0.0003)  fsany 0.0181
+      R14 t:vsplit15 30 s          fsany in W: yes best hl05 (0.0001)  fsany 0.0048
+      R14 s:wdist 8 s              fsany in W: yes best fsanyfq (0.0091)  fsany 0.0151
+      R14 s:woog40 8 s             fsany in W: yes best fsanyfq (0.0114)  fsany 0.0205
+      R14 s:wood7 8 s              fsany in W: yes best fsany (0.0234)  fsany 0.0234
+      R15 s:uood7 8 s              fsany in W: yes best fsanyfq (0.0011)  fsany 0.0030
+      R15 s:ub500 8 s              fsany in W: yes best fsany (0.0018)  fsany 0.0018
+      R15 s:ub1000 8 s             fsany in W: yes best fsany (0.0007)  fsany 0.0007
+      R15 s:uo2 8 s                fsany in W: yes best fsanyfq (0.0000)  fsany 0.0049
+      R15 s:uo2m 8 s               fsany in W: yes best fsanyfq (0.0001)  fsany 0.0027
+   CAPPED W=0.5 S result: fsany in W_s^0.02 on 13 of 40 floods (C12: 5/14, C13: 0/6, C14: 6/15, C15: 2/5); outside: R12 r12a:usplit15; R12 r12a:uevade; R12 r12l:uood2; R12 r12l:uood3; R12 r12l:uood4; R12 r12l:uood5; R12 r12l:uood6; R12 r12l:uood9; R12 r12l:uood10; R13 r13:mdist; R13 r13:moog40; R13 r13:mood7; R13 r13:voog40; R13 r13:vood7; R13 r13:vsplit15; R14 t:udist 8 s; R14 t:uoog40 8 s; R14 t:usplit15 8 s; R14 t:vdist 8 s; R14 t:voog40 8 s; R14 t:vsplit15 8 s; R14 s:wdist 8 s; R14 s:woog40 8 s; R14 s:wood7 8 s; R15 s:uood7 8 s; R15 s:uo2 8 s; R15 s:uo2m 8 s  -> FAILS
+      R12 r12a:udist               fsany in W: yes best flowspec (0.0421)  fsany 0.0421
+      R12 r12a:uoog40              fsany in W: yes best fsany (0.0596)  fsany 0.0596
+      R12 r12a:usplit15            fsany in W: NO  best fqhost (0.0146)  fsany 0.0577
+      R12 r12a:uevade              fsany in W: NO  best hl1 (0.0008)  fsany 0.0436
+      R12 r12l:uood1               fsany in W: yes best flowspec (0.0414)  fsany 0.0414
+      R12 r12l:uood2               fsany in W: NO  best fqhost (0.0308)  fsany 0.0614
+      R12 r12l:uood3               fsany in W: NO  best hl1 (0.0117)  fsany 0.0487
+      R12 r12l:uood4               fsany in W: NO  best hl1 (0.0051)  fsany 0.0508
+      R12 r12l:uood5               fsany in W: NO  best fqhost (0.0146)  fsany 0.0523
+      R12 r12l:uood6               fsany in W: NO  best fqhost (0.0467)  fsany 0.0626
+      R12 r12l:uood7               fsany in W: yes best fsany (0.0607)  fsany 0.0607
+      R12 r12l:uood8               fsany in W: yes best fsany (0.0593)  fsany 0.0593
+      R12 r12l:uood9               fsany in W: NO  best hl1 (0.0014)  fsany 0.0192
+      R12 r12l:uood10              fsany in W: NO  best hl1 (0.0014)  fsany 0.0281
+      R13 r13:mdist                fsany in W: NO  best fsanyfq (0.0063)  fsany 0.0399
+      R13 r13:moog40               fsany in W: NO  best fsanyfq (0.0113)  fsany 0.0438
+      R13 r13:mood7                fsany in W: NO  best fsanyfq (0.0313)  fsany 0.0473
+      R13 r13:voog40               fsany in W: NO  best fsanyfq (0.0111)  fsany 0.0567
+      R13 r13:vood7                fsany in W: NO  best fsanyfq (0.0354)  fsany 0.0581
+      R13 r13:vsplit15             fsany in W: NO  best fsanyfq (0.0055)  fsany 0.0533
+      R14 t:udist 8 s              fsany in W: NO  best fsanyfq (0.0052)  fsany 0.0395
+      R14 t:udist 30 s             fsany in W: yes best fsanyfq (0.0014)  fsany 0.0105
+      R14 t:uoog40 8 s             fsany in W: NO  best fsanyfq (0.0122)  fsany 0.0597
+      R14 t:uoog40 30 s            fsany in W: yes best fsanyfq (0.0033)  fsany 0.0159
+      R14 t:usplit15 8 s           fsany in W: NO  best hl05 (0.0027)  fsany 0.0519
+      R14 t:usplit15 30 s          fsany in W: yes best fsanyfq (0.0015)  fsany 0.0139
+      R14 t:vdist 8 s              fsany in W: NO  best fsanyfq (0.0050)  fsany 0.0403
+      R14 t:vdist 30 s             fsany in W: yes best fsanyfq (0.0014)  fsany 0.0108
+      R14 t:voog40 8 s             fsany in W: NO  best fsanyfq (0.0115)  fsany 0.0560
+      R14 t:voog40 30 s            fsany in W: yes best fsanyfq (0.0031)  fsany 0.0151
+      R14 t:vsplit15 8 s           fsany in W: NO  best hl05 (0.0032)  fsany 0.0554
+      R14 t:vsplit15 30 s          fsany in W: yes best fsanyfq (0.0014)  fsany 0.0149
+      R14 s:wdist 8 s              fsany in W: NO  best fsanyfq (0.0128)  fsany 0.0445
+      R14 s:woog40 8 s             fsany in W: NO  best fsanyfq (0.0159)  fsany 0.0503
+      R14 s:wood7 8 s              fsany in W: NO  best fsanyfq (0.0382)  fsany 0.0570
+      R15 s:uood7 8 s              fsany in W: NO  best fsanyfq (0.0407)  fsany 0.0649
+      R15 s:ub500 8 s              fsany in W: yes best portacl (0.0533)  fsany 0.0576
+      R15 s:ub1000 8 s             fsany in W: yes best portacl (0.0468)  fsany 0.0480
+      R15 s:uo2 8 s                fsany in W: NO  best fsanyfq (0.0056)  fsany 0.0742
+      R15 s:uo2m 8 s               fsany in W: NO  best fsanyfq (0.0143)  fsany 0.0479
+   CAPPED W=1 S result: fsany in W_s^0.02 on 18 of 40 floods (C12: 6/14, C13: 2/6, C14: 7/15, C15: 3/5); outside: R12 r12a:usplit15; R12 r12a:uevade; R12 r12l:uood2; R12 r12l:uood3; R12 r12l:uood4; R12 r12l:uood5; R12 r12l:uood9; R12 r12l:uood10; R13 r13:mdist; R13 r13:moog40; R13 r13:voog40; R13 r13:vsplit15; R14 t:udist 8 s; R14 t:uoog40 8 s; R14 t:usplit15 8 s; R14 t:vdist 8 s; R14 t:voog40 8 s; R14 t:vsplit15 8 s; R14 s:wdist 8 s; R14 s:woog40 8 s; R15 s:uo2 8 s; R15 s:uo2m 8 s  -> FAILS
+      R12 r12a:udist               fsany in W: yes best flowspec (0.0279)  fsany 0.0279
+      R12 r12a:uoog40              fsany in W: yes best fsany (0.0437)  fsany 0.0437
+      R12 r12a:usplit15            fsany in W: NO  best fqhost (0.0136)  fsany 0.0419
+      R12 r12a:uevade              fsany in W: NO  best hl1 (0.0004)  fsany 0.0320
+      R12 r12l:uood1               fsany in W: yes best flowspec (0.0282)  fsany 0.0282
+      R12 r12l:uood2               fsany in W: NO  best fqhost (0.0295)  fsany 0.0446
+      R12 r12l:uood3               fsany in W: NO  best hl1 (0.0103)  fsany 0.0318
+      R12 r12l:uood4               fsany in W: NO  best hl1 (0.0042)  fsany 0.0372
+      R12 r12l:uood5               fsany in W: NO  best fqhost (0.0136)  fsany 0.0386
+      R12 r12l:uood6               fsany in W: yes best fqhost (0.0452)  fsany 0.0453
+      R12 r12l:uood7               fsany in W: yes best fsany (0.0436)  fsany 0.0436
+      R12 r12l:uood8               fsany in W: yes best fsany (0.0426)  fsany 0.0426
+      R12 r12l:uood9               fsany in W: NO  best hl1 (0.0010)  fsany 0.0189
+      R12 r12l:uood10              fsany in W: NO  best hl1 (0.0010)  fsany 0.0258
+      R13 r13:mdist                fsany in W: NO  best fsanyfq (0.0058)  fsany 0.0295
+      R13 r13:moog40               fsany in W: NO  best fsanyfq (0.0101)  fsany 0.0327
+      R13 r13:mood7                fsany in W: yes best fsanyfq (0.0307)  fsany 0.0356
+      R13 r13:voog40               fsany in W: NO  best fsanyfq (0.0099)  fsany 0.0414
+      R13 r13:vood7                fsany in W: yes best fsanyfq (0.0348)  fsany 0.0423
+      R13 r13:vsplit15             fsany in W: NO  best fsanyfq (0.0052)  fsany 0.0395
+      R14 t:udist 8 s              fsany in W: NO  best fsanyfq (0.0048)  fsany 0.0281
+      R14 t:udist 30 s             fsany in W: yes best fsanyfq (0.0013)  fsany 0.0075
+      R14 t:uoog40 8 s             fsany in W: NO  best fsanyfq (0.0116)  fsany 0.0439
+      R14 t:uoog40 30 s            fsany in W: yes best fsanyfq (0.0031)  fsany 0.0117
+      R14 t:usplit15 8 s           fsany in W: NO  best hl05 (0.0022)  fsany 0.0382
+      R14 t:usplit15 30 s          fsany in W: yes best fsanyfq (0.0014)  fsany 0.0102
+      R14 t:vdist 8 s              fsany in W: NO  best fsanyfq (0.0045)  fsany 0.0294
+      R14 t:vdist 30 s             fsany in W: yes best fsanyfq (0.0012)  fsany 0.0079
+      R14 t:voog40 8 s             fsany in W: NO  best fsanyfq (0.0106)  fsany 0.0421
+      R14 t:voog40 30 s            fsany in W: yes best fsanyfq (0.0029)  fsany 0.0113
+      R14 t:vsplit15 8 s           fsany in W: NO  best hl05 (0.0025)  fsany 0.0422
+      R14 t:vsplit15 30 s          fsany in W: yes best fsanyfq (0.0013)  fsany 0.0113
+      R14 s:wdist 8 s              fsany in W: NO  best fsanyfq (0.0121)  fsany 0.0350
+      R14 s:woog40 8 s             fsany in W: NO  best fsanyfq (0.0150)  fsany 0.0396
+      R14 s:wood7 8 s              fsany in W: yes best fsanyfq (0.0374)  fsany 0.0440
+      R15 s:uood7 8 s              fsany in W: yes best fsanyfq (0.0400)  fsany 0.0466
+      R15 s:ub500 8 s              fsany in W: yes best fsany (0.0415)  fsany 0.0415
+      R15 s:ub1000 8 s             fsany in W: yes best fsany (0.0341)  fsany 0.0341
+      R15 s:uo2 8 s                fsany in W: NO  best fsanyfq (0.0053)  fsany 0.0458
+      R15 s:uo2m 8 s               fsany in W: NO  best fsanyfq (0.0132)  fsany 0.0347
+   CAPPED W=2 S result: fsany in W_s^0.02 on 35 of 40 floods (C12: 12/14, C13: 6/6, C14: 14/15, C15: 3/5); outside: R12 r12l:uood4; R12 r12l:uood10; R14 t:vsplit15 8 s; R15 s:uo2 8 s; R15 s:uo2m 8 s  -> FAILS
+      R12 r12a:udist               fsany in W: yes best flowspec (0.0049)  fsany 0.0049
+      R12 r12a:uoog40              fsany in W: yes best fsany (0.0144)  fsany 0.0144
+      R12 r12a:usplit15            fsany in W: yes best fqhost (0.0126)  fsany 0.0173
+      R12 r12a:uevade              fsany in W: yes best hl1 (0.0003)  fsany 0.0149
+      R12 r12l:uood1               fsany in W: yes best flowspec (0.0044)  fsany 0.0044
+      R12 r12l:uood2               fsany in W: yes best fsany (0.0166)  fsany 0.0166
+      R12 r12l:uood3               fsany in W: yes best hl1 (0.0089)  fsany 0.0112
+      R12 r12l:uood4               fsany in W: NO  best hl1 (0.0028)  fsany 0.0175
+      R12 r12l:uood5               fsany in W: yes best fqhost (0.0127)  fsany 0.0153
+      R12 r12l:uood6               fsany in W: yes best fsany (0.0175)  fsany 0.0175
+      R12 r12l:uood7               fsany in W: yes best fsany (0.0138)  fsany 0.0138
+      R12 r12l:uood8               fsany in W: yes best fsany (0.0132)  fsany 0.0132
+      R12 r12l:uood9               fsany in W: yes best hl1 (0.0006)  fsany 0.0164
+      R12 r12l:uood10              fsany in W: NO  best hl1 (0.0006)  fsany 0.0235
+      R13 r13:mdist                fsany in W: yes best fsanyfq (0.0017)  fsany 0.0063
+      R13 r13:moog40               fsany in W: yes best fsanyfq (0.0036)  fsany 0.0128
+      R13 r13:mood7                fsany in W: yes best fsanyfq (0.0055)  fsany 0.0121
+      R13 r13:voog40               fsany in W: yes best fsanyfq (0.0060)  fsany 0.0206
+      R13 r13:vood7                fsany in W: yes best fsany (0.0197)  fsany 0.0197
+      R13 r13:vsplit15             fsany in W: yes best fsanyfq (0.0040)  fsany 0.0185
+      R14 t:udist 8 s              fsany in W: yes best fsanyfq (0.0009)  fsany 0.0071
+      R14 t:udist 30 s             fsany in W: yes best fsanyfq (0.0002)  fsany 0.0019
+      R14 t:uoog40 8 s             fsany in W: yes best fsanyfq (0.0030)  fsany 0.0164
+      R14 t:uoog40 30 s            fsany in W: yes best fsanyfq (0.0008)  fsany 0.0044
+      R14 t:usplit15 8 s           fsany in W: yes best hl05 (0.0012)  fsany 0.0155
+      R14 t:usplit15 30 s          fsany in W: yes best fsanyfq (0.0011)  fsany 0.0042
+      R14 t:vdist 8 s              fsany in W: yes best fsanyfq (0.0009)  fsany 0.0093
+      R14 t:vdist 30 s             fsany in W: yes best fsanyfq (0.0002)  fsany 0.0025
+      R14 t:voog40 8 s             fsany in W: yes best fsanyfq (0.0061)  fsany 0.0198
+      R14 t:voog40 30 s            fsany in W: yes best fsanyfq (0.0017)  fsany 0.0053
+      R14 t:vsplit15 8 s           fsany in W: NO  best hl05 (0.0018)  fsany 0.0224
+      R14 t:vsplit15 30 s          fsany in W: yes best fsanyfq (0.0010)  fsany 0.0060
+      R14 s:wdist 8 s              fsany in W: yes best fsanyfq (0.0091)  fsany 0.0156
+      R14 s:woog40 8 s             fsany in W: yes best fsanyfq (0.0121)  fsany 0.0222
+      R14 s:wood7 8 s              fsany in W: yes best fsany (0.0246)  fsany 0.0246
+      R15 s:uood7 8 s              fsany in W: yes best fsanyfq (0.0057)  fsany 0.0203
+      R15 s:ub500 8 s              fsany in W: yes best fsany (0.0148)  fsany 0.0148
+      R15 s:ub1000 8 s             fsany in W: yes best fsany (0.0090)  fsany 0.0090
+      R15 s:uo2 8 s                fsany in W: NO  best fsanyfq (0.0051)  fsany 0.0263
+      R15 s:uo2m 8 s               fsany in W: NO  best fsanyfq (0.0130)  fsany 0.0312
+   CAPPED W=4 S result: fsany in W_s^0.02 on 39 of 40 floods (C12: 14/14, C13: 6/6, C14: 14/15, C15: 5/5); outside: R14 t:vsplit15 8 s  -> HOLDS
+      R12 r12a:udist               fsany in W: yes best flowspec (0.0007)  fsany 0.0007
+      R12 r12a:uoog40              fsany in W: yes best fsany (0.0136)  fsany 0.0136
+      R12 r12a:usplit15            fsany in W: yes best fqhost (0.0117)  fsany 0.0155
+      R12 r12a:uevade              fsany in W: yes best hl1 (0.0002)  fsany 0.0101
+      R12 r12l:uood1               fsany in W: yes best flowspec (0.0008)  fsany 0.0008
+      R12 r12l:uood2               fsany in W: yes best fsany (0.0158)  fsany 0.0158
+      R12 r12l:uood3               fsany in W: yes best flowspec (0.0018)  fsany 0.0018
+      R12 r12l:uood4               fsany in W: yes best hl1 (0.0021)  fsany 0.0141
+      R12 r12l:uood5               fsany in W: yes best fqhost (0.0119)  fsany 0.0125
+      R12 r12l:uood6               fsany in W: yes best fsany (0.0167)  fsany 0.0167
+      R12 r12l:uood7               fsany in W: yes best fsany (0.0137)  fsany 0.0137
+      R12 r12l:uood8               fsany in W: yes best fsany (0.0129)  fsany 0.0129
+      R12 r12l:uood9               fsany in W: yes best flowspec (0.0000)  fsany 0.0000
+      R12 r12l:uood10              fsany in W: yes best hl1 (0.0004)  fsany 0.0005
+      R13 r13:mdist                fsany in W: yes best fsanyfq (0.0011)  fsany 0.0021
+      R13 r13:moog40               fsany in W: yes best fsanyfq (0.0018)  fsany 0.0102
+      R13 r13:mood7                fsany in W: yes best fsanyfq (0.0042)  fsany 0.0106
+      R13 r13:voog40               fsany in W: yes best fsanyfq (0.0053)  fsany 0.0200
+      R13 r13:vood7                fsany in W: yes best fsany (0.0197)  fsany 0.0197
+      R13 r13:vsplit15             fsany in W: yes best fsanyfq (0.0026)  fsany 0.0176
+      R14 t:udist 8 s              fsany in W: yes best fsanyfq (0.0001)  fsany 0.0008
+      R14 t:udist 30 s             fsany in W: yes best fsanyfq (0.0000)  fsany 0.0002
+      R14 t:uoog40 8 s             fsany in W: yes best fsanyfq (0.0005)  fsany 0.0152
+      R14 t:uoog40 30 s            fsany in W: yes best fsanyfq (0.0001)  fsany 0.0041
+      R14 t:usplit15 8 s           fsany in W: yes best hl05 (0.0010)  fsany 0.0124
+      R14 t:usplit15 30 s          fsany in W: yes best fsanyfq (0.0007)  fsany 0.0033
+      R14 t:vdist 8 s              fsany in W: yes best fsanyfq (0.0005)  fsany 0.0077
+      R14 t:vdist 30 s             fsany in W: yes best fsanyfq (0.0001)  fsany 0.0021
+      R14 t:voog40 8 s             fsany in W: yes best fsanyfq (0.0055)  fsany 0.0189
+      R14 t:voog40 30 s            fsany in W: yes best fsanyfq (0.0015)  fsany 0.0051
+      R14 t:vsplit15 8 s           fsany in W: NO  best hl05 (0.0018)  fsany 0.0203
+      R14 t:vsplit15 30 s          fsany in W: yes best fsanyfq (0.0007)  fsany 0.0054
+      R14 s:wdist 8 s              fsany in W: yes best fsanyfq (0.0091)  fsany 0.0151
+      R14 s:woog40 8 s             fsany in W: yes best fsanyfq (0.0114)  fsany 0.0212
+      R14 s:wood7 8 s              fsany in W: yes best fsany (0.0241)  fsany 0.0241
+      R15 s:uood7 8 s              fsany in W: yes best fsanyfq (0.0044)  fsany 0.0202
+      R15 s:ub500 8 s              fsany in W: yes best fsany (0.0146)  fsany 0.0146
+      R15 s:ub1000 8 s             fsany in W: yes best fsany (0.0088)  fsany 0.0088
+      R15 s:uo2 8 s                fsany in W: yes best fsanyfq (0.0000)  fsany 0.0049
+      R15 s:uo2m 8 s               fsany in W: yes best fsanyfq (0.0089)  fsany 0.0192
+   => registered: HOLDS; capped w=0.5 s: FAILS; capped w=1 s: FAILS; capped w=2 s: FAILS; capped w=4 s: HOLDS   <== VERDICT CHANGES WITH THE BIN WIDTH
+
+[C2a-stack] CLAIM: FS-any+FQ-host (fsanyfq) is in W_s^0.02 on the floods of the C2a universe in which it was run (campaigns 13, 14, 15; campaign 12 did not run it).
+   sets: the 40-flood universe of C2a restricted to sets where fsanyfq was run: C13 (6), C14 (15), C15 (5) = 26 sets; the 14 campaign-12 sets have no fsanyfq. W over all non-none designs of the set incl. fsanyfq; gap = mean CDR(fsanyfq) - best
+   criterion for HOLDS: fsanyfq in W_s^0.02 in every set (the paper states this count in C2)
+   REGISTERED result: fsanyfq in W in 26 of 26 sets (C13 TCP+UDP 3/3; C13 all-UDP 3/3; C14 TCP+UDP 6/6; C14 all-UDP 9/9; C15 TCP+UDP 5/5); outside: none; max gap to best +0.0138 (R13 r13:vood7)  -> HOLDS
+      R13 r13:mdist              [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0011) fsanyfq 0.0011 gap +0.0000
+      R13 r13:moog40             [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0016) fsanyfq 0.0016 gap +0.0000
+      R13 r13:mood7              [TCP+UDP users] fsanyfq in W: yes best fsany (0.0028) fsanyfq 0.0035 gap +0.0007
+      R13 r13:voog40             [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0053) fsanyfq 0.0053 gap +0.0000
+      R13 r13:vood7              [all-UDP users] fsanyfq in W: yes best fsany (0.0174) fsanyfq 0.0312 gap +0.0138
+      R13 r13:vsplit15           [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0004) fsanyfq 0.0004 gap +0.0000
+      R14 t:udist 8 s            [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0000) fsanyfq 0.0000 gap +0.0000
+      R14 t:udist 30 s           [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0000) fsanyfq 0.0000 gap +0.0000
+      R14 t:uoog40 8 s           [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0003) fsanyfq 0.0003 gap +0.0000
+      R14 t:uoog40 30 s          [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0001) fsanyfq 0.0001 gap +0.0000
+      R14 t:usplit15 8 s         [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0000) fsanyfq 0.0000 gap +0.0000
+      R14 t:usplit15 30 s        [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0000) fsanyfq 0.0000 gap +0.0000
+      R14 t:vdist 8 s            [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0005) fsanyfq 0.0005 gap +0.0000
+      R14 t:vdist 30 s           [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0001) fsanyfq 0.0001 gap +0.0000
+      R14 t:voog40 8 s           [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0055) fsanyfq 0.0055 gap +0.0000
+      R14 t:voog40 30 s          [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0015) fsanyfq 0.0015 gap +0.0000
+      R14 t:vsplit15 8 s         [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0003) fsanyfq 0.0003 gap +0.0000
+      R14 t:vsplit15 30 s        [all-UDP users] fsanyfq in W: yes best hl05 (0.0001) fsanyfq 0.0001 gap +0.0000
+      R14 s:wdist 8 s            [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0091) fsanyfq 0.0091 gap +0.0000
+      R14 s:woog40 8 s           [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0114) fsanyfq 0.0114 gap +0.0000
+      R14 s:wood7 8 s            [all-UDP users] fsanyfq in W: yes best fsany (0.0234) fsanyfq 0.0319 gap +0.0085
+      R15 s:uood7 8 s            [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0011) fsanyfq 0.0011 gap +0.0000
+      R15 s:ub500 8 s            [TCP+UDP users] fsanyfq in W: yes best fsany (0.0018) fsanyfq 0.0033 gap +0.0015
+      R15 s:ub1000 8 s           [TCP+UDP users] fsanyfq in W: yes best fsany (0.0007) fsanyfq 0.0023 gap +0.0016
+      R15 s:uo2 8 s              [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0000) fsanyfq 0.0000 gap +0.0000
+      R15 s:uo2m 8 s             [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0001) fsanyfq 0.0001 gap +0.0000
+      campaign 12: fsanyfq was not run in the 14 sets of this universe (not counted)
+   CAPPED W=0.5 S result: fsanyfq in W in 24 of 26 sets (C13 TCP+UDP 3/3; C13 all-UDP 3/3; C14 TCP+UDP 6/6; C14 all-UDP 9/9; C15 TCP+UDP 3/5); outside: R15 s:ub500 8 s; R15 s:ub1000 8 s; max gap to best +0.0201 (R15 s:ub500 8 s)  -> FAILS
+      R13 r13:mdist              [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0063) fsanyfq 0.0063 gap +0.0000
+      R13 r13:moog40             [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0113) fsanyfq 0.0113 gap +0.0000
+      R13 r13:mood7              [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0313) fsanyfq 0.0313 gap +0.0000
+      R13 r13:voog40             [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0111) fsanyfq 0.0111 gap +0.0000
+      R13 r13:vood7              [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0354) fsanyfq 0.0354 gap +0.0000
+      R13 r13:vsplit15           [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0055) fsanyfq 0.0055 gap +0.0000
+      R14 t:udist 8 s            [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0052) fsanyfq 0.0052 gap +0.0000
+      R14 t:udist 30 s           [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0014) fsanyfq 0.0014 gap +0.0000
+      R14 t:uoog40 8 s           [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0122) fsanyfq 0.0122 gap +0.0000
+      R14 t:uoog40 30 s          [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0033) fsanyfq 0.0033 gap +0.0000
+      R14 t:usplit15 8 s         [TCP+UDP users] fsanyfq in W: yes best hl05 (0.0027) fsanyfq 0.0056 gap +0.0029
+      R14 t:usplit15 30 s        [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0015) fsanyfq 0.0015 gap +0.0000
+      R14 t:vdist 8 s            [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0050) fsanyfq 0.0050 gap +0.0000
+      R14 t:vdist 30 s           [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0014) fsanyfq 0.0014 gap +0.0000
+      R14 t:voog40 8 s           [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0115) fsanyfq 0.0115 gap +0.0000
+      R14 t:voog40 30 s          [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0031) fsanyfq 0.0031 gap +0.0000
+      R14 t:vsplit15 8 s         [all-UDP users] fsanyfq in W: yes best hl05 (0.0032) fsanyfq 0.0053 gap +0.0021
+      R14 t:vsplit15 30 s        [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0014) fsanyfq 0.0014 gap +0.0000
+      R14 s:wdist 8 s            [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0128) fsanyfq 0.0128 gap +0.0000
+      R14 s:woog40 8 s           [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0159) fsanyfq 0.0159 gap +0.0000
+      R14 s:wood7 8 s            [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0382) fsanyfq 0.0382 gap +0.0000
+      R15 s:uood7 8 s            [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0407) fsanyfq 0.0407 gap +0.0000
+      R15 s:ub500 8 s            [TCP+UDP users] fsanyfq in W: NO  best portacl (0.0533) fsanyfq 0.0734 gap +0.0201
+      R15 s:ub1000 8 s           [TCP+UDP users] fsanyfq in W: NO  best portacl (0.0468) fsanyfq 0.0630 gap +0.0162
+      R15 s:uo2 8 s              [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0056) fsanyfq 0.0056 gap +0.0000
+      R15 s:uo2m 8 s             [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0143) fsanyfq 0.0143 gap +0.0000
+      campaign 12: fsanyfq was not run in the 14 sets of this universe (not counted)
+   CAPPED W=1 S result: fsanyfq in W in 24 of 26 sets (C13 TCP+UDP 3/3; C13 all-UDP 3/3; C14 TCP+UDP 6/6; C14 all-UDP 9/9; C15 TCP+UDP 3/5); outside: R15 s:ub500 8 s; R15 s:ub1000 8 s; max gap to best +0.0291 (R15 s:ub500 8 s)  -> FAILS
+      R13 r13:mdist              [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0058) fsanyfq 0.0058 gap +0.0000
+      R13 r13:moog40             [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0101) fsanyfq 0.0101 gap +0.0000
+      R13 r13:mood7              [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0307) fsanyfq 0.0307 gap +0.0000
+      R13 r13:voog40             [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0099) fsanyfq 0.0099 gap +0.0000
+      R13 r13:vood7              [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0348) fsanyfq 0.0348 gap +0.0000
+      R13 r13:vsplit15           [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0052) fsanyfq 0.0052 gap +0.0000
+      R14 t:udist 8 s            [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0048) fsanyfq 0.0048 gap +0.0000
+      R14 t:udist 30 s           [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0013) fsanyfq 0.0013 gap +0.0000
+      R14 t:uoog40 8 s           [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0116) fsanyfq 0.0116 gap +0.0000
+      R14 t:uoog40 30 s          [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0031) fsanyfq 0.0031 gap +0.0000
+      R14 t:usplit15 8 s         [TCP+UDP users] fsanyfq in W: yes best hl05 (0.0022) fsanyfq 0.0052 gap +0.0030
+      R14 t:usplit15 30 s        [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0014) fsanyfq 0.0014 gap +0.0000
+      R14 t:vdist 8 s            [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0045) fsanyfq 0.0045 gap +0.0000
+      R14 t:vdist 30 s           [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0012) fsanyfq 0.0012 gap +0.0000
+      R14 t:voog40 8 s           [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0106) fsanyfq 0.0106 gap +0.0000
+      R14 t:voog40 30 s          [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0029) fsanyfq 0.0029 gap +0.0000
+      R14 t:vsplit15 8 s         [all-UDP users] fsanyfq in W: yes best hl05 (0.0025) fsanyfq 0.0050 gap +0.0025
+      R14 t:vsplit15 30 s        [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0013) fsanyfq 0.0013 gap +0.0000
+      R14 s:wdist 8 s            [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0121) fsanyfq 0.0121 gap +0.0000
+      R14 s:woog40 8 s           [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0150) fsanyfq 0.0150 gap +0.0000
+      R14 s:wood7 8 s            [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0374) fsanyfq 0.0374 gap +0.0000
+      R15 s:uood7 8 s            [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0400) fsanyfq 0.0400 gap +0.0000
+      R15 s:ub500 8 s            [TCP+UDP users] fsanyfq in W: NO  best fsany (0.0415) fsanyfq 0.0706 gap +0.0291
+      R15 s:ub1000 8 s           [TCP+UDP users] fsanyfq in W: NO  best fsany (0.0341) fsanyfq 0.0625 gap +0.0284
+      R15 s:uo2 8 s              [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0053) fsanyfq 0.0053 gap +0.0000
+      R15 s:uo2m 8 s             [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0132) fsanyfq 0.0132 gap +0.0000
+      campaign 12: fsanyfq was not run in the 14 sets of this universe (not counted)
+   CAPPED W=2 S result: fsanyfq in W in 26 of 26 sets (C13 TCP+UDP 3/3; C13 all-UDP 3/3; C14 TCP+UDP 6/6; C14 all-UDP 9/9; C15 TCP+UDP 5/5); outside: none; max gap to best +0.0115 (R13 r13:vood7)  -> HOLDS
+      R13 r13:mdist              [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0017) fsanyfq 0.0017 gap +0.0000
+      R13 r13:moog40             [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0036) fsanyfq 0.0036 gap +0.0000
+      R13 r13:mood7              [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0055) fsanyfq 0.0055 gap +0.0000
+      R13 r13:voog40             [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0060) fsanyfq 0.0060 gap +0.0000
+      R13 r13:vood7              [all-UDP users] fsanyfq in W: yes best fsany (0.0197) fsanyfq 0.0312 gap +0.0115
+      R13 r13:vsplit15           [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0040) fsanyfq 0.0040 gap +0.0000
+      R14 t:udist 8 s            [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0009) fsanyfq 0.0009 gap +0.0000
+      R14 t:udist 30 s           [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0002) fsanyfq 0.0002 gap +0.0000
+      R14 t:uoog40 8 s           [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0030) fsanyfq 0.0030 gap +0.0000
+      R14 t:uoog40 30 s          [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0008) fsanyfq 0.0008 gap +0.0000
+      R14 t:usplit15 8 s         [TCP+UDP users] fsanyfq in W: yes best hl05 (0.0012) fsanyfq 0.0040 gap +0.0028
+      R14 t:usplit15 30 s        [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0011) fsanyfq 0.0011 gap +0.0000
+      R14 t:vdist 8 s            [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0009) fsanyfq 0.0009 gap +0.0000
+      R14 t:vdist 30 s           [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0002) fsanyfq 0.0002 gap +0.0000
+      R14 t:voog40 8 s           [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0061) fsanyfq 0.0061 gap +0.0000
+      R14 t:voog40 30 s          [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0017) fsanyfq 0.0017 gap +0.0000
+      R14 t:vsplit15 8 s         [all-UDP users] fsanyfq in W: yes best hl05 (0.0018) fsanyfq 0.0035 gap +0.0017
+      R14 t:vsplit15 30 s        [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0010) fsanyfq 0.0010 gap +0.0000
+      R14 s:wdist 8 s            [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0091) fsanyfq 0.0091 gap +0.0000
+      R14 s:woog40 8 s           [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0121) fsanyfq 0.0121 gap +0.0000
+      R14 s:wood7 8 s            [all-UDP users] fsanyfq in W: yes best fsany (0.0246) fsanyfq 0.0323 gap +0.0078
+      R15 s:uood7 8 s            [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0057) fsanyfq 0.0057 gap +0.0000
+      R15 s:ub500 8 s            [TCP+UDP users] fsanyfq in W: yes best fsany (0.0148) fsanyfq 0.0252 gap +0.0104
+      R15 s:ub1000 8 s           [TCP+UDP users] fsanyfq in W: yes best fsany (0.0090) fsanyfq 0.0177 gap +0.0088
+      R15 s:uo2 8 s              [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0051) fsanyfq 0.0051 gap +0.0000
+      R15 s:uo2m 8 s             [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0130) fsanyfq 0.0130 gap +0.0000
+      campaign 12: fsanyfq was not run in the 14 sets of this universe (not counted)
+   CAPPED W=4 S result: fsanyfq in W in 26 of 26 sets (C13 TCP+UDP 3/3; C13 all-UDP 3/3; C14 TCP+UDP 6/6; C14 all-UDP 9/9; C15 TCP+UDP 5/5); outside: none; max gap to best +0.0115 (R13 r13:vood7)  -> HOLDS
+      R13 r13:mdist              [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0011) fsanyfq 0.0011 gap +0.0000
+      R13 r13:moog40             [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0018) fsanyfq 0.0018 gap +0.0000
+      R13 r13:mood7              [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0042) fsanyfq 0.0042 gap +0.0000
+      R13 r13:voog40             [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0053) fsanyfq 0.0053 gap +0.0000
+      R13 r13:vood7              [all-UDP users] fsanyfq in W: yes best fsany (0.0197) fsanyfq 0.0312 gap +0.0115
+      R13 r13:vsplit15           [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0026) fsanyfq 0.0026 gap +0.0000
+      R14 t:udist 8 s            [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0001) fsanyfq 0.0001 gap +0.0000
+      R14 t:udist 30 s           [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0000) fsanyfq 0.0000 gap +0.0000
+      R14 t:uoog40 8 s           [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0005) fsanyfq 0.0005 gap +0.0000
+      R14 t:uoog40 30 s          [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0001) fsanyfq 0.0001 gap +0.0000
+      R14 t:usplit15 8 s         [TCP+UDP users] fsanyfq in W: yes best hl05 (0.0010) fsanyfq 0.0024 gap +0.0014
+      R14 t:usplit15 30 s        [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0007) fsanyfq 0.0007 gap +0.0000
+      R14 t:vdist 8 s            [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0005) fsanyfq 0.0005 gap +0.0000
+      R14 t:vdist 30 s           [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0001) fsanyfq 0.0001 gap +0.0000
+      R14 t:voog40 8 s           [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0055) fsanyfq 0.0055 gap +0.0000
+      R14 t:voog40 30 s          [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0015) fsanyfq 0.0015 gap +0.0000
+      R14 t:vsplit15 8 s         [all-UDP users] fsanyfq in W: yes best hl05 (0.0018) fsanyfq 0.0024 gap +0.0007
+      R14 t:vsplit15 30 s        [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0007) fsanyfq 0.0007 gap +0.0000
+      R14 s:wdist 8 s            [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0091) fsanyfq 0.0091 gap +0.0000
+      R14 s:woog40 8 s           [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0114) fsanyfq 0.0114 gap +0.0000
+      R14 s:wood7 8 s            [all-UDP users] fsanyfq in W: yes best fsany (0.0241) fsanyfq 0.0319 gap +0.0078
+      R15 s:uood7 8 s            [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0044) fsanyfq 0.0044 gap +0.0000
+      R15 s:ub500 8 s            [TCP+UDP users] fsanyfq in W: yes best fsany (0.0146) fsanyfq 0.0252 gap +0.0106
+      R15 s:ub1000 8 s           [TCP+UDP users] fsanyfq in W: yes best fsany (0.0088) fsanyfq 0.0177 gap +0.0089
+      R15 s:uo2 8 s              [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0000) fsanyfq 0.0000 gap +0.0000
+      R15 s:uo2m 8 s             [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0089) fsanyfq 0.0089 gap +0.0000
+      campaign 12: fsanyfq was not run in the 14 sets of this universe (not counted)
+   => registered: HOLDS; capped w=0.5 s: FAILS; capped w=1 s: FAILS; capped w=2 s: HOLDS; capped w=4 s: HOLDS   <== VERDICT CHANGES WITH THE BIN WIDTH
+
+[C2a-stack-300] CLAIM: FS-any+FQ-host (fsanyfq) is in W_s^0.02 on the 300 B copied-size floods of campaigns 16-18.
+   sets: 38 sets: C16 n (u/v x distz,n60,n100 x 8/30 s), C17 c (same 12), C18 e (u/v x distz,n100,n300,n500,n1000), C18 m (w/x x distz,n100)
+   criterion for HOLDS: fsanyfq in W_s^0.02 in every set (informational)
+   REGISTERED result: fsanyfq in W in 10 of 38 sets (C16 TCP+UDP 0/6; C16 all-UDP 2/6; C17 TCP+UDP 0/6; C17 all-UDP 0/6; C18 TCP+UDP 3/7; C18 all-UDP 5/7); outside: R16 n:udistz 8 s; R16 n:udistz 30 s; R16 n:un60 8 s; R16 n:un60 30 s; R16 n:un100 8 s; R16 n:un100 30 s; R16 n:vdistz 8 s; R16 n:vdistz 30 s; R16 n:vn60 30 s; R16 n:vn100 30 s; R17 c:udistz 8 s; R17 c:udistz 30 s; R17 c:un60 8 s; R17 c:un60 30 s; R17 c:un100 8 s; R17 c:un100 30 s; R17 c:vdistz 8 s; R17 c:vdistz 30 s; R17 c:vn60 8 s; R17 c:vn60 30 s; R17 c:vn100 8 s; R17 c:vn100 30 s; R18 e:udistz; R18 e:un100; R18 e:un300; R18 e:un500; R18 e:vdistz; R18 e:vn100; max gap to best +0.1210 (R17 c:udistz 30 s)  -> FAILS
+      R16 n:udistz 8 s           [TCP+UDP users] fsanyfq in W: NO  best pablip (0.0222) fsanyfq 0.1139 gap +0.0916
+      R16 n:udistz 30 s          [TCP+UDP users] fsanyfq in W: NO  best thrpps (0.0069) fsanyfq 0.1270 gap +0.1201
+      R16 n:un60 8 s             [TCP+UDP users] fsanyfq in W: NO  best pablip (0.0419) fsanyfq 0.1139 gap +0.0719
+      R16 n:un60 30 s            [TCP+UDP users] fsanyfq in W: NO  best pablip (0.0134) fsanyfq 0.1270 gap +0.1136
+      R16 n:un100 8 s            [TCP+UDP users] fsanyfq in W: NO  best pablip (0.0432) fsanyfq 0.1140 gap +0.0707
+      R16 n:un100 30 s           [TCP+UDP users] fsanyfq in W: NO  best pablip (0.0137) fsanyfq 0.1270 gap +0.1133
+      R16 n:vdistz 8 s           [all-UDP users] fsanyfq in W: NO  best fqhost (0.0832) fsanyfq 0.1163 gap +0.0332
+      R16 n:vdistz 30 s          [all-UDP users] fsanyfq in W: NO  best thrpps (0.0353) fsanyfq 0.1299 gap +0.0946
+      R16 n:vn60 8 s             [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1189) fsanyfq 0.1189 gap +0.0000
+      R16 n:vn60 30 s            [all-UDP users] fsanyfq in W: NO  best pablip (0.0889) fsanyfq 0.1306 gap +0.0418
+      R16 n:vn100 8 s            [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1291) fsanyfq 0.1291 gap +0.0000
+      R16 n:vn100 30 s           [all-UDP users] fsanyfq in W: NO  best pablip (0.0895) fsanyfq 0.1334 gap +0.0438
+      R17 c:udistz 8 s           [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0117) fsanyfq 0.1133 gap +0.1016
+      R17 c:udistz 30 s          [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0029) fsanyfq 0.1238 gap +0.1210
+      R17 c:un60 8 s             [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0136) fsanyfq 0.1134 gap +0.0998
+      R17 c:un60 30 s            [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0031) fsanyfq 0.1239 gap +0.1207
+      R17 c:un100 8 s            [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0178) fsanyfq 0.1134 gap +0.0956
+      R17 c:un100 30 s           [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0039) fsanyfq 0.1239 gap +0.1200
+      R17 c:vdistz 8 s           [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0599) fsanyfq 0.1181 gap +0.0583
+      R17 c:vdistz 30 s          [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0159) fsanyfq 0.1270 gap +0.1111
+      R17 c:vn60 8 s             [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0665) fsanyfq 0.1207 gap +0.0542
+      R17 c:vn60 30 s            [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0176) fsanyfq 0.1277 gap +0.1101
+      R17 c:vn100 8 s            [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0800) fsanyfq 0.1321 gap +0.0521
+      R17 c:vn100 30 s           [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0212) fsanyfq 0.1308 gap +0.1096
+      R18 e:udistz               [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0108) fsanyfq 0.1168 gap +0.1061
+      R18 e:un100                [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0176) fsanyfq 0.1170 gap +0.0994
+      R18 e:un300                [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0420) fsanyfq 0.1175 gap +0.0755
+      R18 e:un500                [TCP+UDP users] fsanyfq in W: NO  best pablip (0.0421) fsanyfq 0.1177 gap +0.0756
+      R18 e:un1000               [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1181) fsanyfq 0.1181 gap +0.0000
+      R18 e:vdistz               [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0543) fsanyfq 0.1191 gap +0.0648
+      R18 e:vn100                [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0817) fsanyfq 0.1309 gap +0.0493
+      R18 e:vn300                [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1497) fsanyfq 0.1497 gap +0.0000
+      R18 e:vn500                [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1518) fsanyfq 0.1518 gap +0.0000
+      R18 e:vn1000               [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1556) fsanyfq 0.1556 gap +0.0000
+      R18 m:wdistz               [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0093) fsanyfq 0.0093 gap +0.0000
+      R18 m:wn100                [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0212) fsanyfq 0.0212 gap +0.0000
+      R18 m:xdistz               [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0013) fsanyfq 0.0013 gap +0.0000
+      R18 m:xn100                [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0033) fsanyfq 0.0033 gap +0.0000
+   CAPPED W=0.5 S result: fsanyfq in W in 17 of 38 sets (C16 TCP+UDP 2/6; C16 all-UDP 2/6; C17 TCP+UDP 2/6; C17 all-UDP 0/6; C18 TCP+UDP 6/7; C18 all-UDP 5/7); outside: R16 n:udistz 8 s; R16 n:udistz 30 s; R16 n:un60 30 s; R16 n:un100 30 s; R16 n:vdistz 8 s; R16 n:vdistz 30 s; R16 n:vn60 30 s; R16 n:vn100 30 s; R17 c:udistz 8 s; R17 c:udistz 30 s; R17 c:un60 30 s; R17 c:un100 30 s; R17 c:vdistz 8 s; R17 c:vdistz 30 s; R17 c:vn60 8 s; R17 c:vn60 30 s; R17 c:vn100 8 s; R17 c:vn100 30 s; R18 e:udistz; R18 e:vdistz; R18 e:vn100; max gap to best +0.1084 (R17 c:vdistz 30 s)  -> FAILS
+      R16 n:udistz 8 s           [TCP+UDP users] fsanyfq in W: NO  best fqhost (0.0642) fsanyfq 0.1139 gap +0.0497
+      R16 n:udistz 30 s          [TCP+UDP users] fsanyfq in W: NO  best thrpps (0.0532) fsanyfq 0.1270 gap +0.0738
+      R16 n:un60 8 s             [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1155) fsanyfq 0.1155 gap +0.0000
+      R16 n:un60 30 s            [TCP+UDP users] fsanyfq in W: NO  best pablip (0.0837) fsanyfq 0.1274 gap +0.0437
+      R16 n:un100 8 s            [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1264) fsanyfq 0.1264 gap +0.0000
+      R16 n:un100 30 s           [TCP+UDP users] fsanyfq in W: NO  best pablip (0.0841) fsanyfq 0.1303 gap +0.0462
+      R16 n:vdistz 8 s           [all-UDP users] fsanyfq in W: NO  best fqhost (0.0833) fsanyfq 0.1164 gap +0.0331
+      R16 n:vdistz 30 s          [all-UDP users] fsanyfq in W: NO  best thrpps (0.0394) fsanyfq 0.1299 gap +0.0905
+      R16 n:vn60 8 s             [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1190) fsanyfq 0.1190 gap +0.0000
+      R16 n:vn60 30 s            [all-UDP users] fsanyfq in W: NO  best pablip (0.0906) fsanyfq 0.1307 gap +0.0401
+      R16 n:vn100 8 s            [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1294) fsanyfq 0.1294 gap +0.0000
+      R16 n:vn100 30 s           [all-UDP users] fsanyfq in W: NO  best pablip (0.0912) fsanyfq 0.1334 gap +0.0423
+      R17 c:udistz 8 s           [TCP+UDP users] fsanyfq in W: NO  best fqhost (0.0713) fsanyfq 0.1134 gap +0.0421
+      R17 c:udistz 30 s          [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0296) fsanyfq 0.1239 gap +0.0942
+      R17 c:un60 8 s             [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1150) fsanyfq 0.1150 gap +0.0000
+      R17 c:un60 30 s            [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0384) fsanyfq 0.1243 gap +0.0859
+      R17 c:un100 8 s            [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1247) fsanyfq 0.1247 gap +0.0000
+      R17 c:un100 30 s           [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0496) fsanyfq 0.1269 gap +0.0773
+      R17 c:vdistz 8 s           [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0705) fsanyfq 0.1182 gap +0.0477
+      R17 c:vdistz 30 s          [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0187) fsanyfq 0.1271 gap +0.1084
+      R17 c:vn60 8 s             [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0807) fsanyfq 0.1207 gap +0.0400
+      R17 c:vn60 30 s            [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0213) fsanyfq 0.1277 gap +0.1064
+      R17 c:vn100 8 s            [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0985) fsanyfq 0.1326 gap +0.0341
+      R17 c:vn100 30 s           [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0261) fsanyfq 0.1309 gap +0.1048
+      R18 e:udistz               [TCP+UDP users] fsanyfq in W: NO  best fqhost (0.0660) fsanyfq 0.1169 gap +0.0509
+      R18 e:un100                [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1242) fsanyfq 0.1242 gap +0.0000
+      R18 e:un300                [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1425) fsanyfq 0.1425 gap +0.0000
+      R18 e:un500                [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1470) fsanyfq 0.1470 gap +0.0000
+      R18 e:un1000               [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1529) fsanyfq 0.1529 gap +0.0000
+      R18 e:vdistz               [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0647) fsanyfq 0.1191 gap +0.0544
+      R18 e:vn100                [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.1011) fsanyfq 0.1309 gap +0.0298
+      R18 e:vn300                [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1502) fsanyfq 0.1502 gap +0.0000
+      R18 e:vn500                [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1545) fsanyfq 0.1545 gap +0.0000
+      R18 e:vn1000               [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1592) fsanyfq 0.1592 gap +0.0000
+      R18 m:wdistz               [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0116) fsanyfq 0.0116 gap +0.0000
+      R18 m:wn100                [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0277) fsanyfq 0.0277 gap +0.0000
+      R18 m:xdistz               [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0051) fsanyfq 0.0051 gap +0.0000
+      R18 m:xn100                [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0226) fsanyfq 0.0226 gap +0.0000
+   CAPPED W=1 S result: fsanyfq in W in 17 of 38 sets (C16 TCP+UDP 2/6; C16 all-UDP 2/6; C17 TCP+UDP 2/6; C17 all-UDP 0/6; C18 TCP+UDP 6/7; C18 all-UDP 5/7); outside: R16 n:udistz 8 s; R16 n:udistz 30 s; R16 n:un60 30 s; R16 n:un100 30 s; R16 n:vdistz 8 s; R16 n:vdistz 30 s; R16 n:vn60 30 s; R16 n:vn100 30 s; R17 c:udistz 8 s; R17 c:udistz 30 s; R17 c:un60 30 s; R17 c:un100 30 s; R17 c:vdistz 8 s; R17 c:vdistz 30 s; R17 c:vn60 8 s; R17 c:vn60 30 s; R17 c:vn100 8 s; R17 c:vn100 30 s; R18 e:udistz; R18 e:vdistz; R18 e:vn100; max gap to best +0.1085 (R17 c:vdistz 30 s)  -> FAILS
+      R16 n:udistz 8 s           [TCP+UDP users] fsanyfq in W: NO  best fqhost (0.0628) fsanyfq 0.1139 gap +0.0510
+      R16 n:udistz 30 s          [TCP+UDP users] fsanyfq in W: NO  best pablip (0.0510) fsanyfq 0.1270 gap +0.0760
+      R16 n:un60 8 s             [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1139) fsanyfq 0.1139 gap +0.0000
+      R16 n:un60 30 s            [TCP+UDP users] fsanyfq in W: NO  best pablip (0.0782) fsanyfq 0.1270 gap +0.0488
+      R16 n:un100 8 s            [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1155) fsanyfq 0.1155 gap +0.0000
+      R16 n:un100 30 s           [TCP+UDP users] fsanyfq in W: NO  best pablip (0.0788) fsanyfq 0.1274 gap +0.0486
+      R16 n:vdistz 8 s           [all-UDP users] fsanyfq in W: NO  best fqhost (0.0832) fsanyfq 0.1163 gap +0.0331
+      R16 n:vdistz 30 s          [all-UDP users] fsanyfq in W: NO  best thrpps (0.0394) fsanyfq 0.1299 gap +0.0905
+      R16 n:vn60 8 s             [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1189) fsanyfq 0.1189 gap +0.0000
+      R16 n:vn60 30 s            [all-UDP users] fsanyfq in W: NO  best pablip (0.0901) fsanyfq 0.1306 gap +0.0406
+      R16 n:vn100 8 s            [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1291) fsanyfq 0.1291 gap +0.0000
+      R16 n:vn100 30 s           [all-UDP users] fsanyfq in W: NO  best pablip (0.0906) fsanyfq 0.1334 gap +0.0427
+      R17 c:udistz 8 s           [TCP+UDP users] fsanyfq in W: NO  best fqhost (0.0698) fsanyfq 0.1133 gap +0.0435
+      R17 c:udistz 30 s          [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0277) fsanyfq 0.1238 gap +0.0962
+      R17 c:un60 8 s             [TCP+UDP users] fsanyfq in W: yes best ppsaclc (0.1102) fsanyfq 0.1135 gap +0.0033
+      R17 c:un60 30 s            [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0357) fsanyfq 0.1239 gap +0.0881
+      R17 c:un100 8 s            [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1148) fsanyfq 0.1148 gap +0.0000
+      R17 c:un100 30 s           [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0473) fsanyfq 0.1242 gap +0.0769
+      R17 c:vdistz 8 s           [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0700) fsanyfq 0.1181 gap +0.0481
+      R17 c:vdistz 30 s          [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0186) fsanyfq 0.1270 gap +0.1085
+      R17 c:vn60 8 s             [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0784) fsanyfq 0.1207 gap +0.0423
+      R17 c:vn60 30 s            [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0207) fsanyfq 0.1277 gap +0.1070
+      R17 c:vn100 8 s            [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0972) fsanyfq 0.1321 gap +0.0349
+      R17 c:vn100 30 s           [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0257) fsanyfq 0.1308 gap +0.1051
+      R18 e:udistz               [TCP+UDP users] fsanyfq in W: NO  best fqhost (0.0646) fsanyfq 0.1168 gap +0.0523
+      R18 e:un100                [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1175) fsanyfq 0.1175 gap +0.0000
+      R18 e:un300                [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1360) fsanyfq 0.1360 gap +0.0000
+      R18 e:un500                [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1415) fsanyfq 0.1415 gap +0.0000
+      R18 e:un1000               [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1485) fsanyfq 0.1485 gap +0.0000
+      R18 e:vdistz               [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0642) fsanyfq 0.1191 gap +0.0549
+      R18 e:vn100                [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0996) fsanyfq 0.1309 gap +0.0314
+      R18 e:vn300                [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1497) fsanyfq 0.1497 gap +0.0000
+      R18 e:vn500                [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1519) fsanyfq 0.1519 gap +0.0000
+      R18 e:vn1000               [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1561) fsanyfq 0.1561 gap +0.0000
+      R18 m:wdistz               [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0109) fsanyfq 0.0109 gap +0.0000
+      R18 m:wn100                [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0219) fsanyfq 0.0219 gap +0.0000
+      R18 m:xdistz               [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0045) fsanyfq 0.0045 gap +0.0000
+      R18 m:xn100                [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0153) fsanyfq 0.0153 gap +0.0000
+   CAPPED W=2 S result: fsanyfq in W in 15 of 38 sets (C16 TCP+UDP 2/6; C16 all-UDP 2/6; C17 TCP+UDP 1/6; C17 all-UDP 0/6; C18 TCP+UDP 5/7; C18 all-UDP 5/7); outside: R16 n:udistz 8 s; R16 n:udistz 30 s; R16 n:un60 30 s; R16 n:un100 30 s; R16 n:vdistz 8 s; R16 n:vdistz 30 s; R16 n:vn60 30 s; R16 n:vn100 30 s; R17 c:udistz 8 s; R17 c:udistz 30 s; R17 c:un60 8 s; R17 c:un60 30 s; R17 c:un100 30 s; R17 c:vdistz 8 s; R17 c:vdistz 30 s; R17 c:vn60 8 s; R17 c:vn60 30 s; R17 c:vn100 8 s; R17 c:vn100 30 s; R18 e:udistz; R18 e:un100; R18 e:vdistz; R18 e:vn100; max gap to best +0.1087 (R17 c:vdistz 30 s)  -> FAILS
+      R16 n:udistz 8 s           [TCP+UDP users] fsanyfq in W: NO  best fqhost (0.0616) fsanyfq 0.1139 gap +0.0523
+      R16 n:udistz 30 s          [TCP+UDP users] fsanyfq in W: NO  best pablip (0.0358) fsanyfq 0.1270 gap +0.0912
+      R16 n:un60 8 s             [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1139) fsanyfq 0.1139 gap +0.0000
+      R16 n:un60 30 s            [TCP+UDP users] fsanyfq in W: NO  best pablip (0.0557) fsanyfq 0.1270 gap +0.0713
+      R16 n:un100 8 s            [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1140) fsanyfq 0.1140 gap +0.0000
+      R16 n:un100 30 s           [TCP+UDP users] fsanyfq in W: NO  best pablip (0.0583) fsanyfq 0.1270 gap +0.0687
+      R16 n:vdistz 8 s           [all-UDP users] fsanyfq in W: NO  best fqhost (0.0832) fsanyfq 0.1163 gap +0.0332
+      R16 n:vdistz 30 s          [all-UDP users] fsanyfq in W: NO  best thrpps (0.0354) fsanyfq 0.1299 gap +0.0945
+      R16 n:vn60 8 s             [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1189) fsanyfq 0.1189 gap +0.0000
+      R16 n:vn60 30 s            [all-UDP users] fsanyfq in W: NO  best pablip (0.0889) fsanyfq 0.1306 gap +0.0418
+      R16 n:vn100 8 s            [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1291) fsanyfq 0.1291 gap +0.0000
+      R16 n:vn100 30 s           [all-UDP users] fsanyfq in W: NO  best pablip (0.0895) fsanyfq 0.1334 gap +0.0438
+      R17 c:udistz 8 s           [TCP+UDP users] fsanyfq in W: NO  best fqhost (0.0679) fsanyfq 0.1133 gap +0.0454
+      R17 c:udistz 30 s          [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0215) fsanyfq 0.1238 gap +0.1023
+      R17 c:un60 8 s             [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0887) fsanyfq 0.1134 gap +0.0247
+      R17 c:un60 30 s            [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0238) fsanyfq 0.1239 gap +0.1001
+      R17 c:un100 8 s            [TCP+UDP users] fsanyfq in W: yes best ppsaclc (0.1020) fsanyfq 0.1134 gap +0.0114
+      R17 c:un100 30 s           [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0274) fsanyfq 0.1239 gap +0.0965
+      R17 c:vdistz 8 s           [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0692) fsanyfq 0.1181 gap +0.0490
+      R17 c:vdistz 30 s          [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0184) fsanyfq 0.1270 gap +0.1087
+      R17 c:vn60 8 s             [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0743) fsanyfq 0.1207 gap +0.0464
+      R17 c:vn60 30 s            [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0197) fsanyfq 0.1277 gap +0.1080
+      R17 c:vn100 8 s            [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0847) fsanyfq 0.1321 gap +0.0474
+      R17 c:vn100 30 s           [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0224) fsanyfq 0.1308 gap +0.1083
+      R18 e:udistz               [TCP+UDP users] fsanyfq in W: NO  best fqhost (0.0633) fsanyfq 0.1168 gap +0.0536
+      R18 e:un100                [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0999) fsanyfq 0.1170 gap +0.0171
+      R18 e:un300                [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1175) fsanyfq 0.1175 gap +0.0000
+      R18 e:un500                [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1177) fsanyfq 0.1177 gap +0.0000
+      R18 e:un1000               [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1181) fsanyfq 0.1181 gap +0.0000
+      R18 e:vdistz               [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0633) fsanyfq 0.1191 gap +0.0558
+      R18 e:vn100                [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0855) fsanyfq 0.1309 gap +0.0454
+      R18 e:vn300                [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1497) fsanyfq 0.1497 gap +0.0000
+      R18 e:vn500                [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1518) fsanyfq 0.1518 gap +0.0000
+      R18 e:vn1000               [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1556) fsanyfq 0.1556 gap +0.0000
+      R18 m:wdistz               [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0097) fsanyfq 0.0097 gap +0.0000
+      R18 m:wn100                [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0212) fsanyfq 0.0212 gap +0.0000
+      R18 m:xdistz               [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0026) fsanyfq 0.0026 gap +0.0000
+      R18 m:xn100                [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0041) fsanyfq 0.0041 gap +0.0000
+   CAPPED W=4 S result: fsanyfq in W in 14 of 38 sets (C16 TCP+UDP 2/6; C16 all-UDP 2/6; C17 TCP+UDP 0/6; C17 all-UDP 0/6; C18 TCP+UDP 5/7; C18 all-UDP 5/7); outside: R16 n:udistz 8 s; R16 n:udistz 30 s; R16 n:un60 30 s; R16 n:un100 30 s; R16 n:vdistz 8 s; R16 n:vdistz 30 s; R16 n:vn60 30 s; R16 n:vn100 30 s; R17 c:udistz 8 s; R17 c:udistz 30 s; R17 c:un60 8 s; R17 c:un60 30 s; R17 c:un100 8 s; R17 c:un100 30 s; R17 c:vdistz 8 s; R17 c:vdistz 30 s; R17 c:vn60 8 s; R17 c:vn60 30 s; R17 c:vn100 8 s; R17 c:vn100 30 s; R18 e:udistz; R18 e:un100; R18 e:vdistz; R18 e:vn100; max gap to best +0.1192 (R17 c:udistz 30 s)  -> FAILS
+      R16 n:udistz 8 s           [TCP+UDP users] fsanyfq in W: NO  best pablip (0.0500) fsanyfq 0.1139 gap +0.0639
+      R16 n:udistz 30 s          [TCP+UDP users] fsanyfq in W: NO  best pablip (0.0180) fsanyfq 0.1270 gap +0.1090
+      R16 n:un60 8 s             [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1139) fsanyfq 0.1139 gap +0.0000
+      R16 n:un60 30 s            [TCP+UDP users] fsanyfq in W: NO  best pablip (0.0515) fsanyfq 0.1270 gap +0.0755
+      R16 n:un100 8 s            [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1140) fsanyfq 0.1140 gap +0.0000
+      R16 n:un100 30 s           [TCP+UDP users] fsanyfq in W: NO  best pablip (0.0543) fsanyfq 0.1270 gap +0.0727
+      R16 n:vdistz 8 s           [all-UDP users] fsanyfq in W: NO  best fqhost (0.0832) fsanyfq 0.1163 gap +0.0332
+      R16 n:vdistz 30 s          [all-UDP users] fsanyfq in W: NO  best thrpps (0.0353) fsanyfq 0.1299 gap +0.0946
+      R16 n:vn60 8 s             [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1189) fsanyfq 0.1189 gap +0.0000
+      R16 n:vn60 30 s            [all-UDP users] fsanyfq in W: NO  best pablip (0.0889) fsanyfq 0.1306 gap +0.0418
+      R16 n:vn100 8 s            [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1291) fsanyfq 0.1291 gap +0.0000
+      R16 n:vn100 30 s           [all-UDP users] fsanyfq in W: NO  best pablip (0.0895) fsanyfq 0.1334 gap +0.0438
+      R17 c:udistz 8 s           [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0172) fsanyfq 0.1133 gap +0.0961
+      R17 c:udistz 30 s          [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0046) fsanyfq 0.1238 gap +0.1192
+      R17 c:un60 8 s             [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0256) fsanyfq 0.1134 gap +0.0878
+      R17 c:un60 30 s            [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0069) fsanyfq 0.1239 gap +0.1170
+      R17 c:un100 8 s            [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0535) fsanyfq 0.1134 gap +0.0599
+      R17 c:un100 30 s           [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0145) fsanyfq 0.1239 gap +0.1094
+      R17 c:vdistz 8 s           [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0599) fsanyfq 0.1181 gap +0.0583
+      R17 c:vdistz 30 s          [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0159) fsanyfq 0.1270 gap +0.1111
+      R17 c:vn60 8 s             [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0665) fsanyfq 0.1207 gap +0.0542
+      R17 c:vn60 30 s            [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0176) fsanyfq 0.1277 gap +0.1101
+      R17 c:vn100 8 s            [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0800) fsanyfq 0.1321 gap +0.0521
+      R17 c:vn100 30 s           [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0212) fsanyfq 0.1308 gap +0.1096
+      R18 e:udistz               [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0148) fsanyfq 0.1168 gap +0.1020
+      R18 e:un100                [TCP+UDP users] fsanyfq in W: NO  best ppsaclc (0.0508) fsanyfq 0.1170 gap +0.0662
+      R18 e:un300                [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1175) fsanyfq 0.1175 gap +0.0000
+      R18 e:un500                [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1177) fsanyfq 0.1177 gap +0.0000
+      R18 e:un1000               [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.1181) fsanyfq 0.1181 gap +0.0000
+      R18 e:vdistz               [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0543) fsanyfq 0.1191 gap +0.0648
+      R18 e:vn100                [all-UDP users] fsanyfq in W: NO  best ppsaclc (0.0817) fsanyfq 0.1309 gap +0.0493
+      R18 e:vn300                [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1497) fsanyfq 0.1497 gap +0.0000
+      R18 e:vn500                [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1518) fsanyfq 0.1518 gap +0.0000
+      R18 e:vn1000               [all-UDP users] fsanyfq in W: yes best fsanyfq (0.1556) fsanyfq 0.1556 gap +0.0000
+      R18 m:wdistz               [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0093) fsanyfq 0.0093 gap +0.0000
+      R18 m:wn100                [all-UDP users] fsanyfq in W: yes best fsanyfq (0.0212) fsanyfq 0.0212 gap +0.0000
+      R18 m:xdistz               [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0013) fsanyfq 0.0013 gap +0.0000
+      R18 m:xn100                [TCP+UDP users] fsanyfq in W: yes best fsanyfq (0.0033) fsanyfq 0.0033 gap +0.0000
+   => registered: FAILS; capped w=0.5 s: FAILS; capped w=1 s: FAILS; capped w=2 s: FAILS; capped w=4 s: FAILS
+
+[C2b] CLAIM: Host-fair queueing behind the rule costs at most 0.009 CDR in 22 floods.
+   sets: the 22 floods of R14-7 (campaign 14 G-T and G-S: u/v x distz,dist,oog40,split15 x 8/30 s [16] + w dist,oog40,ood7,dists,oog40s,ood7s at 8 s [6]); contrast fsanyfq - fsany
+   criterion for HOLDS: max over the 22 of the mean paired difference <= 0.0095 (i.e. rounds to <= 0.009)
+   REGISTERED result: max mean cost +0.0085 at s:wood7 8 s (upper CI +0.0105); 22 floods; upper bound <= +0.02 in 22 of 22  -> HOLDS
+      t:udistz 8 s         fsanyfq - fsany -0.0028 [-0.0038, -0.0019]
+      t:udistz 30 s        fsanyfq - fsany -0.0007 [-0.0010, -0.0005]
+      t:udist 8 s          fsanyfq - fsany -0.0008 [-0.0013, -0.0002]
+      t:udist 30 s         fsanyfq - fsany -0.0002 [-0.0004, -0.0001]
+      t:uoog40 8 s         fsanyfq - fsany -0.0026 [-0.0032, -0.0020]
+      t:uoog40 30 s        fsanyfq - fsany -0.0007 [-0.0009, -0.0005]
+      t:usplit15 8 s       fsanyfq - fsany -0.0024 [-0.0033, -0.0015]
+      t:usplit15 30 s      fsanyfq - fsany -0.0006 [-0.0009, -0.0004]
+      t:vdistz 8 s         fsanyfq - fsany -0.0182 [-0.0225, -0.0139]
+      t:vdistz 30 s        fsanyfq - fsany -0.0049 [-0.0061, -0.0037]
+      t:vdist 8 s          fsanyfq - fsany -0.0072 [-0.0119, -0.0025]
+      t:vdist 30 s         fsanyfq - fsany -0.0019 [-0.0032, -0.0007]
+      t:voog40 8 s         fsanyfq - fsany -0.0119 [-0.0145, -0.0092]
+      t:voog40 30 s        fsanyfq - fsany -0.0032 [-0.0039, -0.0025]
+      t:vsplit15 8 s       fsanyfq - fsany -0.0177 [-0.0233, -0.0122]
+      t:vsplit15 30 s      fsanyfq - fsany -0.0047 [-0.0062, -0.0033]
+      s:wdist 8 s          fsanyfq - fsany -0.0060 [-0.0098, -0.0022]
+      s:woog40 8 s         fsanyfq - fsany -0.0091 [-0.0121, -0.0061]
+      s:wood7 8 s          fsanyfq - fsany +0.0085 [+0.0065, +0.0105]
+      s:wdists 8 s         fsanyfq - fsany -0.5457 [-0.5533, -0.5382]
+      s:woog40s 8 s        fsanyfq - fsany -0.2552 [-0.2602, -0.2502]
+      s:wood7s 8 s         fsanyfq - fsany -0.0598 [-0.0631, -0.0565]
+   CAPPED W=0.5 S result: max mean cost -0.0046 at t:udistz 30 s (upper CI -0.0036); 22 floods; upper bound <= +0.02 in 22 of 22  -> HOLDS
+      t:udistz 8 s         fsanyfq - fsany -0.0174 [-0.0215, -0.0134]
+      t:udistz 30 s        fsanyfq - fsany -0.0046 [-0.0057, -0.0036]
+      t:udist 8 s          fsanyfq - fsany -0.0344 [-0.0421, -0.0267]
+      t:udist 30 s         fsanyfq - fsany -0.0092 [-0.0112, -0.0071]
+      t:uoog40 8 s         fsanyfq - fsany -0.0475 [-0.0528, -0.0421]
+      t:uoog40 30 s        fsanyfq - fsany -0.0126 [-0.0140, -0.0112]
+      t:usplit15 8 s       fsanyfq - fsany -0.0463 [-0.0553, -0.0373]
+      t:usplit15 30 s      fsanyfq - fsany -0.0124 [-0.0148, -0.0099]
+      t:vdistz 8 s         fsanyfq - fsany -0.0203 [-0.0241, -0.0164]
+      t:vdistz 30 s        fsanyfq - fsany -0.0055 [-0.0065, -0.0044]
+      t:vdist 8 s          fsanyfq - fsany -0.0352 [-0.0428, -0.0276]
+      t:vdist 30 s         fsanyfq - fsany -0.0095 [-0.0115, -0.0074]
+      t:voog40 8 s         fsanyfq - fsany -0.0445 [-0.0498, -0.0392]
+      t:voog40 30 s        fsanyfq - fsany -0.0120 [-0.0134, -0.0106]
+      t:vsplit15 8 s       fsanyfq - fsany -0.0501 [-0.0583, -0.0419]
+      t:vsplit15 30 s      fsanyfq - fsany -0.0135 [-0.0156, -0.0113]
+      s:wdist 8 s          fsanyfq - fsany -0.0317 [-0.0385, -0.0250]
+      s:woog40 8 s         fsanyfq - fsany -0.0343 [-0.0424, -0.0263]
+      s:wood7 8 s          fsanyfq - fsany -0.0187 [-0.0224, -0.0150]
+      s:wdists 8 s         fsanyfq - fsany -0.5454 [-0.5529, -0.5379]
+      s:woog40s 8 s        fsanyfq - fsany -0.2552 [-0.2602, -0.2501]
+      s:wood7s 8 s         fsanyfq - fsany -0.0598 [-0.0631, -0.0565]
+   CAPPED W=1 S result: max mean cost -0.0028 at t:udistz 30 s (upper CI -0.0019); 22 floods; upper bound <= +0.02 in 22 of 22  -> HOLDS
+      t:udistz 8 s         fsanyfq - fsany -0.0105 [-0.0137, -0.0072]
+      t:udistz 30 s        fsanyfq - fsany -0.0028 [-0.0036, -0.0019]
+      t:udist 8 s          fsanyfq - fsany -0.0233 [-0.0278, -0.0189]
+      t:udist 30 s         fsanyfq - fsany -0.0062 [-0.0074, -0.0050]
+      t:uoog40 8 s         fsanyfq - fsany -0.0323 [-0.0359, -0.0287]
+      t:uoog40 30 s        fsanyfq - fsany -0.0086 [-0.0095, -0.0077]
+      t:usplit15 8 s       fsanyfq - fsany -0.0330 [-0.0392, -0.0269]
+      t:usplit15 30 s      fsanyfq - fsany -0.0088 [-0.0105, -0.0072]
+      t:vdistz 8 s         fsanyfq - fsany -0.0183 [-0.0226, -0.0139]
+      t:vdistz 30 s        fsanyfq - fsany -0.0049 [-0.0061, -0.0037]
+      t:vdist 8 s          fsanyfq - fsany -0.0248 [-0.0295, -0.0202]
+      t:vdist 30 s         fsanyfq - fsany -0.0067 [-0.0079, -0.0054]
+      t:voog40 8 s         fsanyfq - fsany -0.0315 [-0.0350, -0.0280]
+      t:voog40 30 s        fsanyfq - fsany -0.0085 [-0.0094, -0.0076]
+      t:vsplit15 8 s       fsanyfq - fsany -0.0372 [-0.0433, -0.0311]
+      t:vsplit15 30 s      fsanyfq - fsany -0.0100 [-0.0116, -0.0084]
+      s:wdist 8 s          fsanyfq - fsany -0.0229 [-0.0271, -0.0188]
+      s:woog40 8 s         fsanyfq - fsany -0.0246 [-0.0303, -0.0189]
+      s:wood7 8 s          fsanyfq - fsany -0.0066 [-0.0081, -0.0050]
+      s:wdists 8 s         fsanyfq - fsany -0.5456 [-0.5531, -0.5381]
+      s:woog40s 8 s        fsanyfq - fsany -0.2552 [-0.2602, -0.2502]
+      s:wood7s 8 s         fsanyfq - fsany -0.0598 [-0.0631, -0.0565]
+   CAPPED W=2 S result: max mean cost +0.0078 at s:wood7 8 s (upper CI +0.0097); 22 floods; upper bound <= +0.02 in 22 of 22  -> HOLDS
+      t:udistz 8 s         fsanyfq - fsany -0.0028 [-0.0038, -0.0019]
+      t:udistz 30 s        fsanyfq - fsany -0.0007 [-0.0010, -0.0005]
+      t:udist 8 s          fsanyfq - fsany -0.0063 [-0.0110, -0.0015]
+      t:udist 30 s         fsanyfq - fsany -0.0017 [-0.0030, -0.0004]
+      t:uoog40 8 s         fsanyfq - fsany -0.0135 [-0.0170, -0.0100]
+      t:uoog40 30 s        fsanyfq - fsany -0.0036 [-0.0046, -0.0027]
+      t:usplit15 8 s       fsanyfq - fsany -0.0115 [-0.0157, -0.0073]
+      t:usplit15 30 s      fsanyfq - fsany -0.0031 [-0.0042, -0.0019]
+      t:vdistz 8 s         fsanyfq - fsany -0.0182 [-0.0225, -0.0139]
+      t:vdistz 30 s        fsanyfq - fsany -0.0049 [-0.0061, -0.0037]
+      t:vdist 8 s          fsanyfq - fsany -0.0084 [-0.0143, -0.0025]
+      t:vdist 30 s         fsanyfq - fsany -0.0022 [-0.0038, -0.0007]
+      t:voog40 8 s         fsanyfq - fsany -0.0137 [-0.0166, -0.0107]
+      t:voog40 30 s        fsanyfq - fsany -0.0037 [-0.0045, -0.0029]
+      t:vsplit15 8 s       fsanyfq - fsany -0.0188 [-0.0246, -0.0131]
+      t:vsplit15 30 s      fsanyfq - fsany -0.0050 [-0.0065, -0.0036]
+      s:wdist 8 s          fsanyfq - fsany -0.0065 [-0.0110, -0.0019]
+      s:woog40 8 s         fsanyfq - fsany -0.0101 [-0.0135, -0.0067]
+      s:wood7 8 s          fsanyfq - fsany +0.0078 [+0.0058, +0.0097]
+      s:wdists 8 s         fsanyfq - fsany -0.5457 [-0.5533, -0.5382]
+      s:woog40s 8 s        fsanyfq - fsany -0.2552 [-0.2602, -0.2502]
+      s:wood7s 8 s         fsanyfq - fsany -0.0598 [-0.0631, -0.0565]
+   CAPPED W=4 S result: max mean cost +0.0078 at s:wood7 8 s (upper CI +0.0097); 22 floods; upper bound <= +0.02 in 22 of 22  -> HOLDS
+      t:udistz 8 s         fsanyfq - fsany -0.0028 [-0.0038, -0.0019]
+      t:udistz 30 s        fsanyfq - fsany -0.0007 [-0.0010, -0.0005]
+      t:udist 8 s          fsanyfq - fsany -0.0008 [-0.0013, -0.0002]
+      t:udist 30 s         fsanyfq - fsany -0.0002 [-0.0004, -0.0001]
+      t:uoog40 8 s         fsanyfq - fsany -0.0147 [-0.0186, -0.0109]
+      t:uoog40 30 s        fsanyfq - fsany -0.0040 [-0.0050, -0.0029]
+      t:usplit15 8 s       fsanyfq - fsany -0.0100 [-0.0144, -0.0056]
+      t:usplit15 30 s      fsanyfq - fsany -0.0027 [-0.0039, -0.0015]
+      t:vdistz 8 s         fsanyfq - fsany -0.0182 [-0.0225, -0.0139]
+      t:vdistz 30 s        fsanyfq - fsany -0.0049 [-0.0061, -0.0037]
+      t:vdist 8 s          fsanyfq - fsany -0.0072 [-0.0119, -0.0025]
+      t:vdist 30 s         fsanyfq - fsany -0.0019 [-0.0032, -0.0007]
+      t:voog40 8 s         fsanyfq - fsany -0.0134 [-0.0166, -0.0101]
+      t:voog40 30 s        fsanyfq - fsany -0.0036 [-0.0045, -0.0027]
+      t:vsplit15 8 s       fsanyfq - fsany -0.0179 [-0.0241, -0.0118]
+      t:vsplit15 30 s      fsanyfq - fsany -0.0048 [-0.0063, -0.0032]
+      s:wdist 8 s          fsanyfq - fsany -0.0060 [-0.0098, -0.0022]
+      s:woog40 8 s         fsanyfq - fsany -0.0098 [-0.0134, -0.0063]
+      s:wood7 8 s          fsanyfq - fsany +0.0078 [+0.0058, +0.0097]
+      s:wdists 8 s         fsanyfq - fsany -0.5457 [-0.5533, -0.5382]
+      s:woog40s 8 s        fsanyfq - fsany -0.2552 [-0.2602, -0.2502]
+      s:wood7s 8 s         fsanyfq - fsany -0.0598 [-0.0631, -0.0565]
+   => registered: HOLDS; capped w=0.5 s: HOLDS; capped w=1 s: HOLDS; capped w=2 s: HOLDS; capped w=4 s: HOLDS
+
+[C2c-1] CLAIM: FS-any+FQ-host moves by at most 0.005 CDR when decisions take effect 10 s late.
+   sets: campaign 14 group l, 80 TCP+UDP users, 30 s attacks: udist, uoog40, usplit15; fsanyfq_d10 - fsanyfq_d0
+   criterion for HOLDS: max of the three mean differences <= 0.0055 (rounds to <= 0.005)
+   REGISTERED result: max over 3 floods of (d10 - d0) = +0.0053  -> HOLDS
+      udist 30 s fsanyfq d10 - d0 +0.0037 [+0.0029, +0.0045]   (d5 - d0 +0.0007 [+0.0005, +0.0009]);  CDR d0 0.0000 d10 0.0037
+      uoog40 30 s fsanyfq d10 - d0 +0.0053 [+0.0040, +0.0066]   (d5 - d0 +0.0007 [+0.0004, +0.0009]);  CDR d0 0.0001 d10 0.0054
+      usplit15 30 s fsanyfq d10 - d0 +0.0022 [+0.0014, +0.0030]   (d5 - d0 +0.0003 [+0.0001, +0.0004]);  CDR d0 0.0000 d10 0.0022
+   CAPPED W=0.5 S result: max over 3 floods of (d10 - d0) = +0.0302  -> FAILS
+      udist 30 s fsanyfq d10 - d0 +0.0248 [+0.0229, +0.0268]   (d5 - d0 +0.0142 [+0.0126, +0.0158]);  CDR d0 0.0014 d10 0.0262
+      uoog40 30 s fsanyfq d10 - d0 +0.0302 [+0.0275, +0.0330]   (d5 - d0 +0.0165 [+0.0149, +0.0182]);  CDR d0 0.0033 d10 0.0335
+      usplit15 30 s fsanyfq d10 - d0 +0.0061 [+0.0053, +0.0070]   (d5 - d0 +0.0030 [+0.0026, +0.0034]);  CDR d0 0.0015 d10 0.0076
+   CAPPED W=1 S result: max over 3 floods of (d10 - d0) = +0.0296  -> FAILS
+      udist 30 s fsanyfq d10 - d0 +0.0234 [+0.0214, +0.0253]   (d5 - d0 +0.0140 [+0.0124, +0.0156]);  CDR d0 0.0013 d10 0.0246
+      uoog40 30 s fsanyfq d10 - d0 +0.0296 [+0.0268, +0.0323]   (d5 - d0 +0.0163 [+0.0146, +0.0179]);  CDR d0 0.0031 d10 0.0327
+      usplit15 30 s fsanyfq d10 - d0 +0.0055 [+0.0047, +0.0063]   (d5 - d0 +0.0026 [+0.0023, +0.0030]);  CDR d0 0.0014 d10 0.0069
+   CAPPED W=2 S result: max over 3 floods of (d10 - d0) = +0.0287  -> FAILS
+      udist 30 s fsanyfq d10 - d0 +0.0216 [+0.0197, +0.0235]   (d5 - d0 +0.0130 [+0.0116, +0.0144]);  CDR d0 0.0002 d10 0.0218
+      uoog40 30 s fsanyfq d10 - d0 +0.0287 [+0.0262, +0.0313]   (d5 - d0 +0.0181 [+0.0162, +0.0199]);  CDR d0 0.0008 d10 0.0295
+      usplit15 30 s fsanyfq d10 - d0 +0.0049 [+0.0042, +0.0057]   (d5 - d0 +0.0024 [+0.0020, +0.0028]);  CDR d0 0.0011 d10 0.0060
+   CAPPED W=4 S result: max over 3 floods of (d10 - d0) = +0.0288  -> FAILS
+      udist 30 s fsanyfq d10 - d0 +0.0195 [+0.0174, +0.0216]   (d5 - d0 +0.0093 [+0.0083, +0.0102]);  CDR d0 0.0000 d10 0.0195
+      uoog40 30 s fsanyfq d10 - d0 +0.0288 [+0.0261, +0.0314]   (d5 - d0 +0.0181 [+0.0161, +0.0201]);  CDR d0 0.0001 d10 0.0289
+      usplit15 30 s fsanyfq d10 - d0 +0.0045 [+0.0039, +0.0051]   (d5 - d0 +0.0027 [+0.0023, +0.0030]);  CDR d0 0.0007 d10 0.0052
+   => registered: HOLDS; capped w=0.5 s: FAILS; capped w=1 s: FAILS; capped w=2 s: FAILS; capped w=4 s: FAILS   <== VERDICT CHANGES WITH THE BIN WIDTH
+
+[C2c-2] CLAIM: Each single detector-driven design loses 0.17 to 0.51 on floods it otherwise stops (10 windows of latency).
+   sets: campaign 14 group l, 80 TCP+UDP users, 30 s: designs fsany, pablip (Two-level), aggsig (Policer-sig) x udist, uoog40, usplit15; pairs kept where the design stops the flood at d0 (uncapped d0 CDR < 0.05; selection fixed from the uncapped data, same pairs under both metrics)
+   criterion for HOLDS: all kept pairs lose between 0.165 and 0.515 (the quoted 0.17 and 0.51 at 2 dp)
+   REGISTERED result: 6 (design, flood) pairs; loss at 10 windows ranges 0.1682 (fsany usplit15) to 0.5096 (aggsig udist)  -> HOLDS
+      fsany   udist     d0 CDR (uncapped) 0.0002 stops the flood: d10 - d0 +0.2317 [+0.2224, +0.2409]
+      fsany   uoog40    d0 CDR (uncapped) 0.0008 stops the flood: d10 - d0 +0.1713 [+0.1650, +0.1776]
+      fsany   usplit15  d0 CDR (uncapped) 0.0007 stops the flood: d10 - d0 +0.1682 [+0.1607, +0.1758]
+      pablip  udist     d0 CDR (uncapped) 0.0059 stops the flood: d10 - d0 +0.2547 [+0.2450, +0.2644]
+      pablip  uoog40    d0 CDR (uncapped) 0.4791 does not stop it (excluded): d10 - d0 +0.1589 [+0.1459, +0.1720]
+      pablip  usplit15  d0 CDR (uncapped) 0.0052 stops the flood: d10 - d0 +0.1793 [+0.1714, +0.1873]
+      aggsig  udist     d0 CDR (uncapped) 0.0254 stops the flood: d10 - d0 +0.5096 [+0.4988, +0.5205]
+      aggsig  uoog40    d0 CDR (uncapped) 0.7429 does not stop it (excluded): d10 - d0 +0.0232 [+0.0194, +0.0269]
+      aggsig  usplit15  d0 CDR (uncapped) 0.7379 does not stop it (excluded): d10 - d0 +0.0271 [+0.0209, +0.0333]
+   CAPPED W=0.5 S result: 6 (design, flood) pairs; loss at 10 windows ranges 0.2721 (pablip usplit15) to 0.5104 (aggsig udist)  -> HOLDS
+      fsany   udist     d0 CDR (uncapped) 0.0002 stops the flood: d10 - d0 +0.3268 [+0.3200, +0.3336]
+      fsany   uoog40    d0 CDR (uncapped) 0.0008 stops the flood: d10 - d0 +0.2829 [+0.2782, +0.2876]
+      fsany   usplit15  d0 CDR (uncapped) 0.0007 stops the flood: d10 - d0 +0.2829 [+0.2778, +0.2879]
+      pablip  udist     d0 CDR (uncapped) 0.0059 stops the flood: d10 - d0 +0.3168 [+0.3104, +0.3231]
+      pablip  uoog40    d0 CDR (uncapped) 0.4791 does not stop it (excluded): d10 - d0 +0.1586 [+0.1456, +0.1717]
+      pablip  usplit15  d0 CDR (uncapped) 0.0052 stops the flood: d10 - d0 +0.2721 [+0.2655, +0.2787]
+      aggsig  udist     d0 CDR (uncapped) 0.0254 stops the flood: d10 - d0 +0.5104 [+0.5020, +0.5189]
+      aggsig  uoog40    d0 CDR (uncapped) 0.7429 does not stop it (excluded): d10 - d0 +0.0232 [+0.0194, +0.0269]
+      aggsig  usplit15  d0 CDR (uncapped) 0.7379 does not stop it (excluded): d10 - d0 +0.0271 [+0.0209, +0.0333]
+   CAPPED W=1 S result: 6 (design, flood) pairs; loss at 10 windows ranges 0.2748 (fsany usplit15) to 0.5093 (aggsig udist)  -> HOLDS
+      fsany   udist     d0 CDR (uncapped) 0.0002 stops the flood: d10 - d0 +0.3141 [+0.3079, +0.3203]
+      fsany   uoog40    d0 CDR (uncapped) 0.0008 stops the flood: d10 - d0 +0.2757 [+0.2708, +0.2806]
+      fsany   usplit15  d0 CDR (uncapped) 0.0007 stops the flood: d10 - d0 +0.2748 [+0.2696, +0.2800]
+      pablip  udist     d0 CDR (uncapped) 0.0059 stops the flood: d10 - d0 +0.3185 [+0.3123, +0.3247]
+      pablip  uoog40    d0 CDR (uncapped) 0.4791 does not stop it (excluded): d10 - d0 +0.1587 [+0.1456, +0.1717]
+      pablip  usplit15  d0 CDR (uncapped) 0.0052 stops the flood: d10 - d0 +0.2758 [+0.2692, +0.2825]
+      aggsig  udist     d0 CDR (uncapped) 0.0254 stops the flood: d10 - d0 +0.5093 [+0.5006, +0.5180]
+      aggsig  uoog40    d0 CDR (uncapped) 0.7429 does not stop it (excluded): d10 - d0 +0.0232 [+0.0194, +0.0269]
+      aggsig  usplit15  d0 CDR (uncapped) 0.7379 does not stop it (excluded): d10 - d0 +0.0271 [+0.0209, +0.0333]
+   CAPPED W=2 S result: 6 (design, flood) pairs; loss at 10 windows ranges 0.2781 (fsany usplit15) to 0.5072 (aggsig udist)  -> HOLDS
+      fsany   udist     d0 CDR (uncapped) 0.0002 stops the flood: d10 - d0 +0.3153 [+0.3085, +0.3221]
+      fsany   uoog40    d0 CDR (uncapped) 0.0008 stops the flood: d10 - d0 +0.2797 [+0.2744, +0.2851]
+      fsany   usplit15  d0 CDR (uncapped) 0.0007 stops the flood: d10 - d0 +0.2781 [+0.2722, +0.2839]
+      pablip  udist     d0 CDR (uncapped) 0.0059 stops the flood: d10 - d0 +0.3156 [+0.3099, +0.3213]
+      pablip  uoog40    d0 CDR (uncapped) 0.4791 does not stop it (excluded): d10 - d0 +0.1589 [+0.1459, +0.1720]
+      pablip  usplit15  d0 CDR (uncapped) 0.0052 stops the flood: d10 - d0 +0.2820 [+0.2761, +0.2878]
+      aggsig  udist     d0 CDR (uncapped) 0.0254 stops the flood: d10 - d0 +0.5072 [+0.4977, +0.5166]
+      aggsig  uoog40    d0 CDR (uncapped) 0.7429 does not stop it (excluded): d10 - d0 +0.0232 [+0.0194, +0.0269]
+      aggsig  usplit15  d0 CDR (uncapped) 0.7379 does not stop it (excluded): d10 - d0 +0.0271 [+0.0209, +0.0333]
+   CAPPED W=4 S result: 6 (design, flood) pairs; loss at 10 windows ranges 0.2546 (pablip usplit15) to 0.5089 (aggsig udist)  -> HOLDS
+      fsany   udist     d0 CDR (uncapped) 0.0002 stops the flood: d10 - d0 +0.3095 [+0.3036, +0.3154]
+      fsany   uoog40    d0 CDR (uncapped) 0.0008 stops the flood: d10 - d0 +0.2546 [+0.2503, +0.2589]
+      fsany   usplit15  d0 CDR (uncapped) 0.0007 stops the flood: d10 - d0 +0.2573 [+0.2518, +0.2627]
+      pablip  udist     d0 CDR (uncapped) 0.0059 stops the flood: d10 - d0 +0.3285 [+0.3233, +0.3337]
+      pablip  uoog40    d0 CDR (uncapped) 0.4791 does not stop it (excluded): d10 - d0 +0.1589 [+0.1459, +0.1720]
+      pablip  usplit15  d0 CDR (uncapped) 0.0052 stops the flood: d10 - d0 +0.2546 [+0.2466, +0.2626]
+      aggsig  udist     d0 CDR (uncapped) 0.0254 stops the flood: d10 - d0 +0.5089 [+0.4989, +0.5189]
+      aggsig  uoog40    d0 CDR (uncapped) 0.7429 does not stop it (excluded): d10 - d0 +0.0232 [+0.0194, +0.0269]
+      aggsig  usplit15  d0 CDR (uncapped) 0.7379 does not stop it (excluded): d10 - d0 +0.0271 [+0.0209, +0.0333]
+   => registered: HOLDS; capped w=0.5 s: HOLDS; capped w=1 s: HOLDS; capped w=2 s: HOLDS; capped w=4 s: HOLDS
+
+[C2d-a] CLAIM: When attackers copy the users' sizes (attackSizeMix) the rule falls close to the undefended level in all nine floods (in the winning set in none).
+   sets: 9 floods: C13 mdists, moog40s, msplit15s, mevades, mood7s, mood8s (TCP+UDP, mixed sizes) + C14 wdists, woog40s, wood7s (all-UDP, mixed sizes); fsany vs None
+   criterion for HOLDS: fsany outside W_s^0.02 in all nine AND fsany CDR >= 0.5 x None's CDR in each (my operationalisation of 'close to the undefended level'; the paper quotes 0.36 to 0.81)
+   REGISTERED result: fsany in W on 0 of 9; fsany CDR 0.363 to 0.809; min fsany/None ratio 0.890  -> HOLDS
+      R13 r13:mdists           fsany CDR 0.8087  None CDR 0.8157  ratio 0.991  fsany in W: no (best fsanyfq)
+      R13 r13:moog40s          fsany CDR 0.5436  None CDR 0.5587  ratio 0.973  fsany in W: no (best fsanyfq)
+      R13 r13:msplit15s        fsany CDR 0.5211  None CDR 0.5544  ratio 0.940  fsany in W: no (best fsanyfq)
+      R13 r13:mevades          fsany CDR 0.5041  None CDR 0.5662  ratio 0.890  fsany in W: no (best hl1)
+      R13 r13:mood7s           fsany CDR 0.5467  None CDR 0.5565  ratio 0.982  fsany in W: no (best fsanyfq)
+      R13 r13:mood8s           fsany CDR 0.5475  None CDR 0.5541  ratio 0.988  fsany in W: no (best fsanyfq)
+      R14 s:wdists 8 s         fsany CDR 0.6372  None CDR 0.6506  ratio 0.979  fsany in W: no (best fqhost)
+      R14 s:woog40s 8 s        fsany CDR 0.3629  None CDR 0.3743  ratio 0.970  fsany in W: no (best fqhost)
+      R14 s:wood7s 8 s         fsany CDR 0.3712  None CDR 0.3740  ratio 0.993  fsany in W: no (best fqhost)
+   CAPPED W=0.5 S result: fsany in W on 0 of 9; fsany CDR 0.363 to 0.809; min fsany/None ratio 0.890  -> HOLDS
+      R13 r13:mdists           fsany CDR 0.8087  None CDR 0.8157  ratio 0.991  fsany in W: no (best fsanyfq)
+      R13 r13:moog40s          fsany CDR 0.5436  None CDR 0.5587  ratio 0.973  fsany in W: no (best fsanyfq)
+      R13 r13:msplit15s        fsany CDR 0.5211  None CDR 0.5544  ratio 0.940  fsany in W: no (best fqhost)
+      R13 r13:mevades          fsany CDR 0.5042  None CDR 0.5662  ratio 0.890  fsany in W: no (best hl1)
+      R13 r13:mood7s           fsany CDR 0.5467  None CDR 0.5565  ratio 0.982  fsany in W: no (best fsanyfq)
+      R13 r13:mood8s           fsany CDR 0.5475  None CDR 0.5541  ratio 0.988  fsany in W: no (best fsanyfq)
+      R14 s:wdists 8 s         fsany CDR 0.6372  None CDR 0.6506  ratio 0.979  fsany in W: no (best fqhost)
+      R14 s:woog40s 8 s        fsany CDR 0.3629  None CDR 0.3743  ratio 0.970  fsany in W: no (best fqhost)
+      R14 s:wood7s 8 s         fsany CDR 0.3712  None CDR 0.3740  ratio 0.993  fsany in W: no (best fqhost)
+   CAPPED W=1 S result: fsany in W on 0 of 9; fsany CDR 0.363 to 0.809; min fsany/None ratio 0.890  -> HOLDS
+      R13 r13:mdists           fsany CDR 0.8087  None CDR 0.8157  ratio 0.991  fsany in W: no (best fsanyfq)
+      R13 r13:moog40s          fsany CDR 0.5436  None CDR 0.5587  ratio 0.973  fsany in W: no (best fsanyfq)
+      R13 r13:msplit15s        fsany CDR 0.5211  None CDR 0.5544  ratio 0.940  fsany in W: no (best fqhost)
+      R13 r13:mevades          fsany CDR 0.5041  None CDR 0.5662  ratio 0.890  fsany in W: no (best hl1)
+      R13 r13:mood7s           fsany CDR 0.5467  None CDR 0.5565  ratio 0.982  fsany in W: no (best fsanyfq)
+      R13 r13:mood8s           fsany CDR 0.5475  None CDR 0.5541  ratio 0.988  fsany in W: no (best fsanyfq)
+      R14 s:wdists 8 s         fsany CDR 0.6372  None CDR 0.6506  ratio 0.979  fsany in W: no (best fqhost)
+      R14 s:woog40s 8 s        fsany CDR 0.3629  None CDR 0.3743  ratio 0.970  fsany in W: no (best fqhost)
+      R14 s:wood7s 8 s         fsany CDR 0.3712  None CDR 0.3740  ratio 0.993  fsany in W: no (best fqhost)
+   CAPPED W=2 S result: fsany in W on 0 of 9; fsany CDR 0.363 to 0.809; min fsany/None ratio 0.890  -> HOLDS
+      R13 r13:mdists           fsany CDR 0.8087  None CDR 0.8157  ratio 0.991  fsany in W: no (best fsanyfq)
+      R13 r13:moog40s          fsany CDR 0.5436  None CDR 0.5587  ratio 0.973  fsany in W: no (best fsanyfq)
+      R13 r13:msplit15s        fsany CDR 0.5211  None CDR 0.5544  ratio 0.940  fsany in W: no (best fsanyfq)
+      R13 r13:mevades          fsany CDR 0.5041  None CDR 0.5662  ratio 0.890  fsany in W: no (best hl1)
+      R13 r13:mood7s           fsany CDR 0.5467  None CDR 0.5565  ratio 0.982  fsany in W: no (best fsanyfq)
+      R13 r13:mood8s           fsany CDR 0.5475  None CDR 0.5541  ratio 0.988  fsany in W: no (best fsanyfq)
+      R14 s:wdists 8 s         fsany CDR 0.6372  None CDR 0.6506  ratio 0.979  fsany in W: no (best fqhost)
+      R14 s:woog40s 8 s        fsany CDR 0.3629  None CDR 0.3743  ratio 0.970  fsany in W: no (best fqhost)
+      R14 s:wood7s 8 s         fsany CDR 0.3712  None CDR 0.3740  ratio 0.993  fsany in W: no (best fqhost)
+   CAPPED W=4 S result: fsany in W on 0 of 9; fsany CDR 0.363 to 0.809; min fsany/None ratio 0.890  -> HOLDS
+      R13 r13:mdists           fsany CDR 0.8087  None CDR 0.8157  ratio 0.991  fsany in W: no (best fsanyfq)
+      R13 r13:moog40s          fsany CDR 0.5436  None CDR 0.5587  ratio 0.973  fsany in W: no (best fsanyfq)
+      R13 r13:msplit15s        fsany CDR 0.5211  None CDR 0.5544  ratio 0.940  fsany in W: no (best fsanyfq)
+      R13 r13:mevades          fsany CDR 0.5041  None CDR 0.5662  ratio 0.890  fsany in W: no (best hl1)
+      R13 r13:mood7s           fsany CDR 0.5467  None CDR 0.5565  ratio 0.982  fsany in W: no (best fsanyfq)
+      R13 r13:mood8s           fsany CDR 0.5475  None CDR 0.5541  ratio 0.988  fsany in W: no (best fsanyfq)
+      R14 s:wdists 8 s         fsany CDR 0.6372  None CDR 0.6506  ratio 0.979  fsany in W: no (best fqhost)
+      R14 s:woog40s 8 s        fsany CDR 0.3629  None CDR 0.3743  ratio 0.970  fsany in W: no (best fqhost)
+      R14 s:wood7s 8 s         fsany CDR 0.3712  None CDR 0.3740  ratio 0.993  fsany in W: no (best fqhost)
+   => registered: HOLDS; capped w=0.5 s: HOLDS; capped w=1 s: HOLDS; capped w=2 s: HOLDS; capped w=4 s: HOLDS
+
+[C2d-b] CLAIM: FQ-host is best or within 0.006 of the best in eight of the nine size-copying floods.
+   sets: same 9 floods; best = lowest mean CDR over the set's designs (incl. fsanyfq); gap = mean CDR(fqhost) - best
+   criterion for HOLDS: gap <= 0.006 (<= 0.0065 at 3 dp) in at least 8 of 9
+   REGISTERED result: FQ-host best or within 0.006 of best in 8 of 9; outside: R13 r13:mevades  -> HOLDS
+      R13 r13:mdists           best fsanyfq (0.0689) fqhost 0.0750 gap +0.0060 within 0.006
+      R13 r13:moog40s          best fsanyfq (0.0823) fqhost 0.0863 gap +0.0040 within 0.006
+      R13 r13:msplit15s        best fsanyfq (0.0137) fqhost 0.0138 gap +0.0001 within 0.006
+      R13 r13:mevades          best hl1 (0.0005) fqhost 0.0109 gap +0.0104 OUTSIDE
+      R13 r13:mood7s           best fsanyfq (0.2588) fqhost 0.2624 gap +0.0036 within 0.006
+      R13 r13:mood8s           best fsanyfq (0.4130) fqhost 0.4167 gap +0.0036 within 0.006
+      R14 s:wdists 8 s         best fqhost (0.0905) fqhost 0.0905 gap +0.0000 within 0.006
+      R14 s:woog40s 8 s        best fqhost (0.1058) fqhost 0.1058 gap +0.0000 within 0.006
+      R14 s:wood7s 8 s         best fqhost (0.3108) fqhost 0.3108 gap +0.0000 within 0.006
+   CAPPED W=0.5 S result: FQ-host best or within 0.006 of best in 8 of 9; outside: R13 r13:mevades  -> HOLDS
+      R13 r13:mdists           best fsanyfq (0.0720) fqhost 0.0778 gap +0.0058 within 0.006
+      R13 r13:moog40s          best fsanyfq (0.0838) fqhost 0.0877 gap +0.0039 within 0.006
+      R13 r13:msplit15s        best fqhost (0.0160) fqhost 0.0160 gap +0.0000 within 0.006
+      R13 r13:mevades          best hl1 (0.0010) fqhost 0.0121 gap +0.0111 OUTSIDE
+      R13 r13:mood7s           best fsanyfq (0.2588) fqhost 0.2624 gap +0.0036 within 0.006
+      R13 r13:mood8s           best fsanyfq (0.4130) fqhost 0.4167 gap +0.0036 within 0.006
+      R14 s:wdists 8 s         best fqhost (0.0909) fqhost 0.0909 gap +0.0000 within 0.006
+      R14 s:woog40s 8 s        best fqhost (0.1058) fqhost 0.1058 gap +0.0000 within 0.006
+      R14 s:wood7s 8 s         best fqhost (0.3108) fqhost 0.3108 gap +0.0000 within 0.006
+   CAPPED W=1 S result: FQ-host best or within 0.006 of best in 8 of 9; outside: R13 r13:mevades  -> HOLDS
+      R13 r13:mdists           best fsanyfq (0.0708) fqhost 0.0768 gap +0.0060 within 0.006
+      R13 r13:moog40s          best fsanyfq (0.0834) fqhost 0.0875 gap +0.0041 within 0.006
+      R13 r13:msplit15s        best fqhost (0.0151) fqhost 0.0151 gap +0.0000 within 0.006
+      R13 r13:mevades          best hl1 (0.0008) fqhost 0.0115 gap +0.0107 OUTSIDE
+      R13 r13:mood7s           best fsanyfq (0.2588) fqhost 0.2624 gap +0.0036 within 0.006
+      R13 r13:mood8s           best fsanyfq (0.4130) fqhost 0.4167 gap +0.0036 within 0.006
+      R14 s:wdists 8 s         best fqhost (0.0907) fqhost 0.0907 gap +0.0000 within 0.006
+      R14 s:woog40s 8 s        best fqhost (0.1058) fqhost 0.1058 gap +0.0000 within 0.006
+      R14 s:wood7s 8 s         best fqhost (0.3108) fqhost 0.3108 gap +0.0000 within 0.006
+   CAPPED W=2 S result: FQ-host best or within 0.006 of best in 8 of 9; outside: R13 r13:mevades  -> HOLDS
+      R13 r13:mdists           best fsanyfq (0.0693) fqhost 0.0751 gap +0.0058 within 0.006
+      R13 r13:moog40s          best fsanyfq (0.0823) fqhost 0.0863 gap +0.0040 within 0.006
+      R13 r13:msplit15s        best fsanyfq (0.0140) fqhost 0.0140 gap +0.0000 within 0.006
+      R13 r13:mevades          best hl1 (0.0007) fqhost 0.0111 gap +0.0104 OUTSIDE
+      R13 r13:mood7s           best fsanyfq (0.2588) fqhost 0.2624 gap +0.0036 within 0.006
+      R13 r13:mood8s           best fsanyfq (0.4130) fqhost 0.4167 gap +0.0036 within 0.006
+      R14 s:wdists 8 s         best fqhost (0.0905) fqhost 0.0905 gap +0.0000 within 0.006
+      R14 s:woog40s 8 s        best fqhost (0.1058) fqhost 0.1058 gap +0.0000 within 0.006
+      R14 s:wood7s 8 s         best fqhost (0.3108) fqhost 0.3108 gap +0.0000 within 0.006
+   CAPPED W=4 S result: FQ-host best or within 0.006 of best in 8 of 9; outside: R13 r13:mevades  -> HOLDS
+      R13 r13:mdists           best fsanyfq (0.0689) fqhost 0.0750 gap +0.0060 within 0.006
+      R13 r13:moog40s          best fsanyfq (0.0823) fqhost 0.0863 gap +0.0040 within 0.006
+      R13 r13:msplit15s        best fsanyfq (0.0138) fqhost 0.0139 gap +0.0001 within 0.006
+      R13 r13:mevades          best hl1 (0.0006) fqhost 0.0109 gap +0.0103 OUTSIDE
+      R13 r13:mood7s           best fsanyfq (0.2588) fqhost 0.2624 gap +0.0036 within 0.006
+      R13 r13:mood8s           best fsanyfq (0.4130) fqhost 0.4167 gap +0.0036 within 0.006
+      R14 s:wdists 8 s         best fqhost (0.0905) fqhost 0.0905 gap +0.0000 within 0.006
+      R14 s:woog40s 8 s        best fqhost (0.1058) fqhost 0.1058 gap +0.0000 within 0.006
+      R14 s:wood7s 8 s         best fqhost (0.3108) fqhost 0.3108 gap +0.0000 within 0.006
+   => registered: HOLDS; capped w=0.5 s: HOLDS; capped w=1 s: HOLDS; capped w=2 s: HOLDS; capped w=4 s: HOLDS
+
+[C3] CLAIM: The calibrated per-source threshold (thrppsc, 82 pps; identical twin ppsaclc) is in the winning set in 19 of 20 settings (30 to 300 hosts copying a service's size).
+   sets: 20 sets: C17 c-group u/v x distz,n60,n100 x 8/30 s (12), x:Udistz3, x:Vdistz3, C18 e: udistz, un100, un300, vdistz, vn100, vn300
+   criterion for HOLDS: thrppsc or ppsaclc in W_s^0.02 in at least 19 of the 20
+   REGISTERED result: in W_s^0.02 in 19 of 20 (TCP+UDP users: 10/10; all-UDP users: 9/10); outside: R18 e:vn300  -> HOLDS
+      R17 c:udistz 8 s       [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0117) W={ppsaclc, thrppsc, pablip, thrpps}
+      R17 c:udistz 30 s      [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0029) W={ppsaclc, thrppsc, thrpps, pablip}
+      R17 c:un60 8 s         [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0136) W={ppsaclc, thrppsc}
+      R17 c:un60 30 s        [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0031) W={ppsaclc, thrppsc, pablip}
+      R17 c:un100 8 s        [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0178) W={ppsaclc, thrppsc}
+      R17 c:un100 30 s       [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0039) W={ppsaclc, thrppsc, pablip}
+      R17 c:vdistz 8 s       [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0599) W={ppsaclc, thrppsc}
+      R17 c:vdistz 30 s      [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0159) W={ppsaclc, thrppsc}
+      R17 c:vn60 8 s         [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0665) W={ppsaclc, thrppsc}
+      R17 c:vn60 30 s        [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0176) W={ppsaclc, thrppsc}
+      R17 c:vn100 8 s        [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0800) W={ppsaclc, thrppsc}
+      R17 c:vn100 30 s       [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0212) W={ppsaclc, thrppsc}
+      R17 x:Udistz3 8 s      [TCP+UDP users] thrppsc in W: yes ppsaclc in W: no  best thrppsc (0.0111) W={thrppsc, pablip}
+      R17 x:Vdistz3 8 s      [all-UDP users] thrppsc in W: yes ppsaclc in W: no  best thrppsc (0.0526) W={thrppsc}
+      R18 e:udistz           [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0108) W={ppsaclc, thrppsc, pablip}
+      R18 e:un100            [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0176) W={ppsaclc, thrppsc}
+      R18 e:un300            [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0420) W={ppsaclc, thrppsc}
+      R18 e:vdistz           [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0543) W={ppsaclc, thrppsc}
+      R18 e:vn100            [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0817) W={ppsaclc, thrppsc}
+      R18 e:vn300            [all-UDP users] thrppsc in W: no  ppsaclc in W: no  best fsanyfq (0.1497) W={fsanyfq}
+   CAPPED W=0.5 S result: in W_s^0.02 in 14 of 20 (TCP+UDP users: 5/10; all-UDP users: 9/10); outside: R17 c:udistz 8 s; R17 c:un100 8 s; R18 e:udistz; R18 e:un100; R18 e:un300; R18 e:vn300  -> FAILS
+      R17 c:udistz 8 s       [TCP+UDP users] thrppsc in W: no  ppsaclc in W: no  best fqhost (0.0713) W={fqhost}
+      R17 c:udistz 30 s      [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0296) W={ppsaclc, thrppsc}
+      R17 c:un60 8 s         [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best fsanyfq (0.1150) W={fsanyfq, ppsaclc, thrppsc}
+      R17 c:un60 30 s        [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0384) W={ppsaclc, thrppsc}
+      R17 c:un100 8 s        [TCP+UDP users] thrppsc in W: no  ppsaclc in W: no  best fsanyfq (0.1247) W={fsanyfq}
+      R17 c:un100 30 s       [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0496) W={ppsaclc, thrppsc}
+      R17 c:vdistz 8 s       [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0705) W={ppsaclc, thrppsc, fqhost}
+      R17 c:vdistz 30 s      [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0187) W={ppsaclc, thrppsc}
+      R17 c:vn60 8 s         [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0807) W={ppsaclc, thrppsc}
+      R17 c:vn60 30 s        [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0213) W={ppsaclc, thrppsc}
+      R17 c:vn100 8 s        [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0985) W={ppsaclc, thrppsc}
+      R17 c:vn100 30 s       [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0261) W={ppsaclc, thrppsc}
+      R17 x:Udistz3 8 s      [TCP+UDP users] thrppsc in W: yes ppsaclc in W: no  best thrppsc (0.0771) W={thrppsc}
+      R17 x:Vdistz3 8 s      [all-UDP users] thrppsc in W: yes ppsaclc in W: no  best thrppsc (0.0613) W={thrppsc}
+      R18 e:udistz           [TCP+UDP users] thrppsc in W: no  ppsaclc in W: no  best fqhost (0.0660) W={fqhost}
+      R18 e:un100            [TCP+UDP users] thrppsc in W: no  ppsaclc in W: no  best fsanyfq (0.1242) W={fsanyfq}
+      R18 e:un300            [TCP+UDP users] thrppsc in W: no  ppsaclc in W: no  best fsanyfq (0.1425) W={fsanyfq}
+      R18 e:vdistz           [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0647) W={ppsaclc, thrppsc}
+      R18 e:vn100            [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.1011) W={ppsaclc, thrppsc}
+      R18 e:vn300            [all-UDP users] thrppsc in W: no  ppsaclc in W: no  best fsanyfq (0.1502) W={fsanyfq}
+   CAPPED W=1 S result: in W_s^0.02 in 14 of 20 (TCP+UDP users: 5/10; all-UDP users: 9/10); outside: R17 c:udistz 8 s; R17 c:un100 8 s; R18 e:udistz; R18 e:un100; R18 e:un300; R18 e:vn300  -> FAILS
+      R17 c:udistz 8 s       [TCP+UDP users] thrppsc in W: no  ppsaclc in W: no  best fqhost (0.0698) W={fqhost}
+      R17 c:udistz 30 s      [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0277) W={ppsaclc, thrppsc}
+      R17 c:un60 8 s         [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.1102) W={ppsaclc, thrppsc, fsanyfq}
+      R17 c:un60 30 s        [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0357) W={ppsaclc, thrppsc}
+      R17 c:un100 8 s        [TCP+UDP users] thrppsc in W: no  ppsaclc in W: no  best fsanyfq (0.1148) W={fsanyfq}
+      R17 c:un100 30 s       [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0473) W={ppsaclc, thrppsc}
+      R17 c:vdistz 8 s       [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0700) W={ppsaclc, thrppsc, fqhost}
+      R17 c:vdistz 30 s      [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0186) W={ppsaclc, thrppsc}
+      R17 c:vn60 8 s         [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0784) W={ppsaclc, thrppsc}
+      R17 c:vn60 30 s        [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0207) W={ppsaclc, thrppsc}
+      R17 c:vn100 8 s        [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0972) W={ppsaclc, thrppsc}
+      R17 c:vn100 30 s       [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0257) W={ppsaclc, thrppsc}
+      R17 x:Udistz3 8 s      [TCP+UDP users] thrppsc in W: yes ppsaclc in W: no  best thrppsc (0.0744) W={thrppsc}
+      R17 x:Vdistz3 8 s      [all-UDP users] thrppsc in W: yes ppsaclc in W: no  best thrppsc (0.0612) W={thrppsc}
+      R18 e:udistz           [TCP+UDP users] thrppsc in W: no  ppsaclc in W: no  best fqhost (0.0646) W={fqhost}
+      R18 e:un100            [TCP+UDP users] thrppsc in W: no  ppsaclc in W: no  best fsanyfq (0.1175) W={fsanyfq}
+      R18 e:un300            [TCP+UDP users] thrppsc in W: no  ppsaclc in W: no  best fsanyfq (0.1360) W={fsanyfq}
+      R18 e:vdistz           [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0642) W={ppsaclc, thrppsc}
+      R18 e:vn100            [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0996) W={ppsaclc, thrppsc}
+      R18 e:vn300            [all-UDP users] thrppsc in W: no  ppsaclc in W: no  best fsanyfq (0.1497) W={fsanyfq}
+   CAPPED W=2 S result: in W_s^0.02 in 17 of 20 (TCP+UDP users: 8/10; all-UDP users: 9/10); outside: R17 c:udistz 8 s; R18 e:un300; R18 e:vn300  -> FAILS
+      R17 c:udistz 8 s       [TCP+UDP users] thrppsc in W: no  ppsaclc in W: no  best fqhost (0.0679) W={fqhost}
+      R17 c:udistz 30 s      [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0215) W={ppsaclc, thrppsc, thrpps, pablip}
+      R17 c:un60 8 s         [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0887) W={ppsaclc, thrppsc}
+      R17 c:un60 30 s        [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0238) W={ppsaclc, thrppsc}
+      R17 c:un100 8 s        [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.1020) W={ppsaclc, thrppsc, fsanyfq}
+      R17 c:un100 30 s       [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0274) W={ppsaclc, thrppsc}
+      R17 c:vdistz 8 s       [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0692) W={ppsaclc, thrppsc}
+      R17 c:vdistz 30 s      [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0184) W={ppsaclc, thrppsc, thrpps}
+      R17 c:vn60 8 s         [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0743) W={ppsaclc, thrppsc}
+      R17 c:vn60 30 s        [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0197) W={ppsaclc, thrppsc}
+      R17 c:vn100 8 s        [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0847) W={ppsaclc, thrppsc}
+      R17 c:vn100 30 s       [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0224) W={ppsaclc, thrppsc}
+      R17 x:Udistz3 8 s      [TCP+UDP users] thrppsc in W: yes ppsaclc in W: no  best thrppsc (0.0710) W={thrppsc}
+      R17 x:Vdistz3 8 s      [all-UDP users] thrppsc in W: yes ppsaclc in W: no  best thrppsc (0.0612) W={thrppsc}
+      R18 e:udistz           [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best fqhost (0.0633) W={fqhost, ppsaclc, thrppsc}
+      R18 e:un100            [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0999) W={ppsaclc, thrppsc}
+      R18 e:un300            [TCP+UDP users] thrppsc in W: no  ppsaclc in W: no  best fsanyfq (0.1175) W={fsanyfq}
+      R18 e:vdistz           [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0633) W={ppsaclc, thrppsc}
+      R18 e:vn100            [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0855) W={ppsaclc, thrppsc}
+      R18 e:vn300            [all-UDP users] thrppsc in W: no  ppsaclc in W: no  best fsanyfq (0.1497) W={fsanyfq}
+   CAPPED W=4 S result: in W_s^0.02 in 18 of 20 (TCP+UDP users: 9/10; all-UDP users: 9/10); outside: R18 e:un300; R18 e:vn300  -> FAILS
+      R17 c:udistz 8 s       [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0172) W={ppsaclc, thrppsc}
+      R17 c:udistz 30 s      [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0046) W={ppsaclc, thrppsc, pablip}
+      R17 c:un60 8 s         [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0256) W={ppsaclc, thrppsc}
+      R17 c:un60 30 s        [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0069) W={ppsaclc, thrppsc}
+      R17 c:un100 8 s        [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0535) W={ppsaclc, thrppsc}
+      R17 c:un100 30 s       [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0145) W={ppsaclc, thrppsc}
+      R17 c:vdistz 8 s       [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0599) W={ppsaclc, thrppsc}
+      R17 c:vdistz 30 s      [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0159) W={ppsaclc, thrppsc}
+      R17 c:vn60 8 s         [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0665) W={ppsaclc, thrppsc}
+      R17 c:vn60 30 s        [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0176) W={ppsaclc, thrppsc}
+      R17 c:vn100 8 s        [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0800) W={ppsaclc, thrppsc}
+      R17 c:vn100 30 s       [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0212) W={ppsaclc, thrppsc}
+      R17 x:Udistz3 8 s      [TCP+UDP users] thrppsc in W: yes ppsaclc in W: no  best thrppsc (0.0157) W={thrppsc}
+      R17 x:Vdistz3 8 s      [all-UDP users] thrppsc in W: yes ppsaclc in W: no  best thrppsc (0.0526) W={thrppsc}
+      R18 e:udistz           [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0148) W={ppsaclc, thrppsc}
+      R18 e:un100            [TCP+UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0508) W={ppsaclc, thrppsc}
+      R18 e:un300            [TCP+UDP users] thrppsc in W: no  ppsaclc in W: no  best fsanyfq (0.1175) W={fsanyfq}
+      R18 e:vdistz           [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0543) W={ppsaclc, thrppsc}
+      R18 e:vn100            [all-UDP users] thrppsc in W: yes ppsaclc in W: yes best ppsaclc (0.0817) W={ppsaclc, thrppsc}
+      R18 e:vn300            [all-UDP users] thrppsc in W: no  ppsaclc in W: no  best fsanyfq (0.1497) W={fsanyfq}
+   => registered: HOLDS; capped w=0.5 s: FAILS; capped w=1 s: FAILS; capped w=2 s: FAILS; capped w=4 s: FAILS   <== VERDICT CHANGES WITH THE BIN WIDTH
+
+[C3-s] CLAIM: With on/off shaping added to 60 and 100 hosts the calibrated limit is in W_s^0.02 in seven of eight sets (R17-3).
+   sets: campaign 17 s-group: u/v x n60s, n100s x 8/30 s
+   criterion for HOLDS: thrppsc or ppsaclc in W_s^0.02 in at least 7 of the 8
+   REGISTERED result: in W in 7 of 8; outside: s:un100s 8 s  -> HOLDS
+      R17 s:un60s 8 s      [TCP+UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0390) W={ppsaclc, thrppsc}
+      R17 s:un60s 30 s     [TCP+UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0094) W={ppsaclc, thrppsc}
+      R17 s:un100s 8 s     [TCP+UDP users] thrppsc/ppsaclc in W: NO  best fsanyfq (0.0934) W={fsanyfq}
+      R17 s:un100s 30 s    [TCP+UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0540) W={ppsaclc, thrppsc}
+      R17 s:vn60s 8 s      [all-UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0481) W={ppsaclc, thrppsc}
+      R17 s:vn60s 30 s     [all-UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0200) W={ppsaclc, thrppsc}
+      R17 s:vn100s 8 s     [all-UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.1044) W={ppsaclc, thrppsc, fsanyfq}
+      R17 s:vn100s 30 s    [all-UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0587) W={ppsaclc, thrppsc}
+   CAPPED W=0.5 S result: in W in 7 of 8; outside: s:un100s 8 s  -> HOLDS
+      R17 s:un60s 8 s      [TCP+UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0768) W={ppsaclc, thrppsc}
+      R17 s:un60s 30 s     [TCP+UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0520) W={ppsaclc, thrppsc}
+      R17 s:un100s 8 s     [TCP+UDP users] thrppsc/ppsaclc in W: NO  best fsanyfq (0.0990) W={fsanyfq}
+      R17 s:un100s 30 s    [TCP+UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0935) W={ppsaclc, thrppsc}
+      R17 s:vn60s 8 s      [all-UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0717) W={ppsaclc, thrppsc}
+      R17 s:vn60s 30 s     [all-UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0499) W={ppsaclc, thrppsc}
+      R17 s:vn100s 8 s     [all-UDP users] thrppsc/ppsaclc in W: yes best fsanyfq (0.1070) W={fsanyfq, ppsaclc, thrppsc}
+      R17 s:vn100s 30 s    [all-UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0812) W={ppsaclc, thrppsc}
+   CAPPED W=1 S result: in W in 7 of 8; outside: s:un100s 8 s  -> HOLDS
+      R17 s:un60s 8 s      [TCP+UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0711) W={ppsaclc, thrppsc}
+      R17 s:un60s 30 s     [TCP+UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0445) W={ppsaclc, thrppsc}
+      R17 s:un100s 8 s     [TCP+UDP users] thrppsc/ppsaclc in W: NO  best fsanyfq (0.0952) W={fsanyfq}
+      R17 s:un100s 30 s    [TCP+UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0869) W={ppsaclc, thrppsc}
+      R17 s:vn60s 8 s      [all-UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0649) W={ppsaclc, thrppsc}
+      R17 s:vn60s 30 s     [all-UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0432) W={ppsaclc, thrppsc}
+      R17 s:vn100s 8 s     [all-UDP users] thrppsc/ppsaclc in W: yes best fsanyfq (0.1070) W={fsanyfq, ppsaclc, thrppsc}
+      R17 s:vn100s 30 s    [all-UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0731) W={ppsaclc, thrppsc}
+   CAPPED W=2 S result: in W in 7 of 8; outside: s:un100s 8 s  -> HOLDS
+      R17 s:un60s 8 s      [TCP+UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0637) W={ppsaclc, thrppsc}
+      R17 s:un60s 30 s     [TCP+UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0330) W={ppsaclc, thrppsc}
+      R17 s:un100s 8 s     [TCP+UDP users] thrppsc/ppsaclc in W: NO  best fsanyfq (0.0934) W={fsanyfq}
+      R17 s:un100s 30 s    [TCP+UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0768) W={ppsaclc, thrppsc}
+      R17 s:vn60s 8 s      [all-UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0559) W={ppsaclc, thrppsc}
+      R17 s:vn60s 30 s     [all-UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0320) W={ppsaclc, thrppsc}
+      R17 s:vn100s 8 s     [all-UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.1051) W={ppsaclc, thrppsc, fsanyfq}
+      R17 s:vn100s 30 s    [all-UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0653) W={ppsaclc, thrppsc}
+   CAPPED W=4 S result: in W in 7 of 8; outside: s:un100s 8 s  -> HOLDS
+      R17 s:un60s 8 s      [TCP+UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0603) W={ppsaclc, thrppsc}
+      R17 s:un60s 30 s     [TCP+UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0259) W={ppsaclc, thrppsc}
+      R17 s:un100s 8 s     [TCP+UDP users] thrppsc/ppsaclc in W: NO  best fsanyfq (0.0934) W={fsanyfq}
+      R17 s:un100s 30 s    [TCP+UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0690) W={ppsaclc, thrppsc}
+      R17 s:vn60s 8 s      [all-UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0529) W={ppsaclc, thrppsc}
+      R17 s:vn60s 30 s     [all-UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0257) W={ppsaclc, thrppsc}
+      R17 s:vn100s 8 s     [all-UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.1044) W={ppsaclc, thrppsc, fsanyfq}
+      R17 s:vn100s 30 s    [all-UDP users] thrppsc/ppsaclc in W: yes best ppsaclc (0.0606) W={ppsaclc, thrppsc}
+   => registered: HOLDS; capped w=0.5 s: HOLDS; capped w=1 s: HOLDS; capped w=2 s: HOLDS; capped w=4 s: HOLDS
+
+[C6a] CLAIM: Two-level beats FQ-host on 30x2 at 300 B, 8 s, 80 TCP+UDP users (C14 -0.042, C15 -0.046, C16 -0.039, C17 rto02da -0.042).
+   sets: r14t udistz 8 s; r15d udistz 8 s; r16n udistz 8 s; r17t udistz 8 s rto02da; contrast pablip - fqhost
+   criterion for HOLDS: upper 95% CI bound < 0 in all four
+   REGISTERED result: claimed sign with CI excluding 0 in 4 of 4  -> HOLDS
+      C14            Two-level - FQ-host -0.0424 [-0.0494, -0.0354] CI excludes 0 in the claimed direction
+      C15            Two-level - FQ-host -0.0461 [-0.0515, -0.0408] CI excludes 0 in the claimed direction
+      C16            Two-level - FQ-host -0.0386 [-0.0449, -0.0323] CI excludes 0 in the claimed direction
+      C17 (rto02da)  Two-level - FQ-host -0.0419 [-0.0496, -0.0343] CI excludes 0 in the claimed direction
+   CAPPED W=0.5 S result: claimed sign with CI excluding 0 in 0 of 4  -> FAILS
+      C14            Two-level - FQ-host +0.0816 [+0.0720, +0.0912] NOT excluded in the claimed direction
+      C15            Two-level - FQ-host +0.0680 [+0.0594, +0.0765] NOT excluded in the claimed direction
+      C16            Two-level - FQ-host +0.0802 [+0.0711, +0.0894] NOT excluded in the claimed direction
+      C17 (rto02da)  Two-level - FQ-host +0.0793 [+0.0703, +0.0883] NOT excluded in the claimed direction
+   CAPPED W=1 S result: claimed sign with CI excluding 0 in 0 of 4  -> FAILS
+      C14            Two-level - FQ-host +0.0771 [+0.0665, +0.0877] NOT excluded in the claimed direction
+      C15            Two-level - FQ-host +0.0638 [+0.0550, +0.0726] NOT excluded in the claimed direction
+      C16            Two-level - FQ-host +0.0755 [+0.0652, +0.0857] NOT excluded in the claimed direction
+      C17 (rto02da)  Two-level - FQ-host +0.0723 [+0.0630, +0.0817] NOT excluded in the claimed direction
+   CAPPED W=2 S result: claimed sign with CI excluding 0 in 0 of 4  -> FAILS
+      C14            Two-level - FQ-host +0.0371 [+0.0287, +0.0456] NOT excluded in the claimed direction
+      C15            Two-level - FQ-host +0.0318 [+0.0242, +0.0394] NOT excluded in the claimed direction
+      C16            Two-level - FQ-host +0.0440 [+0.0335, +0.0545] NOT excluded in the claimed direction
+      C17 (rto02da)  Two-level - FQ-host +0.0469 [+0.0357, +0.0580] NOT excluded in the claimed direction
+   CAPPED W=4 S result: claimed sign with CI excluding 0 in 3 of 4  -> FAILS
+      C14            Two-level - FQ-host -0.0035 [-0.0128, +0.0058] NOT excluded in the claimed direction
+      C15            Two-level - FQ-host -0.0141 [-0.0237, -0.0045] CI excludes 0 in the claimed direction
+      C16            Two-level - FQ-host -0.0108 [-0.0199, -0.0017] CI excludes 0 in the claimed direction
+      C17 (rto02da)  Two-level - FQ-host -0.0187 [-0.0279, -0.0095] CI excludes 0 in the claimed direction
+   => registered: HOLDS; capped w=0.5 s: FAILS; capped w=1 s: FAILS; capped w=2 s: FAILS; capped w=4 s: FAILS   <== VERDICT CHANGES WITH THE BIN WIDTH
+
+[C6b] CLAIM: With all-UDP users Two-level loses to FQ-host at 8 s (C14 +0.035, C15 +0.037, C16 +0.034).
+   sets: r14t vdistz 8 s; r15d vdistz 8 s; r16n vdistz 8 s; contrast pablip - fqhost
+   criterion for HOLDS: lower 95% CI bound > 0 in all three
+   REGISTERED result: claimed sign with CI excluding 0 in 3 of 3  -> HOLDS
+      C14            Two-level - FQ-host +0.0353 [+0.0281, +0.0425] CI excludes 0 in the claimed direction
+      C15            Two-level - FQ-host +0.0369 [+0.0290, +0.0447] CI excludes 0 in the claimed direction
+      C16            Two-level - FQ-host +0.0343 [+0.0267, +0.0420] CI excludes 0 in the claimed direction
+   CAPPED W=0.5 S result: claimed sign with CI excluding 0 in 3 of 3  -> HOLDS
+      C14            Two-level - FQ-host +0.0479 [+0.0402, +0.0556] CI excludes 0 in the claimed direction
+      C15            Two-level - FQ-host +0.0488 [+0.0410, +0.0566] CI excludes 0 in the claimed direction
+      C16            Two-level - FQ-host +0.0446 [+0.0367, +0.0525] CI excludes 0 in the claimed direction
+   CAPPED W=1 S result: claimed sign with CI excluding 0 in 3 of 3  -> HOLDS
+      C14            Two-level - FQ-host +0.0450 [+0.0371, +0.0528] CI excludes 0 in the claimed direction
+      C15            Two-level - FQ-host +0.0459 [+0.0382, +0.0536] CI excludes 0 in the claimed direction
+      C16            Two-level - FQ-host +0.0420 [+0.0341, +0.0500] CI excludes 0 in the claimed direction
+   CAPPED W=2 S result: claimed sign with CI excluding 0 in 3 of 3  -> HOLDS
+      C14            Two-level - FQ-host +0.0359 [+0.0289, +0.0430] CI excludes 0 in the claimed direction
+      C15            Two-level - FQ-host +0.0375 [+0.0297, +0.0452] CI excludes 0 in the claimed direction
+      C16            Two-level - FQ-host +0.0349 [+0.0273, +0.0425] CI excludes 0 in the claimed direction
+   CAPPED W=4 S result: claimed sign with CI excluding 0 in 3 of 3  -> HOLDS
+      C14            Two-level - FQ-host +0.0353 [+0.0281, +0.0425] CI excludes 0 in the claimed direction
+      C15            Two-level - FQ-host +0.0369 [+0.0290, +0.0447] CI excludes 0 in the claimed direction
+      C16            Two-level - FQ-host +0.0343 [+0.0267, +0.0420] CI excludes 0 in the claimed direction
+   => registered: HOLDS; capped w=0.5 s: HOLDS; capped w=1 s: HOLDS; capped w=2 s: HOLDS; capped w=4 s: HOLDS
+
+[C6c] CLAIM: With TCP+UDP users and a 40 ms delayed ACK, Two-level-pps is best at 30 and 120 s with FQ-host outside W_s^0.02 (campaign 17).
+   sets: campaign 17 t: udistz 30 s and 120 s, conditions rto02da and rto02dabuf250
+   criterion for HOLDS: best == thrpps AND fqhost not in W in all four sets
+   REGISTERED result: satisfied in 4 of 4  -> HOLDS
+      R17 t:udistz 30 s rto02da      best thrpps (0.0055) W={thrpps, pablip} fqhost in W: no -> ok
+      R17 t:udistz 120 s rto02da     best thrpps (0.0014) W={thrpps, pablip} fqhost in W: no -> ok
+      R17 t:udistz 30 s rto02dabuf250 best thrpps (0.0063) W={thrpps, pablip} fqhost in W: no -> ok
+      R17 t:udistz 120 s rto02dabuf250 best thrpps (0.0016) W={thrpps, pablip} fqhost in W: no -> ok
+   CAPPED W=0.5 S result: satisfied in 2 of 4  -> FAILS
+      R17 t:udistz 30 s rto02da      best thrpps (0.0530) W={thrpps, fqhost, pablip} fqhost in W: yes -> violates
+      R17 t:udistz 120 s rto02da     best thrpps (0.0132) W={thrpps} fqhost in W: no -> ok
+      R17 t:udistz 30 s rto02dabuf250 best thrpps (0.0521) W={thrpps, fqhost, pablip} fqhost in W: yes -> violates
+      R17 t:udistz 120 s rto02dabuf250 best thrpps (0.0130) W={thrpps} fqhost in W: no -> ok
+   CAPPED W=1 S result: satisfied in 2 of 4  -> FAILS
+      R17 t:udistz 30 s rto02da      best pablip (0.0523) W={pablip, thrpps, fqhost} fqhost in W: yes -> violates
+      R17 t:udistz 120 s rto02da     best thrpps (0.0131) W={thrpps, pablip} fqhost in W: no -> ok
+      R17 t:udistz 30 s rto02dabuf250 best pablip (0.0516) W={pablip, thrpps, fqhost} fqhost in W: yes -> violates
+      R17 t:udistz 120 s rto02dabuf250 best thrpps (0.0129) W={thrpps, pablip} fqhost in W: no -> ok
+   CAPPED W=2 S result: satisfied in 3 of 4  -> FAILS
+      R17 t:udistz 30 s rto02da      best thrpps (0.0363) W={thrpps, pablip, fqhost} fqhost in W: yes -> violates
+      R17 t:udistz 120 s rto02da     best thrpps (0.0090) W={thrpps, pablip} fqhost in W: no -> ok
+      R17 t:udistz 30 s rto02dabuf250 best thrpps (0.0364) W={thrpps, pablip} fqhost in W: no -> ok
+      R17 t:udistz 120 s rto02dabuf250 best thrpps (0.0091) W={thrpps, pablip} fqhost in W: no -> ok
+   CAPPED W=4 S result: satisfied in 2 of 4  -> FAILS
+      R17 t:udistz 30 s rto02da      best pablip (0.0162) W={pablip, thrpps} fqhost in W: no -> violates
+      R17 t:udistz 120 s rto02da     best thrpps (0.0081) W={thrpps, pablip} fqhost in W: no -> ok
+      R17 t:udistz 30 s rto02dabuf250 best pablip (0.0134) W={pablip, thrpps} fqhost in W: no -> violates
+      R17 t:udistz 120 s rto02dabuf250 best thrpps (0.0068) W={thrpps, pablip} fqhost in W: no -> ok
+   => registered: HOLDS; capped w=0.5 s: FAILS; capped w=1 s: FAILS; capped w=2 s: FAILS; capped w=4 s: FAILS   <== VERDICT CHANGES WITH THE BIN WIDTH
+
+[C6d] CLAIM: With all-UDP users Two-level-pps is best at 30 and 120 s (0.037 and 0.009) (campaign 15).
+   sets: r15 d: vdistz 30 s, 120 s
+   criterion for HOLDS: best == thrpps in both
+   REGISTERED result: satisfied in 2 of 2  -> HOLDS
+      R15 d:vdistz 30 s              best thrpps (0.0374) W={thrpps, b2ip} fqhost in W: no -> ok
+      R15 d:vdistz 120 s             best thrpps (0.0093) W={thrpps, b2ip} fqhost in W: no -> ok
+   CAPPED W=0.5 S result: satisfied in 2 of 2  -> HOLDS
+      R15 d:vdistz 30 s              best thrpps (0.0412) W={thrpps, b2ip} fqhost in W: no -> ok
+      R15 d:vdistz 120 s             best thrpps (0.0103) W={thrpps, b2ip} fqhost in W: no -> ok
+   CAPPED W=1 S result: satisfied in 2 of 2  -> HOLDS
+      R15 d:vdistz 30 s              best thrpps (0.0412) W={thrpps, b2ip} fqhost in W: no -> ok
+      R15 d:vdistz 120 s             best thrpps (0.0103) W={thrpps, b2ip} fqhost in W: no -> ok
+   CAPPED W=2 S result: satisfied in 2 of 2  -> HOLDS
+      R15 d:vdistz 30 s              best thrpps (0.0375) W={thrpps, b2ip} fqhost in W: no -> ok
+      R15 d:vdistz 120 s             best thrpps (0.0093) W={thrpps, b2ip} fqhost in W: no -> ok
+   CAPPED W=4 S result: satisfied in 2 of 2  -> HOLDS
+      R15 d:vdistz 30 s              best thrpps (0.0374) W={thrpps, b2ip} fqhost in W: no -> ok
+      R15 d:vdistz 120 s             best thrpps (0.0093) W={thrpps, b2ip} fqhost in W: no -> ok
+   => registered: HOLDS; capped w=0.5 s: HOLDS; capped w=1 s: HOLDS; capped w=2 s: HOLDS; capped w=4 s: HOLDS
+
+[C6e] CLAIM: With all-UDP users FQ-host wins only at 8 s (campaign 15).
+   sets: r15 d: vdistz 8 s
+   criterion for HOLDS: best == fqhost
+   REGISTERED result: satisfied in 1 of 1  -> HOLDS
+      R15 d:vdistz 8 s               best fqhost (0.0833) W={fqhost} fqhost in W: yes -> ok
+   CAPPED W=0.5 S result: satisfied in 1 of 1  -> HOLDS
+      R15 d:vdistz 8 s               best fqhost (0.0835) W={fqhost} fqhost in W: yes -> ok
+   CAPPED W=1 S result: satisfied in 1 of 1  -> HOLDS
+      R15 d:vdistz 8 s               best fqhost (0.0834) W={fqhost} fqhost in W: yes -> ok
+   CAPPED W=2 S result: satisfied in 1 of 1  -> HOLDS
+      R15 d:vdistz 8 s               best fqhost (0.0833) W={fqhost} fqhost in W: yes -> ok
+   CAPPED W=4 S result: satisfied in 1 of 1  -> HOLDS
+      R15 d:vdistz 8 s               best fqhost (0.0833) W={fqhost} fqhost in W: yes -> ok
+   => registered: HOLDS; capped w=0.5 s: HOLDS; capped w=1 s: HOLDS; capped w=2 s: HOLDS; capped w=4 s: HOLDS
+
+[C6f] CLAIM: With TCP+UDP users Two-level is in W_s^0.02 at every duration (campaign 15).
+   sets: r15 d: udistz 8, 30, 120 s
+   criterion for HOLDS: pablip in W at all three
+   REGISTERED result: Two-level in W at 3 of 3 durations  -> HOLDS
+      R15 d:udistz 8 s     best pablip W={pablip, thrpps, b2ip} Two-level (pablip) in W: yes
+      R15 d:udistz 30 s    best thrpps W={thrpps, pablip, b2ip} Two-level (pablip) in W: yes
+      R15 d:udistz 120 s   best thrpps W={thrpps, b2ip, pablip} Two-level (pablip) in W: yes
+   CAPPED W=0.5 S result: Two-level in W at 1 of 3 durations  -> FAILS
+      R15 d:udistz 8 s     best fqhost W={fqhost} Two-level (pablip) in W: NO
+      R15 d:udistz 30 s    best thrpps W={thrpps, pablip, b2ip, fqhost} Two-level (pablip) in W: yes
+      R15 d:udistz 120 s   best thrpps W={thrpps, b2ip} Two-level (pablip) in W: NO
+   CAPPED W=1 S result: Two-level in W at 2 of 3 durations  -> FAILS
+      R15 d:udistz 8 s     best fqhost W={fqhost} Two-level (pablip) in W: NO
+      R15 d:udistz 30 s    best pablip W={pablip, thrpps, fqhost, b2ip} Two-level (pablip) in W: yes
+      R15 d:udistz 120 s   best thrpps W={thrpps, b2ip, pablip} Two-level (pablip) in W: yes
+   CAPPED W=2 S result: Two-level in W at 2 of 3 durations  -> FAILS
+      R15 d:udistz 8 s     best fqhost W={fqhost} Two-level (pablip) in W: NO
+      R15 d:udistz 30 s    best pablip W={pablip, thrpps, b2ip} Two-level (pablip) in W: yes
+      R15 d:udistz 120 s   best thrpps W={thrpps, b2ip, pablip} Two-level (pablip) in W: yes
+   CAPPED W=4 S result: Two-level in W at 3 of 3 durations  -> HOLDS
+      R15 d:udistz 8 s     best pablip W={pablip} Two-level (pablip) in W: yes
+      R15 d:udistz 30 s    best pablip W={pablip} Two-level (pablip) in W: yes
+      R15 d:udistz 120 s   best thrpps W={thrpps, pablip, b2ip} Two-level (pablip) in W: yes
+   => registered: HOLDS; capped w=0.5 s: FAILS; capped w=1 s: FAILS; capped w=2 s: FAILS; capped w=4 s: HOLDS   <== VERDICT CHANGES WITH THE BIN WIDTH
+
+[C6g] CLAIM: Campaign 16 replicates FQ-host's exclusion from the 30 s winning set.
+   sets: r16 n: udistz 30 s (TCP+UDP) and vdistz 30 s (all-UDP)
+   criterion for HOLDS: fqhost not in W in both
+   REGISTERED result: satisfied in 2 of 2  -> HOLDS
+      R16 n:udistz 30 s              best thrpps (0.0069) W={thrpps, pablip} fqhost in W: no -> ok
+      R16 n:vdistz 30 s              best thrpps (0.0353) W={thrpps} fqhost in W: no -> ok
+   CAPPED W=0.5 S result: satisfied in 1 of 2  -> FAILS
+      R16 n:udistz 30 s              best thrpps (0.0532) W={thrpps, pablip, fqhost} fqhost in W: yes -> violates
+      R16 n:vdistz 30 s              best thrpps (0.0394) W={thrpps} fqhost in W: no -> ok
+   CAPPED W=1 S result: satisfied in 1 of 2  -> FAILS
+      R16 n:udistz 30 s              best pablip (0.0510) W={pablip, thrpps, fqhost} fqhost in W: yes -> violates
+      R16 n:vdistz 30 s              best thrpps (0.0394) W={thrpps} fqhost in W: no -> ok
+   CAPPED W=2 S result: satisfied in 2 of 2  -> HOLDS
+      R16 n:udistz 30 s              best pablip (0.0358) W={pablip, thrpps} fqhost in W: no -> ok
+      R16 n:vdistz 30 s              best thrpps (0.0354) W={thrpps} fqhost in W: no -> ok
+   CAPPED W=4 S result: satisfied in 2 of 2  -> HOLDS
+      R16 n:udistz 30 s              best pablip (0.0180) W={pablip, thrpps} fqhost in W: no -> ok
+      R16 n:vdistz 30 s              best thrpps (0.0353) W={thrpps} fqhost in W: no -> ok
+   => registered: HOLDS; capped w=0.5 s: FAILS; capped w=1 s: FAILS; capped w=2 s: HOLDS; capped w=4 s: HOLDS   <== VERDICT CHANGES WITH THE BIN WIDTH
+
+[C7a] CLAIM: The rule drops a crowd of UDP users (CDR 0.39 with 20 users, 0.48 with 80) and spares only the TCP crowd: 2 of 6 flash cells with upper bound <= +0.02 (R15-2a).
+   sets: campaign 15 crowds c20u, c20t, c80u, flash cell (no attacker), designs fsany, fsanyfq; reference = the crowd's own none cell
+   criterion for HOLDS: exactly 2 of 6 (c20t only), the UDP crowds stay harmed
+   REGISTERED result: 2 of 6 flash cells with upper bound <= +0.02  -> HOLDS
+      c20u flash fsany    CDR +0.3935 [+0.3599, +0.4272] upper bound <= +0.02: no
+      c20u flash fsanyfq  CDR +0.3970 [+0.3639, +0.4300] upper bound <= +0.02: no
+      c20t flash fsany    CDR +0.0000 [+0.0000, +0.0000] upper bound <= +0.02: yes
+      c20t flash fsanyfq  CDR +0.0048 [+0.0022, +0.0074] upper bound <= +0.02: yes
+      c80u flash fsany    CDR +0.4830 [+0.4698, +0.4962] upper bound <= +0.02: no
+      c80u flash fsanyfq  CDR +0.4832 [+0.4701, +0.4963] upper bound <= +0.02: no
+   CAPPED W=0.5 S result: 2 of 6 flash cells with upper bound <= +0.02  -> HOLDS
+      c20u flash fsany    CDR +0.3936 [+0.3599, +0.4272] upper bound <= +0.02: no
+      c20u flash fsanyfq  CDR +0.3970 [+0.3639, +0.4300] upper bound <= +0.02: no
+      c20t flash fsany    CDR +0.0000 [+0.0000, +0.0000] upper bound <= +0.02: yes
+      c20t flash fsanyfq  CDR +0.0075 [+0.0049, +0.0100] upper bound <= +0.02: yes
+      c80u flash fsany    CDR +0.4830 [+0.4698, +0.4962] upper bound <= +0.02: no
+      c80u flash fsanyfq  CDR +0.4832 [+0.4701, +0.4963] upper bound <= +0.02: no
+   CAPPED W=1 S result: 2 of 6 flash cells with upper bound <= +0.02  -> HOLDS
+      c20u flash fsany    CDR +0.3935 [+0.3599, +0.4272] upper bound <= +0.02: no
+      c20u flash fsanyfq  CDR +0.3970 [+0.3639, +0.4300] upper bound <= +0.02: no
+      c20t flash fsany    CDR +0.0000 [+0.0000, +0.0000] upper bound <= +0.02: yes
+      c20t flash fsanyfq  CDR +0.0069 [+0.0044, +0.0094] upper bound <= +0.02: yes
+      c80u flash fsany    CDR +0.4830 [+0.4698, +0.4962] upper bound <= +0.02: no
+      c80u flash fsanyfq  CDR +0.4832 [+0.4701, +0.4963] upper bound <= +0.02: no
+   CAPPED W=2 S result: 2 of 6 flash cells with upper bound <= +0.02  -> HOLDS
+      c20u flash fsany    CDR +0.3935 [+0.3599, +0.4272] upper bound <= +0.02: no
+      c20u flash fsanyfq  CDR +0.3970 [+0.3639, +0.4300] upper bound <= +0.02: no
+      c20t flash fsany    CDR +0.0000 [+0.0000, +0.0000] upper bound <= +0.02: yes
+      c20t flash fsanyfq  CDR +0.0061 [+0.0037, +0.0086] upper bound <= +0.02: yes
+      c80u flash fsany    CDR +0.4830 [+0.4698, +0.4962] upper bound <= +0.02: no
+      c80u flash fsanyfq  CDR +0.4832 [+0.4701, +0.4963] upper bound <= +0.02: no
+   CAPPED W=4 S result: 2 of 6 flash cells with upper bound <= +0.02  -> HOLDS
+      c20u flash fsany    CDR +0.3935 [+0.3599, +0.4272] upper bound <= +0.02: no
+      c20u flash fsanyfq  CDR +0.3970 [+0.3639, +0.4300] upper bound <= +0.02: no
+      c20t flash fsany    CDR +0.0000 [+0.0000, +0.0000] upper bound <= +0.02: yes
+      c20t flash fsanyfq  CDR +0.0054 [+0.0031, +0.0077] upper bound <= +0.02: yes
+      c80u flash fsany    CDR +0.4830 [+0.4698, +0.4962] upper bound <= +0.02: no
+      c80u flash fsanyfq  CDR +0.4832 [+0.4701, +0.4963] upper bound <= +0.02: no
+   => registered: HOLDS; capped w=0.5 s: HOLDS; capped w=1 s: HOLDS; capped w=2 s: HOLDS; capped w=4 s: HOLDS
+
+[C7b] CLAIM: With an attack inside the crowd the stack is non-inferior to FQ-host with 20 users but loses to it with 80 UDP users (R15-2b: 4 of 6 non-inferior; +0.065 and +0.106).
+   sets: campaign 15 crowds x finplain, finevade; fsanyfq - fqhost
+   criterion for HOLDS: exactly 4 of 6 non-inferior (both c80u cells fail)
+   REGISTERED result: 4 of 6 non-inferior  -> HOLDS
+      c20u finplain fsanyfq - fqhost -0.0365 [-0.0613, -0.0118] non-inferior: yes
+      c20u finevade fsanyfq - fqhost -0.0308 [-0.0580, -0.0037] non-inferior: yes
+      c20t finplain fsanyfq - fqhost -0.0980 [-0.1128, -0.0832] non-inferior: yes
+      c20t finevade fsanyfq - fqhost -0.1411 [-0.1536, -0.1287] non-inferior: yes
+      c80u finplain fsanyfq - fqhost +0.0649 [+0.0470, +0.0828] non-inferior: no
+      c80u finevade fsanyfq - fqhost +0.1061 [+0.0907, +0.1214] non-inferior: no
+   CAPPED W=0.5 S result: 4 of 6 non-inferior  -> HOLDS
+      c20u finplain fsanyfq - fqhost -0.0346 [-0.0595, -0.0097] non-inferior: yes
+      c20u finevade fsanyfq - fqhost -0.0293 [-0.0567, -0.0019] non-inferior: yes
+      c20t finplain fsanyfq - fqhost -0.0954 [-0.1099, -0.0808] non-inferior: yes
+      c20t finevade fsanyfq - fqhost -0.1379 [-0.1505, -0.1253] non-inferior: yes
+      c80u finplain fsanyfq - fqhost +0.0654 [+0.0476, +0.0832] non-inferior: no
+      c80u finevade fsanyfq - fqhost +0.1062 [+0.0909, +0.1214] non-inferior: no
+   CAPPED W=1 S result: 4 of 6 non-inferior  -> HOLDS
+      c20u finplain fsanyfq - fqhost -0.0349 [-0.0600, -0.0098] non-inferior: yes
+      c20u finevade fsanyfq - fqhost -0.0296 [-0.0569, -0.0023] non-inferior: yes
+      c20t finplain fsanyfq - fqhost -0.0955 [-0.1100, -0.0809] non-inferior: yes
+      c20t finevade fsanyfq - fqhost -0.1389 [-0.1512, -0.1266] non-inferior: yes
+      c80u finplain fsanyfq - fqhost +0.0652 [+0.0474, +0.0830] non-inferior: no
+      c80u finevade fsanyfq - fqhost +0.1061 [+0.0908, +0.1214] non-inferior: no
+   CAPPED W=2 S result: 4 of 6 non-inferior  -> HOLDS
+      c20u finplain fsanyfq - fqhost -0.0358 [-0.0608, -0.0107] non-inferior: yes
+      c20u finevade fsanyfq - fqhost -0.0305 [-0.0576, -0.0034] non-inferior: yes
+      c20t finplain fsanyfq - fqhost -0.0959 [-0.1105, -0.0812] non-inferior: yes
+      c20t finevade fsanyfq - fqhost -0.1394 [-0.1517, -0.1271] non-inferior: yes
+      c80u finplain fsanyfq - fqhost +0.0650 [+0.0471, +0.0828] non-inferior: no
+      c80u finevade fsanyfq - fqhost +0.1061 [+0.0908, +0.1214] non-inferior: no
+   CAPPED W=4 S result: 4 of 6 non-inferior  -> HOLDS
+      c20u finplain fsanyfq - fqhost -0.0363 [-0.0611, -0.0115] non-inferior: yes
+      c20u finevade fsanyfq - fqhost -0.0308 [-0.0580, -0.0037] non-inferior: yes
+      c20t finplain fsanyfq - fqhost -0.0974 [-0.1121, -0.0827] non-inferior: yes
+      c20t finevade fsanyfq - fqhost -0.1408 [-0.1531, -0.1286] non-inferior: yes
+      c80u finplain fsanyfq - fqhost +0.0649 [+0.0470, +0.0828] non-inferior: no
+      c80u finevade fsanyfq - fqhost +0.1061 [+0.0907, +0.1214] non-inferior: no
+   => registered: HOLDS; capped w=0.5 s: HOLDS; capped w=1 s: HOLDS; capped w=2 s: HOLDS; capped w=4 s: HOLDS
+
+[C7c] CLAIM: FQ-host costs flash crowds 0.007 to 0.026 CDR (R18-5; campaign 15 flash cells reported).
+   sets: campaign 18 r: c20u, c20t, c80u flash, fqhost vs none (campaign 15 c-group flash cells fqhost/pablip reported in the detail)
+   criterion for HOLDS: all three C18 means within 0.0065-0.0265 (the quoted 0.007-0.026 at 3 dp)
+   REGISTERED result: C18 FQ-host cost on flash crowds 0.0066 to 0.0258  -> HOLDS
+      C15 c20u flash: FQ-host vs None +0.0225 [+0.0168, +0.0283]; Two-level (pablip) vs None +0.0000 [-0.0000, +0.0001]
+      C15 c20t flash: FQ-host vs None +0.0048 [+0.0022, +0.0074]; Two-level (pablip) vs None +0.0195 [+0.0120, +0.0271]
+      C15 c80u flash: FQ-host vs None +0.0108 [+0.0066, +0.0149]; Two-level (pablip) vs None +0.0000 [+0.0000, +0.0000]
+      C18 c20u flash: FQ-host vs None +0.0258 [+0.0206, +0.0310]
+      C18 c20t flash: FQ-host vs None +0.0066 [+0.0030, +0.0101]
+      C18 c80u flash: FQ-host vs None +0.0176 [+0.0125, +0.0227]
+   CAPPED W=0.5 S result: C18 FQ-host cost on flash crowds 0.0100 to 0.0267  -> FAILS
+      C15 c20u flash: FQ-host vs None +0.0232 [+0.0174, +0.0290]; Two-level (pablip) vs None +0.0000 [-0.0000, +0.0001]
+      C15 c20t flash: FQ-host vs None +0.0075 [+0.0049, +0.0100]; Two-level (pablip) vs None +0.0228 [+0.0152, +0.0304]
+      C15 c80u flash: FQ-host vs None +0.0118 [+0.0078, +0.0159]; Two-level (pablip) vs None +0.0000 [+0.0000, +0.0000]
+      C18 c20u flash: FQ-host vs None +0.0267 [+0.0215, +0.0319]
+      C18 c20t flash: FQ-host vs None +0.0100 [+0.0071, +0.0129]
+      C18 c80u flash: FQ-host vs None +0.0184 [+0.0133, +0.0234]
+   CAPPED W=1 S result: C18 FQ-host cost on flash crowds 0.0094 to 0.0263  -> HOLDS
+      C15 c20u flash: FQ-host vs None +0.0228 [+0.0170, +0.0286]; Two-level (pablip) vs None +0.0000 [-0.0000, +0.0001]
+      C15 c20t flash: FQ-host vs None +0.0069 [+0.0044, +0.0094]; Two-level (pablip) vs None +0.0219 [+0.0144, +0.0293]
+      C15 c80u flash: FQ-host vs None +0.0114 [+0.0074, +0.0154]; Two-level (pablip) vs None +0.0000 [+0.0000, +0.0000]
+      C18 c20u flash: FQ-host vs None +0.0263 [+0.0210, +0.0315]
+      C18 c20t flash: FQ-host vs None +0.0094 [+0.0065, +0.0123]
+      C18 c80u flash: FQ-host vs None +0.0179 [+0.0129, +0.0230]
+   CAPPED W=2 S result: C18 FQ-host cost on flash crowds 0.0084 to 0.0259  -> HOLDS
+      C15 c20u flash: FQ-host vs None +0.0226 [+0.0168, +0.0283]; Two-level (pablip) vs None +0.0000 [-0.0000, +0.0001]
+      C15 c20t flash: FQ-host vs None +0.0061 [+0.0037, +0.0086]; Two-level (pablip) vs None +0.0210 [+0.0136, +0.0285]
+      C15 c80u flash: FQ-host vs None +0.0109 [+0.0068, +0.0150]; Two-level (pablip) vs None +0.0000 [+0.0000, +0.0000]
+      C18 c20u flash: FQ-host vs None +0.0259 [+0.0207, +0.0311]
+      C18 c20t flash: FQ-host vs None +0.0084 [+0.0054, +0.0114]
+      C18 c80u flash: FQ-host vs None +0.0177 [+0.0126, +0.0228]
+   CAPPED W=4 S result: C18 FQ-host cost on flash crowds 0.0079 to 0.0258  -> HOLDS
+      C15 c20u flash: FQ-host vs None +0.0225 [+0.0168, +0.0283]; Two-level (pablip) vs None +0.0000 [-0.0000, +0.0001]
+      C15 c20t flash: FQ-host vs None +0.0054 [+0.0031, +0.0077]; Two-level (pablip) vs None +0.0204 [+0.0132, +0.0277]
+      C15 c80u flash: FQ-host vs None +0.0108 [+0.0067, +0.0149]; Two-level (pablip) vs None +0.0000 [+0.0000, +0.0000]
+      C18 c20u flash: FQ-host vs None +0.0258 [+0.0206, +0.0310]
+      C18 c20t flash: FQ-host vs None +0.0079 [+0.0048, +0.0109]
+      C18 c80u flash: FQ-host vs None +0.0176 [+0.0125, +0.0227]
+   => registered: HOLDS; capped w=0.5 s: FAILS; capped w=1 s: HOLDS; capped w=2 s: HOLDS; capped w=4 s: HOLDS   <== VERDICT CHANGES WITH THE BIN WIDTH
+
+[C7d] CLAIM: The calibrated threshold costs flash crowds 0.23 to 0.56 CDR (abstract; R18-5: non-inferior on 0 of 3 crowds).
+   sets: campaign 18 r: c20u, c20t, c80u flash, thrppsc (and ppsaclc) vs none
+   criterion for HOLDS: thrppsc means within 0.23-0.56 (2 dp) and non-inferior on 0 of 3
+   REGISTERED result: thrppsc costs flash crowds 0.2255 to 0.5587; non-inferior on 0 of 3  -> HOLDS
+      C18 c20u flash thrppsc  vs None +0.5587 [+0.5082, +0.6092] non-inferior (hi <= +0.02): no
+      C18 c20u flash ppsaclc  vs None +0.7052 [+0.6898, +0.7207] non-inferior (hi <= +0.02): no
+      C18 c20t flash thrppsc  vs None +0.2255 [+0.1959, +0.2551] non-inferior (hi <= +0.02): no
+      C18 c20t flash ppsaclc  vs None +0.4050 [+0.3893, +0.4207] non-inferior (hi <= +0.02): no
+      C18 c80u flash thrppsc  vs None +0.4410 [+0.4286, +0.4534] non-inferior (hi <= +0.02): no
+      C18 c80u flash ppsaclc  vs None +0.4462 [+0.4348, +0.4575] non-inferior (hi <= +0.02): no
+   CAPPED W=0.5 S result: thrppsc costs flash crowds 0.2354 to 0.5588; non-inferior on 0 of 3  -> HOLDS
+      C18 c20u flash thrppsc  vs None +0.5588 [+0.5082, +0.6093] non-inferior (hi <= +0.02): no
+      C18 c20u flash ppsaclc  vs None +0.7052 [+0.6898, +0.7207] non-inferior (hi <= +0.02): no
+      C18 c20t flash thrppsc  vs None +0.2354 [+0.2085, +0.2623] non-inferior (hi <= +0.02): no
+      C18 c20t flash ppsaclc  vs None +0.4078 [+0.3924, +0.4233] non-inferior (hi <= +0.02): no
+      C18 c80u flash thrppsc  vs None +0.4410 [+0.4286, +0.4534] non-inferior (hi <= +0.02): no
+      C18 c80u flash ppsaclc  vs None +0.4462 [+0.4348, +0.4575] non-inferior (hi <= +0.02): no
+   CAPPED W=1 S result: thrppsc costs flash crowds 0.2332 to 0.5587; non-inferior on 0 of 3  -> HOLDS
+      C18 c20u flash thrppsc  vs None +0.5587 [+0.5082, +0.6092] non-inferior (hi <= +0.02): no
+      C18 c20u flash ppsaclc  vs None +0.7052 [+0.6898, +0.7207] non-inferior (hi <= +0.02): no
+      C18 c20t flash thrppsc  vs None +0.2332 [+0.2065, +0.2599] non-inferior (hi <= +0.02): no
+      C18 c20t flash ppsaclc  vs None +0.4050 [+0.3893, +0.4207] non-inferior (hi <= +0.02): no
+      C18 c80u flash thrppsc  vs None +0.4410 [+0.4286, +0.4534] non-inferior (hi <= +0.02): no
+      C18 c80u flash ppsaclc  vs None +0.4462 [+0.4348, +0.4575] non-inferior (hi <= +0.02): no
+   CAPPED W=2 S result: thrppsc costs flash crowds 0.2306 to 0.5587; non-inferior on 0 of 3  -> HOLDS
+      C18 c20u flash thrppsc  vs None +0.5587 [+0.5082, +0.6092] non-inferior (hi <= +0.02): no
+      C18 c20u flash ppsaclc  vs None +0.7052 [+0.6898, +0.7207] non-inferior (hi <= +0.02): no
+      C18 c20t flash thrppsc  vs None +0.2306 [+0.2036, +0.2577] non-inferior (hi <= +0.02): no
+      C18 c20t flash ppsaclc  vs None +0.4050 [+0.3893, +0.4207] non-inferior (hi <= +0.02): no
+      C18 c80u flash thrppsc  vs None +0.4410 [+0.4286, +0.4534] non-inferior (hi <= +0.02): no
+      C18 c80u flash ppsaclc  vs None +0.4462 [+0.4348, +0.4575] non-inferior (hi <= +0.02): no
+   CAPPED W=4 S result: thrppsc costs flash crowds 0.2257 to 0.5587; non-inferior on 0 of 3  -> HOLDS
+      C18 c20u flash thrppsc  vs None +0.5587 [+0.5082, +0.6092] non-inferior (hi <= +0.02): no
+      C18 c20u flash ppsaclc  vs None +0.7052 [+0.6898, +0.7207] non-inferior (hi <= +0.02): no
+      C18 c20t flash thrppsc  vs None +0.2257 [+0.1962, +0.2552] non-inferior (hi <= +0.02): no
+      C18 c20t flash ppsaclc  vs None +0.4050 [+0.3893, +0.4207] non-inferior (hi <= +0.02): no
+      C18 c80u flash thrppsc  vs None +0.4410 [+0.4286, +0.4534] non-inferior (hi <= +0.02): no
+      C18 c80u flash ppsaclc  vs None +0.4462 [+0.4348, +0.4575] non-inferior (hi <= +0.02): no
+   => registered: HOLDS; capped w=0.5 s: HOLDS; capped w=1 s: HOLDS; capped w=2 s: HOLDS; capped w=4 s: HOLDS
+
+[Cv] CLAIM: On the 10 Mb/s victim link FlowSpec-any (0.004 and 0.000) is better than Two-level (0.021 and 0.019) and host-fair FQ (0.020 and 0.022) on the evasion channel and on 15x4 with mimicry.
+   sets: campaign 12 r12v: hevade, hsplit15 (80 users at 0.5 Mb/s, TCP+UDP); W over fq, fqhost, fsany, b2ip, thrpps, pablip, fqhost_sfqhost; fsany vs pablip, fqhost, fqhost_sfqhost
+   criterion for HOLDS: upper 95% CI bound of fsany - X below 0 for X in Two-level, FQ-host, FQ-host both, on both floods
+   REGISTERED result: fsany better (CI below 0) than Two-level, FQ-host and FQ-host both on 2 of 2 victim-link floods; hevade best fsany; hsplit15 best fsany  -> HOLDS
+      r12v:hevade   fsany - pablip          -0.0177 [-0.0204, -0.0151]
+      r12v:hevade   fsany - fqhost          -0.0201 [-0.0243, -0.0160]
+      r12v:hevade   fsany - fqhost_sfqhost  -0.0168 [-0.0209, -0.0128]
+      r12v:hevade   best fsany (0.0035) W={fsany (0.0035)}; fsany 0.0035, fqhost_sfqhost 0.0204
+      r12v:hsplit15 fsany - pablip          -0.0191 [-0.0214, -0.0167]
+      r12v:hsplit15 fsany - fqhost          -0.0584 [-0.0649, -0.0520]
+      r12v:hsplit15 fsany - fqhost_sfqhost  -0.0217 [-0.0236, -0.0198]
+      r12v:hsplit15 best fsany (-0.0002) W={fsany (-0.0002)}; fsany -0.0002, fqhost_sfqhost 0.0216
+   CAPPED W=0.5 S result: fsany better (CI below 0) than Two-level, FQ-host and FQ-host both on 0 of 2 victim-link floods; hevade best fqhost_sfqhost; hsplit15 best fqhost_sfqhost  -> FAILS
+      r12v:hevade   fsany - pablip          -0.0016 [-0.0106, +0.0073]
+      r12v:hevade   fsany - fqhost          +0.0478 [+0.0345, +0.0612]
+      r12v:hevade   fsany - fqhost_sfqhost  +0.0504 [+0.0370, +0.0638]
+      r12v:hevade   best fqhost_sfqhost (0.0245) W={fqhost_sfqhost (0.0245), fq (0.0246), fqhost (0.0271)}; fsany 0.0749, fqhost_sfqhost 0.0245
+      r12v:hsplit15 fsany - pablip          -0.0157 [-0.0176, -0.0139]
+      r12v:hsplit15 fsany - fqhost          +0.0009 [-0.0071, +0.0089]
+      r12v:hsplit15 fsany - fqhost_sfqhost  +0.0375 [+0.0301, +0.0448]
+      r12v:hsplit15 best fqhost_sfqhost (0.0264) W={fqhost_sfqhost (0.0264)}; fsany 0.0639, fqhost_sfqhost 0.0264
+   CAPPED W=1 S result: fsany better (CI below 0) than Two-level, FQ-host and FQ-host both on 0 of 2 victim-link floods; hevade best fqhost_sfqhost; hsplit15 best fqhost_sfqhost  -> FAILS
+      r12v:hevade   fsany - pablip          -0.0032 [-0.0104, +0.0040]
+      r12v:hevade   fsany - fqhost          +0.0294 [+0.0185, +0.0404]
+      r12v:hevade   fsany - fqhost_sfqhost  +0.0322 [+0.0211, +0.0433]
+      r12v:hevade   best fqhost_sfqhost (0.0227) W={fqhost_sfqhost (0.0227), fq (0.0228), fqhost (0.0255)}; fsany 0.0549, fqhost_sfqhost 0.0227
+      r12v:hsplit15 fsany - pablip          -0.0190 [-0.0217, -0.0164]
+      r12v:hsplit15 fsany - fqhost          -0.0093 [-0.0164, -0.0022]
+      r12v:hsplit15 fsany - fqhost_sfqhost  +0.0276 [+0.0208, +0.0344]
+      r12v:hsplit15 best fqhost_sfqhost (0.0244) W={fqhost_sfqhost (0.0244)}; fsany 0.0520, fqhost_sfqhost 0.0244
+   CAPPED W=2 S result: fsany better (CI below 0) than Two-level, FQ-host and FQ-host both on 0 of 2 victim-link floods; hevade best fq; hsplit15 best fqhost_sfqhost  -> FAILS
+      r12v:hevade   fsany - pablip          -0.0006 [-0.0084, +0.0072]
+      r12v:hevade   fsany - fqhost          +0.0234 [+0.0116, +0.0353]
+      r12v:hevade   fsany - fqhost_sfqhost  +0.0265 [+0.0145, +0.0384]
+      r12v:hevade   best fq (0.0209) W={fq (0.0209), fqhost_sfqhost (0.0211), fqhost (0.0242)}; fsany 0.0476, fqhost_sfqhost 0.0211
+      r12v:hsplit15 fsany - pablip          -0.0189 [-0.0222, -0.0156]
+      r12v:hsplit15 fsany - fqhost          -0.0110 [-0.0183, -0.0037]
+      r12v:hsplit15 fsany - fqhost_sfqhost  +0.0259 [+0.0178, +0.0340]
+      r12v:hsplit15 best fqhost_sfqhost (0.0228) W={fqhost_sfqhost (0.0228)}; fsany 0.0487, fqhost_sfqhost 0.0228
+   CAPPED W=4 S result: fsany better (CI below 0) than Two-level, FQ-host and FQ-host both on 0 of 2 victim-link floods; hevade best fq; hsplit15 best fqhost_sfqhost  -> FAILS
+      r12v:hevade   fsany - pablip          +0.0035 [-0.0039, +0.0110]
+      r12v:hevade   fsany - fqhost          +0.0218 [+0.0116, +0.0320]
+      r12v:hevade   fsany - fqhost_sfqhost  +0.0250 [+0.0147, +0.0353]
+      r12v:hevade   best fq (0.0204) W={fq (0.0204), fqhost_sfqhost (0.0205), fqhost (0.0237)}; fsany 0.0455, fqhost_sfqhost 0.0205
+      r12v:hsplit15 fsany - pablip          -0.0117 [-0.0138, -0.0096]
+      r12v:hsplit15 fsany - fqhost          -0.0096 [-0.0174, -0.0017]
+      r12v:hsplit15 fsany - fqhost_sfqhost  +0.0269 [+0.0187, +0.0350]
+      r12v:hsplit15 best fqhost_sfqhost (0.0218) W={fqhost_sfqhost (0.0218)}; fsany 0.0487, fqhost_sfqhost 0.0218
+   => registered: HOLDS; capped w=0.5 s: FAILS; capped w=1 s: FAILS; capped w=2 s: FAILS; capped w=4 s: FAILS   <== VERDICT CHANGES WITH THE BIN WIDTH
+

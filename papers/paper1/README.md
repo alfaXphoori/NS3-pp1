@@ -90,15 +90,15 @@ from scratch.
 grep -rn 'TODO' sections/
 ```
 
-Every gap in the draft — a missing citation, a value that could not be
-traced to a source file, an unpinned build parameter — is marked with
-`\TODO{...}`, which renders in red in the compiled PDF.
+No `\TODO{...}` markers remain in `sections/` or `main.tex`; the grep above is the check
+(it should print nothing; use `grep -n 'TODO' main.tex` for `main.tex`, where only the macro definition matches). A `\TODO{...}` renders in
+red in the compiled PDF.
 
 ## State of the draft
 
-The manuscript cites 40 references, each checked against Crossref or
-OpenAlex; `NOTATION.md` section 3 lists them and is the only list that may be
-cited from. The remaining red `\TODO{...}` markers are the author block,
-acknowledgment and data-availability URL in `main.tex`. To regenerate every
+The manuscript cites 73 references, each checked against Crossref or
+OpenAlex; `refs.bib` holds 78 entries. `NOTATION.md` section 3 lists the
+keys. The main-paper numbers come from round 7 (seeds 1401-1430); round 8
+(seeds 1501-1530) is described in `../../REPRODUCING.md` section 15. To regenerate every
 number from scratch and check it against the paper, follow
 `../../REPRODUCING.md`.

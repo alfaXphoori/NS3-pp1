@@ -1,0 +1,101 @@
+# POST HOC re-analysis of campaign 15's Holm family (NOT registered; written after the campaign-15 verdicts). Definition: docs/plans/2026-12-05-p1-round16.md section 6 - every contrast a verdict rests on is tested one-sided in the direction of the claim its own result supports (hi <= +0.02: membership / non-inferiority, H0 d >= +0.02; lo > +0.02: beaten / CI above +0.02, H0 d <= +0.02; hi < -0.02: beats, H0 d >= -0.02; gt0 with lo > 0: H0 d <= 0; equal: larger of the two TOST p-values; better / worse: two-sided p of d = 0; anything else: no claim, not in the family), identical contrasts are counted once, all-zero contrasts are dropped, Holm step-down at alpha 0.05. Inputs: the 82 contrasts listed in results/p1/p1_round15_holm.txt, recomputed from results/p1/lab7_round15_attackwindow.csv through tools/p1_round15_analysis.py (estimates and CIs reproduced to 5 decimals). The registered verdicts (results/p1/p1_round15_rules.txt) and the registered Holm file are unchanged.
+# family: 62 contrasts after dedupe (18 duplicates merged, 1 all-zero dropped, 1 no-claim excluded); 62 survive
+# id | metric | claim | estimate [95% CI] | one-sided (or TOST / two-sided) p | Holm p | survives | duplicate-of
+r15c_c20tflash_fsany | cdr | all-zero vector, dropped | +0.00000 [+0.00000, +0.00000] | - | - | - |
+r15d_udistz_L120_b2ip-r15d_udistz_L120_thrpps | cdr | member/non-inferior: H0 d>=+0.02 | +0.00078 [+0.00062, +0.00094] | 3.38e-50 | 2.1e-48 | yes | 
+r15d_udistz_L120_pablip-r15d_udistz_L120_thrpps | cdr | member/non-inferior: H0 d>=+0.02 | +0.00279 [+0.00256, +0.00302] | 4.93e-44 | 3.01e-42 | yes | 
+r15s_ub1000_fqhost-r15s_uood7_fqhost | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.34893 [+0.34393, +0.35393] | 2.16e-42 | 1.3e-40 | yes | 
+r15s_ub1000_fsanyfq-r15s_ub1000_fsany | cdr | member/non-inferior: H0 d>=+0.02 | +0.00156 [+0.00123, +0.00188] | 1.91e-40 | 1.13e-38 | yes | 
+r15d_vdistz_L120_b2ip-r15d_vdistz_L120_thrpps | cdr | member/non-inferior: H0 d>=+0.02 | +0.00250 [+0.00214, +0.00286] | 1.21e-38 | 7e-37 | yes | 
+r15s_ub500_fsanyfq-r15s_ub500_fsany | cdr | member/non-inferior: H0 d>=+0.02 | +0.00147 [+0.00103, +0.00190] | 5.32e-37 | 2.98e-35 | yes | 
+r15d_udistz_L30_b2ip-r15d_udistz_L30_thrpps | cdr | member/non-inferior: H0 d>=+0.02 | +0.00314 [+0.00249, +0.00378] | 7.91e-31 | 3.95e-29 | yes | 
+r15d_udistz_L30_pablip-r15d_udistz_L30_thrpps | cdr | member/non-inferior: H0 d>=+0.02 | +0.00145 [+0.00071, +0.00220] | 2.87e-30 | 1.41e-28 | yes | 
+r15p_uevade_portaclfq-r15p_uevade_fsanyfq | cdr | member/non-inferior: H0 d>=+0.02 | +0.00399 [+0.00325, +0.00473] | 1.83e-28 | 8.77e-27 | yes | 
+r15d_vdistz_L120_thrpps-r15d_vdistz_L120_fqhost | cdr | beats: H0 d>=-0.02 | -0.09207 [-0.09677, -0.08737] | 3.11e-24 | 1.28e-22 | yes | 
+r15p_usplit15_portaclfq-r15p_usplit15_fsanyfq | cdr | member/non-inferior: H0 d>=+0.02 | +0.00411 [+0.00313, +0.00508] | 6.09e-25 | 2.68e-23 | yes | 
+r15d_vdistz_L30_thrpps-r15d_vdistz_L30_fqhost | cdr | beats: H0 d>=-0.02 | -0.06014 [-0.06464, -0.05564] | 9.8e-18 | 3.33e-16 | yes | 
+r15c_c20tfinevade_fsanyfq-r15c_c20tfinevade_fqhost | cdr | beats: H0 d>=-0.02 | -0.14114 [-0.15358, -0.12869] | 9.32e-19 | 3.45e-17 | yes | 
+r15p_udistz_portaclfq-r15p_udistz_fsanyfq | cdr | beats: H0 d>=-0.02 | -0.04549 [-0.05184, -0.03913] | 2.4e-09 | 2.97e-08 | yes | 
+r15d_udistz_L120_thrpps-r15d_udistz_L120_fqhost | cdr | beats: H0 d>=-0.02 | -0.04945 [-0.05432, -0.04457] | 2.24e-13 | 6.93e-12 | yes | 
+r15d_udistz_L30_thrpps-r15d_udistz_L30_fqhost | cdr | beats: H0 d>=-0.02 | -0.04658 [-0.05125, -0.04191] | 9.43e-13 | 2.73e-11 | yes | 
+r15d_udistz_L30_pablip-r15d_udistz_L30_fqhost | cdr | beats: H0 d>=-0.02 | -0.04513 [-0.04983, -0.04043] | 4.22e-12 | 1.1e-10 | yes | 
+r15d_udistz_L120_pablip-r15d_udistz_L120_fqhost | cdr | beats: H0 d>=-0.02 | -0.04666 [-0.05157, -0.04175] | 2.92e-12 | 7.88e-11 | yes | 
+r15p_udist_fsanyfq-r15p_udist_portaclfq | cdr | beats: H0 d>=-0.02 | -0.06599 [-0.07098, -0.06101] | 4.03e-18 | 1.45e-16 | yes | 
+r15s_uo2_fsanyfq-r15s_uo2_portaclfq | cdr | beats: H0 d>=-0.02 | -0.06628 [-0.07143, -0.06113] | 7.95e-18 | 2.78e-16 | yes | 
+r15k_udistz_fq1000_fqhost-r15k_udistz_fq1000_pablip | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.04606 [+0.04086, +0.05127] | 1.93e-11 | 4.05e-10 | yes | 
+r15d_udistz_pablip-r15d_udistz_fqhost | cdr | beats: H0 d>=-0.02 | -0.04612 [-0.05147, -0.04077] | 3.39e-11 | 6.45e-10 | yes | 
+r15k_udistz_pablip-r15k_udistz_fqhost | cdr | beats: H0 d>=-0.02 | -0.04612 [-0.05147, -0.04077] | 3.39e-11 | 6.45e-10 | yes | duplicate of r15d_udistz_pablip-r15d_udistz_fqhost
+r15d_vdistz_L120_pablip-r15d_vdistz_L120_fqhost | cdr | beats: H0 d>=-0.02 | -0.04450 [-0.04977, -0.03923] | 1.02e-10 | 1.71e-09 | yes | 
+r15s_uo2m_fsanyfq-r15s_uo2m_portaclfq | cdr | beats: H0 d>=-0.02 | -0.05795 [-0.06257, -0.05334] | 8.61e-17 | 2.84e-15 | yes | 
+r15k_udistz_buf250_pablip-r15k_udistz_buf250_fqhost | cdr | beats: H0 d>=-0.02 | -0.04485 [-0.05026, -0.03945] | 1.32e-10 | 1.98e-09 | yes | 
+r15c_c20tfinplain_fsanyfq-r15c_c20tfinplain_fqhost | cdr | beats: H0 d>=-0.02 | -0.09796 [-0.11275, -0.08316] | 5.89e-12 | 1.47e-10 | yes | 
+r15d_udistz_thrpps-r15d_udistz_fqhost | cdr | beats: H0 d>=-0.02 | -0.04247 [-0.04805, -0.03688] | 2.29e-09 | 2.97e-08 | yes | 
+r15d_vdistz_thrpps-r15d_vdistz_fqhost | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.05564 [+0.04798, +0.06330] | 1e-10 | 1.71e-09 | yes | 
+r15d_vdistz_L30_b2ip-r15d_vdistz_L30_thrpps | cdr | member/non-inferior: H0 d>=+0.02 | +0.01000 [+0.00858, +0.01143] | 4.88e-15 | 1.56e-13 | yes | 
+r15k_udistz_rto02buf250_pablip-r15k_udistz_rto02buf250_fqhost | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.07582 [+0.06425, +0.08740] | 4.49e-11 | 8.09e-10 | yes | 
+r15c_c20tflash_fsanyfq | cdr | member/non-inferior: H0 d>=+0.02 | +0.00481 [+0.00223, +0.00739] | 4.11e-13 | 1.23e-11 | yes | 
+r15d_vdistz_L30_pablip-r15d_vdistz_L30_fqhost | cdr | beats: H0 d>=-0.02 | -0.02938 [-0.03475, -0.02400] | 0.000635 | 0.00163 | yes | 
+r15d_udistz_thrpps-r15d_udistz_pablip | cdr | member/non-inferior: H0 d>=+0.02 | +0.00365 [+0.00054, +0.00676] | 6.25e-12 | 1.5e-10 | yes | 
+r15s_uood7_fsanyfq-r15s_uood7_portaclfq | cdr | beats: H0 d>=-0.02 | -0.07529 [-0.08590, -0.06468] | 7.57e-12 | 1.74e-10 | yes | 
+r15s_ub500_fsanyfq-r15s_ub500_portaclfq | cdr | beats: H0 d>=-0.02 | -0.07857 [-0.09005, -0.06708] | 1.26e-11 | 2.76e-10 | yes | 
+r15k_udistz_rto02_pablip-r15k_udistz_rto02_fqhost | outage | gt0: H0 d<=0 | +0.08958 [+0.07152, +0.10764] | 2.38e-11 | 4.76e-10 | yes | 
+r15d_udistz_pablip-r15d_udistz_fqhost | cdr | beats: H0 d>=-0.02 | -0.04612 [-0.05147, -0.04077] | 3.39e-11 | 6.45e-10 | yes | duplicate of r15d_udistz_pablip-r15d_udistz_fqhost
+r15d_vdistz_pablip-r15d_vdistz_fqhost | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.03686 [+0.02904, +0.04468] | 6.55e-05 | 0.000393 | yes | 
+r15d_vdistz_pablip-r15d_vdistz_fqhost | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.03686 [+0.02904, +0.04468] | 6.55e-05 | 0.000393 | yes | duplicate of r15d_vdistz_pablip-r15d_vdistz_fqhost
+r15k_vdistz_fqhost-r15k_vdistz_pablip | cdr | beats: H0 d>=-0.02 | -0.03686 [-0.04468, -0.02904] | 6.55e-05 | 0.000393 | yes | duplicate of r15d_vdistz_pablip-r15d_vdistz_fqhost
+r15k_vdistz_fq1000_fqhost-r15k_vdistz_fq1000_pablip | cdr | beats: H0 d>=-0.02 | -0.03677 [-0.04465, -0.02888] | 7.69e-05 | 0.000393 | yes | 
+r15s_ub1000_fsanyfq-r15s_ub1000_portaclfq | cdr | beats: H0 d>=-0.02 | -0.06937 [-0.08032, -0.05841] | 2.03e-10 | 2.84e-09 | yes | 
+r15p_uoog40_portaclfq-r15p_uoog40_fsanyfq | cdr | member/non-inferior: H0 d>=+0.02 | +0.01067 [+0.00811, +0.01323] | 1.64e-08 | 1.81e-07 | yes | 
+r15c_c20ufinplain_fsanyfq-r15c_c20ufinplain_fqhost | cdr | member/non-inferior: H0 d>=+0.02 | -0.03655 [-0.06127, -0.01183] | 3.09e-05 | 0.000217 | yes | 
+r15c_c20ufinevade_fsanyfq-r15c_c20ufinevade_fqhost | cdr | member/non-inferior: H0 d>=+0.02 | -0.03084 [-0.05800, -0.00367] | 0.000319 | 0.00128 | yes | 
+r15d_udistz_b2ip-r15d_udistz_pablip | cdr | member/non-inferior: H0 d>=+0.02 | +0.01527 [+0.01191, +0.01862] | 0.00366 | 0.00366 | yes | 
+r15k_udistz_rto02_pablip-r15k_udistz_rto02_fqhost | cdr | no claim (not in family) | -0.01036 [-0.02328, +0.00256] | - | - | - |
+r15d_vdistz_fsanyfq-r15d_vdistz_fqhost | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.03412 [+0.02616, +0.04208] | 0.000544 | 0.00163 | yes | 
+r15d_vdistz_pablip-r15d_vdistz_fqhost | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.03686 [+0.02904, +0.04468] | 6.55e-05 | 0.000393 | yes | duplicate of r15d_vdistz_pablip-r15d_vdistz_fqhost
+r15c_c80ufinplain_fsanyfq-r15c_c80ufinplain_fqhost | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.06491 [+0.04705, +0.08278] | 8.57e-06 | 6.86e-05 | yes | 
+r15d_vdistz_L30_pablip-r15d_vdistz_L30_thrpps | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.03077 [+0.02715, +0.03438] | 6.1e-07 | 5.49e-06 | yes | 
+r15p_uoog40_fsanyfq-r15p_uoog40_portaclfq | cdr | equal: TOST max p | -0.01067 [-0.01323, -0.00811] | 1.64e-08 | 1.81e-07 | yes | 
+r15s_ub1000_portaclfq-r15s_ub1000_fsanyfq | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.06937 [+0.05841, +0.08032] | 2.03e-10 | 2.84e-09 | yes | duplicate of r15s_ub1000_fsanyfq-r15s_ub1000_portaclfq
+r15d_vdistz_thrpps-r15d_vdistz_fqhost | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.05564 [+0.04798, +0.06330] | 1e-10 | 1.71e-09 | yes | duplicate of r15d_vdistz_thrpps-r15d_vdistz_fqhost
+r15d_udistz_fqhost-r15d_udistz_pablip | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.04612 [+0.04077, +0.05147] | 3.39e-11 | 6.45e-10 | yes | duplicate of r15d_udistz_pablip-r15d_udistz_fqhost
+r15s_ub500_portaclfq-r15s_ub500_fsanyfq | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.07857 [+0.06708, +0.09005] | 1.26e-11 | 2.76e-10 | yes | duplicate of r15s_ub500_fsanyfq-r15s_ub500_portaclfq
+r15s_uood7_portaclfq-r15s_uood7_fsanyfq | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.07529 [+0.06468, +0.08590] | 7.57e-12 | 1.74e-10 | yes | duplicate of r15s_uood7_fsanyfq-r15s_uood7_portaclfq
+r15c_c80ufinevade_fsanyfq-r15c_c80ufinevade_fqhost | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.10605 [+0.09070, +0.12141] | 1.37e-12 | 3.84e-11 | yes | 
+r15d_udistz_L30_fqhost-r15d_udistz_L30_thrpps | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.04658 [+0.04191, +0.05125] | 9.43e-13 | 2.73e-11 | yes | duplicate of r15d_udistz_L30_thrpps-r15d_udistz_L30_fqhost
+r15d_udistz_L120_fqhost-r15d_udistz_L120_thrpps | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.04945 [+0.04457, +0.05432] | 2.24e-13 | 6.93e-12 | yes | duplicate of r15d_udistz_L120_thrpps-r15d_udistz_L120_fqhost
+r15s_uo2m_portaclfq-r15s_uo2m_fsanyfq | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.05795 [+0.05334, +0.06257] | 8.61e-17 | 2.84e-15 | yes | duplicate of r15s_uo2m_fsanyfq-r15s_uo2m_portaclfq
+r15c_c20uflash_fsany | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.39354 [+0.35990, +0.42718] | 2.55e-20 | 9.95e-19 | yes | 
+r15c_c20uflash_fsanyfq | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.39695 [+0.36390, +0.43001] | 1.23e-20 | 4.9e-19 | yes | 
+r15c_c80uflash_fsany | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.48298 [+0.46979, +0.49617] | 1.63e-34 | 8.8e-33 | yes | 
+r15c_c80uflash_fsanyfq | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.48324 [+0.47015, +0.49632] | 1.28e-34 | 7.02e-33 | yes | 
+r15c_vbase_fsany1k | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.52773 [+0.51714, +0.53832] | 2e-38 | 1.14e-36 | yes | 
+r15d_udistz_L120_fsanyfq-r15d_udistz_L120_thrpps | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.12719 [+0.12406, +0.13033] | 3.57e-34 | 1.89e-32 | yes | 
+r15d_udistz_L30_fsanyfq-r15d_udistz_L30_thrpps | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.11793 [+0.11457, +0.12128] | 3.34e-32 | 1.71e-30 | yes | 
+r15d_udistz_fsanyfq-r15d_udistz_pablip | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.09161 [+0.08758, +0.09564] | 4.77e-26 | 2.15e-24 | yes | 
+r15d_vdistz_L120_fqhost-r15d_vdistz_L120_thrpps | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.09207 [+0.08737, +0.09677] | 3.11e-24 | 1.28e-22 | yes | duplicate of r15d_vdistz_L120_thrpps-r15d_vdistz_L120_fqhost
+r15d_vdistz_L120_fsanyfq-r15d_vdistz_L120_thrpps | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.12290 [+0.11962, +0.12618] | 4.07e-33 | 2.12e-31 | yes | 
+r15d_vdistz_L120_pablip-r15d_vdistz_L120_thrpps | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.04757 [+0.04581, +0.04933] | 1.74e-24 | 7.31e-23 | yes | 
+r15d_vdistz_L30_fqhost-r15d_vdistz_L30_thrpps | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.06014 [+0.05564, +0.06464] | 9.8e-18 | 3.33e-16 | yes | duplicate of r15d_vdistz_L30_thrpps-r15d_vdistz_L30_fqhost
+r15d_vdistz_L30_fsanyfq-r15d_vdistz_L30_thrpps | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.09070 [+0.08708, +0.09432] | 3.4e-27 | 1.57e-25 | yes | 
+r15d_vdistz_b2ip-r15d_vdistz_fqhost | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.09284 [+0.08588, +0.09980] | 1.31e-19 | 4.98e-18 | yes | 
+r15p_udist_portaclfq-r15p_udist_fsanyfq | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.06599 [+0.06101, +0.07098] | 4.03e-18 | 1.45e-16 | yes | duplicate of r15p_udist_fsanyfq-r15p_udist_portaclfq
+r15s_uo2_portaclfq-r15s_uo2_fsanyfq | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.06628 [+0.06113, +0.07143] | 7.95e-18 | 2.78e-16 | yes | duplicate of r15s_uo2_fsanyfq-r15s_uo2_portaclfq
+r15p_udistz_fsanyfq-r15p_udistz_portaclfq | cdr | beaten/CI above +0.02: H0 d<=+0.02 | +0.04549 [+0.03913, +0.05184] | 2.4e-09 | 2.97e-08 | yes | duplicate of r15p_udistz_portaclfq-r15p_udistz_fsanyfq
+r15p_uevade_fsanyfq-r15p_uevade_portaclfq | cdr | equal: TOST max p | -0.00399 [-0.00473, -0.00325] | 1.83e-28 | 8.77e-27 | yes | 
+r15p_usplit15_fsanyfq-r15p_usplit15_portaclfq | cdr | equal: TOST max p | -0.00411 [-0.00508, -0.00313] | 6.09e-25 | 2.68e-23 | yes | 
+
+family: 62 contrasts after dedupe (18 duplicates merged, 1 all-zero dropped, 1 no-claim excluded); 62 survive
+R15-1 holds after Holm (post hoc): yes (29 of 29)
+R15-1:u holds after Holm (post hoc): yes (15 of 15)
+R15-1:v holds after Holm (post hoc): yes (14 of 14)
+R15-2 holds after Holm (post hoc): yes (11 of 11)
+R15-2:a holds after Holm (post hoc): yes (5 of 5)
+R15-2:b holds after Holm (post hoc): yes (6 of 6)
+R15-3 holds after Holm (post hoc): yes (1 of 1)
+R15-4 holds after Holm (post hoc): yes (4 of 4)
+R15-5 holds after Holm (post hoc): yes (4 of 4)
+R15-6a holds after Holm (post hoc): yes (2 of 2)
+R15-6b holds after Holm (post hoc): yes (1 of 1)
+R15-7ni holds after Holm (post hoc): yes (10 of 10)
+R15-7sup holds after Holm (post hoc): yes (10 of 10)
+R15-8 holds after Holm (post hoc): yes (2 of 2)

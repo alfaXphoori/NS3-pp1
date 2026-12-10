@@ -1,0 +1,30 @@
+# Holm adjustment over 22 distinct paired contrasts used by R23-1 to R23-8 (plan section 4, as campaigns 17-21); familywise alpha 0.025 one-sided
+# every contrast a verdict rests on is tested one-sided in the direction the rule text states, whatever its own result: ni = membership in W_s^0.02(M) / non-inferiority, H0 delta >= +0.02 (alternative less); gt02 = lower bound > +0.02, H0 delta <= +0.02 (alternative greater); gtm02 = does not beat (R23-4a), H0 delta <= -0.02 (alternative greater); sup = 'beats', H0 delta >= -0.02 (alternative less); tost = 'equal', larger of the two one-sided p at +-0.02. Failed claims stay in the family.
+# contrasts (same metric) with identical per-seed difference vectors, or one the exact negation of the other for the mirrored hypothesis, are one member (duplicates listed after 'also'); contrasts identical to 0 on every seed are dropped and listed
+# contrast = A-B in CDR (kind cdr); a base cell is contrasted with its reference (CDR vector)
+# dropped (identical to 0 on every seed): r23s_vbase_fsany_n1-r23s_vbase_none [cdr/ni] (R23-7)
+# dropped (identical to 0 on every seed): r23s_vbase_fsany_n10-r23s_vbase_none [cdr/ni] (R23-7)
+# id | claim [kind/mode] | null | direction | estimate [95% CI] | raw p | Holm p | survives | (verdict tags) | also duplicates
+r23s_udistz_fsany_n100rl-r23s_udistz_fsany_n100 | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | -0.00459 [-0.00495, -0.00424] | 4.4e-43 | 9.68e-42 | yes | (R23-8)
+r23w_usplit15_fsany_Hg-r23w_usplit15_fsany_H | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | -0.00054 [-0.00093, -0.00015] | 1.08e-39 | 2.28e-38 | yes | (R23-3)
+r23c_udist_fsany_Pg-r23c_udist_fsany_P | beats [cdr/sup] | H0 delta >= -0.02 | less | -0.61455 [-0.62679, -0.60232] | 1.34e-38 | 2.68e-37 | yes | (R23-1)
+r23s_vdistz_fsany_n100rl-r23s_vdistz_fsany_n100 | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | -0.00495 [-0.00565, -0.00424] | 1.21e-34 | 2.29e-33 | yes | (R23-8)
+r23c_vdist_fsany_Pg-r23c_vdist_fsany_P | beats [cdr/sup] | H0 delta >= -0.02 | less | -0.29672 [-0.30678, -0.28666] | 1.81e-31 | 3.26e-30 | yes | (R23-1)
+r23w_udist_fsany_Hg-r23w_udist_fsany_H | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | -0.00165 [-0.00269, -0.00062] | 4.43e-28 | 7.53e-27 | yes | (R23-3)
+r23s_vbase_fsany_n3000-r23s_vbase_none | exclusion from W_s^0.02 / lower bound > +0.02 [cdr/gt02] | H0 delta <= +0.02 | greater | +0.17170 [+0.15750, +0.18590] | 7.35e-20 | 1.18e-18 | yes | (R23-7)
+r23s_vbase_fsany_n30-r23s_vbase_none | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | +0.00205 [-0.00007, +0.00418] | 4.03e-17 | 6.04e-16 | yes | (R23-7)
+r23s_vbase_fsany_n1000-r23s_vbase_none | exclusion from W_s^0.02 / lower bound > +0.02 [cdr/gt02] | H0 delta <= +0.02 | greater | +0.14728 [+0.13200, +0.16256] | 6.04e-17 | 8.46e-16 | yes | (R23-7)
+r23s_vbase_fsany_n1000rl-r23s_vbase_fsany_n1000 | beats [cdr/sup] | H0 delta >= -0.02 | less | -0.08141 [-0.08886, -0.07395] | 8.16e-17 | 1.06e-15 | yes | (R23-6b)
+r23c_udist_fsany_Pg-r23c_udist_fsany_S | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | +0.01058 [+0.00944, +0.01173] | 9.05e-17 | 1.09e-15 | yes | (R23-2)
+r23w_vbase_fsany_Qg-r23w_vbase_none | exclusion from W_s^0.02 / lower bound > +0.02 [cdr/gt02] | H0 delta <= +0.02 | greater | +0.38901 [+0.34397, +0.43404] | 9.32e-17 | 1.09e-15 | yes | (R23-4)
+r23w_vbase_fsany_Qrl-r23w_vbase_fsany_Q | beats [cdr/sup] | H0 delta >= -0.02 | less | -0.17030 [-0.19138, -0.14922] | 3.46e-15 | 3.46e-14 | yes | (R23-5b)
+r23w_vdist_fsany_Hg-r23w_vdist_fsany_H | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | -0.00730 [-0.01391, -0.00069] | 1.3e-09 | 1.17e-08 | yes | (R23-3)
+r23w_vsplit15_fsany_Hg-r23w_vsplit15_fsany_H | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | +0.00488 [-0.00090, +0.01067] | 4.84e-06 | 3.87e-05 | yes | (R23-3)
+r23c_usplit15_fsany_Pg-r23c_usplit15_fsany_P | beats [cdr/sup] | H0 delta >= -0.02 | less | -0.12639 [-0.16743, -0.08536] | 5.47e-06 | 3.87e-05 | yes | (R23-1)
+r23c_vsplit15_fsany_Pg-r23c_vsplit15_fsany_P | beats [cdr/sup] | H0 delta >= -0.02 | less | -0.04734 [-0.05868, -0.03600] | 1.54e-05 | 9.23e-05 | yes | (R23-1)
+r23w_vbase_fsany_Qrl-r23w_vbase_none | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | +0.01859 [+0.01085, +0.02633] | 0.356 | 1 | no | (R23-5a)
+r23c_usplit15_fsany_Pg-r23c_usplit15_fsany_S | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | +0.23996 [+0.15993, +0.32000] | 1 | 1 | no | (R23-2)
+r23c_vsplit15_fsany_Pg-r23c_vsplit15_fsany_S | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | +0.14278 [+0.11695, +0.16861] | 1 | 1 | no | (R23-2)
+r23s_vbase_fsany_n1000rl-r23s_vbase_none | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | +0.06588 [+0.05705, +0.07470] | 1 | 1 | no | (R23-6a)
+r23c_vdist_fsany_Pg-r23c_vdist_fsany_S | membership in W_s^0.02 / non-inferiority [cdr/ni] | H0 delta >= +0.02 | less | +0.07495 [+0.06849, +0.08141] | 1 | 1 | no | (R23-2)
+# survive: 17 of 22

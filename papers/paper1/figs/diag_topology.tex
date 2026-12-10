@@ -15,7 +15,7 @@
 \definecolor{dgInk}{HTML}{1A1A1A}
 % hosts
 \node[host=dgGreen] (cl) at (0,2.2) {\textbf{Clients}\\10.2.$x$.0/24\\3 users (20/80)};
-\node[host=dgRed] (at) at (0,1.1) {\textbf{Attackers}\\10.3.$x$.0/24\\3--200 hosts};
+\node[host=dgRed] (at) at (0,1.1) {\textbf{Attackers}\\10.3.$x$.0/24\\3--1{,}000 hosts};
 \node[host=dgPurple] (bg) at (0,0) {\textbf{Background}\\10.4.$x$.0/24\\4 nodes};
 % routers and servers
 \node[rtr] (er) at (2.35,1.1) {\textbf{Edge}\\\textbf{router}\\(IDS)};
@@ -44,6 +44,6 @@
 \node[note] at (5.4,-0.08) {1 ms};
 \node[note] at (6.7,3.6) {100 Mb/s\\(10 Mb/s in\\victim-link cells)};
 \node[note, below=2pt of s2.south] {100 Mb/s};
-\node[note, draw=dgGrey, densely dashed, inner sep=1.5pt, anchor=west] at (5.57,1.2) {victim-link qdisc:\\FQ-CoDel (default);\\FQ-host (R7-6,\\R7-7)};
+\node[note, draw=dgGrey, densely dashed, inner sep=1.5pt, anchor=west] at (5.57,1.2) {victim-link qdisc:\\FQ-CoDel (default);\\FQ-host (FQ\\designs)};
 \node[note] at (0.3,-0.85) {access link per host:\\100 Mb/s, 2 ms};
 \end{tikzpicture}

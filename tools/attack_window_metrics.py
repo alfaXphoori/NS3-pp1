@@ -93,8 +93,10 @@ def main():
     ap = argparse.ArgumentParser(description="เมตริกช่วงโจมตี (10, 18] s ต่อรัน จาก timeseries CSV")
     ap.add_argument("timeseries", nargs="+", help="ไฟล์ timeseries CSV (ต่อกันตามลำดับ)")
     ap.add_argument("--out", required=True, help="CSV ผลลัพธ์ (หนึ่งแถวต่อ scenario,seed)")
+    ap.add_argument("--win-hi", type=float, default=WIN_HI,
+                    help="ขอบบนของช่วง (ปิด) เป็นวินาที (default 18.0; รอบ 8 ใช้ 40 / 70 สำหรับ attackStop 40 / 70)")
     args = ap.parse_args()
-    rows = compute(args.timeseries)
+    rows = compute(args.timeseries, hi=args.win_hi)
     if not rows:
         raise SystemExit("[attack_window] ไม่พบตัวอย่างในช่วงโจมตีเลย - ตรวจไฟล์นำเข้า")
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)

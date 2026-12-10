@@ -1,165 +1,66 @@
 \subsection{How ML-Based Intrusion Detectors Are Evaluated}
 \label{sec:related-mlids}
 
-ML intrusion detection is well surveyed
-\cite{buczak2016survey,ferrag2022deepids,bhuyan2014anomaly}. Detectors are
-mostly scored offline on labelled datasets such as
-CICIDS2017~\cite{sharafaldin2018cicids}: Kitsune~\cite{mirsky2018kitsune} uses
-an ensemble of autoencoders and Lucid~\cite{doriguzzi2020lucid} a lightweight
-convolutional network; Whisper~\cite{fu2021whisper} uses frequency-domain features
-for high-throughput, evasion-robust detection, and Xatu~\cite{xu2022xatu}
-accelerates DDoS detection using auxiliary ISP signals.
-The countermeasure a verdict would trigger is never applied. Sommer and
-Paxson~\cite{sommer2010outside} argued that misclassification costs more in
-intrusion detection. Arp
-et~al.~\cite{arp2023lessons} find experimental pitfalls prevalent, Engelen
-et~al.~\cite{engelen2021cicids} document flaws in CICIDS2017 itself, and Apruzzese
-et~al.~\cite{apruzzese2023sok} conclude that research hardly allows a
-practitioner to estimate what a detector is worth once deployed. Jacobs
-et~al.~\cite{jacobs2022emperor} question the evidence for ML in network
-security, and Cantone et~al.~\cite{cantone2024crossdataset} report near-perfect
-accuracy within a dataset that falls to near chance across datasets. A better
-dataset cannot fix this: the cost to legitimate users does not exist until
-mitigation is applied. This paper therefore runs detection,
-mitigation and the adversary in one ns-3~\cite{riley2010ns3} simulation.
+ML intrusion detection is well surveyed \cite{buczak2016survey,ferrag2022deepids}, and detectors such as
+Kitsune~\cite{mirsky2018kitsune}, Lucid~\cite{doriguzzi2020lucid} and Whisper~\cite{fu2021whisper} are mostly scored
+offline on labelled datasets such as CICIDS2017~\cite{sharafaldin2018cicids}, and Xatu~\cite{xu2022xatu} improves
+DDoS detection timeliness with auxiliary signals; the countermeasure a verdict would
+trigger is never applied. Sommer and Paxson~\cite{sommer2010outside} argued that misclassification costs more in
+intrusion detection than elsewhere, Arp et~al.~\cite{arp2023lessons} find experimental pitfalls prevalent, Engelen
+et~al.~\cite{engelen2021cicids} document flaws in CICIDS2017, and Apruzzese et~al.~\cite{apruzzese2023sok} conclude
+that research hardly lets a practitioner estimate what a detector is worth once deployed. A better dataset cannot fix
+this: the cost to legitimate users does not exist until mitigation is applied. This paper therefore runs detection,
+mitigation and the attacker in one ns-3~\cite{riley2010ns3} simulation; tools such as ns3-gym~\cite{gawlowicz2020ns3gym}
+and ns3-ai~\cite{yin2021ns3ai} supply that mechanism but have served performance, not security, questions.
 
 \subsection{DDoS Mitigation and Its Cost to Legitimate Traffic}
 
-DDoS-defense research does close the loop
-\cite{mirkovic2004taxonomy,zargar2013survey}. D-WARD~\cite{mirkovic2002dward}
-rate-limits flows whose behaviour mismatches a model of normal traffic and
-reports the legitimate traffic it drops. Aggregate-based congestion
-control~\cite{mahajan2002aggregates} rate-limits a congesting \emph{aggregate}
-and already names \emph{collateral damage} as legitimate traffic caught by an
-over-broad signature, and Pushback~\cite{ioannidis2002pushback} implements
-it in routers. Blackholing is a deployed aggregate actuator;
-Stellar~\cite{dietzel2018stellar} refines it at exchange points with port- and
-protocol-selective rules (analogous in signature granularity to Policer-sig),
-whereas hierarchical heavy hitters~\cite{zhang2004hhh} locate offending prefixes.
-SDN made the loop programmable \cite{giotis2014openflow,yan2016sdnddos};
-Bohatei~\cite{fayaz2015bohatei} deploys defenses elastically against dynamic
-attackers, and Poseidon~\cite{zhang2020poseidon} uses programmable switches
-under adaptive floods while measuring benign collateral. Kumar and
-Agarwal~\cite{kumar2025collateral} note in cloud microservice isolation that collateral damage
-receives little attention in DDoS mitigation, and
-Excalibur~\cite{chen2024excalibur} generates attack traffic at
-scale for testing defenses. Mirkovic
-et~al.~\cite{mirkovic2006measuring,mirkovic2006benchmarks} argue
-that defenses should be judged by legitimate users' service quality, with
-benchmarks; this paper shares that position
-but uses network-level metrics (Section~\ref{sec:discussion-threats}).
+DDoS-defense research does close the loop \cite{mirkovic2004taxonomy,zargar2013survey}. D-WARD~\cite{mirkovic2002dward}
+rate-limits flows that mismatch a model of normal traffic and reports the legitimate traffic it drops. Aggregate-based
+congestion control~\cite{mahajan2002aggregates} rate-limits a congesting aggregate and already names \emph{collateral
+damage} as legitimate traffic caught by an over-broad signature; Pushback~\cite{ioannidis2002pushback} implements it in
+routers, and Mirkovic et~al.~\cite{mirkovic2006measuring,mirkovic2006benchmarks} argue that defenses should be judged
+by the service legitimate users receive. Operators deploy two aggregate actuators: remotely triggered blackholing,
+which drops all traffic to a victim prefix \cite{kumari2009rfc5635,king2016blackhole} and whose use and collateral
+damage have been measured \cite{dietzel2016blackholing,jonker2018blackholing,nawrocki2019blackhole}, and BGP FlowSpec, which distributes match-and-drop or rate-limit rules on
+protocol, port and packet length \cite{loibl2020flowspec}. Floods of the kind these actuators face are common
+\cite{jonker2017millions} and are observed at exchange points \cite{kopp2019hideseek}; Stellar~\cite{dietzel2018stellar}
+refines blackholing with port- and protocol-selective rules, and IXP Scrubber learns such signatures from blackholing
+traffic \cite{wichtlhuber2022ixpscrubber}; exchange points that share attack information detect amplification
+floods that each misses locally \cite{wagner2021united}. Our FlowSpec and Policer-sig baselines are single-router versions of these
+signature actuators. DOTS~\cite{rfc9132} and SENSS~\cite{ramanathan2018senss} let a victim request
+such mitigation upstream, which moves the actuator but not the choice of granularity. SDN and programmable data planes made the loop programmable: Bohatei~\cite{fayaz2015bohatei}
+deploys defenses elastically, Jaqen~\cite{liu2021jaqen} and Poseidon~\cite{zhang2020poseidon} mitigate in switches, the latter
+measuring benign collateral, and Simpson et~al.~\cite{simpson2020perhost} train per-host reinforcement-learning agents
+and measure benign goodput in the loop under non-evasive attacks. Recent work tests defenses at scale
+\cite{chen2024excalibur}, reduces internal collateral damage \cite{kumar2025collateral} and closes the loop in 5G
+\cite{hasan2026detection2policy}.
 
-Fair queueing protects flows without attributing an attack.
-FQ-CoDel~\cite{hoeilandjorgensen2018fqcodel} isolates flows (not hosts) at the bottleneck,
-and core-stateless fair queueing~\cite{stoica1998csfq} approximates per-flow shares
-without per-flow state in the core. CAKE~\cite{hoeilandjorgensen2018cake} is
-a deployed queue manager that can also share capacity per host; the
-fair-queueing baselines here are FQ-CoDel and a host-fair variant (FQ-host).
-Learned and in-network mitigation also acts: Simpson
-et~al.~\cite{simpson2020perhost} train reinforcement-learning agents per host
-and measure benign HTTP/TCP goodput in-loop under non-evasive attacks, whereas
-our study varies evasion tactics, aggregate triggers and bottleneck placement;
-Malialis and Kudenko~\cite{malialis2015multiagent} use multiagent reinforcement
-learning, Hasan et~al.~\cite{hasan2026detection2policy} gate
-mitigation actions to limit benign terminations, and
-PacketScore~\cite{kim2004packetscore,kim2006packetscore} scores
-each packet by its estimated legitimacy. Euclid~\cite{ilha2021euclid} gates
-sketch-based per-packet filtering behind an entropy anomaly stage, while
-Jaqen~\cite{liu2021jaqen} and ACC-Turbo~\cite{alcoz2022acc} mitigate in the
-data plane.
+Closest to this paper, ACC-Turbo~\cite{alcoz2022acc} clusters traffic into aggregates in the data plane and schedules
+them by priority against pulse-wave floods; PacketScore~\cite{kim2006packetscore}
+lets the current overload move a per-packet discard threshold, and Euclid~\cite{ilha2021euclid} activates sketch-based
+filtering only after an entropy anomaly stage; feature-entropy detection~\cite{lakhina2005mining} and sFlow-fed SDN
+mitigation~\cite{giotis2014openflow} work on sampled telemetry, and packet sampling is known to distort anomaly
+metrics and flow statistics~\cite{brauckhoff2006sampling,mai2006sampled,duffield2003estimating}; campaigns 22 and 23
+measure its cost in collateral damage. These precede the two-level design evaluated here, which we do not
+claim as new. Fair queueing protects flows without attributing an attack: FQ-CoDel~\cite{hoeilandjorgensen2018fqcodel}
+isolates flows, RED-PD~\cite{mahajan2001redpd} identifies and rate-limits high-bandwidth flows from the drop history
+of the congested router, CHOKe, Stochastic Fair BLUE, CSFQ and AFD approximate fair bandwidth with little per-flow state
+\cite{pan2000choke,feng2001sfb,stoica1998csfq,pan2003afd}, and CAKE~\cite{hoeilandjorgensen2018cake} can share capacity per host, while clean-slate designs such as
+TVA~\cite{yang2005tva}, NetFence~\cite{liu2010netfence} and FLoc~\cite{lee2010floc} police per sender or per domain but
+need changes along the path; Speak-up~\cite{walfish2006speakup} and Portcullis~\cite{parno2007portcullis} rest on the
+botnet-size argument that also bounds per-host fair queueing when hosts outnumber users. What prior work does not provide is a comparison, in one closed loop and with the same
+traffic, of where each attribution granularity (aggregate, signature, flow, host, per-source detector) costs users
+least, and of which apparent differences are artefacts of the evaluation setup.
 
-\subsection{Machine Learning Inside the Simulation Loop}
+\subsection{Evasion and Detection Granularity}
 
-ns3-gym~\cite{gawlowicz2020ns3gym} exposes ns-3 as an OpenAI Gym environment,
-and ns3-ai~\cite{yin2021ns3ai} lets Python models run against live ns-3 state.
-Wilhelmi et~al.~\cite{wilhelmi2021simulators} argue for simulators as a place to
-validate ML models. These tools supply the mechanism used here, but
-they have served network-performance questions, not the cost a
-security decision imposes on the users it protects. The detector here is scored
-natively in C++ (Section~\ref{sec:setup-repro}).
-
-\subsection{Adversarial Evasion of Learned Detectors}
-
-That learned detectors can be evaded is long established for intrusion
-detection~\cite{corona2013adversarial} and for machine learning in general
-\cite{biggio2018wild,rosenberg2021adversarial}. Recent attacks
-work in traffic space: Han et~al.~\cite{han2021evaluating} mutate
-attack traffic while preserving its function, and
-TANTRA~\cite{sharon2022tantra} reshapes packet timing to match benign
-inter-arrival times, and ProGen~\cite{wang2024progen} generates
-function-preserving traffic-space attacks. Problem-space attacks must respect the
-constraints of the real input domain~\cite{pierazzi2020problemspace}, and
-Vitorino et~al.~\cite{vitorino2023sok} define the properties an adversarial
-example needs to be realistic for network traffic. Low-rate
-attacks~\cite{kuzmanovic2003shrew} and link-flooding attacks such as
-Crossfire~\cite{kang2013crossfire} and Coremelt~\cite{studer2009coremelt} evade
-volume-based detection by other routes than splitting;
-SPIFFY~\cite{kang2016spiffy} and CoDef~\cite{lee2013codef} defend against link-flooding attacks.
-The tactics here (splitting,
-and port, shape and size mimicry) are constraint-respecting traffic-space
-changes, chosen open-loop from a fixed menu. Realistic threat models must limit what the attacker
-knows~\cite{apruzzese2022modeling}, and real attackers tend to use simple
-tactics~\cite{apruzzese2023real}, as measured here. Splitting a fixed volume across more hosts defeats a per-source
-detector at unchanged aggregate power
-(Supplementary Fig.~\ref{S-fig:esr_rate}; Supplementary Table~\ref{S-tab:features}),
-while failure against 100--200 low-rate bots underscores why active probing~\cite{kang2016spiffy}
-or multi-AS collaboration~\cite{lee2013codef} is needed outside single-router observation.
-
-\subsection{Detection Granularity}
-
-Per-source versus aggregate detection is studied mainly through
-flash crowds. Jung et~al.~\cite{jung2002flash}
-characterise flash events and denial-of-service attacks, Yu
-et~al.~\cite{yu2012discriminating} observe that attackers mimic flash crowds,
-Kandula et~al.~\cite{kandula2005botz} defend against such mimicry,
-Behal and Kumar~\cite{behal2017flash} separate them with information-theoretic
-metrics, and Lakhina et~al.~\cite{lakhina2005mining} show that address and port
-distributions reveal anomalies volume misses. Aggregate
-congestion control~\cite{mahajan2002aggregates} and
-ACC-Turbo~\cite{alcoz2022acc} act on aggregates; Mahajan et~al.\ already
-note that flash crowds and DoS attacks look alike from the network.
-PacketScore~\cite{kim2006packetscore} lets the current overload move its
-discard threshold, and Euclid~\cite{ilha2021euclid} activates per-packet
-filtering only after an entropy anomaly stage; both precede the two-level design. This paper asks where that design pays, not whether it is new.
-
-\subsection{Summary of the Gap}
-
-Closed-loop DDoS defense and measuring damage to legitimate users
-are prior work (Table~\ref{tab:related}). What is missing is their
-combination: a learned per-source detector, in-loop mitigation against
-queueing and policer actuators, and an adaptive evader,
-evaluated together with decision rules fixed in advance
-(Section~\ref{sec:protocol}). This paper provides that evaluation and a map of
-where per-source attribution pays.
-
-\begin{table}[t]
-\centering
-\caption{Network-layer closed-loop DDoS defenses compared on the properties
-this paper combines. Queue/policer: compares against fair queueing or token-bucket
-policer baselines; In-loop real traffic: replays captured traffic inside the
-mitigation loop (this paper tests real traffic open-loop only, failing transfer).
-\checkmark: yes; $\circ$: partial or not established from the cited text; --: no.}
-\label{tab:related}
-\footnotesize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{lccccc}
-\toprule
-Work & \shortstack{Closed\\loop} & \shortstack{Collateral\\in loop} & \shortstack{Queue/\\policer} & \shortstack{Evasive\\attacker} & \shortstack{In-loop\\real traffic} \\
-\midrule
-D-WARD~\cite{mirkovic2002dward} & \checkmark & \checkmark & -- & -- & $\circ$ \\
-Aggregate CC~\cite{mahajan2002aggregates} & \checkmark & $\circ$ & -- & -- & $\circ$ \\
-Pushback~\cite{ioannidis2002pushback} & \checkmark & $\circ$ & -- & -- & -- \\
-PacketScore~\cite{kim2006packetscore} & \checkmark & $\circ$ & -- & -- & $\circ$ \\
-Stellar~\cite{dietzel2018stellar} & \checkmark & $\circ$ & -- & -- & $\circ$ \\
-Bohatei~\cite{fayaz2015bohatei} & \checkmark & $\circ$ & $\circ$ & \checkmark & $\circ$ \\
-Poseidon~\cite{zhang2020poseidon} & \checkmark & \checkmark & $\circ$ & \checkmark & $\circ$ \\
-Simpson et~al.~\cite{simpson2020perhost} & \checkmark & \checkmark & $\circ$ & -- & -- \\
-Euclid~\cite{ilha2021euclid} & \checkmark & $\circ$ & -- & -- & $\circ$ \\
-Jaqen~\cite{liu2021jaqen} & \checkmark & $\circ$ & -- & -- & $\circ$ \\
-ACC-Turbo~\cite{alcoz2022acc} & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
-Hasan et~al.~\cite{hasan2026detection2policy} & \checkmark & \checkmark & $\circ$ & -- & $\circ$ \\
-\midrule
-This paper & \checkmark & \checkmark & \checkmark & \checkmark & -- \\
-\bottomrule
-\end{tabular}
-\end{table}
+That learned detectors can be evaded is long established \cite{corona2013adversarial,biggio2018wild}; traffic-space
+attacks mutate or reshape attack traffic while preserving its function \cite{han2021evaluating,sharon2022tantra}, and
+must respect the constraints of the real input domain \cite{pierazzi2020problemspace,apruzzese2022modeling}. Real
+attackers tend to use simple tactics \cite{apruzzese2023real}; the tactics here (splitting, and port, shape and size
+mimicry) are such constraint-respecting changes, chosen open-loop from a fixed menu. Low-rate
+\cite{kuzmanovic2003shrew} and link-flooding attacks \cite{kang2013crossfire,studer2009coremelt} evade volume-based
+detection by other routes and call for probing or multi-AS defenses \cite{kang2016spiffy,lee2013codef}. Per-source
+versus aggregate detection has been studied mainly through flash crowds, which attackers mimic and which look like
+attacks from the network \cite{jung2002flash,kandula2005botz,mahajan2002aggregates}.

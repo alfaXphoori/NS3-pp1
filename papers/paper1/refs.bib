@@ -1,3 +1,9 @@
+@IEEEtranBSTCTL{IEEEexample:BSTcontrol,
+  CTLuse_forced_etal = "yes",
+  CTLmax_names_forced_etal = "6",
+  CTLnames_show_etal = "3"
+}
+
 % ============================================================================
 % Bibliography for the closed-loop ML-IDS paper (papers/paper1/main.tex)
 %
@@ -557,7 +563,6 @@
   pages={3829--3846},
   year={2021},
   publisher={USENIX Association},
-  url={https://www.usenix.org/conference/usenixsecurity21/presentation/liu-zaoxing}
 }
 
 @article{malialis2015multiagent,
@@ -631,7 +636,6 @@
   booktitle={Proceedings of the Network and Distributed System Security Symposium (NDSS)},
   year={2002},
   publisher={Internet Society},
-  url={https://www.ndss-symposium.org/ndss2002/implementing-pushback-router-based-defense-against-ddos-attacks/}
 }
 
 @inproceedings{kuzmanovic2003shrew,
@@ -661,7 +665,6 @@
   pages={817--832},
   year={2015},
   publisher={USENIX Association},
-  url={https://www.usenix.org/conference/usenixsecurity15/technical-sessions/presentation/fayaz}
 }
 
 @inproceedings{hoeilandjorgensen2018cake,
@@ -690,7 +693,6 @@
   booktitle={2nd Symposium on Networked Systems Design \& Implementation (NSDI 05)},
   year={2005},
   publisher={USENIX Association},
-  url={https://www.usenix.org/conference/nsdi-05/botz-4-sale-surviving-organized-ddos-attacks-mimic-flash-crowds}
 }
 
 @article{hasan2026detection2policy,
@@ -842,4 +844,296 @@
   pages={3431--3446},
   year={2021},
   doi={10.1145/3460120.3484585}
+}
+
+@inproceedings{yang2005tva,
+  title={A {DoS}-limiting network architecture},
+  author={Yang, Xiaowei and Wetherall, David and Anderson, Thomas},
+  booktitle={Proceedings of the ACM SIGCOMM 2005 Conference},
+  year={2005},
+  publisher={ACM}
+}
+
+@inproceedings{parno2007portcullis,
+  title={Portcullis: Protecting connection setup from denial-of-capability attacks},
+  author={Parno, Bryan and Wendlandt, Dan and Shi, Elaine and Perrig, Adrian and Maggs, Bruce and Hu, Yih-Chun},
+  booktitle={Proceedings of the ACM SIGCOMM 2007 Conference},
+  year={2007},
+  publisher={ACM}
+}
+
+@inproceedings{liu2010netfence,
+  title={{NetFence}: Preventing {Internet} denial of service from inside out},
+  author={Liu, Xin and Yang, Xiaowei and Xia, Yong},
+  booktitle={Proceedings of the ACM SIGCOMM 2010 Conference},
+  year={2010},
+  publisher={ACM}
+}
+
+@inproceedings{lee2010floc,
+  title={{FLoc}: Dependable link access for legitimate traffic in flooding attacks},
+  author={Lee, Soo Bum and Gligor, Virgil D.},
+  booktitle={Proceedings of the 30th IEEE International Conference on Distributed Computing Systems (ICDCS)},
+  year={2010},
+  publisher={IEEE}
+}
+
+% ----------------------------------------------------------------------------
+% Added 2026-12-03 for round-9 reviewers (operator practice); verified via Crossref by DOI.
+% ----------------------------------------------------------------------------
+@techreport{loibl2020flowspec,
+  title={Dissemination of Flow Specification Rules},
+  author={Loibl, Christoph and Hares, Susan and Raszuk, Robert and McPherson, Danny and Bacher, Martin},
+  type={{RFC}},
+  number={8955},
+  institution={RFC Editor},
+  year={2020},
+  month=dec,
+  doi={10.17487/rfc8955}
+}
+
+@techreport{rfc3176,
+  title={{InMon} Corporation's {sFlow}: A Method for Monitoring Traffic in Switched and Routed Networks},
+  author={Phaal, Peter and Panchen, Sonia and McKee, Neil},
+  type={{RFC}},
+  number={3176},
+  institution={RFC Editor},
+  year={2001},
+  month=sep,
+  doi={10.17487/rfc3176}
+}
+
+@techreport{rfc7011,
+  title={Specification of the {IP} Flow Information Export ({IPFIX}) Protocol for the Exchange of Flow Information},
+  author={Claise, Benoit and Trammell, Brian and Aitken, Paul},
+  type={{RFC}},
+  number={7011},
+  institution={RFC Editor},
+  year={2013},
+  month=sep,
+  doi={10.17487/rfc7011}
+}
+
+@techreport{king2016blackhole,
+  title={{BLACKHOLE} Community},
+  author={King, Thomas and Dietzel, Christoph and Snijders, Job and Doering, Gert and Hankins, Greg},
+  type={{RFC}},
+  number={7999},
+  institution={RFC Editor},
+  year={2016},
+  month=oct,
+  doi={10.17487/rfc7999}
+}
+
+@inproceedings{nawrocki2019blackhole,
+  title={Down the Black Hole: Dismantling Operational Practices of {BGP} Blackholing at {IXPs}},
+  author={Nawrocki, Marcin and Blendin, Jeremias and Dietzel, Christoph and Schmidt, Thomas C. and W{\"a}hlisch, Matthias},
+  booktitle={Proceedings of the Internet Measurement Conference (IMC)},
+  pages={435--448},
+  year={2019},
+  doi={10.1145/3355369.3355593}
+}
+
+@article{floyd1994sync,
+  title={The Synchronization of Periodic Routing Messages},
+  author={Floyd, Sally and Jacobson, Van},
+  journal={IEEE/ACM Transactions on Networking},
+  volume={2},
+  number={2},
+  pages={122--136},
+  year={1994},
+  doi={10.1109/90.298431}
+}
+
+@inproceedings{jonker2017millions,
+  title={Millions of Targets Under Attack: A Macroscopic Characterization of the {DoS} Ecosystem},
+  author={Jonker, Mattijs and King, Alistair and Krupp, Johannes and Rossow, Christian and Sperotto, Anna and Dainotti, Alberto},
+  booktitle={Proceedings of the Internet Measurement Conference (IMC)},
+  pages={100--113},
+  year={2017},
+  doi={10.1145/3131365.3131383}
+}
+
+@inproceedings{kopp2019hideseek,
+  title={{DDoS} Hide \& Seek: On the Effectiveness of a Booter Services Takedown},
+  author={Kopp, Daniel and Wichtlhuber, Matthias and Poese, Ingmar and Santanna, Jair and Hohlfeld, Oliver and Dietzel, Christoph},
+  booktitle={Proceedings of the Internet Measurement Conference (IMC)},
+  pages={65--72},
+  year={2019},
+  doi={10.1145/3355369.3355590}
+}
+
+@inproceedings{wichtlhuber2022ixpscrubber,
+  title={{IXP} Scrubber: Learning from Blackholing Traffic for {ML}-Driven {DDoS} Detection at Scale},
+  author={Wichtlhuber, Matthias and Strehle, Eric and Kopp, Daniel and Prepens, Lars and Stegmueller, Stefan and Rubina, Alina and Dietzel, Christoph and Hohlfeld, Oliver},
+  booktitle={Proceedings of the ACM SIGCOMM Conference},
+  pages={707--722},
+  year={2022},
+  doi={10.1145/3544216.3544268}
+}
+
+@article{shafi2024bccc,
+  author  = {Shafi, MohammadMoein and Habibi Lashkari, Arash and Rodriguez, Vicente and Nevo, Ron},
+  title   = {Toward Generating a New Cloud-Based Distributed Denial of Service ({DDoS}) Dataset and Cloud Intrusion Traffic Characterization},
+  journal = {Information},
+  volume  = {15},
+  number  = {4},
+  pages   = {195},
+  year    = {2024},
+  doi     = {10.3390/info15040195}
+}
+
+% ----------------------------------------------------------------------------
+% Added 2026-12-03 (campaign-12 revision); each resolved by DOI against Crossref
+% on 2026-12-03 and its metadata taken from that record.
+% ----------------------------------------------------------------------------
+@article{floyd1991phase,
+  title={Traffic Phase Effects in Packet-Switched Gateways},
+  author={Floyd, Sally and Jacobson, Van},
+  journal={ACM SIGCOMM Computer Communication Review},
+  volume={21},
+  number={2},
+  pages={26--42},
+  year={1991},
+  doi={10.1145/122419.122421}
+}
+
+@inproceedings{mahajan2001redpd,
+  title={Controlling High-Bandwidth Flows at the Congested Router},
+  author={Mahajan, R. and Floyd, S. and Wetherall, D.},
+  booktitle={Proc. 9th Int. Conf. Network Protocols (ICNP)},
+  pages={192--201},
+  year={2001},
+  doi={10.1109/icnp.2001.992899}
+}
+
+@inproceedings{wagner2021united,
+  title={United We Stand: Collaborative Detection and Mitigation of Amplification {DDoS} Attacks at Scale},
+  author={Wagner, Daniel and Kopp, Daniel and Wichtlhuber, Matthias and Dietzel, Christoph and Hohlfeld, Oliver and Smaragdakis, Georgios and Feldmann, Anja},
+  booktitle={Proc. ACM SIGSAC Conf. Computer and Communications Security (CCS)},
+  pages={970--987},
+  year={2021},
+  doi={10.1145/3460120.3485385}
+}
+
+@techreport{kumari2009rfc5635,
+  title={Remote Triggered Black Hole Filtering with Unicast Reverse Path Forwarding ({uRPF})},
+  author={Kumari, W. and McPherson, D.},
+  institution={RFC Editor},
+  type={RFC},
+  number={5635},
+  year={2009},
+  doi={10.17487/RFC5635}
+}
+
+@inproceedings{dietzel2016blackholing,
+  title={Blackholing at {IXPs}: On the Effectiveness of {DDoS} Mitigation in the Wild},
+  author={Dietzel, Christoph and Feldmann, Anja and King, Thomas},
+  booktitle={Proc. Passive and Active Measurement (PAM), LNCS},
+  pages={319--332},
+  year={2016},
+  doi={10.1007/978-3-319-30505-9_24}
+}
+
+@inproceedings{jonker2018blackholing,
+  title={A First Joint Look at {DoS} Attacks and {BGP} Blackholing in the Wild},
+  author={Jonker, Mattijs and Pras, Aiko and Dainotti, Alberto and Sperotto, Anna},
+  booktitle={Proc. Internet Measurement Conf. (IMC)},
+  pages={457--463},
+  year={2018},
+  doi={10.1145/3278532.3278571}
+}
+
+@inproceedings{pan2000choke,
+  title={{CHOKe}: A Stateless Active Queue Management Scheme for Approximating Fair Bandwidth Allocation},
+  author={Pan, Rong and Prabhakar, Balaji and Psounis, Konstantinos},
+  booktitle={Proc. IEEE INFOCOM},
+  volume={2},
+  pages={942--951},
+  year={2000},
+  doi={10.1109/infcom.2000.832269}
+}
+
+@inproceedings{feng2001sfb,
+  title={Stochastic Fair {BLUE}: A Queue Management Algorithm for Enforcing Fairness},
+  author={Feng, Wu-chang and Kandlur, Dilip D. and Saha, Debanjan and Shin, Kang G.},
+  booktitle={Proc. IEEE INFOCOM},
+  volume={3},
+  pages={1520--1529},
+  year={2001},
+  doi={10.1109/INFCOM.2001.916648}
+}
+
+% verified via Crossref 2026-12-07
+@article{pan2003afd,
+  title={Approximate Fairness through Differential Dropping},
+  author={Pan, Rong and Breslau, Lee and Prabhakar, Balaji and Shenker, Scott},
+  journal={ACM SIGCOMM Computer Communication Review},
+  volume={33},
+  number={2},
+  pages={23--39},
+  year={2003},
+  doi={10.1145/956981.956985}
+}
+
+@inproceedings{ramanathan2018senss,
+  title={{SENSS} Against Volumetric {DDoS} Attacks},
+  author={Ramanathan, Sivaramakrishnan and Mirkovic, Jelena and Yu, Minlan and Zhang, Ying},
+  booktitle={Proceedings of the 34th Annual Computer Security Applications Conference (ACSAC)},
+  pages={266--277},
+  year={2018},
+  doi={10.1145/3274694.3274717}
+}
+
+@misc{rfc9132,
+  title={Distributed Denial-of-Service Open Threat Signaling ({DOTS}) Signal Channel Specification},
+  author={Boucadair, Mohamed and Shallow, Jon and Reddy.K, Tirumaleswar},
+  howpublished={RFC 9132, IETF},
+  year={2021},
+  doi={10.17487/RFC9132}
+}
+
+% verified via Crossref 2026-12-07
+@inproceedings{walfish2006speakup,
+  title={{DDoS} Defense by Offense},
+  author={Walfish, Michael and Vutukuru, Mythili and Balakrishnan, Hari and Karger, David and Shenker, Scott},
+  booktitle={Proceedings of the ACM SIGCOMM 2006 Conference},
+  pages={303--314},
+  year={2006},
+  doi={10.1145/1159913.1159948}
+}
+
+@inproceedings{brauckhoff2006sampling,
+  title={Impact of packet sampling on anomaly detection metrics},
+  author={Brauckhoff, Daniela and Tellenbach, Bernhard and Wagner, Arno and May, Martin and Lakhina, Anukool},
+  booktitle={Proceedings of the 6th ACM SIGCOMM Conference on Internet Measurement (IMC)},
+  pages={159--164},
+  year={2006},
+  doi={10.1145/1177080.1177101}
+}
+
+@inproceedings{mai2006sampled,
+  title={Is sampled data sufficient for anomaly detection?},
+  author={Mai, Jianning and Chuah, Chen-Nee and Sridharan, Ashwin and Ye, Tao and Zang, Hui},
+  booktitle={Proceedings of the 6th ACM SIGCOMM Conference on Internet Measurement (IMC)},
+  pages={165--176},
+  year={2006},
+  doi={10.1145/1177080.1177102}
+}
+
+@inproceedings{duffield2003estimating,
+  title={Estimating flow distributions from sampled flow statistics},
+  author={Duffield, Nick and Lund, Carsten and Thorup, Mikkel},
+  booktitle={Proceedings of ACM SIGCOMM},
+  pages={325--336},
+  year={2003},
+  doi={10.1145/863955.863992}
+}
+
+@inproceedings{rossow2014amplification,
+  author    = {Rossow, Christian},
+  title     = {Amplification Hell: Revisiting Network Protocols for {DDoS} Abuse},
+  booktitle = {Proc. Network and Distributed System Security Symposium (NDSS)},
+  year      = {2014},
+  doi       = {10.14722/ndss.2014.23233}
 }

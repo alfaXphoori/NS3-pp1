@@ -1,0 +1,30 @@
+[resume] found 0 stored runs
+[r25:e] cells: 26
+[r25:e] r25e_ubase_none                              seeds=3066..3070
+[r25:e] r25e_udist_none                              seeds=3066..3070
+[r25:e] r25e_udist_fsany_S                           seeds=3066..3070
+[r25:e] r25e_udist_fsany_S_d1                        seeds=3066..3070
+[r25:e] r25e_udist_fsany_S_d2                        seeds=3066..3070
+[r25:e] r25e_udist_fsany_Pg                          seeds=3066..3070
+[r25:e] r25e_udist_fsany_Pgh5                        seeds=3066..3070
+[r25:e] r25e_usplit15_none                           seeds=3066..3070
+[r25:e] r25e_usplit15_fsany_S                        seeds=3066..3070
+[r25:e] r25e_usplit15_fsany_S_d1                     seeds=3066..3070
+[r25:e] r25e_usplit15_fsany_S_d2                     seeds=3066..3070
+[r25:e] r25e_usplit15_fsany_Pg                       seeds=3066..3070
+[r25:e] r25e_usplit15_fsany_Pgh5                     seeds=3066..3070
+[r25:e] r25e_vbase_none                              seeds=3066..3070
+[r25:e] r25e_vdist_none                              seeds=3066..3070
+[r25:e] r25e_vdist_fsany_S                           seeds=3066..3070
+[r25:e] r25e_vdist_fsany_S_d1                        seeds=3066..3070
+[r25:e] r25e_vdist_fsany_S_d2                        seeds=3066..3070
+[r25:e] r25e_vdist_fsany_Pg                          seeds=3066..3070
+[r25:e] r25e_vdist_fsany_Pgh5                        seeds=3066..3070
+[r25:e] r25e_vsplit15_none                           seeds=3066..3070
+[r25:e] r25e_vsplit15_fsany_S                        seeds=3066..3070
+[r25:e] r25e_vsplit15_fsany_S_d1                     seeds=3066..3070
+[r25:e] r25e_vsplit15_fsany_S_d2                     seeds=3066..3070
+[r25:e] r25e_vsplit15_fsany_Pg                       seeds=3066..3070
+[r25:e] r25e_vsplit15_fsany_Pgh5                     seeds=3066..3070
+[r25:e] DONE: 130 runs (new 130, skipped 0)
+[r25:e] results: results/p1/lab7_round25_b2_e_summary.csv

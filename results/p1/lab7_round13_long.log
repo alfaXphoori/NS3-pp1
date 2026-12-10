@@ -1,0 +1,18 @@
+[r13:long] r13w_ubase_none                          seeds=2001..2030
+[r13:long] r13w_udist_none                          seeds=2001..2030
+[r13:long] r13w_udist_fqhost                        seeds=2001..2030
+[r13:long] r13w_udist_fsany                         seeds=2001..2030
+[r13:long] r13w_udist_pablip                        seeds=2001..2030
+[r13:long] r13w_udist_thrpps                        seeds=2001..2030
+[r13:long] r13w_uoog40_none                         seeds=2001..2030
+[r13:long] r13w_uoog40_fqhost                       seeds=2001..2030
+[r13:long] r13w_uoog40_fsany                        seeds=2001..2030
+[r13:long] r13w_uoog40_pablip                       seeds=2001..2030
+[r13:long] r13w_uoog40_thrpps                       seeds=2001..2030
+[r13:long] r13w_udistz40_none                       seeds=2001..2030
+[r13:long] r13w_udistz40_fqhost                     seeds=2001..2030
+[r13:long] r13w_udistz40_fsany                      seeds=2001..2030
+[r13:long] r13w_udistz40_pablip                     seeds=2001..2030
+[r13:long] r13w_udistz40_thrpps                     seeds=2001..2030
+[r13:long] DONE: 480 runs (new 480, skipped 0)
+[r13:long] results: results/p1/lab7_round13_long_summary.csv

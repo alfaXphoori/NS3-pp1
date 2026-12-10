@@ -1,0 +1,29 @@
+# Holm adjustment over 23 distinct paired contrasts used by R16-1..R16-4 (corrected definition, plan section 6); alpha 0.05
+# definition: each contrast a verdict rests on gets a claim direction from its own result and is tested one-sided in that direction: ni = membership in W_s^0.02 / non-inferior (hi <= +0.02), H0 delta >= +0.02; gt02 = exclusion from W_s^0.02 or 'beaten' or 'CI above +0.02' (lo > +0.02), H0 delta <= +0.02; sup = 'beats' (hi < -0.02), H0 delta >= -0.02; gt0 = 'CI above 0', H0 delta <= 0; tost = 'equal', larger of the two one-sided p; two = 'better'/'worse', two-sided p of delta = 0.
+# a contrast whose result makes no claim (inconclusive; an exclusion whose CI straddles +0.02; a failed CI-above test) is listed as 'no claim' and is NOT in the family; contrasts (same metric) with identical per-seed difference vectors or an exact negation of one (same pair, other orientation, mirrored claim) are one member (duplicates listed after 'also'); contrasts identical to 0 on every seed are dropped. Claim precedence: beats/beaten, equal, membership/non-inferiority, CI-above tests, better/worse; outage contrasts only 'CI above 0'.
+# contrast = A-B in CDR (kind cdr), or the stated metric
+# id [metric/mode] (verdict tags) | estimate [95% CI] | raw p | Holm p | survives
+r16n_un60_L30_thrpps-r16n_un60_L30_pablip [cdr/gt02] (R16-3,R16-3a) | +0.91010 [+0.90760, +0.91261] | 1.26e-63 | 2.9e-62 | yes
+r16n_un100_L30_thrpps-r16n_un100_L30_pablip [cdr/gt02] (R16-3,R16-3a,R16-3b) | +0.91085 [+0.90704, +0.91466] | 2.25e-58 | 4.95e-57 | yes
+r16n_un60_thrpps-r16n_un60_pablip [cdr/gt02] (R16-3,R16-3a) | +0.78842 [+0.78281, +0.79403] | 1.25e-51 | 2.62e-50 | yes
+r16n_un100_thrpps-r16n_un100_pablip [cdr/gt02] (R16-3,R16-3a,R16-3b) | +0.79026 [+0.78437, +0.79616] | 4.8e-51 | 9.6e-50 | yes
+r16n_vn100_L30_thrpps-r16n_vn100_L30_pablip [cdr/gt02] (R16-3,R16-3a,R16-3b) | +0.63880 [+0.63241, +0.64520] | 2.94e-47 | 5.59e-46 | yes
+r16h_ub1000_fqhost64k-r16h_uood7_fqhost64k [cdr/gt02] (R16-2,R16-2a) | +0.35823 [+0.35371, +0.36275] | 5.03e-44 | 9.06e-43 | yes
+r16n_vn60_L30_thrpps-r16n_vn60_L30_pablip [cdr/gt02] (R16-3,R16-3a) | +0.63595 [+0.62686, +0.64503] | 8.71e-43 | 1.48e-41 | yes
+r16n_vn100_thrpps-r16n_vn100_fsanyfq [cdr/gt02] (R16-3,R16-3a,R16-3b) | +0.53874 [+0.52910, +0.54838] | 7.05e-40 | 1.13e-38 | yes
+r16n_vn60_thrpps-r16n_vn60_fsanyfq [cdr/gt02] (R16-3,R16-3a) | +0.54528 [+0.53304, +0.55752] | 4.9e-37 | 7.35e-36 | yes
+r16h_ub1000_fqhost64k-r16h_ub1000_none [cdr/gt02] (R16-2,R16-2b) | +0.11353 [+0.11079, +0.11627] | 3.53e-34 | 4.95e-33 | yes
+r16t_udistz_L120_rto02_fqhost-r16t_udistz_L120_rto02_thrpps [cdr/gt02] (R16-1) | +0.07379 [+0.06655, +0.08103] | 1.2e-15 | 1.56e-14 | yes
+r16n_vn100_pablip-r16n_vn100_fsanyfq [cdr/gt02] (R16-3,R16-3b) | +0.07249 [+0.06370, +0.08127] | 2.92e-13 | 3.51e-12 | yes
+r16n_vdistz_L30_fqhost-r16n_vdistz_L30_thrpps [cdr/gt02] (R16-4) | +0.05890 [+0.05222, +0.06557] | 5.4e-13 | 5.94e-12 | yes
+r16t_udistz_L120_rto02_pablip-r16t_udistz_L120_rto02_thrpps [cdr/ni] (R16-1) | +0.00115 [-0.00295, +0.00525] | 1.33e-10 | 1.33e-09 | yes
+r16n_udistz_L30_fqhost-r16n_udistz_L30_thrpps [cdr/gt02] (R16-4) | +0.04336 [+0.03815, +0.04857] | 2.25e-10 | 2.02e-09 | yes
+r16t_udistz_L30_rto02_fqhost-r16t_udistz_L30_rto02_pablip [cdr/gt02] (R16-1) | +0.05577 [+0.04413, +0.06741] | 3.66e-07 | 2.93e-06 | yes
+r16n_udistz_pablip-r16n_udistz_fqhost [cdr/sup] (R16-4) | -0.03856 [-0.04486, -0.03225] | 7.5e-07 | 5.25e-06 | yes
+r16n_vdistz_pablip-r16n_vdistz_fqhost [cdr/gt02] (R16-4) | +0.03433 [+0.02666, +0.04201] | 0.000327 | 0.00196 | yes
+r16t_udistz_L30_rto02buf250_thrpps-r16t_udistz_L30_rto02buf250_fqhost [cdr/gt02] (R16-1) | +0.04475 [+0.03141, +0.05809] | 0.000349 | 0.00196 | yes
+r16t_udistz_L120_rto02buf250_thrpps-r16t_udistz_L120_rto02buf250_pablip [cdr/ni] (R16-1) | +0.00711 [-0.00005, +0.01427] | 0.000471 | 0.00196 | yes
+r16t_udistz_L30_rto02_thrpps-r16t_udistz_L30_rto02_pablip [cdr/ni] (R16-1) | +0.00826 [+0.00086, +0.01565] | 0.00147 | 0.0044 | yes
+r16t_udistz_L120_rto02buf250_fqhost-r16t_udistz_L120_rto02buf250_pablip [cdr/gt02] (R16-1) | +0.03141 [+0.02379, +0.03902] | 0.00234 | 0.00468 | yes
+r16t_udistz_L30_rto02buf250_pablip-r16t_udistz_L30_rto02buf250_fqhost [cdr/gt02] (R16-1) | +0.03305 [+0.02115, +0.04494] | 0.0163 | 0.0163 | yes
+# survive: 23 of 23

@@ -1,0 +1,32 @@
+[resume] found 0 stored runs
+[r19:l] cells: 28
+[r19:l] r19l_ubase_L30_none                          seeds=2616..2620
+[r19:l] r19l_ub100_L30_none                          seeds=2616..2620
+[r19:l] r19l_ub100_L30_fqhost                        seeds=2616..2620
+[r19:l] r19l_ub100_L30_fsany                         seeds=2616..2620
+[r19:l] r19l_ub100_L30_fsany_d5                      seeds=2616..2620
+[r19:l] r19l_ub100_L30_fsany_d10                     seeds=2616..2620
+[r19:l] r19l_ub100_L30_fsanyfq                       seeds=2616..2620
+[r19:l] r19l_ub100_L30_fsanyfq_d5                    seeds=2616..2620
+[r19:l] r19l_ub100_L30_fsanyfq_d10                   seeds=2616..2620
+[r19:l] r19l_ub100_L30_portaclfq                     seeds=2616..2620
+[r19:l] r19l_ub500_L30_none                          seeds=2616..2620
+[r19:l] r19l_ub500_L30_fqhost                        seeds=2616..2620
+[r19:l] r19l_ub500_L30_fsany                         seeds=2616..2620
+[r19:l] r19l_ub500_L30_fsany_d5                      seeds=2616..2620
+[r19:l] r19l_ub500_L30_fsany_d10                     seeds=2616..2620
+[r19:l] r19l_ub500_L30_fsanyfq                       seeds=2616..2620
+[r19:l] r19l_ub500_L30_fsanyfq_d5                    seeds=2616..2620
+[r19:l] r19l_ub500_L30_fsanyfq_d10                   seeds=2616..2620
+[r19:l] r19l_ub500_L30_portaclfq                     seeds=2616..2620
+[r19:l] r19l_ub1000_L30_none                         seeds=2616..2620
+[r19:l] r19l_ub1000_L30_fqhost                       seeds=2616..2620
+[r19:l] r19l_ub1000_L30_fsany                        seeds=2616..2620
+[r19:l] r19l_ub1000_L30_fsany_d5                     seeds=2616..2620
+[r19:l] r19l_ub1000_L30_fsany_d10                    seeds=2616..2620
+[r19:l] r19l_ub1000_L30_fsanyfq                      seeds=2616..2620
+[r19:l] r19l_ub1000_L30_fsanyfq_d5                   seeds=2616..2620
+[r19:l] r19l_ub1000_L30_fsanyfq_d10                  seeds=2616..2620
+[r19:l] r19l_ub1000_L30_portaclfq                    seeds=2616..2620
+[r19:l] DONE: 140 runs (new 140, skipped 0)
+[r19:l] results: results/p1/lab7_round19_b4_l_summary.csv

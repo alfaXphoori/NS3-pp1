@@ -1,0 +1,108 @@
+== round 9: 135 cells, n per cell [30]
+== R9-1 artefact size: CDR_none(jitter) - CDR_none(sync), 4 many-host scenarios
+   dist     +0.4910 [+0.4658, +0.5163] p=7.77e-27 n=30 [>0]
+   oog40p   +0.5032 [+0.4748, +0.5316] p=1.07e-25 n=30 [>0]
+   oog50p   +0.5042 [+0.4777, +0.5307] p=1.37e-26 n=30 [>0]
+   oog40    -0.0748 [-0.0941, -0.0556] p=9.26e-09 n=30 [<0]
+   CI > 0 in 3 of 4 (need >= 3)
+R9-1 verdict: CONFIRMED (synchronized CBR is an artefact)
+== R9-2 headline under jitter (G1): pablip - X, X in 8 baselines x 4 scenarios = 32 pairs
+   dist     pablip-none       -0.5442 [-0.5741, -0.5143] p=4.98e-26 n=30 -> wins
+   dist     pablip-fq         -0.0457 [-0.0665, -0.0250] p=0.0001 n=30 -> wins
+   dist     pablip-fqhost     -0.0356 [-0.0554, -0.0158] p=0.000959 n=30 -> wins
+   dist     pablip-fqhost64k  -0.0482 [-0.0691, -0.0273] p=5.55e-05 n=30 -> wins
+   dist     pablip-hl1        -0.2468 [-0.2701, -0.2235] p=1.91e-19 n=30 -> wins
+   dist     pablip-aggsig     -0.0178 [-0.0216, -0.0140] p=1.73e-10 n=30 -> wins
+   dist     pablip-flowspec   -0.0000 [-0.0000, +0.0000] p=0.719 n=30 -> equal(TOST)
+   dist     pablip-b2ip       -0.0553 [-0.0674, -0.0433] p=2.47e-10 n=30 -> wins
+   dist: beats all 8: no; beats host-fair (both): yes; best baseline by mean CDR: flowspec (0.0497) vs pablip (0.0497)
+   oog40p   pablip-none       -0.5438 [-0.5775, -0.5102] p=1.39e-24 n=30 -> wins
+   oog40p   pablip-fq         -0.1462 [-0.1720, -0.1205] p=2e-12 n=30 -> wins
+   oog40p   pablip-fqhost     -0.1090 [-0.1346, -0.0833] p=1.42e-09 n=30 -> wins
+   oog40p   pablip-fqhost64k  -0.1497 [-0.1756, -0.1239] p=1.25e-12 n=30 -> wins
+   oog40p   pablip-hl1        -0.3939 [-0.4263, -0.3614] p=4.35e-21 n=30 -> wins
+   oog40p   pablip-aggsig     -0.0178 [-0.0219, -0.0137] p=7.69e-10 n=30 -> wins
+   oog40p   pablip-flowspec   +0.0000 [-0.0000, +0.0000] p=0.489 n=30 -> equal(TOST)
+   oog40p   pablip-b2ip       -0.5438 [-0.5775, -0.5102] p=1.39e-24 n=30 -> wins
+   oog40p: beats all 8: no; beats host-fair (both): yes; best baseline by mean CDR: flowspec (0.0509) vs pablip (0.0509)
+   oog50p   pablip-none       -0.5075 [-0.5370, -0.4781] p=2.28e-25 n=30 -> wins
+   oog50p   pablip-fq         -0.2091 [-0.2331, -0.1851] p=3.73e-17 n=30 -> wins
+   oog50p   pablip-fqhost     -0.1773 [-0.2009, -0.1538] p=1.7e-15 n=30 -> wins
+   oog50p   pablip-fqhost64k  -0.2125 [-0.2366, -0.1884] p=2.62e-17 n=30 -> wins
+   oog50p   pablip-hl1        -0.4452 [-0.4749, -0.4154] p=1.21e-23 n=30 -> wins
+   oog50p   pablip-aggsig     +0.0143 [+0.0078, +0.0208] p=0.000101 n=30 -> loses
+   oog50p   pablip-flowspec   +0.0320 [+0.0249, +0.0391] p=3.91e-10 n=30 -> loses
+   oog50p   pablip-b2ip       -0.5075 [-0.5370, -0.4781] p=2.28e-25 n=30 -> wins
+   oog50p: beats all 8: no; beats host-fair (both): yes; best baseline by mean CDR: flowspec (0.0498) vs pablip (0.0817)
+   oog40    pablip-none       -0.2346 [-0.2585, -0.2106] p=1.54e-18 n=30 -> wins
+   oog40    pablip-fq         -0.2846 [-0.3144, -0.2548] p=3.21e-18 n=30 -> wins
+   oog40    pablip-fqhost     -0.0750 [-0.0916, -0.0585] p=3.59e-10 n=30 -> wins
+   oog40    pablip-fqhost64k  -0.0986 [-0.1186, -0.0786] p=5.55e-11 n=30 -> wins
+   oog40    pablip-hl1        -0.2009 [-0.2226, -0.1792] p=7.26e-18 n=30 -> wins
+   oog40    pablip-aggsig     -0.2407 [-0.2729, -0.2085] p=2.02e-15 n=30 -> wins
+   oog40    pablip-flowspec   -0.0808 [-0.0977, -0.0640] p=1.01e-10 n=30 -> wins
+   oog40    pablip-b2ip       -0.2346 [-0.2585, -0.2106] p=1.54e-18 n=30 -> wins
+   oog40: beats all 8: yes; beats host-fair (both): yes; best baseline by mean CDR: fqhost (0.0874) vs pablip (0.0124)
+R9-2 verdict: Two-level beats every baseline in ['oog40']
+== R9-3 signature filter
+   (a) dist     pablip-flowspec -0.0000 [-0.0000, +0.0000] p=0.719 n=30 90% [-0.0000, +0.0000] -> equal(TOST)
+   (a) oog40p   pablip-flowspec +0.0000 [-0.0000, +0.0000] p=0.489 n=30 90% [-0.0000, +0.0000] -> equal(TOST)
+   (a) oog50p   pablip-flowspec +0.0320 [+0.0249, +0.0391] p=3.91e-10 n=30 90% [+0.0261, +0.0379] -> loses
+   (a) equal (TOST +-0.02) in all three single-port floods: no
+   (b) oog40    pablip-flowspec -0.0808 [-0.0977, -0.0640] p=1.01e-10 n=30 -> wins; attribution needed when ports spread: yes
+   (c) flash    pablip-flowspec -0.4011 [-0.4300, -0.3722] p=1.05e-22 n=30 -> wins
+       flash pablip    CDR 0.0000 legit drops by mitigation/run 0.0
+       flash flowspec  CDR 0.4011 legit drops by mitigation/run 41216.3
+       flash aggsig    CDR 0.0746 legit drops by mitigation/run 14705.6
+       flash b2ip      CDR 0.0000 legit drops by mitigation/run 0.0
+R9-3 verdict: (a) not equal in all single-port floods; (b) see above
+== R9-4 FQ-host bucket collisions: fqhost64k - fqhost in 8 attack scenarios
+   dist     +0.0126 [+0.0107, +0.0144] p=3.73e-14 n=30 90% [+0.0110, +0.0141] -> loses; stronger: fqhost
+   oog40p   +0.0407 [+0.0378, +0.0437] p=1.31e-22 n=30 90% [+0.0383, +0.0432] -> loses; stronger: fqhost
+   oog50p   +0.0352 [+0.0323, +0.0380] p=3.08e-21 n=30 90% [+0.0328, +0.0376] -> loses; stronger: fqhost
+   oog40    +0.0235 [+0.0191, +0.0279] p=8.71e-12 n=30 90% [+0.0199, +0.0272] -> loses; stronger: fqhost
+   evade    +0.0000 [+0.0000, +0.0000] p=1 n=30 90% [+0.0000, +0.0000] -> equal(TOST); stronger: fqhost
+   split15  -0.0001 [-0.0001, +0.0000] p=0.086 n=30 90% [-0.0001, -0.0000] -> equal(TOST); stronger: fqhost64k
+   finplain +0.0000 [+0.0000, +0.0000] p=1 n=30 90% [+0.0000, +0.0000] -> equal(TOST); stronger: fqhost
+   finevade +0.0000 [+0.0000, +0.0000] p=1 n=30 90% [+0.0000, +0.0000] -> equal(TOST); stronger: fqhost
+R9-4 verdict: collisions matter somewhere: use the stronger variant per scenario
+== R9-5 in-grid under jitter (G3) vs round 7 (sync, seeds 1401-1430): pablip - {fqhost,fq,b2ip,hl1,aggsig} x 4 = 20 pairs
+   evade pablip-fqhost            ref +0.0068 [+0.0010, +0.0126] p=0.0232 n=30 [>0] | new +0.0006 [-0.0049, +0.0061] p=0.831 n=30 [ns] -> agrees: no
+   evade pablip-fq                ref +0.0068 [+0.0010, +0.0126] p=0.0232 n=30 [>0] | new +0.0009 [-0.0046, +0.0064] p=0.746 n=30 [ns] -> agrees: no
+   evade pablip-b2ip              ref -0.0042 [-0.0085, +0.0001] p=0.0575 n=30 [ns] -> excluded
+   evade pablip-hl1               ref +0.0122 [+0.0065, +0.0180] p=0.000162 n=30 [>0] | new +0.0063 [+0.0011, +0.0114] p=0.0187 n=30 [>0] -> agrees: yes
+   evade pablip-aggsig            ref -0.2863 [-0.3224, -0.2502] p=4.35e-16 n=30 [<0] | new -0.2230 [-0.2624, -0.1837] p=2.07e-12 n=30 [<0] -> agrees: yes
+   split15 pablip-fqhost          ref +0.0103 [+0.0018, +0.0189] p=0.0196 n=30 [>0] | new +0.0110 [+0.0024, +0.0196] p=0.0141 n=30 [>0] -> agrees: yes
+   split15 pablip-fq              ref -0.1542 [-0.1867, -0.1217] p=1.33e-10 n=30 [<0] | new -0.0967 [-0.1281, -0.0652] p=7.24e-07 n=30 [<0] -> agrees: yes
+   split15 pablip-b2ip            ref -0.2809 [-0.3054, -0.2564] p=2.1e-20 n=30 [<0] | new -0.2287 [-0.2496, -0.2077] p=8.24e-20 n=30 [<0] -> agrees: yes
+   split15 pablip-hl1             ref +0.0157 [+0.0073, +0.0241] p=0.000627 n=30 [>0] | new +0.0167 [+0.0076, +0.0258] p=0.000798 n=30 [>0] -> agrees: yes
+   split15 pablip-aggsig          ref -0.2699 [-0.3035, -0.2363] p=3.12e-16 n=30 [<0] | new -0.2011 [-0.2381, -0.1641] p=5.74e-12 n=30 [<0] -> agrees: yes
+   finplain pablip-fqhost         ref +0.1016 [+0.0736, +0.1295] p=3.39e-08 n=30 [>0] | new +0.0836 [+0.0603, +0.1068] p=4.13e-08 n=30 [>0] -> agrees: yes
+   finplain pablip-fq             ref +0.1000 [+0.0721, +0.1278] p=4.37e-08 n=30 [>0] | new +0.0815 [+0.0585, +0.1046] p=5.65e-08 n=30 [>0] -> agrees: yes
+   finplain pablip-b2ip           ref +0.2639 [+0.2362, +0.2915] p=3.13e-18 n=30 [>0] | new +0.1943 [+0.1703, +0.2184] p=2.7e-16 n=30 [>0] -> agrees: yes
+   finplain pablip-hl1            ref -0.1477 [-0.1840, -0.1114] p=3.6e-09 n=30 [<0] | new -0.1971 [-0.2302, -0.1640] p=6.11e-13 n=30 [<0] -> agrees: yes
+   finplain pablip-aggsig         ref +0.2205 [+0.1904, +0.2506] p=3.47e-15 n=30 [>0] | new +0.1697 [+0.1389, +0.2004] p=3.95e-12 n=30 [>0] -> agrees: yes
+   finevade pablip-fqhost         ref -0.0340 [-0.0656, -0.0024] p=0.0358 n=30 [<0] | new -0.0250 [-0.0500, -0.0001] p=0.0494 n=30 [<0] -> agrees: yes
+   finevade pablip-fq             ref -0.1756 [-0.2029, -0.1484] p=8.66e-14 n=30 [<0] | new -0.1547 [-0.1790, -0.1304] p=1.22e-13 n=30 [<0] -> agrees: yes
+   finevade pablip-b2ip           ref +0.0295 [-0.0114, +0.0703] p=0.151 n=30 [ns] -> excluded
+   finevade pablip-hl1            ref -0.2150 [-0.2562, -0.1738] p=1.47e-11 n=30 [<0] | new -0.2517 [-0.2842, -0.2193] p=7.8e-16 n=30 [<0] -> agrees: yes
+   finevade pablip-aggsig         ref -0.2658 [-0.2957, -0.2359] p=2.12e-17 n=30 [<0] | new -0.2468 [-0.2762, -0.2174] p=9.66e-17 n=30 [<0] -> agrees: yes
+   significant in reference: 18; agreeing: 16; fraction 0.889 (need >= 0.8)
+R9-5 verdict: PASS
+   reported with R9-5: pablip - flowspec in the in-grid scenarios
+   evade    pablip-flowspec -0.1185 [-0.1437, -0.0933] p=1.58e-10 n=30 -> wins
+   split15  pablip-flowspec -0.0793 [-0.0974, -0.0612] p=7.64e-10 n=30 -> wins
+   finplain pablip-flowspec +0.1488 [+0.1211, +0.1764] p=7.08e-12 n=30 -> loses
+   finevade pablip-flowspec -0.3300 [-0.3612, -0.2988] p=1.96e-19 n=30 -> wins
+== R9-6 TCP users (G4) vs UDP (G1): pablip - {fqhost,fq,b2ip,flowspec} x {dist,oog40p} = 8 pairs
+   dist pablip-fqhost             ref -0.0356 [-0.0554, -0.0158] p=0.000959 n=30 [<0] | new -0.0296 [-0.0477, -0.0115] p=0.00223 n=30 [<0] -> agrees: yes
+   dist pablip-fq                 ref -0.0457 [-0.0665, -0.0250] p=0.0001 n=30 [<0] | new -0.0352 [-0.0553, -0.0151] p=0.00123 n=30 [<0] -> agrees: yes
+   dist pablip-b2ip               ref -0.0553 [-0.0674, -0.0433] p=2.47e-10 n=30 [<0] | new -0.0333 [-0.0524, -0.0142] p=0.00129 n=30 [<0] -> agrees: yes
+   dist pablip-flowspec           ref -0.0000 [-0.0000, +0.0000] p=0.719 n=30 [ns] -> excluded
+   oog40p pablip-fqhost           ref -0.1090 [-0.1346, -0.0833] p=1.42e-09 n=30 [<0] | new -0.0783 [-0.1055, -0.0511] p=2.16e-06 n=30 [<0] -> agrees: yes
+   oog40p pablip-fq               ref -0.1462 [-0.1720, -0.1205] p=2e-12 n=30 [<0] | new -0.1014 [-0.1309, -0.0719] p=9.78e-08 n=30 [<0] -> agrees: yes
+   oog40p pablip-b2ip             ref -0.5438 [-0.5775, -0.5102] p=1.39e-24 n=30 [<0] | new -0.7548 [-0.7871, -0.7226] p=3.75e-29 n=30 [<0] -> agrees: yes
+   oog40p pablip-flowspec         ref +0.0000 [-0.0000, +0.0000] p=0.489 n=30 [ns] -> excluded
+   significant in reference: 6; agreeing: 6; fraction 1.000 (need >= 0.8)
+R9-6 verdict: PASS
+== Holm over the round-9 family: 62 of 77 significant after adjustment (results/p1\p1_round9_holm.txt)

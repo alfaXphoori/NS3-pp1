@@ -1,1 +1,14 @@
-Per-source attribution paid where 21.8\% and 60.5\% of the undefended user loss occurred at the victim link, even against host-fair queueing on both links, and was at parity where 1.4\% did (a hypothesis from three scenarios). On a shared link with light users it pays against many hosts at low per-host rates, whereas with few hosts host-fair queueing or a calibrated per-source rate limit serves users as well, although queueing leaves the attack at the victim. In a 20-user crowd at 8~Mb/s per user, a single-level forest serves users at least as well as the two-level design and best against the plain attack (near-grid cells); at 80 users $\times$ 2~Mb/s Two-level is better against the evading attack ($-0.134$ CDR against Forest). Attribution does not pay against many low-rate bots, which evade every design tested, and the forest did not transfer to real traffic. Of the four pre-specified round-7 rules with a pass criterion, three failed and are reported as registered; R7-3 (attribution vs.\ core FQ on a 10~Mb/s victim link) and the two post hoc victim-link rules R7-6 (victim FQ-host) and R7-7 (dual-link FQ-host) passed. Future work is a programmable data-plane prototype, a multi-ingress topology, and local feature redesign and validation on site traffic.
+Closing the loop changes which design looks best, for reasons open-loop scores never see. The first is the
+signature the attacker leaves free. When the attack's packet length is one the users do not send,
+a length rule on any port in front of host-fair queueing protects 80 users at half load as well as any design we
+tested; the rule alone leaves a 1 to 2~s onset shortfall, and it protects no one once the hosts copy the users' size
+range. When many hosts copy a service's size on its port, a per-source limit 10\% above the benign per-source peak protects them
+while every host, and no user, sends above it. The second factor is reaction: 10~s of install latency cost every
+single detector-driven design 0.16 to 0.51~CDR, while the stack moved by at most 0.006 against 15 to 40 hosts and up
+to 0.185 against 1{,}000. Over four routers one detector on
+summed telemetry needed no scaling and led until 2~s of collector delay (registered test; 70\% of attackers behind one router); unscaled
+per-router triggers left the rule alone behind even with network-wide rules and a hold-down, and the stack, under an
+even split; with 61 or fewer user samples per window the rule dropped all-UDP users
+alone. Of eight evaluation choices that changed our conclusions, six belong in
+any flood simulation: staggered starts, users that load the link, baselines calibrated on them, size-copying
+attackers, attacks longer than a few seconds, and damage below the window's time scale. Next: edge routers in different networks, replayed traffic and adaptive attackers.

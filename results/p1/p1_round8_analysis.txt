@@ -1,0 +1,465 @@
+== p1_round8_analysis: 262 cells, prefix results/p1/lab7_round8, n per cell [30]
+== per-cell summary by group/scenario (cdr mean +- 95% CI half-width; reference in brackets)
+-- group victimcap
+   base c5
+      none            n=30 CDR 0.000+-0.000 legit 0.788 attack 0.000 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8c_base_none_c5]
+   flash c5
+      none            n=30 CDR 0.000+-0.000 legit 4.982 attack 0.000 mit 0.0 lost 97549.5 queue 14310.2 down 83239.4 [r8c_flash_none_c5]
+   evade c5
+      none            n=30 CDR 0.427+-0.030 legit 0.453 attack 3.985 atk_ratio 1.000 mit 0.0 lost 458.6 queue 375.9 down 82.7 [r8c_base_none_c5]
+      b2ip            n=30 CDR 0.187+-0.033 legit 0.628 attack 3.787 atk_ratio 0.950 mit 0.0 lost 166.4 queue 20.4 down 146.0 [r8c_base_none_c5]
+      pablip          n=30 CDR 0.101+-0.020 legit 0.704 attack 2.776 atk_ratio 0.696 mit 0.0 lost 88.3 queue 13.1 down 75.1 [r8c_base_none_c5]
+      fqhost_sfqhost  n=30 CDR 0.082+-0.015 legit 0.718 attack 3.720 atk_ratio 0.933 mit 0.0 lost 58.0 queue 0.0 down 58.0 [r8c_base_none_c5]
+   split15 c5
+      none            n=30 CDR 0.573+-0.036 legit 0.331 attack 4.114 atk_ratio 1.000 mit 0.0 lost 611.2 queue 329.4 down 281.9 [r8c_base_none_c5]
+      b2ip            n=30 CDR 0.567+-0.036 legit 0.336 attack 4.110 atk_ratio 0.999 mit 0.0 lost 603.8 queue 305.5 down 298.3 [r8c_base_none_c5]
+      pablip          n=30 CDR 0.166+-0.041 legit 0.652 attack 2.456 atk_ratio 0.597 mit 0.0 lost 162.1 queue 25.9 down 136.1 [r8c_base_none_c5]
+      fqhost_sfqhost  n=30 CDR 0.356+-0.033 legit 0.497 attack 3.948 atk_ratio 0.960 mit 0.0 lost 337.3 queue 0.0 down 337.3 [r8c_base_none_c5]
+   oog40 c5
+      none            n=30 CDR 0.702+-0.031 legit 0.232 attack 4.212 atk_ratio 1.000 mit 0.0 lost 799.3 queue 329.0 down 470.3 [r8c_base_none_c5]
+      b2ip            n=30 CDR 0.702+-0.031 legit 0.232 attack 4.212 atk_ratio 1.000 mit 0.0 lost 799.3 queue 329.0 down 470.3 [r8c_base_none_c5]
+      pablip          n=30 CDR 0.596+-0.038 legit 0.307 attack 4.138 atk_ratio 0.982 mit 0.0 lost 640.9 queue 15.4 down 625.5 [r8c_base_none_c5]
+      fqhost_sfqhost  n=30 CDR 0.582+-0.032 legit 0.322 attack 4.122 atk_ratio 0.979 mit 0.0 lost 622.6 queue 66.6 down 556.1 [r8c_base_none_c5]
+   finplain c5
+      none            n=30 CDR 0.199+-0.008 legit 3.989 attack 0.995 atk_ratio 1.000 mit 0.0 lost 100133.5 queue 26467.5 down 73666.0 [r8c_flash_none_c5]
+      b2ip            n=30 CDR 0.083+-0.006 legit 4.567 attack 0.416 atk_ratio 0.417 mit 0.0 lost 98301.3 queue 16009.7 down 82291.5 [r8c_flash_none_c5]
+      pablip          n=30 CDR 0.095+-0.006 legit 4.507 attack 0.476 atk_ratio 0.479 mit 12964.2 lost 98645.1 queue 12103.1 down 73577.7 [r8c_flash_none_c5]
+      fqhost_sfqhost  n=30 CDR 0.184+-0.005 legit 4.063 attack 0.920 atk_ratio 0.929 mit 0.0 lost 99127.2 queue 18388.3 down 80738.9 [r8c_flash_none_c5]
+   base c10
+      none            n=30 CDR 0.000+-0.000 legit 0.788 attack 0.000 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8c_base_none_c10]
+   flash c10
+      none            n=30 CDR 0.000+-0.000 legit 9.966 attack 0.000 mit 0.0 lost 60668.3 queue 14310.2 down 46358.1 [r8c_flash_none_c10]
+   evade c10
+      none            n=30 CDR 0.356+-0.035 legit 0.513 attack 8.228 atk_ratio 1.000 mit 0.0 lost 381.0 queue 375.9 down 5.1 [r8c_base_none_c10]
+      b2ip            n=30 CDR 0.038+-0.012 legit 0.755 attack 7.428 atk_ratio 0.903 mit 0.0 lost 31.7 queue 20.4 down 11.2 [r8c_base_none_c10]
+      pablip          n=30 CDR 0.026+-0.007 legit 0.766 attack 4.367 atk_ratio 0.531 mit 0.0 lost 23.6 queue 13.1 down 10.5 [r8c_base_none_c10]
+      fqhost_sfqhost  n=30 CDR 0.012+-0.003 legit 0.778 attack 7.963 atk_ratio 0.968 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8c_base_none_c10]
+   split15 c10
+      none            n=30 CDR 0.404+-0.037 legit 0.465 attack 8.286 atk_ratio 1.000 mit 0.0 lost 400.6 queue 329.4 down 71.2 [r8c_base_none_c10]
+      b2ip            n=30 CDR 0.391+-0.037 legit 0.476 attack 8.275 atk_ratio 0.999 mit 0.0 lost 382.3 queue 305.5 down 76.8 [r8c_base_none_c10]
+      pablip          n=30 CDR 0.062+-0.025 legit 0.739 attack 3.704 atk_ratio 0.447 mit 0.0 lost 52.6 queue 25.9 down 26.6 [r8c_base_none_c10]
+      fqhost_sfqhost  n=30 CDR 0.086+-0.017 legit 0.715 attack 8.036 atk_ratio 0.970 mit 0.0 lost 51.1 queue 0.0 down 51.1 [r8c_base_none_c10]
+   oog40 c10
+      none            n=30 CDR 0.558+-0.034 legit 0.343 attack 8.410 atk_ratio 1.000 mit 0.0 lost 569.3 queue 329.0 down 240.3 [r8c_base_none_c10]
+      b2ip            n=30 CDR 0.558+-0.034 legit 0.343 attack 8.410 atk_ratio 1.000 mit 0.0 lost 569.3 queue 329.0 down 240.3 [r8c_base_none_c10]
+      pablip          n=30 CDR 0.343+-0.041 legit 0.503 attack 8.242 atk_ratio 0.980 mit 0.0 lost 315.7 queue 15.4 down 300.3 [r8c_base_none_c10]
+      fqhost_sfqhost  n=30 CDR 0.377+-0.033 legit 0.481 attack 8.272 atk_ratio 0.984 mit 0.0 lost 345.9 queue 66.6 down 279.3 [r8c_base_none_c10]
+   finplain c10
+      none            n=30 CDR 0.229+-0.011 legit 7.683 attack 2.289 atk_ratio 1.000 mit 0.0 lost 66424.9 queue 26467.5 down 39957.4 [r8c_flash_none_c10]
+      b2ip            n=30 CDR 0.076+-0.006 legit 9.211 attack 0.757 atk_ratio 0.330 mit 0.0 lost 61969.0 queue 16009.7 down 45959.3 [r8c_flash_none_c10]
+      pablip          n=30 CDR 0.117+-0.015 legit 8.796 attack 0.854 atk_ratio 0.374 mit 12964.2 lost 63834.4 queue 12103.1 down 38767.0 [r8c_flash_none_c10]
+      fqhost_sfqhost  n=30 CDR 0.203+-0.006 legit 7.945 attack 2.023 atk_ratio 0.890 mit 0.0 lost 63611.4 queue 18388.3 down 45223.1 [r8c_flash_none_c10]
+   base c20
+      none            n=30 CDR 0.000+-0.000 legit 0.788 attack 0.000 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8c_base_none_c20]
+   flash c20
+      none            n=30 CDR 0.000+-0.000 legit 18.818 attack 0.000 mit 0.0 lost 14310.2 queue 14310.2 down 0.0 [r8c_flash_none_c20]
+   evade c20
+      none            n=30 CDR 0.351+-0.035 legit 0.517 attack 16.313 atk_ratio 1.000 mit 0.0 lost 375.9 queue 375.9 down 0.0 [r8c_base_none_c20]
+      b2ip            n=30 CDR 0.022+-0.010 legit 0.769 attack 10.328 atk_ratio 0.634 mit 0.0 lost 20.4 queue 20.4 down 0.0 [r8c_base_none_c20]
+      pablip          n=30 CDR 0.012+-0.006 legit 0.778 attack 5.659 atk_ratio 0.347 mit 0.0 lost 13.1 queue 13.1 down 0.0 [r8c_base_none_c20]
+      fqhost_sfqhost  n=30 CDR 0.004+-0.001 legit 0.785 attack 15.811 atk_ratio 0.969 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8c_base_none_c20]
+   split15 c20
+      none            n=30 CDR 0.306+-0.026 legit 0.546 attack 16.320 atk_ratio 1.000 mit 0.0 lost 329.4 queue 329.4 down 0.0 [r8c_base_none_c20]
+      b2ip            n=30 CDR 0.287+-0.024 legit 0.561 attack 16.293 atk_ratio 0.998 mit 0.0 lost 305.5 queue 305.5 down 0.0 [r8c_base_none_c20]
+      pablip          n=30 CDR 0.024+-0.010 legit 0.769 attack 5.566 atk_ratio 0.342 mit 0.0 lost 25.9 queue 25.9 down 0.0 [r8c_base_none_c20]
+      fqhost_sfqhost  n=30 CDR 0.004+-0.001 legit 0.785 attack 15.932 atk_ratio 0.976 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8c_base_none_c20]
+   oog40 c20
+      none            n=30 CDR 0.312+-0.024 legit 0.544 attack 16.338 atk_ratio 1.000 mit 0.0 lost 329.0 queue 329.0 down 0.0 [r8c_base_none_c20]
+      b2ip            n=30 CDR 0.312+-0.024 legit 0.544 attack 16.338 atk_ratio 1.000 mit 0.0 lost 329.0 queue 329.0 down 0.0 [r8c_base_none_c20]
+      pablip          n=30 CDR 0.013+-0.007 legit 0.778 attack 12.609 atk_ratio 0.772 mit 0.0 lost 15.4 queue 15.4 down 0.0 [r8c_base_none_c20]
+      fqhost_sfqhost  n=30 CDR 0.103+-0.022 legit 0.702 attack 16.062 atk_ratio 0.983 mit 0.0 lost 66.6 queue 66.6 down 0.0 [r8c_base_none_c20]
+   finplain c20
+      none            n=30 CDR 0.436+-0.014 legit 10.628 attack 8.993 atk_ratio 1.000 mit 0.0 lost 26467.5 queue 26467.5 down 0.0 [r8c_flash_none_c20]
+      b2ip            n=30 CDR 0.064+-0.005 legit 17.617 attack 1.389 atk_ratio 0.154 mit 0.0 lost 16009.7 queue 16009.7 down 0.0 [r8c_flash_none_c20]
+      pablip          n=30 CDR 0.345+-0.032 legit 12.284 attack 1.389 atk_ratio 0.154 mit 12964.2 lost 25067.4 queue 12103.1 down 0.0 [r8c_flash_none_c20]
+      fqhost_sfqhost  n=30 CDR 0.230+-0.007 legit 14.488 attack 4.788 atk_ratio 0.533 mit 0.0 lost 18388.3 queue 18388.3 down 0.0 [r8c_flash_none_c20]
+-- group duration
+   base d8
+      none            n=30 CDR 0.000+-0.000 legit 0.788 attack 0.000 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8d_base_none_d8]
+   flash d8
+      none            n=30 CDR 0.000+-0.000 legit 18.818 attack 0.000 mit 0.0 lost 14310.2 queue 14310.2 down 0.0 [r8d_flash_none_d8]
+   evade d8
+      none            n=30 CDR 0.351+-0.035 legit 0.517 attack 16.314 atk_ratio 1.000 mit 0.0 lost 375.9 queue 375.9 down 0.0 [r8d_base_none_d8]
+      fq              n=30 CDR 0.004+-0.001 legit 0.785 attack 15.811 atk_ratio 0.969 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8d_base_none_d8]
+      fqhost          n=30 CDR 0.004+-0.001 legit 0.785 attack 15.812 atk_ratio 0.969 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8d_base_none_d8]
+      b2ip            n=30 CDR 0.022+-0.010 legit 0.769 attack 10.328 atk_ratio 0.634 mit 0.0 lost 20.4 queue 20.4 down 0.0 [r8d_base_none_d8]
+      pablip          n=30 CDR 0.012+-0.006 legit 0.778 attack 5.659 atk_ratio 0.347 mit 0.0 lost 13.1 queue 13.1 down 0.0 [r8d_base_none_d8]
+      pip             n=30 CDR 0.059+-0.011 legit 0.741 attack 9.734 atk_ratio 0.597 mit 0.0 lost 69.7 queue 69.7 down 0.0 [r8d_base_none_d8]
+   dist d8
+      none            n=30 CDR 0.098+-0.009 legit 0.710 attack 18.643 atk_ratio 1.000 mit 0.0 lost 64.5 queue 64.5 down 0.0 [r8d_base_none_d8]
+      fq              n=30 CDR 0.110+-0.018 legit 0.695 attack 18.713 atk_ratio 1.004 mit 0.0 lost 75.3 queue 75.3 down 0.0 [r8d_base_none_d8]
+      fqhost          n=30 CDR 0.099+-0.016 legit 0.704 attack 18.705 atk_ratio 1.003 mit 0.0 lost 67.5 queue 67.5 down 0.0 [r8d_base_none_d8]
+      b2ip            n=30 CDR 0.005+-0.001 legit 0.784 attack 3.422 atk_ratio 0.184 mit 0.0 lost 6.4 queue 6.4 down 0.0 [r8d_base_none_d8]
+      pablip          n=30 CDR 0.005+-0.001 legit 0.784 attack 3.422 atk_ratio 0.184 mit 0.0 lost 6.4 queue 6.4 down 0.0 [r8d_base_none_d8]
+      pip             n=30 CDR 0.020+-0.003 legit 0.771 attack 9.982 atk_ratio 0.535 mit 0.0 lost 24.7 queue 24.7 down 0.0 [r8d_base_none_d8]
+   split15 d8
+      none            n=30 CDR 0.306+-0.026 legit 0.546 attack 16.321 atk_ratio 1.000 mit 0.0 lost 329.4 queue 329.4 down 0.0 [r8d_base_none_d8]
+      fq              n=30 CDR 0.131+-0.036 legit 0.678 attack 15.983 atk_ratio 0.979 mit 0.0 lost 84.0 queue 84.0 down 0.0 [r8d_base_none_d8]
+      fqhost          n=30 CDR 0.004+-0.001 legit 0.785 attack 15.933 atk_ratio 0.976 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8d_base_none_d8]
+      b2ip            n=30 CDR 0.287+-0.024 legit 0.561 attack 16.294 atk_ratio 0.998 mit 0.0 lost 305.5 queue 305.5 down 0.0 [r8d_base_none_d8]
+      pablip          n=30 CDR 0.024+-0.010 legit 0.769 attack 5.567 atk_ratio 0.342 mit 0.0 lost 25.9 queue 25.9 down 0.0 [r8d_base_none_d8]
+      pip             n=30 CDR 0.061+-0.010 legit 0.739 attack 10.303 atk_ratio 0.632 mit 0.0 lost 71.0 queue 71.0 down 0.0 [r8d_base_none_d8]
+   finplain d8
+      none            n=30 CDR 0.436+-0.014 legit 10.628 attack 8.994 atk_ratio 1.000 mit 0.0 lost 26467.5 queue 26467.5 down 0.0 [r8d_flash_none_d8]
+      fq              n=30 CDR 0.233+-0.007 legit 14.436 attack 4.841 atk_ratio 0.539 mit 0.0 lost 18999.2 queue 18999.2 down 0.0 [r8d_flash_none_d8]
+      fqhost          n=30 CDR 0.230+-0.007 legit 14.488 attack 4.788 atk_ratio 0.533 mit 0.0 lost 18388.3 queue 18388.3 down 0.0 [r8d_flash_none_d8]
+      b2ip            n=30 CDR 0.064+-0.005 legit 17.617 attack 1.389 atk_ratio 0.154 mit 0.0 lost 16009.7 queue 16009.7 down 0.0 [r8d_flash_none_d8]
+      pablip          n=30 CDR 0.345+-0.032 legit 12.284 attack 1.389 atk_ratio 0.154 mit 12964.2 lost 25067.4 queue 12103.1 down 0.0 [r8d_flash_none_d8]
+      pip             n=30 CDR 0.360+-0.023 legit 12.014 attack 4.442 atk_ratio 0.495 mit 10341.8 lost 25459.0 queue 15117.2 down 0.0 [r8d_flash_none_d8]
+   finevade d8
+      none            n=30 CDR 0.484+-0.015 legit 9.719 attack 9.890 atk_ratio 1.000 mit 0.0 lost 28036.1 queue 28036.1 down 0.0 [r8d_flash_none_d8]
+      fq              n=30 CDR 0.441+-0.009 legit 10.519 attack 8.689 atk_ratio 0.882 mit 0.0 lost 23376.7 queue 23376.7 down 0.0 [r8d_flash_none_d8]
+      fqhost          n=30 CDR 0.295+-0.007 legit 13.263 attack 5.938 atk_ratio 0.602 mit 0.0 lost 20035.6 queue 20035.6 down 0.0 [r8d_flash_none_d8]
+      b2ip            n=30 CDR 0.223+-0.015 legit 14.621 attack 4.808 atk_ratio 0.488 mit 0.0 lost 20450.9 queue 20450.9 down 0.0 [r8d_flash_none_d8]
+      pablip          n=30 CDR 0.280+-0.033 legit 13.503 attack 2.515 atk_ratio 0.257 mit 10202.0 lost 23218.8 queue 13016.9 down 0.0 [r8d_flash_none_d8]
+      pip             n=30 CDR 0.330+-0.024 legit 12.587 attack 5.446 atk_ratio 0.552 mit 7953.8 lost 24512.7 queue 16558.8 down 0.0 [r8d_flash_none_d8]
+   base d30
+      none            n=30 CDR 0.000+-0.000 legit 0.750 attack 0.000 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8d_base_none_d30]
+   flash d30
+      none            n=30 CDR 0.000+-0.000 legit 18.835 attack 0.000 mit 0.0 lost 24438.5 queue 24438.5 down 0.0 [r8d_flash_none_d30]
+   evade d30
+      none            n=30 CDR 0.378+-0.024 legit 0.468 attack 18.357 atk_ratio 1.000 mit 0.0 lost 1546.7 queue 1546.7 down 0.0 [r8d_base_none_d30]
+      fq              n=30 CDR 0.001+-0.000 legit 0.749 attack 17.805 atk_ratio 0.970 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8d_base_none_d30]
+      fqhost          n=30 CDR 0.001+-0.000 legit 0.749 attack 17.823 atk_ratio 0.971 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8d_base_none_d30]
+      b2ip            n=30 CDR 0.005+-0.002 legit 0.745 attack 9.440 atk_ratio 0.514 mit 0.0 lost 22.1 queue 22.1 down 0.0 [r8d_base_none_d30]
+      pablip          n=30 CDR 0.004+-0.002 legit 0.747 attack 3.314 atk_ratio 0.181 mit 0.0 lost 14.2 queue 14.2 down 0.0 [r8d_base_none_d30]
+      pip             n=30 CDR 0.017+-0.003 legit 0.737 attack 4.401 atk_ratio 0.240 mit 0.0 lost 70.8 queue 70.8 down 0.0 [r8d_base_none_d30]
+   dist d30
+      none            n=30 CDR 0.069+-0.004 legit 0.699 attack 18.646 atk_ratio 1.000 mit 0.0 lost 228.1 queue 228.1 down 0.0 [r8d_base_none_d30]
+      fq              n=30 CDR 0.115+-0.014 legit 0.660 attack 18.761 atk_ratio 1.006 mit 0.0 lost 272.4 queue 272.4 down 0.0 [r8d_base_none_d30]
+      fqhost          n=30 CDR 0.103+-0.012 legit 0.670 attack 18.749 atk_ratio 1.006 mit 0.0 lost 244.0 queue 244.0 down 0.0 [r8d_base_none_d30]
+      b2ip            n=30 CDR 0.002+-0.000 legit 0.749 attack 0.912 atk_ratio 0.049 mit 0.0 lost 6.4 queue 6.4 down 0.0 [r8d_base_none_d30]
+      pablip          n=30 CDR 0.002+-0.000 legit 0.749 attack 0.912 atk_ratio 0.049 mit 0.0 lost 6.4 queue 6.4 down 0.0 [r8d_base_none_d30]
+      pip             n=30 CDR 0.006+-0.001 legit 0.745 attack 2.662 atk_ratio 0.143 mit 0.0 lost 24.7 queue 24.7 down 0.0 [r8d_base_none_d30]
+   split15 d30
+      none            n=30 CDR 0.357+-0.013 legit 0.481 attack 18.352 atk_ratio 1.000 mit 0.0 lost 1456.0 queue 1456.0 down 0.0 [r8d_base_none_d30]
+      fq              n=30 CDR 0.158+-0.028 legit 0.627 attack 17.964 atk_ratio 0.979 mit 0.0 lost 367.0 queue 367.0 down 0.0 [r8d_base_none_d30]
+      fqhost          n=30 CDR 0.001+-0.000 legit 0.749 attack 17.909 atk_ratio 0.976 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8d_base_none_d30]
+      b2ip            n=30 CDR 0.329+-0.012 legit 0.502 attack 18.312 atk_ratio 0.998 mit 0.0 lost 1337.0 queue 1337.0 down 0.0 [r8d_base_none_d30]
+      pablip          n=30 CDR 0.010+-0.005 legit 0.743 attack 3.064 atk_ratio 0.167 mit 0.0 lost 30.9 queue 30.9 down 0.0 [r8d_base_none_d30]
+      pip             n=30 CDR 0.020+-0.004 legit 0.735 attack 4.327 atk_ratio 0.236 mit 0.0 lost 76.0 queue 76.0 down 0.0 [r8d_base_none_d30]
+   finplain d30
+      none            n=30 CDR 0.439+-0.007 legit 10.574 attack 9.054 atk_ratio 1.000 mit 0.0 lost 69105.1 queue 69105.1 down 0.0 [r8d_flash_none_d30]
+      fq              n=30 CDR 0.236+-0.005 legit 14.381 attack 4.899 atk_ratio 0.541 mit 0.0 lost 37767.0 queue 37767.0 down 0.0 [r8d_flash_none_d30]
+      fqhost          n=30 CDR 0.232+-0.005 legit 14.453 attack 4.827 atk_ratio 0.533 mit 0.0 lost 36161.5 queue 36161.5 down 0.0 [r8d_flash_none_d30]
+      b2ip            n=30 CDR 0.017+-0.001 legit 18.515 attack 0.370 atk_ratio 0.041 mit 0.0 lost 26137.4 queue 26137.4 down 0.0 [r8d_flash_none_d30]
+      pablip          n=30 CDR 0.377+-0.024 legit 11.703 attack 0.370 atk_ratio 0.041 mit 51267.0 lost 64044.8 queue 12777.8 down 0.0 [r8d_flash_none_d30]
+      pip             n=30 CDR 0.381+-0.022 legit 11.631 attack 1.184 atk_ratio 0.131 mit 48719.8 lost 64476.4 queue 15756.5 down 0.0 [r8d_flash_none_d30]
+   finevade d30
+      none            n=30 CDR 0.545+-0.011 legit 8.579 attack 11.102 atk_ratio 1.000 mit 0.0 lost 80041.6 queue 80041.6 down 0.0 [r8d_flash_none_d30]
+      fq              n=30 CDR 0.483+-0.007 legit 9.726 attack 9.538 atk_ratio 0.860 mit 0.0 lost 62635.3 queue 62635.3 down 0.0 [r8d_flash_none_d30]
+      fqhost          n=30 CDR 0.333+-0.006 legit 12.553 attack 6.707 atk_ratio 0.605 mit 0.0 lost 46581.0 queue 46581.0 down 0.0 [r8d_flash_none_d30]
+      b2ip            n=30 CDR 0.199+-0.012 legit 15.081 attack 4.364 atk_ratio 0.394 mit 0.0 lost 44614.8 queue 44614.8 down 0.0 [r8d_flash_none_d30]
+      pablip          n=30 CDR 0.332+-0.020 legit 12.565 attack 1.841 atk_ratio 0.167 mit 45113.8 lost 59204.2 queue 14090.4 down 0.0 [r8d_flash_none_d30]
+      pip             n=30 CDR 0.345+-0.018 legit 12.322 attack 2.623 atk_ratio 0.237 mit 42941.3 lost 60537.9 queue 17596.6 down 0.0 [r8d_flash_none_d30]
+   base d60
+      none            n=30 CDR 0.000+-0.000 legit 0.776 attack 0.000 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8d_base_none_d60]
+   flash d60
+      none            n=30 CDR 0.000+-0.000 legit 18.885 attack 0.000 mit 0.0 lost 38512.0 queue 38512.0 down 0.0 [r8d_flash_none_d60]
+   evade d60
+      none            n=30 CDR 0.385+-0.018 legit 0.476 attack 18.715 atk_ratio 1.000 mit 0.0 lost 3278.5 queue 3278.5 down 0.0 [r8d_base_none_d60]
+      fq              n=30 CDR 0.001+-0.000 legit 0.776 attack 18.140 atk_ratio 0.969 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8d_base_none_d60]
+      fqhost          n=30 CDR 0.001+-0.000 legit 0.776 attack 18.156 atk_ratio 0.970 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8d_base_none_d60]
+      b2ip            n=30 CDR 0.003+-0.001 legit 0.774 attack 9.058 atk_ratio 0.484 mit 0.0 lost 23.6 queue 23.6 down 0.0 [r8d_base_none_d60]
+      pablip          n=30 CDR 0.002+-0.001 legit 0.774 attack 2.768 atk_ratio 0.148 mit 0.0 lost 15.6 queue 15.6 down 0.0 [r8d_base_none_d60]
+      pip             n=30 CDR 0.008+-0.002 legit 0.769 attack 3.312 atk_ratio 0.177 mit 0.0 lost 72.2 queue 72.2 down 0.0 [r8d_base_none_d60]
+   dist d60
+      none            n=30 CDR 0.060+-0.002 legit 0.729 attack 18.612 atk_ratio 1.000 mit 0.0 lost 467.7 queue 467.7 down 0.0 [r8d_base_none_d60]
+      fq              n=30 CDR 0.120+-0.008 legit 0.682 attack 18.749 atk_ratio 1.007 mit 0.0 lost 573.9 queue 573.9 down 0.0 [r8d_base_none_d60]
+      fqhost          n=30 CDR 0.108+-0.007 legit 0.691 attack 18.728 atk_ratio 1.006 mit 0.0 lost 516.0 queue 516.0 down 0.0 [r8d_base_none_d60]
+      b2ip            n=30 CDR 0.001+-0.000 legit 0.775 attack 0.456 atk_ratio 0.025 mit 0.0 lost 6.4 queue 6.4 down 0.0 [r8d_base_none_d60]
+      pablip          n=30 CDR 0.001+-0.000 legit 0.775 attack 0.456 atk_ratio 0.025 mit 0.0 lost 6.4 queue 6.4 down 0.0 [r8d_base_none_d60]
+      pip             n=30 CDR 0.003+-0.001 legit 0.774 attack 1.331 atk_ratio 0.072 mit 0.0 lost 24.7 queue 24.7 down 0.0 [r8d_base_none_d60]
+   split15 d60
+      none            n=30 CDR 0.367+-0.009 legit 0.491 attack 18.705 atk_ratio 1.000 mit 0.0 lost 3107.3 queue 3107.3 down 0.0 [r8d_base_none_d60]
+      fq              n=30 CDR 0.169+-0.021 legit 0.644 attack 18.303 atk_ratio 0.978 mit 0.0 lost 804.6 queue 804.6 down 0.0 [r8d_base_none_d60]
+      fqhost          n=30 CDR 0.001+-0.000 legit 0.776 attack 18.236 atk_ratio 0.975 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8d_base_none_d60]
+      b2ip            n=30 CDR 0.332+-0.009 legit 0.518 attack 18.655 atk_ratio 0.997 mit 0.0 lost 2795.6 queue 2795.6 down 0.0 [r8d_base_none_d60]
+      pablip          n=30 CDR 0.004+-0.001 legit 0.773 attack 2.418 atk_ratio 0.129 mit 0.0 lost 34.4 queue 34.4 down 0.0 [r8d_base_none_d60]
+      pip             n=30 CDR 0.009+-0.001 legit 0.769 attack 3.050 atk_ratio 0.163 mit 0.0 lost 79.5 queue 79.5 down 0.0 [r8d_base_none_d60]
+   finplain d60
+      none            n=30 CDR 0.440+-0.005 legit 10.575 attack 9.058 atk_ratio 1.000 mit 0.0 lost 127867.5 queue 127867.5 down 0.0 [r8d_flash_none_d60]
+      fq              n=30 CDR 0.236+-0.004 legit 14.423 attack 4.860 atk_ratio 0.537 mit 0.0 lost 66987.2 queue 66987.2 down 0.0 [r8d_flash_none_d60]
+      fqhost          n=30 CDR 0.233+-0.004 legit 14.489 attack 4.794 atk_ratio 0.529 mit 0.0 lost 64015.3 queue 64015.3 down 0.0 [r8d_flash_none_d60]
+      b2ip            n=30 CDR 0.008+-0.001 legit 18.725 attack 0.185 atk_ratio 0.020 mit 0.0 lost 40211.1 queue 40211.1 down 0.0 [r8d_flash_none_d60]
+      pablip          n=30 CDR 0.395+-0.017 legit 11.408 attack 0.185 atk_ratio 0.020 mit 106524.7 lost 119567.8 queue 13043.1 down 0.0 [r8d_flash_none_d60]
+      pip             n=30 CDR 0.397+-0.017 legit 11.373 attack 0.592 atk_ratio 0.065 mit 103959.0 lost 119987.1 queue 16028.2 down 0.0 [r8d_flash_none_d60]
+   finevade d60
+      none            n=30 CDR 0.559+-0.008 legit 8.330 attack 11.367 atk_ratio 1.000 mit 0.0 lost 152146.2 queue 152146.2 down 0.0 [r8d_flash_none_d60]
+      fq              n=30 CDR 0.490+-0.006 legit 9.621 attack 9.657 atk_ratio 0.850 mit 0.0 lost 116602.5 queue 116602.5 down 0.0 [r8d_flash_none_d60]
+      fqhost          n=30 CDR 0.340+-0.004 legit 12.468 attack 6.807 atk_ratio 0.599 mit 0.0 lost 84307.7 queue 84307.7 down 0.0 [r8d_flash_none_d60]
+      b2ip            n=30 CDR 0.186+-0.008 legit 15.373 attack 4.048 atk_ratio 0.357 mit 0.0 lost 75903.7 queue 75903.7 down 0.0 [r8d_flash_none_d60]
+      pablip          n=30 CDR 0.357+-0.017 legit 12.128 attack 1.654 atk_ratio 0.146 mit 96371.9 lost 111716.1 queue 15344.2 down 0.0 [r8d_flash_none_d60]
+      pip             n=30 CDR 0.364+-0.017 legit 12.007 attack 2.046 atk_ratio 0.181 mit 94180.7 lost 113038.5 queue 18857.8 down 0.0 [r8d_flash_none_d60]
+-- group jitter
+   evade 
+      none            n=30 CDR 0.269+-0.030 legit 0.576 attack 14.558 atk_ratio 1.000 mit 0.0 lost 286.4 queue 286.4 down 0.0 [r8d_base_none_d8]
+      fq              n=30 CDR 0.004+-0.001 legit 0.785 attack 14.169 atk_ratio 0.973 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8d_base_none_d8]
+      fqhost          n=30 CDR 0.004+-0.001 legit 0.785 attack 14.169 atk_ratio 0.973 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8d_base_none_d8]
+      b2ip            n=30 CDR 0.011+-0.007 legit 0.780 attack 9.920 atk_ratio 0.682 mit 0.0 lost 10.1 queue 10.1 down 0.0 [r8d_base_none_d8]
+      pablip          n=30 CDR 0.009+-0.007 legit 0.781 attack 5.312 atk_ratio 0.365 mit 0.0 lost 9.1 queue 9.1 down 0.0 [r8d_base_none_d8]
+   dist 
+      none            n=30 CDR 0.580+-0.032 legit 0.331 attack 18.621 atk_ratio 1.000 mit 0.0 lost 670.0 queue 670.0 down 0.0 [r8d_base_none_d8]
+      fq              n=30 CDR 0.088+-0.019 legit 0.715 attack 17.942 atk_ratio 0.964 mit 0.0 lost 57.0 queue 57.0 down 0.0 [r8d_base_none_d8]
+      fqhost          n=30 CDR 0.079+-0.017 legit 0.722 attack 17.933 atk_ratio 0.963 mit 0.0 lost 51.0 queue 51.0 down 0.0 [r8d_base_none_d8]
+      b2ip            n=30 CDR 0.100+-0.015 legit 0.706 attack 7.440 atk_ratio 0.399 mit 0.0 lost 125.5 queue 125.5 down 0.0 [r8d_base_none_d8]
+      pablip          n=30 CDR 0.053+-0.012 legit 0.744 attack 5.699 atk_ratio 0.306 mit 0.0 lost 68.0 queue 68.0 down 0.0 [r8d_base_none_d8]
+   split15 
+      none            n=30 CDR 0.254+-0.026 legit 0.592 attack 14.778 atk_ratio 1.000 mit 0.0 lost 257.1 queue 257.1 down 0.0 [r8d_base_none_d8]
+      fq              n=30 CDR 0.111+-0.031 legit 0.698 attack 14.502 atk_ratio 0.981 mit 0.0 lost 65.9 queue 65.9 down 0.0 [r8d_base_none_d8]
+      fqhost          n=30 CDR 0.004+-0.001 legit 0.785 attack 14.459 atk_ratio 0.978 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8d_base_none_d8]
+      b2ip            n=30 CDR 0.238+-0.023 legit 0.603 attack 14.758 atk_ratio 0.999 mit 0.0 lost 240.4 queue 240.4 down 0.0 [r8d_base_none_d8]
+      pablip          n=30 CDR 0.013+-0.008 legit 0.779 attack 6.122 atk_ratio 0.415 mit 0.0 lost 13.3 queue 13.3 down 0.0 [r8d_base_none_d8]
+   finplain 
+      none            n=30 CDR 0.527+-0.018 legit 8.899 attack 10.775 atk_ratio 1.000 mit 0.0 lost 29275.7 queue 29275.7 down 0.0 [r8d_flash_none_d8]
+      fq              n=30 CDR 0.205+-0.008 legit 14.946 attack 4.320 atk_ratio 0.401 mit 0.0 lost 18634.8 queue 18634.8 down 0.0 [r8d_flash_none_d8]
+      fqhost          n=30 CDR 0.203+-0.008 legit 14.989 attack 4.274 atk_ratio 0.397 mit 0.0 lost 18007.2 queue 18007.2 down 0.0 [r8d_flash_none_d8]
+      b2ip            n=30 CDR 0.095+-0.008 legit 17.024 attack 2.082 atk_ratio 0.194 mit 0.0 lost 16916.2 queue 16916.2 down 0.0 [r8d_flash_none_d8]
+      pablip          n=30 CDR 0.287+-0.031 legit 13.376 attack 1.624 atk_ratio 0.150 mit 10697.1 lost 23547.3 queue 12850.1 down 0.0 [r8d_flash_none_d8]
+   finevade 
+      none            n=30 CDR 0.418+-0.015 legit 10.943 attack 8.587 atk_ratio 1.000 mit 0.0 lost 26226.3 queue 26226.3 down 0.0 [r8d_flash_none_d8]
+      fq              n=30 CDR 0.390+-0.011 legit 11.476 attack 7.667 atk_ratio 0.896 mit 0.0 lost 22343.7 queue 22343.7 down 0.0 [r8d_flash_none_d8]
+      fqhost          n=30 CDR 0.260+-0.008 legit 13.924 attack 5.211 atk_ratio 0.608 mit 0.0 lost 19425.6 queue 19425.6 down 0.0 [r8d_flash_none_d8]
+      b2ip            n=30 CDR 0.216+-0.013 legit 14.757 attack 4.639 atk_ratio 0.541 mit 0.0 lost 20230.6 queue 20230.6 down 0.0 [r8d_flash_none_d8]
+      pablip          n=30 CDR 0.236+-0.028 legit 14.339 attack 2.619 atk_ratio 0.305 mit 8140.8 lost 21929.3 queue 13788.5 down 0.0 [r8d_flash_none_d8]
+-- group users
+   base 
+      none            n=30 CDR 0.000+-0.000 legit 2.600 attack 0.000 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8u_base_none]
+   evade 
+      none            n=30 CDR 0.375+-0.024 legit 1.628 attack 15.509 atk_ratio 1.000 mit 0.0 lost 1366.0 queue 1366.0 down 0.0 [r8u_base_none]
+      fq              n=30 CDR 0.004+-0.000 legit 2.589 attack 14.296 atk_ratio 0.922 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8u_base_none]
+      fqhost          n=30 CDR 0.004+-0.000 legit 2.589 attack 14.296 atk_ratio 0.922 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8u_base_none]
+      b2ip            n=30 CDR 0.028+-0.010 legit 2.525 attack 10.098 atk_ratio 0.652 mit 0.0 lost 82.9 queue 82.9 down 0.0 [r8u_base_none]
+      pablip          n=30 CDR 0.014+-0.005 legit 2.563 attack 4.424 atk_ratio 0.286 mit 0.0 lost 49.4 queue 49.4 down 0.0 [r8u_base_none]
+   dist 
+      none            n=30 CDR 0.105+-0.005 legit 2.327 attack 17.029 atk_ratio 1.000 mit 0.0 lost 239.1 queue 239.1 down 0.0 [r8u_base_none]
+      fq              n=30 CDR 0.252+-0.011 legit 1.944 attack 17.468 atk_ratio 1.026 mit 0.0 lost 866.4 queue 866.4 down 0.0 [r8u_base_none]
+      fqhost          n=30 CDR 0.123+-0.010 legit 2.271 attack 17.142 atk_ratio 1.007 mit 0.0 lost 268.5 queue 268.5 down 0.0 [r8u_base_none]
+      b2ip            n=30 CDR 0.006+-0.001 legit 2.584 attack 3.170 atk_ratio 0.186 mit 0.0 lost 23.4 queue 23.4 down 0.0 [r8u_base_none]
+      pablip          n=30 CDR 0.006+-0.001 legit 2.584 attack 3.170 atk_ratio 0.186 mit 0.0 lost 23.4 queue 23.4 down 0.0 [r8u_base_none]
+   split15 
+      none            n=30 CDR 0.342+-0.016 legit 1.708 attack 15.452 atk_ratio 1.000 mit 0.0 lost 1238.0 queue 1238.0 down 0.0 [r8u_base_none]
+      fq              n=30 CDR 0.107+-0.013 legit 2.319 attack 14.616 atk_ratio 0.946 mit 0.0 lost 242.8 queue 242.8 down 0.0 [r8u_base_none]
+      fqhost          n=30 CDR 0.004+-0.000 legit 2.589 attack 14.412 atk_ratio 0.933 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8u_base_none]
+      b2ip            n=30 CDR 0.321+-0.014 legit 1.763 attack 15.384 atk_ratio 0.996 mit 0.0 lost 1144.6 queue 1144.6 down 0.0 [r8u_base_none]
+      pablip          n=30 CDR 0.017+-0.009 legit 2.558 attack 4.302 atk_ratio 0.278 mit 0.0 lost 61.2 queue 61.2 down 0.0 [r8u_base_none]
+-- group replicates
+   evade 
+      pablip_rs2      n=30 CDR 0.049+-0.016 legit 0.747 attack 4.324 mit 41.4 lost 63.5 queue 13.1 down 8.9 [r8c_base_none_c10]
+      pablip_rs3      n=30 CDR 0.026+-0.007 legit 0.766 attack 4.517 mit 0.0 lost 23.7 queue 13.1 down 10.6 [r8c_base_none_c10]
+      pablip_rs4      n=30 CDR 0.025+-0.007 legit 0.766 attack 4.292 mit 0.0 lost 23.5 queue 13.1 down 10.4 [r8c_base_none_c10]
+      pablip_rs5      n=30 CDR 0.025+-0.007 legit 0.766 attack 4.253 mit 0.0 lost 23.5 queue 13.1 down 10.4 [r8c_base_none_c10]
+      pablip_rs6      n=30 CDR 0.019+-0.005 legit 0.772 attack 4.161 mit 0.0 lost 19.8 queue 10.1 down 9.7 [r8c_base_none_c10]
+      pablip_rs7      n=30 CDR 0.021+-0.005 legit 0.770 attack 4.283 mit 0.0 lost 21.0 queue 10.9 down 10.2 [r8c_base_none_c10]
+      pablip_rs8      n=30 CDR 0.023+-0.006 legit 0.769 attack 4.205 mit 0.0 lost 21.2 queue 10.9 down 10.3 [r8c_base_none_c10]
+      pablip_rs9      n=30 CDR 0.025+-0.007 legit 0.767 attack 4.211 mit 0.0 lost 23.5 queue 13.1 down 10.4 [r8c_base_none_c10]
+      pablip_rs10     n=30 CDR 0.027+-0.007 legit 0.765 attack 5.293 mit 0.0 lost 24.4 queue 13.1 down 11.2 [r8c_base_none_c10]
+      pablip_rs11     n=30 CDR 0.026+-0.007 legit 0.766 attack 4.335 mit 0.0 lost 23.6 queue 13.1 down 10.5 [r8c_base_none_c10]
+   split15 
+      pablip_rs2      n=30 CDR 0.102+-0.034 legit 0.706 attack 4.399 mit 65.9 lost 119.0 queue 25.9 down 27.2 [r8c_base_none_c10]
+      pablip_rs3      n=30 CDR 0.073+-0.027 legit 0.729 attack 5.315 mit 0.0 lost 61.4 queue 25.9 down 35.5 [r8c_base_none_c10]
+      pablip_rs4      n=30 CDR 0.073+-0.027 legit 0.729 attack 5.299 mit 0.0 lost 61.4 queue 25.9 down 35.5 [r8c_base_none_c10]
+      pablip_rs5      n=30 CDR 0.073+-0.027 legit 0.729 attack 5.299 mit 0.0 lost 61.4 queue 25.9 down 35.5 [r8c_base_none_c10]
+      pablip_rs6      n=30 CDR 0.061+-0.025 legit 0.740 attack 3.578 mit 0.0 lost 51.9 queue 25.9 down 26.0 [r8c_base_none_c10]
+      pablip_rs7      n=30 CDR 0.056+-0.023 legit 0.744 attack 3.258 mit 0.0 lost 49.3 queue 25.9 down 23.4 [r8c_base_none_c10]
+      pablip_rs8      n=30 CDR 0.170+-0.039 legit 0.649 attack 8.060 mit 0.0 lost 129.6 queue 43.9 down 85.6 [r8c_base_none_c10]
+      pablip_rs9      n=30 CDR 0.056+-0.023 legit 0.744 attack 3.258 mit 0.0 lost 49.3 queue 25.9 down 23.4 [r8c_base_none_c10]
+      pablip_rs10     n=30 CDR 0.181+-0.040 legit 0.639 attack 8.095 mit 0.0 lost 138.2 queue 47.5 down 90.7 [r8c_base_none_c10]
+      pablip_rs11     n=30 CDR 0.061+-0.025 legit 0.740 attack 3.578 mit 0.0 lost 51.9 queue 25.9 down 26.0 [r8c_base_none_c10]
+   finplain 
+      pablip_rs2      n=30 CDR 0.129+-0.017 legit 8.677 attack 0.868 mit 13701.3 lost 64074.2 queue 12103.0 down 38269.8 [r8c_flash_none_c10]
+      pablip_rs3      n=30 CDR 0.117+-0.015 legit 8.802 attack 0.854 mit 12911.9 lost 63813.4 queue 12103.1 down 38798.4 [r8c_flash_none_c10]
+      pablip_rs4      n=30 CDR 0.119+-0.015 legit 8.780 attack 0.858 mit 13039.4 lost 63815.6 queue 12103.1 down 38673.1 [r8c_flash_none_c10]
+      pablip_rs5      n=30 CDR 0.118+-0.015 legit 8.792 attack 0.855 mit 13045.7 lost 63867.2 queue 12103.1 down 38718.4 [r8c_flash_none_c10]
+      pablip_rs6      n=30 CDR 0.124+-0.015 legit 8.731 attack 0.866 mit 13426.2 lost 63969.4 queue 12093.3 down 38449.9 [r8c_flash_none_c10]
+      pablip_rs7      n=30 CDR 0.122+-0.015 legit 8.754 attack 0.868 mit 13477.1 lost 63769.9 queue 12067.1 down 38225.7 [r8c_flash_none_c10]
+      pablip_rs8      n=30 CDR 0.129+-0.016 legit 8.677 attack 0.880 mit 13931.8 lost 64003.1 queue 12058.5 down 38012.8 [r8c_flash_none_c10]
+      pablip_rs9      n=30 CDR 0.130+-0.017 legit 8.667 attack 0.882 mit 14033.8 lost 64019.0 queue 12058.5 down 37926.7 [r8c_flash_none_c10]
+      pablip_rs10     n=30 CDR 0.127+-0.016 legit 8.701 attack 0.874 mit 13591.2 lost 63806.7 queue 12068.0 down 38147.5 [r8c_flash_none_c10]
+      pablip_rs11     n=30 CDR 0.141+-0.020 legit 8.561 attack 0.882 mit 14705.1 lost 64513.5 queue 12044.2 down 37764.1 [r8c_flash_none_c10]
+-- group oog
+   oog40p 
+      none            n=30 CDR 0.087+-0.009 legit 0.718 attack 18.621 atk_ratio 1.000 mit 0.0 lost 50.2 queue 50.2 down 0.0 [r8d_base_none_d8]
+      fqhost          n=30 CDR 0.182+-0.028 legit 0.635 attack 18.796 atk_ratio 1.009 mit 0.0 lost 131.0 queue 131.0 down 0.0 [r8d_base_none_d8]
+      b2ip            n=30 CDR 0.087+-0.009 legit 0.718 attack 18.621 atk_ratio 1.000 mit 0.0 lost 50.2 queue 50.2 down 0.0 [r8d_base_none_d8]
+      pablip          n=30 CDR 0.004+-0.001 legit 0.785 attack 3.415 atk_ratio 0.183 mit 0.0 lost 4.6 queue 4.6 down 0.0 [r8d_base_none_d8]
+      hl1             n=30 CDR 0.071+-0.009 legit 0.731 attack 18.602 atk_ratio 0.999 mit 0.0 lost 31.6 queue 31.6 down 0.0 [r8d_base_none_d8]
+   oog50p 
+      none            n=30 CDR 0.077+-0.009 legit 0.726 attack 18.604 atk_ratio 1.000 mit 0.0 lost 38.4 queue 38.4 down 0.0 [r8d_base_none_d8]
+      fqhost          n=30 CDR 0.297+-0.026 legit 0.542 attack 18.889 atk_ratio 1.015 mit 0.0 lost 257.7 queue 257.7 down 0.0 [r8d_base_none_d8]
+      b2ip            n=30 CDR 0.077+-0.009 legit 0.726 attack 18.604 atk_ratio 1.000 mit 0.0 lost 38.4 queue 38.4 down 0.0 [r8d_base_none_d8]
+      pablip          n=30 CDR 0.003+-0.001 legit 0.785 attack 3.421 atk_ratio 0.184 mit 0.0 lost 4.0 queue 4.0 down 0.0 [r8d_base_none_d8]
+      hl1             n=30 CDR 0.072+-0.008 legit 0.731 attack 18.599 atk_ratio 1.000 mit 0.0 lost 32.6 queue 32.6 down 0.0 [r8d_base_none_d8]
+-- group flowspec
+   flash 
+      flowspec        n=30 CDR 0.402+-0.028 legit 11.225 attack 0.000 mit 40209.2 lost 40761.6 queue 552.4 down 0.0 [r8d_flash_none_d8]
+   evade 
+      flowspec        n=30 CDR 0.156+-0.029 legit 0.659 attack 15.904 mit 0.0 lost 156.5 queue 156.5 down 0.0 [r8d_base_none_d8]
+   dist 
+      flowspec        n=30 CDR 0.005+-0.001 legit 0.784 attack 3.422 mit 0.0 lost 6.4 queue 6.4 down 0.0 [r8d_base_none_d8]
+   split15 
+      flowspec        n=30 CDR 0.115+-0.023 legit 0.694 attack 16.004 mit 0.0 lost 102.9 queue 102.9 down 0.0 [r8d_base_none_d8]
+   finplain 
+      flowspec        n=30 CDR 0.112+-0.007 legit 16.714 attack 2.287 mit 31018.9 lost 35800.3 queue 4781.4 down 0.0 [r8d_flash_none_d8]
+   finevade 
+      flowspec        n=30 CDR 0.584+-0.020 legit 7.801 attack 10.755 mit 36421.2 lost 47729.2 queue 11308.0 down 0.0 [r8d_flash_none_d8]
+   evade c10
+      flowspec        n=30 CDR 0.173+-0.029 legit 0.646 attack 8.094 mit 0.0 lost 166.6 queue 156.5 down 10.1 [r8c_base_none_c10]
+   split15 c10
+      flowspec        n=30 CDR 0.261+-0.037 legit 0.573 attack 8.178 mit 0.0 lost 209.2 queue 102.9 down 106.4 [r8c_base_none_c10]
+   finplain c10
+      flowspec        n=30 CDR 0.129+-0.008 legit 8.676 attack 1.292 mit 31018.9 lost 57756.0 queue 4781.4 down 21955.7 [r8c_flash_none_c10]
+-- group tcp
+   base 
+      none            n=30 CDR 0.000+-0.000 legit 0.805 attack 0.000 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8t_base_none]
+   flash 
+      none            n=30 CDR 0.000+-0.000 legit 18.897 attack 0.000 mit 0.0 lost 1157.7 queue 1157.7 down 0.0 [r8t_flash_none]
+   evade 
+      none            n=30 CDR 0.576+-0.053 legit 0.327 attack 16.510 atk_ratio 1.000 mit 0.0 lost 162.8 queue 162.8 down 0.0 [r8t_base_none]
+      fq              n=30 CDR 0.005+-0.001 legit 0.800 attack 15.807 atk_ratio 0.957 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8t_base_none]
+      fqhost          n=30 CDR 0.005+-0.001 legit 0.800 attack 15.807 atk_ratio 0.957 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8t_base_none]
+      b2ip            n=30 CDR 0.009+-0.007 legit 0.796 attack 10.331 atk_ratio 0.626 mit 0.0 lost 14.7 queue 14.7 down 0.0 [r8t_base_none]
+      pablip          n=30 CDR 0.001+-0.001 legit 0.804 attack 5.402 atk_ratio 0.327 mit 0.1 lost 9.8 queue 9.7 down 0.0 [r8t_base_none]
+   dist 
+      none            n=30 CDR 0.437+-0.053 legit 0.427 attack 18.926 atk_ratio 1.000 mit 0.0 lost 44.9 queue 44.9 down 0.0 [r8t_base_none]
+      fq              n=30 CDR 0.039+-0.016 legit 0.770 attack 18.640 atk_ratio 0.985 mit 0.0 lost 13.9 queue 13.9 down 0.0 [r8t_base_none]
+      fqhost          n=30 CDR 0.035+-0.014 legit 0.774 attack 18.636 atk_ratio 0.985 mit 0.0 lost 13.0 queue 13.0 down 0.0 [r8t_base_none]
+      b2ip            n=30 CDR 0.003+-0.001 legit 0.802 attack 3.459 atk_ratio 0.183 mit 0.0 lost 7.6 queue 7.6 down 0.0 [r8t_base_none]
+      pablip          n=30 CDR 0.003+-0.001 legit 0.802 attack 3.459 atk_ratio 0.183 mit 0.0 lost 7.6 queue 7.6 down 0.0 [r8t_base_none]
+   split15 
+      none            n=30 CDR 0.569+-0.040 legit 0.339 attack 16.532 atk_ratio 1.000 mit 0.0 lost 153.8 queue 153.8 down 0.0 [r8t_base_none]
+      fq              n=30 CDR 0.013+-0.007 legit 0.793 attack 15.878 atk_ratio 0.960 mit 0.0 lost 7.7 queue 7.7 down 0.0 [r8t_base_none]
+      fqhost          n=30 CDR 0.005+-0.001 legit 0.800 attack 15.928 atk_ratio 0.963 mit 0.0 lost 0.0 queue 0.0 down 0.0 [r8t_base_none]
+      b2ip            n=30 CDR 0.556+-0.041 legit 0.350 attack 16.509 atk_ratio 0.999 mit 0.0 lost 146.7 queue 146.7 down 0.0 [r8t_base_none]
+      pablip          n=30 CDR 0.007+-0.004 legit 0.800 attack 5.507 atk_ratio 0.333 mit 9.0 lost 31.2 queue 22.2 down 0.0 [r8t_base_none]
+   finplain 
+      none            n=30 CDR 0.800+-0.006 legit 3.777 attack 15.738 atk_ratio 1.000 mit 0.0 lost 4322.1 queue 4322.1 down 0.0 [r8t_flash_none]
+      fq              n=30 CDR 0.207+-0.006 legit 14.972 attack 4.316 atk_ratio 0.274 mit 0.0 lost 733.3 queue 733.3 down 0.0 [r8t_flash_none]
+      fqhost          n=30 CDR 0.207+-0.006 legit 14.972 attack 4.316 atk_ratio 0.274 mit 0.0 lost 733.3 queue 733.3 down 0.0 [r8t_flash_none]
+      b2ip            n=30 CDR 0.092+-0.005 legit 17.156 attack 1.905 atk_ratio 0.121 mit 0.0 lost 1813.0 queue 1813.0 down 0.0 [r8t_flash_none]
+      pablip          n=30 CDR 0.198+-0.020 legit 15.149 attack 2.173 atk_ratio 0.138 mit 4818.1 lost 5707.9 queue 889.9 down 0.0 [r8t_flash_none]
+
+==============================================================================
+DECISION RULES (spec section 4, fixed before the campaign)
+== R8-1 loss location (G1): L = attack-induced downstream share of attack-induced loss under None; G = CDR(fqhost_sfqhost) - CDR(pablip)
+   cap  5 evade    L=0.1803 (down 82.7 - 0.0, lost 458.6 - 0.0, den 458.6) G -0.0186 [-0.0319, -0.0053] p=0.00783 n=30
+   cap 10 evade    L=0.0134 (down 5.1 - 0.0, lost 381.0 - 0.0, den 381.0) G -0.0131 [-0.0202, -0.0061] p=0.000668 n=30
+   cap 20 evade    L=0.0000 (down 0.0 - 0.0, lost 375.9 - 0.0, den 375.9) G -0.0080 [-0.0141, -0.0019] p=0.0121 n=30
+   cap  5 split15  L=0.4611 (down 281.9 - 0.0, lost 611.2 - 0.0, den 611.2) G +0.1902 [+0.1538, +0.2265] p=1.38e-11 n=30
+   cap 10 split15  L=0.1777 (down 71.2 - 0.0, lost 400.6 - 0.0, den 400.6) G +0.0244 [+0.0020, +0.0468] p=0.034 n=30
+   cap 20 split15  L=0.0000 (down 0.0 - 0.0, lost 329.4 - 0.0, den 329.4) G -0.0200 [-0.0295, -0.0106] p=0.00016 n=30
+   cap  5 oog40    L=0.5884 (down 470.3 - 0.0, lost 799.3 - 0.0, den 799.3) G -0.0142 [-0.0276, -0.0008] p=0.0388 n=30
+   cap 10 oog40    L=0.4221 (down 240.3 - 0.0, lost 569.3 - 0.0, den 569.3) G +0.0346 [+0.0185, +0.0507] p=0.000132 n=30
+   cap 20 oog40    L=0.0000 (down 0.0 - 0.0, lost 329.0 - 0.0, den 329.0) G +0.0898 [+0.0652, +0.1144] p=3.11e-08 n=30
+   cap  5 finplain L=-3.7049 (down 73666.0 - 83239.4, lost 100133.5 - 97549.5, den 2584.0) G +0.0890 [+0.0830, +0.0951] p=2.15e-23 n=30
+   cap 10 finplain L=-1.1119 (down 39957.4 - 46358.1, lost 66424.9 - 60668.3, den 5756.6) G +0.0854 [+0.0687, +0.1021] p=2.3e-11 n=30
+   cap 20 finplain L=0.0000 (down 0.0 - 0.0, lost 26467.5 - 14310.2, den 12157.3) G -0.1153 [-0.1460, -0.0845] p=1.9e-08 n=30
+   Spearman rho(L, G) over 12 non-NA (cap, scenario) cells: -0.0783 (need >= 0.6)
+   evade    G(5)=-0.0186 G(10)=-0.0131 G(20)=-0.0080 monotone: no
+   split15  G(5)=+0.1902 G(10)=+0.0244 G(20)=-0.0200 monotone: yes
+   oog40    G(5)=-0.0142 G(10)=+0.0346 G(20)=+0.0898 monotone: no
+   finplain G(5)=+0.0890 G(10)=+0.0854 G(20)=-0.1153 monotone: yes
+   scenarios with G(5) > G(10) > G(20): 2/4 (need >= 3)
+R8-1 verdict: FAIL
+
+== R8-2 attack duration (G2): sign at 8 s vs 30 s and 60 s, K = 4 contrasts x 5 attack scenarios = 20 pairs
+   evade pablip-fqhost                ref +0.0079 [+0.0018, +0.0140] p=0.0127 n=30 [>0] | +0.0024 [+0.0006, +0.0042] p=0.0105 n=30 [>0] | +0.0013 [+0.0004, +0.0022] p=0.00459 n=30 [>0] -> agrees: yes
+   evade pablip-fq                    ref +0.0079 [+0.0018, +0.0140] p=0.0127 n=30 [>0] | +0.0024 [+0.0006, +0.0042] p=0.0105 n=30 [>0] | +0.0013 [+0.0004, +0.0022] p=0.0046 n=30 [>0] -> agrees: yes
+   evade pablip-b2ip                  ref -0.0103 [-0.0194, -0.0012] p=0.0285 n=30 [<0] | -0.0017 [-0.0033, -0.0001] p=0.0433 n=30 [<0] | -0.0009 [-0.0018, -0.0000] p=0.0434 n=30 [<0] -> agrees: yes
+   evade pip-pablip                   ref +0.0471 [+0.0363, +0.0578] p=7.31e-10 n=30 [>0] | +0.0130 [+0.0101, +0.0160] p=4.78e-10 n=30 [>0] | +0.0064 [+0.0049, +0.0078] p=1.04e-09 n=30 [>0] -> agrees: yes
+   dist pablip-fqhost                 ref -0.0936 [-0.1103, -0.0768] p=2.84e-12 n=30 [<0] | -0.1012 [-0.1133, -0.0890] p=1.19e-16 n=30 [<0] | -0.1072 [-0.1143, -0.1001] p=8.53e-24 n=30 [<0] -> agrees: yes
+   dist pablip-fq                     ref -0.1047 [-0.1233, -0.0861] p=2.38e-12 n=30 [<0] | -0.1133 [-0.1271, -0.0995] p=1.74e-16 n=30 [<0] | -0.1196 [-0.1277, -0.1115] p=1.95e-23 n=30 [<0] -> agrees: yes
+   dist pablip-b2ip                   ref +0.0000 [+0.0000, +0.0000] p=1 n=30 [ns] not significant in reference -> excluded
+   dist pip-pablip                    ref +0.0151 [+0.0125, +0.0178] p=1.35e-12 n=30 [>0] | +0.0043 [+0.0034, +0.0052] p=1.56e-10 n=30 [>0] | +0.0021 [+0.0016, +0.0026] p=3.99e-10 n=30 [>0] -> agrees: yes
+   split15 pablip-fqhost              ref +0.0200 [+0.0105, +0.0294] p=0.000166 n=30 [>0] | +0.0084 [+0.0039, +0.0130] p=0.000716 n=30 [>0] | +0.0036 [+0.0022, +0.0049] p=8.75e-06 n=30 [>0] -> agrees: yes
+   split15 pablip-fq                  ref -0.1067 [-0.1428, -0.0705] p=1.46e-06 n=30 [<0] | -0.1479 [-0.1782, -0.1176] p=6.92e-11 n=30 [<0] | -0.1651 [-0.1870, -0.1432] p=1.62e-15 n=30 [<0] -> agrees: yes
+   split15 pablip-b2ip                ref -0.2632 [-0.2878, -0.2386] p=1.44e-19 n=30 [<0] | -0.3194 [-0.3333, -0.3056] p=5.98e-29 n=30 [<0] | -0.3276 [-0.3372, -0.3180] p=7.8e-34 n=30 [<0] -> agrees: yes
+   split15 pip-pablip                 ref +0.0374 [+0.0291, +0.0457] p=4.06e-10 n=30 [>0] | +0.0103 [+0.0082, +0.0125] p=9.88e-11 n=30 [>0] | +0.0051 [+0.0040, +0.0062] p=2.21e-10 n=30 [>0] -> agrees: yes
+   finplain pablip-fqhost             ref +0.1153 [+0.0845, +0.1461] p=1.9e-08 n=30 [>0] | +0.1449 [+0.1228, +0.1670] p=6.08e-14 n=30 [>0] | +0.1628 [+0.1459, +0.1797] p=2.43e-18 n=30 [>0] -> agrees: yes
+   finplain pablip-fq                 ref +0.1125 [+0.0818, +0.1431] p=2.81e-08 n=30 [>0] | +0.1411 [+0.1190, +0.1631] p=1.06e-13 n=30 [>0] | +0.1593 [+0.1428, +0.1759] p=2.56e-18 n=30 [>0] -> agrees: yes
+   finplain pablip-b2ip               ref +0.2812 [+0.2503, +0.3121] p=1.16e-17 n=30 [>0] | +0.3603 [+0.3369, +0.3838] p=5.94e-24 n=30 [>0] | +0.3870 [+0.3701, +0.4039] p=7.42e-29 n=30 [>0] -> agrees: yes
+   finplain pip-pablip                ref +0.0151 [-0.0007, +0.0309] p=0.0601 n=30 [ns] not significant in reference -> excluded
+   finevade pablip-fqhost             ref -0.0147 [-0.0472, +0.0179] p=0.364 n=30 [ns] not significant in reference -> excluded
+   finevade pablip-fq                 ref -0.1605 [-0.1923, -0.1287] p=3.11e-11 n=30 [<0] | -0.1517 [-0.1719, -0.1315] p=1.89e-15 n=30 [<0] | -0.1331 [-0.1494, -0.1167] p=2.29e-16 n=30 [<0] -> agrees: yes
+   finevade pablip-b2ip               ref +0.0571 [+0.0147, +0.0994] p=0.01 n=30 [>0] | +0.1325 [+0.1070, +0.1580] p=1.63e-11 n=30 [>0] | +0.1716 [+0.1507, +0.1926] p=1.77e-16 n=30 [>0] -> agrees: yes
+   finevade pip-pablip                ref +0.0493 [+0.0346, +0.0640] p=1.54e-07 n=30 [>0] | +0.0131 [+0.0092, +0.0170] p=1.67e-07 n=30 [>0] | +0.0064 [+0.0045, +0.0084] p=1.72e-07 n=30 [>0] -> agrees: yes
+   pairs significant in the reference condition: 17; agreeing: 17; fraction: 1.000 (need >= 0.8)
+R8-2 verdict: PASS
+
+== R8-3 attacker start jitter (G3 vs G2 8 s): K without pip (the jitter group has no pip cells) = 3 contrasts x 5 = 15 pairs
+   evade pablip-fqhost                ref +0.0079 [+0.0018, +0.0140] p=0.0127 n=30 [>0] | +0.0054 [-0.0022, +0.0131] p=0.158 n=30 [ns] -> agrees: no
+   evade pablip-fq                    ref +0.0079 [+0.0018, +0.0140] p=0.0127 n=30 [>0] | +0.0054 [-0.0022, +0.0131] p=0.158 n=30 [ns] -> agrees: no
+   evade pablip-b2ip                  ref -0.0103 [-0.0194, -0.0012] p=0.0285 n=30 [<0] | -0.0014 [-0.0030, +0.0001] p=0.0739 n=30 [ns] -> agrees: no
+   dist pablip-fqhost                 ref -0.0936 [-0.1103, -0.0768] p=2.84e-12 n=30 [<0] | -0.0259 [-0.0466, -0.0053] p=0.0157 n=30 [<0] -> agrees: yes
+   dist pablip-fq                     ref -0.1047 [-0.1233, -0.0861] p=2.38e-12 n=30 [<0] | -0.0346 [-0.0567, -0.0125] p=0.00326 n=30 [<0] -> agrees: yes
+   dist pablip-b2ip                   ref +0.0000 [+0.0000, +0.0000] p=1 n=30 [ns] not significant in reference -> excluded
+   split15 pablip-fqhost              ref +0.0200 [+0.0105, +0.0294] p=0.000166 n=30 [>0] | +0.0089 [+0.0012, +0.0166] p=0.0245 n=30 [>0] -> agrees: yes
+   split15 pablip-fq                  ref -0.1067 [-0.1428, -0.0705] p=1.46e-06 n=30 [<0] | -0.0982 [-0.1309, -0.0656] p=1.05e-06 n=30 [<0] -> agrees: yes
+   split15 pablip-b2ip                ref -0.2632 [-0.2878, -0.2386] p=1.44e-19 n=30 [<0] | -0.2248 [-0.2515, -0.1982] p=8.51e-17 n=30 [<0] -> agrees: yes
+   finplain pablip-fqhost             ref +0.1153 [+0.0845, +0.1461] p=1.9e-08 n=30 [>0] | +0.0840 [+0.0545, +0.1135] p=2.6e-06 n=30 [>0] -> agrees: yes
+   finplain pablip-fq                 ref +0.1125 [+0.0818, +0.1431] p=2.81e-08 n=30 [>0] | +0.0817 [+0.0523, +0.1111] p=3.76e-06 n=30 [>0] -> agrees: yes
+   finplain pablip-b2ip               ref +0.2812 [+0.2503, +0.3121] p=1.16e-17 n=30 [>0] | +0.1916 [+0.1579, +0.2253] p=1.93e-12 n=30 [>0] -> agrees: yes
+   finevade pablip-fqhost             ref -0.0147 [-0.0472, +0.0179] p=0.364 n=30 [ns] not significant in reference -> excluded
+   finevade pablip-fq                 ref -0.1605 [-0.1923, -0.1287] p=3.11e-11 n=30 [<0] | -0.1538 [-0.1804, -0.1272] p=1.29e-12 n=30 [<0] -> agrees: yes
+   finevade pablip-b2ip               ref +0.0571 [+0.0147, +0.0994] p=0.01 n=30 [>0] | +0.0202 [-0.0134, +0.0538] p=0.229 n=30 [ns] -> agrees: no
+   pairs significant in the reference condition: 13; agreeing: 9; fraction: 0.692 (need >= 0.8)
+R8-3 verdict: FAIL
+
+== R8-4 10 users (G4 vs G2 8 s, 3 users): K' = 3 contrasts x {evade, dist, split15} = 9 pairs
+   evade pablip-fqhost                ref +0.0079 [+0.0018, +0.0140] p=0.0127 n=30 [>0] | +0.0093 [+0.0043, +0.0143] p=0.000643 n=30 [>0] -> agrees: yes
+   evade pablip-fq                    ref +0.0079 [+0.0018, +0.0140] p=0.0127 n=30 [>0] | +0.0093 [+0.0043, +0.0143] p=0.000661 n=30 [>0] -> agrees: yes
+   evade pablip-b2ip                  ref -0.0103 [-0.0194, -0.0012] p=0.0285 n=30 [<0] | -0.0142 [-0.0242, -0.0041] p=0.00731 n=30 [<0] -> agrees: yes
+   dist pablip-fqhost                 ref -0.0936 [-0.1103, -0.0768] p=2.84e-12 n=30 [<0] | -0.1175 [-0.1279, -0.1071] p=3.28e-20 n=30 [<0] -> agrees: yes
+   dist pablip-fq                     ref -0.1047 [-0.1233, -0.0861] p=2.38e-12 n=30 [<0] | -0.2456 [-0.2568, -0.2345] p=2.04e-28 n=30 [<0] -> agrees: yes
+   dist pablip-b2ip                   ref +0.0000 [+0.0000, +0.0000] p=1 n=30 [ns] not significant in reference -> excluded
+   split15 pablip-fqhost              ref +0.0200 [+0.0105, +0.0294] p=0.000166 n=30 [>0] | +0.0131 [+0.0042, +0.0220] p=0.00528 n=30 [>0] -> agrees: yes
+   split15 pablip-fq                  ref -0.1067 [-0.1428, -0.0705] p=1.46e-06 n=30 [<0] | -0.0900 [-0.1053, -0.0747] p=8.42e-13 n=30 [<0] -> agrees: yes
+   split15 pablip-b2ip                ref -0.2632 [-0.2878, -0.2386] p=1.44e-19 n=30 [<0] | -0.3036 [-0.3192, -0.2881] p=6.62e-27 n=30 [<0] -> agrees: yes
+   pairs significant in the reference condition: 8; agreeing: 8; fraction: 1.000 (need >= 0.8)
+R8-4 verdict: PASS
+
+== R8-5 forest replicates at the 10 Mbps victim link (G5 vs G1 c10): wins = CI upper < 0 vs fqhost_sfqhost, same seeds
+   evade    primary pablip - fqhost_sfqhost (G1 c10) +0.0131 [+0.0061, +0.0202] p=0.000668 n=30; replicates winning: 0/10 (range of mean diffs +0.0071 .. +0.0362)
+      primary does not win in G1 -> scenario not applicable
+   split15  primary pablip - fqhost_sfqhost (G1 c10) -0.0244 [-0.0468, -0.0020] p=0.034 n=30; replicates winning: 4/10 (range of mean diffs -0.0298 .. +0.0947)
+      primary wins -> need >= 8/10: no
+   finplain primary pablip - fqhost_sfqhost (G1 c10) -0.0854 [-0.1021, -0.0687] p=2.3e-11 n=30; replicates winning: 10/10 (range of mean diffs -0.0860 .. -0.0618)
+      primary wins -> need >= 8/10: yes
+   applicable scenarios: 2
+R8-5 verdict: FAIL
+
+== R8-6 many low-rate hosts out of grid (G5b): pablip - fqhost wins (CI upper < 0) in oog40p and oog50p
+   oog40p pablip-fqhost -0.1777 [-0.2058, -0.1496] p=1.47e-13 n=30 wins: yes
+   oog50p pablip-fqhost -0.2939 [-0.3205, -0.2674] p=5.42e-20 n=30 wins: yes
+R8-6 verdict: STANDS
+
+== R8-7 TCP users (G7 vs G2 8 s UDP): K' = 3 contrasts x {evade, dist, split15, finplain} = 12 pairs
+   evade pablip-fqhost                ref +0.0079 [+0.0018, +0.0140] p=0.0127 n=30 [>0] | -0.0043 [-0.0062, -0.0024] p=7.14e-05 n=30 [<0] -> agrees: no
+   evade pablip-fq                    ref +0.0079 [+0.0018, +0.0140] p=0.0127 n=30 [>0] | -0.0043 [-0.0062, -0.0024] p=7.14e-05 n=30 [<0] -> agrees: no
+   evade pablip-b2ip                  ref -0.0103 [-0.0194, -0.0012] p=0.0285 n=30 [<0] | -0.0080 [-0.0154, -0.0007] p=0.0337 n=30 [<0] -> agrees: yes
+   dist pablip-fqhost                 ref -0.0936 [-0.1103, -0.0768] p=2.84e-12 n=30 [<0] | -0.0317 [-0.0463, -0.0170] p=0.000127 n=30 [<0] -> agrees: yes
+   dist pablip-fq                     ref -0.1047 [-0.1233, -0.0861] p=2.38e-12 n=30 [<0] | -0.0357 [-0.0518, -0.0197] p=8.92e-05 n=30 [<0] -> agrees: yes
+   dist pablip-b2ip                   ref +0.0000 [+0.0000, +0.0000] p=1 n=30 [ns] not significant in reference -> excluded
+   split15 pablip-fqhost              ref +0.0200 [+0.0105, +0.0294] p=0.000166 n=30 [>0] | +0.0019 [-0.0022, +0.0061] p=0.354 n=30 [ns] -> agrees: no
+   split15 pablip-fq                  ref -0.1067 [-0.1428, -0.0705] p=1.46e-06 n=30 [<0] | -0.0062 [-0.0143, +0.0018] p=0.125 n=30 [ns] -> agrees: no
+   split15 pablip-b2ip                ref -0.2632 [-0.2878, -0.2386] p=1.44e-19 n=30 [<0] | -0.5489 [-0.5899, -0.5078] p=2.92e-22 n=30 [<0] -> agrees: yes
+   finplain pablip-fqhost             ref +0.1153 [+0.0845, +0.1461] p=1.9e-08 n=30 [>0] | -0.0090 [-0.0274, +0.0094] p=0.326 n=30 [ns] -> agrees: no
+   finplain pablip-fq                 ref +0.1125 [+0.0818, +0.1431] p=2.81e-08 n=30 [>0] | -0.0090 [-0.0274, +0.0094] p=0.326 n=30 [ns] -> agrees: no
+   finplain pablip-b2ip               ref +0.2812 [+0.2503, +0.3121] p=1.16e-17 n=30 [>0] | +0.1065 [+0.0863, +0.1268] p=1.19e-11 n=30 [>0] -> agrees: yes
+   pairs significant in the reference condition: 11; agreeing: 5; fraction: 0.455 (need >= 0.8)
+R8-7 verdict: FAIL
+
+== Holm over the round-8 family: 89 of 140 contrasts significant after adjustment at alpha 0.05 (results/p1/p1_round8_holm.txt)
+
+== descriptive FlowSpec (no rule): CDR, attack ratio vs None of the same scenario, legit drops by mitigation; pablip / fqhost from the same reference condition
+   [d8] evade     flowspec CDR 0.156 atk 0.975 mit 0.0 | pablip CDR 0.012 atk 0.347 mit 0.0 | fqhost CDR 0.004 atk 0.969 mit 0.0
+   [d8] dist      flowspec CDR 0.005 atk 0.184 mit 0.0 | pablip CDR 0.005 atk 0.184 mit 0.0 | fqhost CDR 0.099 atk 1.003 mit 0.0
+   [d8] split15   flowspec CDR 0.115 atk 0.981 mit 0.0 | pablip CDR 0.024 atk 0.342 mit 0.0 | fqhost CDR 0.004 atk 0.976 mit 0.0
+   [d8] flash     flowspec CDR 0.402 atk n/a mit 40209.2
+   [d8] finplain  flowspec CDR 0.112 atk 0.257 mit 31018.9 | pablip CDR 0.345 atk 0.154 mit 12964.2 | fqhost CDR 0.230 atk 0.533 mit 0.0
+   [d8] finevade  flowspec CDR 0.584 atk 1.094 mit 36421.2 | pablip CDR 0.280 atk 0.257 mit 10202.0 | fqhost CDR 0.295 atk 0.602 mit 0.0
+   [c10] evade     flowspec CDR 0.173 atk 0.984 mit 0.0 | pablip CDR 0.026 atk 0.531 mit 0.0 | fqhost_sfqhost CDR 0.012 atk 0.968 mit 0.0
+   [c10] split15   flowspec CDR 0.261 atk 0.987 mit 0.0 | pablip CDR 0.062 atk 0.447 mit 0.0 | fqhost_sfqhost CDR 0.086 atk 0.970 mit 0.0
+   [c10] finplain  flowspec CDR 0.129 atk 0.573 mit 31018.9 | pablip CDR 0.117 atk 0.374 mit 12964.2 | fqhost_sfqhost CDR 0.203 atk 0.890 mit 0.0
+
+== post hoc TOST of R7-5 (margin +-0.02 CDR): 13/23 comparisons equivalent (results/p1/p1_round8_tost_r75.txt)

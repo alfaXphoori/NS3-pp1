@@ -1,0 +1,13 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_results.pdf}
+\caption{Means over 30 seeds (intervals in the supplement tables). (a)~Campaign~17, 80 TCP+UDP users under the
+30-host, 300~B flood on port 8080 (shaded: the 8~s attack): users' throughput per 0.5~s bin relative to the same
+seed's attack-free run (clipped at 1.25; values above 1 are catch-up). Two-level and Two-level-pps-82, which act when
+a 1~s window closes, fall to 0.32 and 0.50 at 12~s and recover by 13~s; FQ-host stays at or above 0.89; FS-any+FQ-host
+stays near 0.87 because its rule also drops the port-8080 users. Window CDR: None 0.844, FQ-host 0.067, Two-level
+0.022, Two-level-pps-82 0.012, FS-any+FQ-host 0.113. (b)~Campaigns 14 and 19, 60~Mb/s for 30~s: CDR against the
+number of attacking hosts, with the rule's install latency at 0 or 10~s (hollow markers: the 30-host flood without
+mimicry). The stack tolerates 10~s of latency only while FQ-host alone protects the users.}
+\label{fig:results}
+\end{figure*}

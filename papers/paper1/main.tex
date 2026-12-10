@@ -33,9 +33,10 @@
 \newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
 
 \begin{document}
+\bstctlcite{IEEEexample:BSTcontrol}
 
-\title{Where Per-Source Attribution Pays: A Closed-Loop Evaluation of\\
-DDoS Mitigation Designs}
+\title{A Closed-Loop Evaluation of DDoS Mitigation Designs:\\
+Length Rules, Host-Fair Queueing and Per-Source Attribution}
 
 % Author block: single author, no funding.
 \author{Phoori Chantima%
@@ -81,27 +82,23 @@ methodology, fair queueing, intrusion detection, network simulation, ns-3.
 
 \section*{Acknowledgment}
 \textbf{Declaration of AI-Assisted Technologies:}
-During the preparation of this work, the author used Claude (Anthropic) as an
-AI assistant to draft and edit the prose across all sections of the manuscript
-and its supplementary material, to assist in writing and refactoring the
-simulation, model-training, analysis, and visualization code, and to search
-for and verify references against Crossref and OpenAlex. All reported numbers
-were produced by the simulation and analysis code in the accompanying
-repository and verified against its committed data. The author directed the
-research design, reviewed and edited all AI-assisted text and code, and takes
-full responsibility for the accuracy, reproducibility, and integrity of the
-published article.
+The author used Claude (Anthropic) to draft and edit the text, to write the simulation, training, analysis and
+plotting code, and to check references against Crossref and OpenAlex. All numbers come from the committed code and
+data. The author directed the research, reviewed all AI-assisted text and code, and takes full responsibility.
 
 \section*{Data Availability}
-The simulation code, campaign scripts, committed result summaries, and the
-generators for every figure and table are available at
-\url{https://github.com/alfaXphoori/NS3-pp1}. \texttt{REPRODUCING.md} in that
-repository lists the steps that regenerate each reported number. The external
-BCCC-cPacket-Cloud-DDoS-2024 dataset used in the real-trace transfer test is
-obtained from the Behaviour-Centric Cybersecurity Center (York University) and
-is not redistributed here.
+The simulation code, campaign scripts, result summaries and figure and table
+generators are available at
+\url{https://github.com/alfaXphoori/NS3-pp1}. \texttt{REPRODUCING.md} there regenerates each number. The
+BCCC-cPacket-Cloud-DDoS-2024 dataset is available from its authors \cite{shafi2024bccc}.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
+
+% TODO(author): add degrees and confirm the research interests before submission.
+\begin{IEEEbiographynophoto}{Phoori Chantima}
+is with the Department of Computer Engineering, Kalasin University, Thailand. Research interests: network
+security and network simulation.
+\end{IEEEbiographynophoto}
 
 \end{document}

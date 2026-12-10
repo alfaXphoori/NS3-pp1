@@ -1,0 +1,16 @@
+[resume] found 0 stored runs
+[r21:b] cells: 12
+[r21:b] r21b_ubase_none                              seeds=2826..2830
+[r21:b] r21b_ubase_fsany                             seeds=2826..2830
+[r21:b] r21b_ubase_fsany_P                           seeds=2826..2830
+[r21:b] r21b_ubase_fsany_Q                           seeds=2826..2830
+[r21:b] r21b_ubase_fsanyfq_Q                         seeds=2826..2830
+[r21:b] r21b_ubase_thrppsc_Q                         seeds=2826..2830
+[r21:b] r21b_vbase_none                              seeds=2826..2830
+[r21:b] r21b_vbase_fsany                             seeds=2826..2830
+[r21:b] r21b_vbase_fsany_P                           seeds=2826..2830
+[r21:b] r21b_vbase_fsany_Q                           seeds=2826..2830
+[r21:b] r21b_vbase_fsanyfq_Q                         seeds=2826..2830
+[r21:b] r21b_vbase_thrppsc_Q                         seeds=2826..2830
+[r21:b] DONE: 60 runs (new 60, skipped 0)
+[r21:b] results: results/p1/lab7_round21_b6_b_summary.csv

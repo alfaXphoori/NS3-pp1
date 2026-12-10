@@ -1,0 +1,710 @@
+== round 14: 290 cells present, 290 of 290 complete (30 seeds)
+== W_s^0.02: best = lowest-mean CDR in D11 minus none; member iff upper 95% CI bound of (D - best) <= +0.02; old W_s = not 'loses' (CI lower bound <= 0)
+   udistz 8 s     fqhost-best(pablip) +0.0424 [+0.0354, +0.0494] p=4.23e-13 n=30 -> beaten
+   udistz 8 s     hl1-best(pablip) +0.6715 [+0.6603, +0.6828] p=7.28e-41 n=30 -> beaten
+   udistz 8 s     hl05-best(pablip) +0.2951 [+0.2816, +0.3086] p=2.5e-28 n=30 -> beaten
+   udistz 8 s     aggsig-best(pablip) +0.0845 [+0.0804, +0.0887] p=1.53e-27 n=30 -> beaten
+   udistz 8 s     fsany-best(pablip) +0.0975 [+0.0925, +0.1026] p=9.45e-27 n=30 -> beaten
+   udistz 8 s     fsanyfq-best(pablip) +0.0947 [+0.0899, +0.0995] p=5.38e-27 n=30 -> beaten
+   udistz 8 s     b2ip-best(pablip) +0.0163 [+0.0130, +0.0195] p=4.57e-11 n=30 -> equal(TOST)
+   udistz 8 s     thrpps-best(pablip) +0.0057 [+0.0035, +0.0079] p=1.02e-05 n=30 -> equal(TOST)
+   udistz 8 s     fq-best(pablip) +0.0567 [+0.0506, +0.0629] p=7.75e-18 n=30 -> beaten
+W_s^0.02 [udistz 8 s] best = pablip; W_s^0.02 = {pablip (0.0200), thrpps (0.0257), b2ip (0.0362)}; old W_s = {pablip}
+   udistz 30 s    fqhost-best(thrpps) +0.0427 [+0.0372, +0.0482] p=6.86e-16 n=30 -> beaten
+   udistz 30 s    hl1-best(thrpps) +0.8158 [+0.8087, +0.8229] p=4.45e-49 n=30 -> beaten
+   udistz 30 s    hl05-best(thrpps) +0.3917 [+0.3818, +0.4015] p=8.09e-36 n=30 -> beaten
+   udistz 30 s    aggsig-best(thrpps) +0.1069 [+0.1039, +0.1098] p=1.11e-34 n=30 -> beaten
+   udistz 30 s    fsany-best(thrpps) +0.1224 [+0.1189, +0.1258] p=3.28e-34 n=30 -> beaten
+   udistz 30 s    fsanyfq-best(thrpps) +0.1216 [+0.1181, +0.1252] p=6.43e-34 n=30 -> beaten
+   udistz 30 s    b2ip-best(thrpps) +0.0028 [+0.0021, +0.0036] p=2.42e-08 n=30 -> equal(TOST)
+   udistz 30 s    pablip-best(thrpps) +0.0010 [+0.0002, +0.0019] p=0.0158 n=30 -> equal(TOST)
+   udistz 30 s    fq-best(thrpps) +0.0601 [+0.0551, +0.0651] p=5.81e-21 n=30 -> beaten
+W_s^0.02 [udistz 30 s] best = thrpps; W_s^0.02 = {thrpps (0.0068), pablip (0.0079), b2ip (0.0097)}; old W_s = {thrpps}
+   udist 8 s      fqhost-best(fsanyfq) +0.0609 [+0.0542, +0.0675] p=9.34e-18 n=30 -> beaten
+   udist 8 s      hl1-best(fsanyfq) +0.6583 [+0.6474, +0.6692] p=5.02e-41 n=30 -> beaten
+   udist 8 s      hl05-best(fsanyfq) +0.3125 [+0.2993, +0.3257] p=2.64e-29 n=30 -> beaten
+   udist 8 s      aggsig-best(fsanyfq) +0.0235 [+0.0217, +0.0254] p=1.56e-21 n=30 -> beaten
+   udist 8 s      fsany-best(fsanyfq) +0.0008 [+0.0002, +0.0013] p=0.00957 n=30 -> equal(TOST)
+   udist 8 s      b2ip-best(fsanyfq) +0.0272 [+0.0247, +0.0297] p=9.32e-20 n=30 -> beaten
+   udist 8 s      pablip-best(fsanyfq) +0.0126 [+0.0109, +0.0143] p=1.72e-15 n=30 -> equal(TOST)
+   udist 8 s      thrpps-best(fsanyfq) +0.7926 [+0.7823, +0.8028] p=3.74e-44 n=30 -> beaten
+   udist 8 s      fq-best(fsanyfq) +0.0751 [+0.0692, +0.0809] p=9.88e-22 n=30 -> beaten
+W_s^0.02 [udist 8 s] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0000), fsany (0.0008), pablip (0.0127)}; old W_s = {fsanyfq}
+   udist 30 s     fqhost-best(fsanyfq) +0.0463 [+0.0412, +0.0515] p=1.67e-17 n=30 -> beaten
+   udist 30 s     hl1-best(fsanyfq) +0.8224 [+0.8163, +0.8284] p=3.34e-51 n=30 -> beaten
+   udist 30 s     hl05-best(fsanyfq) +0.4467 [+0.4365, +0.4570] p=6.76e-37 n=30 -> beaten
+   udist 30 s     aggsig-best(fsanyfq) +0.0254 [+0.0243, +0.0264] p=1.67e-29 n=30 -> beaten
+   udist 30 s     fsany-best(fsanyfq) +0.0002 [+0.0001, +0.0004] p=0.0101 n=30 -> equal(TOST)
+   udist 30 s     b2ip-best(fsanyfq) +0.0073 [+0.0066, +0.0080] p=3.08e-19 n=30 -> equal(TOST)
+   udist 30 s     pablip-best(fsanyfq) +0.0059 [+0.0054, +0.0064] p=4.62e-21 n=30 -> equal(TOST)
+   udist 30 s     thrpps-best(fsanyfq) +0.9082 [+0.9029, +0.9135] p=3.57e-54 n=30 -> beaten
+   udist 30 s     fq-best(fsanyfq) +0.0636 [+0.0590, +0.0683] p=1.68e-22 n=30 -> beaten
+W_s^0.02 [udist 30 s] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0000), fsany (0.0002), pablip (0.0059), b2ip (0.0073)}; old W_s = {fsanyfq}
+   uoog40 8 s     fqhost-best(fsanyfq) +0.0708 [+0.0639, +0.0776] p=3.83e-19 n=30 -> beaten
+   uoog40 8 s     hl1-best(fsanyfq) +0.5070 [+0.4970, +0.5169] p=6.56e-39 n=30 -> beaten
+   uoog40 8 s     hl05-best(fsanyfq) +0.3346 [+0.3215, +0.3476] p=2.74e-30 n=30 -> beaten
+   uoog40 8 s     aggsig-best(fsanyfq) +0.5131 [+0.5006, +0.5257] p=3.83e-36 n=30 -> beaten
+   uoog40 8 s     fsany-best(fsanyfq) +0.0026 [+0.0020, +0.0032] p=2.17e-09 n=30 -> equal(TOST)
+   uoog40 8 s     b2ip-best(fsanyfq) +0.5287 [+0.5189, +0.5386] p=1.63e-39 n=30 -> beaten
+   uoog40 8 s     pablip-best(fsanyfq) +0.3865 [+0.3727, +0.4003] p=2.23e-31 n=30 -> beaten
+   uoog40 8 s     thrpps-best(fsanyfq) +0.5287 [+0.5189, +0.5386] p=1.63e-39 n=30 -> beaten
+   uoog40 8 s     fq-best(fsanyfq) +0.1780 [+0.1685, +0.1874] p=1.8e-26 n=30 -> beaten
+W_s^0.02 [uoog40 8 s] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0003), fsany (0.0028)}; old W_s = {fsanyfq}
+   uoog40 30 s    fqhost-best(fsanyfq) +0.0614 [+0.0551, +0.0676] p=1.38e-18 n=30 -> beaten
+   uoog40 30 s    hl1-best(fsanyfq) +0.7715 [+0.7670, +0.7760] p=2.95e-54 n=30 -> beaten
+   uoog40 30 s    hl05-best(fsanyfq) +0.5833 [+0.5751, +0.5915] p=4.62e-43 n=30 -> beaten
+   uoog40 30 s    aggsig-best(fsanyfq) +0.7428 [+0.7359, +0.7497] p=3.15e-48 n=30 -> beaten
+   uoog40 30 s    fsany-best(fsanyfq) +0.0007 [+0.0005, +0.0009] p=1.86e-09 n=30 -> equal(TOST)
+   uoog40 30 s    b2ip-best(fsanyfq) +0.7884 [+0.7842, +0.7927] p=4.22e-55 n=30 -> beaten
+   uoog40 30 s    pablip-best(fsanyfq) +0.4790 [+0.4636, +0.4945] p=1.16e-32 n=30 -> beaten
+   uoog40 30 s    thrpps-best(fsanyfq) +0.7884 [+0.7842, +0.7927] p=4.22e-55 n=30 -> beaten
+   uoog40 30 s    fq-best(fsanyfq) +0.1839 [+0.1759, +0.1919] p=6.87e-29 n=30 -> beaten
+W_s^0.02 [uoog40 30 s] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0001), fsany (0.0008)}; old W_s = {fsanyfq}
+   usplit15 8 s   fqhost-best(fsanyfq) +0.0126 [+0.0113, +0.0139] p=1.27e-18 n=30 -> equal(TOST)
+   usplit15 8 s   hl1-best(fsanyfq) +0.1716 [+0.1564, +0.1867] p=2.86e-20 n=30 -> beaten
+   usplit15 8 s   hl05-best(fsanyfq) +0.0007 [+0.0001, +0.0013] p=0.0207 n=30 -> equal(TOST)
+   usplit15 8 s   aggsig-best(fsanyfq) +0.5165 [+0.5005, +0.5324] p=3.37e-33 n=30 -> beaten
+   usplit15 8 s   fsany-best(fsanyfq) +0.0024 [+0.0015, +0.0033] p=4.3e-06 n=30 -> equal(TOST)
+   usplit15 8 s   b2ip-best(fsanyfq) +0.5244 [+0.5100, +0.5389] p=1.15e-34 n=30 -> beaten
+   usplit15 8 s   pablip-best(fsanyfq) +0.0094 [+0.0079, +0.0110] p=3.65e-13 n=30 -> equal(TOST)
+   usplit15 8 s   thrpps-best(fsanyfq) +0.5325 [+0.5184, +0.5467] p=4.34e-35 n=30 -> beaten
+   usplit15 8 s   fq-best(fsanyfq) +0.0462 [+0.0399, +0.0525] p=3.47e-15 n=30 -> beaten
+W_s^0.02 [usplit15 8 s] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0000), hl05 (0.0007), fsany (0.0024), pablip (0.0095), fqhost (0.0126)}; old W_s = {fsanyfq}
+   usplit15 30 s  fqhost-best(fsanyfq) +0.0114 [+0.0095, +0.0133] p=6.67e-13 n=30 -> equal(TOST)
+   usplit15 30 s  hl1-best(fsanyfq) +0.3065 [+0.2931, +0.3198] p=6.2e-29 n=30 -> beaten
+   usplit15 30 s  hl05-best(fsanyfq) +0.0001 [-0.0000, +0.0002] p=0.163 n=30 -> equal(TOST)
+   usplit15 30 s  aggsig-best(fsanyfq) +0.7378 [+0.7264, +0.7493] p=8.24e-42 n=30 -> beaten
+   usplit15 30 s  fsany-best(fsanyfq) +0.0006 [+0.0004, +0.0009] p=4.21e-06 n=30 -> equal(TOST)
+   usplit15 30 s  b2ip-best(fsanyfq) +0.7779 [+0.7711, +0.7848] p=5.58e-49 n=30 -> beaten
+   usplit15 30 s  pablip-best(fsanyfq) +0.0052 [+0.0047, +0.0056] p=9.45e-20 n=30 -> equal(TOST)
+   usplit15 30 s  thrpps-best(fsanyfq) +0.7891 [+0.7830, +0.7951] p=1.27e-50 n=30 -> beaten
+   usplit15 30 s  fq-best(fsanyfq) +0.0265 [+0.0223, +0.0308] p=1.54e-13 n=30 -> beaten
+W_s^0.02 [usplit15 30 s] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0000), hl05 (0.0001), fsany (0.0007), pablip (0.0052), fqhost (0.0114)}; old W_s = {fsanyfq, hl05}
+   vdistz 8 s     hl1-best(fqhost) +0.3673 [+0.3604, +0.3741] p=1.53e-39 n=30 -> beaten
+   vdistz 8 s     hl05-best(fqhost) +0.1200 [+0.1156, +0.1244] p=5.41e-31 n=30 -> beaten
+   vdistz 8 s     aggsig-best(fqhost) +0.0366 [+0.0278, +0.0455] p=2.4e-09 n=30 -> beaten
+   vdistz 8 s     fsany-best(fqhost) +0.0513 [+0.0415, +0.0612] p=1.55e-11 n=30 -> beaten
+   vdistz 8 s     fsanyfq-best(fqhost) +0.0331 [+0.0235, +0.0426] p=8.48e-08 n=30 -> beaten
+   vdistz 8 s     b2ip-best(fqhost) +0.0848 [+0.0770, +0.0926] p=9.32e-20 n=30 -> beaten
+   vdistz 8 s     pablip-best(fqhost) +0.0353 [+0.0281, +0.0425] p=6.23e-11 n=30 -> beaten
+   vdistz 8 s     thrpps-best(fqhost) +0.0514 [+0.0430, +0.0598] p=3.08e-13 n=30 -> beaten
+   vdistz 8 s     fq-best(fqhost) +0.0318 [+0.0289, +0.0347] p=7.06e-20 n=30 -> beaten
+W_s^0.02 [vdistz 8 s] best = fqhost; W_s^0.02 = {fqhost (0.0841)}; old W_s = {fqhost}
+   vdistz 30 s    fqhost-best(thrpps) +0.0551 [+0.0498, +0.0605] p=3.78e-19 n=30 -> beaten
+   vdistz 30 s    hl1-best(thrpps) +0.4654 [+0.4562, +0.4746] p=8.97e-39 n=30 -> beaten
+   vdistz 30 s    hl05-best(thrpps) +0.1924 [+0.1861, +0.1987] p=1.79e-32 n=30 -> beaten
+   vdistz 30 s    aggsig-best(thrpps) +0.0840 [+0.0812, +0.0869] p=5.91e-32 n=30 -> beaten
+   vdistz 30 s    fsany-best(thrpps) +0.1007 [+0.0970, +0.1043] p=3.79e-31 n=30 -> beaten
+   vdistz 30 s    fsanyfq-best(thrpps) +0.0958 [+0.0918, +0.0997] p=1.25e-29 n=30 -> beaten
+   vdistz 30 s    b2ip-best(thrpps) +0.0090 [+0.0077, +0.0104] p=3.27e-14 n=30 -> equal(TOST)
+   vdistz 30 s    pablip-best(thrpps) +0.0325 [+0.0289, +0.0362] p=1.62e-17 n=30 -> beaten
+   vdistz 30 s    fq-best(thrpps) +0.0935 [+0.0885, +0.0985] p=2.01e-26 n=30 -> beaten
+W_s^0.02 [vdistz 30 s] best = thrpps; W_s^0.02 = {thrpps (0.0366), b2ip (0.0456)}; old W_s = {thrpps}
+   vdist 8 s      fqhost-best(fsanyfq) +0.0845 [+0.0784, +0.0905] p=8.6e-23 n=30 -> beaten
+   vdist 8 s      hl1-best(fsanyfq) +0.4433 [+0.4337, +0.4529] p=1.16e-37 n=30 -> beaten
+   vdist 8 s      hl05-best(fsanyfq) +0.2011 [+0.1919, +0.2103] p=2.52e-28 n=30 -> beaten
+   vdist 8 s      aggsig-best(fsanyfq) +0.0307 [+0.0251, +0.0362] p=4.07e-12 n=30 -> beaten
+   vdist 8 s      fsany-best(fsanyfq) +0.0072 [+0.0025, +0.0119] p=0.00368 n=30 -> equal(TOST)
+   vdist 8 s      b2ip-best(fsanyfq) +0.1450 [+0.1388, +0.1513] p=5.26e-29 n=30 -> beaten
+   vdist 8 s      pablip-best(fsanyfq) +0.0845 [+0.0771, +0.0918] p=2.08e-20 n=30 -> beaten
+   vdist 8 s      thrpps-best(fsanyfq) +0.6331 [+0.6186, +0.6477] p=6.57e-37 n=30 -> beaten
+   vdist 8 s      fq-best(fsanyfq) +0.1162 [+0.1096, +0.1228] p=1.03e-25 n=30 -> beaten
+W_s^0.02 [vdist 8 s] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0005), fsany (0.0077)}; old W_s = {fsanyfq}
+   vdist 30 s     fqhost-best(fsanyfq) +0.0910 [+0.0859, +0.0961] p=8.52e-26 n=30 -> beaten
+   vdist 30 s     hl1-best(fsanyfq) +0.4961 [+0.4872, +0.5050] p=5e-40 n=30 -> beaten
+   vdist 30 s     hl05-best(fsanyfq) +0.2269 [+0.2185, +0.2352] p=5.12e-31 n=30 -> beaten
+   vdist 30 s     aggsig-best(fsanyfq) +0.0274 [+0.0257, +0.0291] p=1.25e-24 n=30 -> beaten
+   vdist 30 s     fsany-best(fsanyfq) +0.0019 [+0.0007, +0.0032] p=0.00351 n=30 -> equal(TOST)
+   vdist 30 s     b2ip-best(fsanyfq) +0.0391 [+0.0373, +0.0410] p=5.39e-28 n=30 -> beaten
+   vdist 30 s     pablip-best(fsanyfq) +0.0597 [+0.0561, +0.0632] p=4.71e-25 n=30 -> beaten
+   vdist 30 s     thrpps-best(fsanyfq) +0.6953 [+0.6804, +0.7101] p=7.86e-38 n=30 -> beaten
+   vdist 30 s     fq-best(fsanyfq) +0.1299 [+0.1251, +0.1347] p=7.41e-31 n=30 -> beaten
+W_s^0.02 [vdist 30 s] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0001), fsany (0.0021)}; old W_s = {fsanyfq}
+   voog40 8 s     fqhost-best(fsanyfq) +0.0928 [+0.0872, +0.0984] p=7.46e-25 n=30 -> beaten
+   voog40 8 s     hl1-best(fsanyfq) +0.3421 [+0.3339, +0.3503] p=2.29e-36 n=30 -> beaten
+   voog40 8 s     hl05-best(fsanyfq) +0.2172 [+0.2102, +0.2242] p=1.23e-32 n=30 -> beaten
+   voog40 8 s     aggsig-best(fsanyfq) +0.4159 [+0.4030, +0.4288] p=3.76e-33 n=30 -> beaten
+   voog40 8 s     fsany-best(fsanyfq) +0.0119 [+0.0092, +0.0145] p=4.5e-10 n=30 -> equal(TOST)
+   voog40 8 s     b2ip-best(fsanyfq) +0.3639 [+0.3556, +0.3722] p=5.68e-37 n=30 -> beaten
+   voog40 8 s     pablip-best(fsanyfq) +0.2949 [+0.2853, +0.3044] p=1.18e-32 n=30 -> beaten
+   voog40 8 s     thrpps-best(fsanyfq) +0.3639 [+0.3556, +0.3722] p=5.68e-37 n=30 -> beaten
+   voog40 8 s     fq-best(fsanyfq) +0.2443 [+0.2359, +0.2528] p=7.78e-32 n=30 -> beaten
+W_s^0.02 [voog40 8 s] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0055), fsany (0.0174)}; old W_s = {fsanyfq}
+   voog40 30 s    fqhost-best(fsanyfq) +0.1198 [+0.1148, +0.1248] p=2.21e-29 n=30 -> beaten
+   voog40 30 s    hl1-best(fsanyfq) +0.4506 [+0.4454, +0.4559] p=2.04e-45 n=30 -> beaten
+   voog40 30 s    hl05-best(fsanyfq) +0.2858 [+0.2805, +0.2912] p=2.11e-39 n=30 -> beaten
+   voog40 30 s    aggsig-best(fsanyfq) +0.5449 [+0.5323, +0.5576] p=9.04e-37 n=30 -> beaten
+   voog40 30 s    fsany-best(fsanyfq) +0.0032 [+0.0025, +0.0039] p=3.1e-10 n=30 -> equal(TOST)
+   voog40 30 s    b2ip-best(fsanyfq) +0.4782 [+0.4725, +0.4838] p=3.43e-45 n=30 -> beaten
+   voog40 30 s    pablip-best(fsanyfq) +0.3584 [+0.3495, +0.3674] p=7.75e-36 n=30 -> beaten
+   voog40 30 s    thrpps-best(fsanyfq) +0.4780 [+0.4723, +0.4837] p=3.66e-45 n=30 -> beaten
+   voog40 30 s    fq-best(fsanyfq) +0.3182 [+0.3122, +0.3242] p=2.12e-39 n=30 -> beaten
+W_s^0.02 [voog40 30 s] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0015), fsany (0.0047)}; old W_s = {fsanyfq}
+   vsplit15 8 s   fqhost-best(fsanyfq) +0.0126 [+0.0112, +0.0139] p=7.38e-18 n=30 -> equal(TOST)
+   vsplit15 8 s   hl1-best(fsanyfq) +0.1272 [+0.1177, +0.1368] p=3.39e-22 n=30 -> beaten
+   vsplit15 8 s   hl05-best(fsanyfq) +0.0007 [-0.0005, +0.0019] p=0.214 n=30 -> equal(TOST)
+   vsplit15 8 s   aggsig-best(fsanyfq) +0.4122 [+0.3950, +0.4293] p=1.69e-29 n=30 -> beaten
+   vsplit15 8 s   fsany-best(fsanyfq) +0.0177 [+0.0122, +0.0233] p=3.59e-07 n=30 -> inconclusive
+   vsplit15 8 s   b2ip-best(fsanyfq) +0.3582 [+0.3464, +0.3699] p=1.85e-32 n=30 -> beaten
+   vsplit15 8 s   pablip-best(fsanyfq) +0.0550 [+0.0492, +0.0607] p=3e-18 n=30 -> beaten
+   vsplit15 8 s   thrpps-best(fsanyfq) +0.3727 [+0.3609, +0.3846] p=7.44e-33 n=30 -> beaten
+   vsplit15 8 s   fq-best(fsanyfq) +0.0871 [+0.0780, +0.0961] p=2.37e-18 n=30 -> beaten
+W_s^0.02 [vsplit15 8 s] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0003), hl05 (0.0011), fqhost (0.0129)}; old W_s = {fsanyfq, hl05}
+   vsplit15 30 s  fqhost-best(hl05) +0.0106 [+0.0093, +0.0119] p=8.91e-17 n=30 -> equal(TOST)
+   vsplit15 30 s  hl1-best(hl05) +0.1664 [+0.1590, +0.1737] p=9.7e-29 n=30 -> beaten
+   vsplit15 30 s  aggsig-best(hl05) +0.5225 [+0.5109, +0.5342] p=2.71e-37 n=30 -> beaten
+   vsplit15 30 s  fsany-best(hl05) +0.0047 [+0.0033, +0.0062] p=3.08e-07 n=30 -> equal(TOST)
+   vsplit15 30 s  fsanyfq-best(hl05) +0.0000 [-0.0001, +0.0001] p=0.887 n=30 -> equal(TOST)
+   vsplit15 30 s  b2ip-best(hl05) +0.4464 [+0.4394, +0.4534] p=1.05e-41 n=30 -> beaten
+   vsplit15 30 s  pablip-best(hl05) +0.0517 [+0.0485, +0.0548] p=1.1e-24 n=30 -> beaten
+   vsplit15 30 s  thrpps-best(hl05) +0.4831 [+0.4762, +0.4899] p=6.18e-43 n=30 -> beaten
+   vsplit15 30 s  fq-best(hl05) +0.0877 [+0.0815, +0.0938] p=5.16e-23 n=30 -> beaten
+W_s^0.02 [vsplit15 30 s] best = hl05; W_s^0.02 = {hl05 (0.0001), fsanyfq (0.0001), fsany (0.0048), fqhost (0.0107)}; old W_s = {hl05, fsanyfq}
+   wdist 8 s      fqhost-best(fsanyfq) +0.0817 [+0.0747, +0.0886] p=1.15e-20 n=30 -> beaten
+   wdist 8 s      hl1-best(fsanyfq) +0.4328 [+0.4234, +0.4422] p=1.31e-37 n=30 -> beaten
+   wdist 8 s      hl05-best(fsanyfq) +0.1918 [+0.1835, +0.2000] p=4.77e-29 n=30 -> beaten
+   wdist 8 s      aggsig-best(fsanyfq) +0.0697 [+0.0615, +0.0778] p=5.76e-17 n=30 -> beaten
+   wdist 8 s      fsany-best(fsanyfq) +0.0060 [+0.0022, +0.0098] p=0.00286 n=30 -> equal(TOST)
+   wdist 8 s      b2ip-best(fsanyfq) +0.1370 [+0.1298, +0.1441] p=1.15e-26 n=30 -> beaten
+   wdist 8 s      pablip-best(fsanyfq) +0.1203 [+0.1077, +0.1329] p=3.24e-18 n=30 -> beaten
+   wdist 8 s      thrpps-best(fsanyfq) +0.6231 [+0.6074, +0.6388] p=9.56e-36 n=30 -> beaten
+   wdist 8 s      fq-best(fsanyfq) +0.1136 [+0.1064, +0.1208] p=2.76e-24 n=30 -> beaten
+W_s^0.02 [wdist 8 s] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0091), fsany (0.0151)}; old W_s = {fsanyfq}
+   woog40 8 s     fqhost-best(fsanyfq) +0.0919 [+0.0855, +0.0982] p=3.98e-23 n=30 -> beaten
+   woog40 8 s     hl1-best(fsanyfq) +0.3352 [+0.3282, +0.3421] p=3.64e-38 n=30 -> beaten
+   woog40 8 s     hl05-best(fsanyfq) +0.2105 [+0.2035, +0.2175] p=2.88e-32 n=30 -> beaten
+   woog40 8 s     aggsig-best(fsanyfq) +0.3711 [+0.3607, +0.3815] p=2.31e-34 n=30 -> beaten
+   woog40 8 s     fsany-best(fsanyfq) +0.0091 [+0.0061, +0.0121] p=8.74e-07 n=30 -> equal(TOST)
+   woog40 8 s     b2ip-best(fsanyfq) +0.3571 [+0.3496, +0.3646] p=4.84e-38 n=30 -> beaten
+   woog40 8 s     pablip-best(fsanyfq) +0.3064 [+0.2963, +0.3165] p=2.13e-32 n=30 -> beaten
+   woog40 8 s     thrpps-best(fsanyfq) +0.3571 [+0.3496, +0.3646] p=4.84e-38 n=30 -> beaten
+   woog40 8 s     fq-best(fsanyfq) +0.2400 [+0.2319, +0.2481] p=3.93e-32 n=30 -> beaten
+W_s^0.02 [woog40 8 s] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0114), fsany (0.0205)}; old W_s = {fsanyfq}
+   wood7 8 s      fqhost-best(fsany) +0.2854 [+0.2782, +0.2926] p=1.03e-35 n=30 -> beaten
+   wood7 8 s      hl1-best(fsany) +0.3432 [+0.3364, +0.3500] p=9.84e-39 n=30 -> beaten
+   wood7 8 s      hl05-best(fsany) +0.3409 [+0.3344, +0.3474] p=3.08e-39 n=30 -> beaten
+   wood7 8 s      aggsig-best(fsany) +0.3610 [+0.3523, +0.3697] p=2.8e-36 n=30 -> beaten
+   wood7 8 s      fsanyfq-best(fsany) +0.0085 [+0.0065, +0.0105] p=1.52e-09 n=30 -> equal(TOST)
+   wood7 8 s      b2ip-best(fsany) +0.3432 [+0.3364, +0.3500] p=9.84e-39 n=30 -> beaten
+   wood7 8 s      pablip-best(fsany) +0.3665 [+0.3576, +0.3755] p=3.81e-36 n=30 -> beaten
+   wood7 8 s      thrpps-best(fsany) +0.3432 [+0.3364, +0.3500] p=9.84e-39 n=30 -> beaten
+   wood7 8 s      fq-best(fsany) +0.4234 [+0.4165, +0.4303] p=3.26e-41 n=30 -> beaten
+W_s^0.02 [wood7 8 s] best = fsany; W_s^0.02 = {fsany (0.0234), fsanyfq (0.0319)}; old W_s = {fsany}
+   wdists 8 s     hl1-best(fqhost) +0.3577 [+0.3536, +0.3618] p=1.05e-45 n=30 -> beaten
+   wdists 8 s     hl05-best(fqhost) +0.1112 [+0.1082, +0.1142] p=4.99e-35 n=30 -> beaten
+   wdists 8 s     aggsig-best(fqhost) +0.0206 [+0.0109, +0.0304] p=0.000168 n=30 -> inconclusive
+   wdists 8 s     fsany-best(fqhost) +0.5467 [+0.5395, +0.5538] p=5.92e-44 n=30 -> beaten
+   wdists 8 s     fsanyfq-best(fqhost) +0.0009 [-0.0041, +0.0060] p=0.704 n=30 -> equal(TOST)
+   wdists 8 s     b2ip-best(fqhost) +0.3960 [+0.3763, +0.4156] p=2.83e-27 n=30 -> beaten
+   wdists 8 s     pablip-best(fqhost) +0.1185 [+0.1070, +0.1300] p=3.87e-19 n=30 -> beaten
+   wdists 8 s     thrpps-best(fqhost) +0.5159 [+0.5073, +0.5245] p=6.52e-41 n=30 -> beaten
+   wdists 8 s     fq-best(fqhost) +0.0317 [+0.0289, +0.0346] p=4.35e-20 n=30 -> beaten
+W_s^0.02 [wdists 8 s] best = fqhost; W_s^0.02 = {fqhost (0.0905), fsanyfq (0.0915)}; old W_s = {fqhost, fsanyfq}
+   woog40s 8 s    hl1-best(fqhost) +0.2447 [+0.2408, +0.2485] p=9.05e-42 n=30 -> beaten
+   woog40s 8 s    hl05-best(fqhost) +0.1180 [+0.1145, +0.1215] p=1.34e-33 n=30 -> beaten
+   woog40s 8 s    aggsig-best(fqhost) +0.3196 [+0.3120, +0.3272] p=1.88e-36 n=30 -> beaten
+   woog40s 8 s    fsany-best(fqhost) +0.2572 [+0.2520, +0.2623] p=1.43e-38 n=30 -> beaten
+   woog40s 8 s    fsanyfq-best(fqhost) +0.0020 [-0.0006, +0.0045] p=0.122 n=30 -> equal(TOST)
+   woog40s 8 s    b2ip-best(fqhost) +0.2682 [+0.2638, +0.2725] p=2.58e-41 n=30 -> beaten
+   woog40s 8 s    pablip-best(fqhost) +0.2538 [+0.2470, +0.2606] p=4.7e-35 n=30 -> beaten
+   woog40s 8 s    thrpps-best(fqhost) +0.2626 [+0.2574, +0.2677] p=7.57e-39 n=30 -> beaten
+   woog40s 8 s    fq-best(fqhost) +0.1573 [+0.1526, +0.1620] p=1.35e-33 n=30 -> beaten
+W_s^0.02 [woog40s 8 s] best = fqhost; W_s^0.02 = {fqhost (0.1058), fsanyfq (0.1078)}; old W_s = {fqhost, fsanyfq}
+   wood7s 8 s     hl1-best(fqhost) +0.0633 [+0.0599, +0.0666] p=1.19e-26 n=30 -> beaten
+   wood7s 8 s     hl05-best(fqhost) +0.0597 [+0.0561, +0.0633] p=5.94e-25 n=30 -> beaten
+   wood7s 8 s     aggsig-best(fqhost) +0.1186 [+0.1130, +0.1241] p=4.21e-28 n=30 -> beaten
+   wood7s 8 s     fsany-best(fqhost) +0.0605 [+0.0571, +0.0639] p=7.78e-26 n=30 -> beaten
+   wood7s 8 s     fsanyfq-best(fqhost) +0.0007 [-0.0009, +0.0023] p=0.391 n=30 -> equal(TOST)
+   wood7s 8 s     b2ip-best(fqhost) +0.0633 [+0.0599, +0.0666] p=1.19e-26 n=30 -> beaten
+   wood7s 8 s     pablip-best(fqhost) +0.0838 [+0.0792, +0.0884] p=5.66e-26 n=30 -> beaten
+   wood7s 8 s     thrpps-best(fqhost) +0.0633 [+0.0599, +0.0666] p=1.19e-26 n=30 -> beaten
+   wood7s 8 s     fq-best(fqhost) +0.1373 [+0.1346, +0.1399] p=5.62e-39 n=30 -> beaten
+W_s^0.02 [wood7s 8 s] best = fqhost; W_s^0.02 = {fqhost (0.3108), fsanyfq (0.3115)}; old W_s = {fqhost, fsanyfq}
+== R14-1 attribution (same seeds, both populations), distz 8 s: pablip beats (CI < -0.02) every design without a per-source detector
+   u distz pablip-fq       -0.0567 [-0.0629, -0.0506] p=7.75e-18 n=30 -> beats
+   u distz pablip-fqhost   -0.0424 [-0.0494, -0.0354] p=4.23e-13 n=30 -> beats
+   u distz pablip-hl1      -0.6715 [-0.6828, -0.6603] p=7.28e-41 n=30 -> beats
+   u distz pablip-hl05     -0.2951 [-0.3086, -0.2816] p=2.5e-28 n=30 -> beats
+   u distz pablip-aggsig   -0.0845 [-0.0887, -0.0804] p=1.53e-27 n=30 -> beats
+   u distz pablip-fsany    -0.0975 [-0.1026, -0.0925] p=9.45e-27 n=30 -> beats
+   u distz pablip-fsanyfq  -0.0947 [-0.0995, -0.0899] p=5.38e-27 n=30 -> beats
+   u distz pablip-thrpps   [cdr   ] -0.0057 [-0.0079, -0.0035] p=1.02e-05 n=30
+   u distz pablip-thrpps   [outage] -0.1187 [-0.1411, -0.0964] p=1.01e-11 n=30
+   u distz pablip-thrpps   [gcdr  ] -0.0051 [-0.0072, -0.0031] p=2.14e-05 n=30
+   u distz pablip-fqhost   [cdr   ] -0.0424 [-0.0494, -0.0354] p=4.23e-13 n=30
+   u distz pablip-fqhost   [outage] +0.1146 [+0.0983, +0.1309] p=1.02e-14 n=30
+   u distz pablip-fqhost   [gcdr  ] -0.0518 [-0.0590, -0.0447] p=5.08e-15 n=30
+   u: pablip beats 7 of 7 designs without a per-source detector
+   v distz pablip-fq       +0.0035 [-0.0044, +0.0114] p=0.377 n=30 -> equal(TOST)
+   v distz pablip-fqhost   +0.0353 [+0.0281, +0.0425] p=6.23e-11 n=30 -> beaten
+   v distz pablip-hl1      -0.3320 [-0.3399, -0.3240] p=2.1e-36 n=30 -> beats
+   v distz pablip-hl05     -0.0847 [-0.0935, -0.0759] p=2.57e-18 n=30 -> beats
+   v distz pablip-aggsig   -0.0013 [-0.0109, +0.0083] p=0.78 n=30 -> equal(TOST)
+   v distz pablip-fsany    -0.0160 [-0.0265, -0.0055] p=0.00402 n=30 -> inconclusive
+   v distz pablip-fsanyfq  +0.0022 [-0.0075, +0.0119] p=0.643 n=30 -> equal(TOST)
+   v distz pablip-thrpps   [cdr   ] -0.0161 [-0.0233, -0.0088] p=9.63e-05 n=30
+   v distz pablip-thrpps   [outage] -0.0750 [-0.0998, -0.0502] p=9.73e-07 n=30
+   v distz pablip-thrpps   [gcdr  ] -0.0165 [-0.0237, -0.0092] p=6.69e-05 n=30
+   v distz pablip-fqhost   [cdr   ] +0.0353 [+0.0281, +0.0425] p=6.23e-11 n=30
+   v distz pablip-fqhost   [outage] +0.0375 [+0.0244, +0.0506] p=2.51e-06 n=30
+   v distz pablip-fqhost   [gcdr  ] +0.0338 [+0.0266, +0.0411] p=1.89e-10 n=30
+   v: pablip beats 2 of 7 designs without a per-source detector
+R14-1 verdict: u: PER-SOURCE ATTRIBUTION PAYS; v: ATTRIBUTION DOES NOT PAY (not all beaten)
+== R14-2 outage at distz 8 s: outage(pablip) - outage(fqhost) CI above 0 in u; onset/steady CDR of both designs
+   u distz outage pablip-fqhost +0.1146 [+0.0983, +0.1309] p=1.02e-14 n=30
+   u distz pablip  outage mean 0.1146  onset CDR +0.3869  steady CDR -0.1040  CDR +0.0200
+   u distz fqhost  outage mean 0.0000  onset CDR +0.0381  steady CDR +0.0703  CDR +0.0623
+   u distz onset CDR pablip-fqhost +0.3488 [+0.3251, +0.3724] p=1.87e-23 n=30
+   u distz steady CDR pablip-fqhost -0.1743 [-0.1881, -0.1605] p=1.51e-21 n=30
+   v distz outage pablip-fqhost +0.0375 [+0.0244, +0.0506] p=2.51e-06 n=30
+   v distz pablip  outage mean 0.0375  onset CDR +0.3184  steady CDR +0.0533  CDR +0.1194
+   v distz fqhost  outage mean 0.0000  onset CDR +0.0309  steady CDR +0.1016  CDR +0.0841
+   v distz onset CDR pablip-fqhost +0.2875 [+0.2744, +0.3005] p=2.04e-28 n=30
+   v distz steady CDR pablip-fqhost -0.0484 [-0.0591, -0.0377] p=3.83e-10 n=30
+R14-2 verdict: TWO-LEVEL TRADES A DEEPER OUTAGE FOR ITS CDR (u outage CI above 0)
+== R14-3 duration x transport: 8 s best design in the 30 s W_s^0.02 in >= 3 of 4 floods
+   udistz   8 s best pablip W^0.02 {pablip, thrpps, b2ip} | 30 s best thrpps W^0.02 {thrpps, pablip, b2ip} -> 8 s best in 30 s set: yes
+   udist    8 s best fsanyfq W^0.02 {fsanyfq, fsany, pablip} | 30 s best fsanyfq W^0.02 {fsanyfq, fsany, pablip, b2ip} -> 8 s best in 30 s set: yes
+   uoog40   8 s best fsanyfq W^0.02 {fsanyfq, fsany} | 30 s best fsanyfq W^0.02 {fsanyfq, fsany} -> 8 s best in 30 s set: yes
+   usplit15 8 s best fsanyfq W^0.02 {fsanyfq, hl05, fsany, pablip, fqhost} | 30 s best fsanyfq W^0.02 {fsanyfq, hl05, fsany, pablip, fqhost} -> 8 s best in 30 s set: yes
+   u: 8 s best in the 30 s W_s^0.02 in 4 of 4 floods (4 registered)
+   vdistz   8 s best fqhost W^0.02 {fqhost} | 30 s best thrpps W^0.02 {thrpps, b2ip} -> 8 s best in 30 s set: no
+   vdist    8 s best fsanyfq W^0.02 {fsanyfq, fsany} | 30 s best fsanyfq W^0.02 {fsanyfq, fsany} -> 8 s best in 30 s set: yes
+   voog40   8 s best fsanyfq W^0.02 {fsanyfq, fsany} | 30 s best fsanyfq W^0.02 {fsanyfq, fsany} -> 8 s best in 30 s set: yes
+   vsplit15 8 s best fsanyfq W^0.02 {fsanyfq, hl05, fqhost} | 30 s best hl05 W^0.02 {hl05, fsanyfq, fsany, fqhost} -> 8 s best in 30 s set: yes
+   v: 8 s best in the 30 s W_s^0.02 in 3 of 4 floods (4 registered)
+R14-3 verdict: u: THE 8 s RANKING HOLDS AT 30 s (4/4); v: THE 8 s RANKING HOLDS AT 30 s (3/4)
+== R14-4 length rule with diverse UDP users (w): (a) fsany in W_s^0.02 in >= 2 of 3 at 1024 B; (b) fsany NOT in W_s^0.02 in >= 2 of 3 for size-copying attackers
+   wdist    fsany in W_s^0.02: yes (best fsanyfq); fsany-best +0.0060 [+0.0022, +0.0098] p=0.00286 n=30
+   woog40   fsany in W_s^0.02: yes (best fsanyfq); fsany-best +0.0091 [+0.0061, +0.0121] p=8.74e-07 n=30
+   wood7    fsany in W_s^0.02: yes (best fsany); fsany-best +0.0000 [+0.0000, +0.0000] p=1 n=30
+   (a) fsany in W_s^0.02: 3 of 3 available scenarios (3 registered)
+   wdists   fsany in W_s^0.02: no (best fqhost); fsany-best +0.5467 [+0.5395, +0.5538] p=5.92e-44 n=30
+   woog40s  fsany in W_s^0.02: no (best fqhost); fsany-best +0.2572 [+0.2520, +0.2623] p=1.43e-38 n=30
+   wood7s   fsany in W_s^0.02: no (best fqhost); fsany-best +0.0605 [+0.0571, +0.0639] p=7.78e-26 n=30
+   (b) fsany in W_s^0.02: 0 of 3 available scenarios (3 registered)
+   wdist    fsany    legit packets dropped by the rule/mitigation per run (mean): 125.8
+   wdist    fsanyfq  legit packets dropped by the rule/mitigation per run (mean): 125.8
+   woog40   fsany    legit packets dropped by the rule/mitigation per run (mean): 105.8
+   woog40   fsanyfq  legit packets dropped by the rule/mitigation per run (mean): 105.8
+   wood7    fsany    legit packets dropped by the rule/mitigation per run (mean): 104.9
+   wood7    fsanyfq  legit packets dropped by the rule/mitigation per run (mean): 104.9
+   wdists   fsany    legit packets dropped by the rule/mitigation per run (mean): 417.1
+   wdists   fsanyfq  legit packets dropped by the rule/mitigation per run (mean): 417.1
+   woog40s  fsany    legit packets dropped by the rule/mitigation per run (mean): 349.1
+   woog40s  fsanyfq  legit packets dropped by the rule/mitigation per run (mean): 349.1
+   wood7s   fsany    legit packets dropped by the rule/mitigation per run (mean): 516.4
+   wood7s   fsanyfq  legit packets dropped by the rule/mitigation per run (mean): 516.4
+R14-4 verdict: (a) USER SIZE DIVERSITY ALONE DOES NOT REMOVE THE LENGTH RULE'S ADVANTAGE (fsany in W_s^0.02 in 3/3); (b) THE LENGTH RULE FAILS AGAINST SIZE-COPYING ATTACKERS (fsany outside W_s^0.02 in 3/3)
+== R14-5 install latency (u, 30 s): fsany_dN - fqhost and fsany_dN - pablip_dN; X_dN - X_d0 for every delayed design (reported)
+   udist    d0  fsany_dN-fqhost -0.0461 [-0.0513, -0.0409] p=1.92e-17 n=30 -> beats
+   udist    d0  fsany_dN-pablip_dN -0.0057 [-0.0062, -0.0052] p=1.41e-20 n=30 -> equal(TOST)
+   uoog40   d0  fsany_dN-fqhost -0.0607 [-0.0669, -0.0544] p=2.28e-18 n=30 -> beats
+   uoog40   d0  fsany_dN-pablip_dN -0.4783 [-0.4939, -0.4628] p=1.38e-32 n=30 -> beats
+   usplit15 d0  fsany_dN-fqhost -0.0107 [-0.0127, -0.0087] p=6.67e-12 n=30 -> equal(TOST)
+   usplit15 d0  fsany_dN-pablip_dN -0.0045 [-0.0050, -0.0041] p=1.23e-18 n=30 -> equal(TOST)
+   N=0: fsany_dN beats fqhost in 2 of 3 floods (3 registered)
+   udist    d5  fsany_dN-fqhost +0.0201 [+0.0148, +0.0254] p=1.58e-08 n=30 -> inconclusive
+   udist    d5  fsany_dN-pablip_dN -0.0202 [-0.0224, -0.0180] p=1.22e-17 n=30 -> inconclusive
+   uoog40   d5  fsany_dN-fqhost -0.0159 [-0.0225, -0.0093] p=3.38e-05 n=30 -> inconclusive
+   uoog40   d5  fsany_dN-pablip_dN -0.5354 [-0.5490, -0.5217] p=1.27e-35 n=30 -> beats
+   usplit15 d5  fsany_dN-fqhost +0.0330 [+0.0285, +0.0376] p=4.63e-15 n=30 -> beaten
+   usplit15 d5  fsany_dN-pablip_dN -0.0116 [-0.0140, -0.0093] p=5.43e-11 n=30 -> equal(TOST)
+   N=5: fsany_dN beats fqhost in 0 of 3 floods (3 registered)
+   udist    d10 fsany_dN-fqhost +0.1856 [+0.1768, +0.1943] p=7.08e-28 n=30 -> beaten
+   udist    d10 fsany_dN-pablip_dN -0.0287 [-0.0324, -0.0250] p=9.03e-16 n=30 -> beats
+   uoog40   d10 fsany_dN-fqhost +0.1106 [+0.1022, +0.1191] p=5.28e-22 n=30 -> beaten
+   uoog40   d10 fsany_dN-pablip_dN -0.4660 [-0.4814, -0.4506] p=2.34e-32 n=30 -> beats
+   usplit15 d10 fsany_dN-fqhost +0.1575 [+0.1495, +0.1655] p=5.42e-27 n=30 -> beaten
+   usplit15 d10 fsany_dN-pablip_dN -0.0156 [-0.0195, -0.0117] p=4.98e-09 n=30 -> equal(TOST)
+   N=10: fsany_dN beats fqhost in 0 of 3 floods (3 registered)
+   udist    fsany   _d5  - _d0 +0.0662 [+0.0625, +0.0700] p=1.05e-25 n=30
+   udist    fsany   _d10 - _d0 +0.2317 [+0.2224, +0.2409] p=5.36e-30 n=30
+   udist    fsanyfq _d5  - _d0 +0.0007 [+0.0005, +0.0009] p=3.91e-07 n=30
+   udist    fsanyfq _d10 - _d0 +0.0037 [+0.0029, +0.0045] p=5.24e-10 n=30
+   udist    pablip  _d5  - _d0 +0.0807 [+0.0772, +0.0842] p=5.97e-29 n=30
+   udist    pablip  _d10 - _d0 +0.2547 [+0.2450, +0.2644] p=1.31e-30 n=30
+   udist    aggsig  _d5  - _d0 +0.1730 [+0.1631, +0.1828] p=1.28e-25 n=30
+   udist    aggsig  _d10 - _d0 +0.5096 [+0.4988, +0.5205] p=7.38e-38 n=30
+   uoog40   fsany   _d5  - _d0 +0.0448 [+0.0421, +0.0474] p=3.87e-25 n=30
+   uoog40   fsany   _d10 - _d0 +0.1713 [+0.1650, +0.1776] p=5.03e-31 n=30
+   uoog40   fsanyfq _d5  - _d0 +0.0007 [+0.0004, +0.0009] p=1.03e-05 n=30
+   uoog40   fsanyfq _d10 - _d0 +0.0053 [+0.0040, +0.0066] p=1.56e-09 n=30
+   uoog40   pablip  _d5  - _d0 +0.1018 [+0.0944, +0.1092] p=1.27e-22 n=30
+   uoog40   pablip  _d10 - _d0 +0.1589 [+0.1459, +0.1720] p=3.85e-21 n=30
+   uoog40   aggsig  _d5  - _d0 +0.0139 [+0.0105, +0.0172] p=2.18e-09 n=30
+   uoog40   aggsig  _d10 - _d0 +0.0232 [+0.0194, +0.0269] p=2.64e-13 n=30
+   usplit15 fsany   _d5  - _d0 +0.0438 [+0.0399, +0.0477] p=3.05e-20 n=30
+   usplit15 fsany   _d10 - _d0 +0.1682 [+0.1607, +0.1758] p=1.47e-28 n=30
+   usplit15 fsanyfq _d5  - _d0 +0.0003 [+0.0001, +0.0004] p=0.00186 n=30
+   usplit15 fsanyfq _d10 - _d0 +0.0022 [+0.0014, +0.0030] p=2.01e-06 n=30
+   usplit15 pablip  _d5  - _d0 +0.0509 [+0.0473, +0.0546] p=9.29e-23 n=30
+   usplit15 pablip  _d10 - _d0 +0.1793 [+0.1714, +0.1873] p=1.09e-28 n=30
+   usplit15 aggsig  _d5  - _d0 +0.0158 [+0.0096, +0.0220] p=1.36e-05 n=30
+   usplit15 aggsig  _d10 - _d0 +0.0271 [+0.0209, +0.0333] p=8.14e-10 n=30
+== identity check: r14l_u<s>_L30_<d>_d0 vs r14t_u<s>_L30_<d> per seed (aw values and summary columns except scenario)
+   udist    fsany    identical on 30 of 30 seeds
+   udist    fsanyfq  identical on 30 of 30 seeds
+   udist    pablip   identical on 30 of 30 seeds
+   udist    aggsig   identical on 30 of 30 seeds
+   uoog40   fsany    identical on 30 of 30 seeds
+   uoog40   fsanyfq  identical on 30 of 30 seeds
+   uoog40   pablip   identical on 30 of 30 seeds
+   uoog40   aggsig   identical on 30 of 30 seeds
+   usplit15 fsany    identical on 30 of 30 seeds
+   usplit15 fsanyfq  identical on 30 of 30 seeds
+   usplit15 pablip   identical on 30 of 30 seeds
+   usplit15 aggsig   identical on 30 of 30 seeds
+R14-5 verdict: A LENGTH RULE DOES NOT BEAT INLINE HOST-FAIR QUEUEING WITH ANY TESTED LATENCY >= 5 (N with fsany_dN beating fqhost in >= 2 of 3: [0])
+== R14-6 calibrated per-source cap at distz 8 s: hl05 - pablip and hl05 - hl1
+   u distz hl05-pablip +0.2951 [+0.2816, +0.3086] p=2.5e-28 n=30 -> beaten
+   u distz hl05-hl1    -0.3764 [-0.3864, -0.3664] p=4.51e-35 n=30 -> beats
+   v distz hl05-pablip +0.0847 [+0.0759, +0.0935] p=2.57e-18 n=30 -> beaten
+   v distz hl05-hl1    -0.2473 [-0.2545, -0.2400] p=7.19e-34 n=30 -> beats
+R14-6 verdict: u: hl05 vs pablip beaten, hl05 vs hl1 beats; v: hl05 vs pablip beaten, hl05 vs hl1 beats (descriptive)
+== R14-7 layered stack: fsanyfq - fsany, CI upper bound <= +0.02 in every flood of G-T and G-S
+   udistz 8 s     fsanyfq-fsany -0.0028 [-0.0038, -0.0019] p=1.63e-06 n=30 -> upper bound <= +0.02
+   udistz 30 s    fsanyfq-fsany -0.0007 [-0.0010, -0.0005] p=1.42e-06 n=30 -> upper bound <= +0.02
+   udist 8 s      fsanyfq-fsany -0.0008 [-0.0013, -0.0002] p=0.00957 n=30 -> upper bound <= +0.02
+   udist 30 s     fsanyfq-fsany -0.0002 [-0.0004, -0.0001] p=0.0101 n=30 -> upper bound <= +0.02
+   uoog40 8 s     fsanyfq-fsany -0.0026 [-0.0032, -0.0020] p=2.17e-09 n=30 -> upper bound <= +0.02
+   uoog40 30 s    fsanyfq-fsany -0.0007 [-0.0009, -0.0005] p=1.86e-09 n=30 -> upper bound <= +0.02
+   usplit15 8 s   fsanyfq-fsany -0.0024 [-0.0033, -0.0015] p=4.3e-06 n=30 -> upper bound <= +0.02
+   usplit15 30 s  fsanyfq-fsany -0.0006 [-0.0009, -0.0004] p=4.21e-06 n=30 -> upper bound <= +0.02
+   vdistz 8 s     fsanyfq-fsany -0.0182 [-0.0225, -0.0139] p=1.74e-09 n=30 -> upper bound <= +0.02
+   vdistz 30 s    fsanyfq-fsany -0.0049 [-0.0061, -0.0037] p=2.53e-09 n=30 -> upper bound <= +0.02
+   vdist 8 s      fsanyfq-fsany -0.0072 [-0.0119, -0.0025] p=0.00368 n=30 -> upper bound <= +0.02
+   vdist 30 s     fsanyfq-fsany -0.0019 [-0.0032, -0.0007] p=0.00351 n=30 -> upper bound <= +0.02
+   voog40 8 s     fsanyfq-fsany -0.0119 [-0.0145, -0.0092] p=4.5e-10 n=30 -> upper bound <= +0.02
+   voog40 30 s    fsanyfq-fsany -0.0032 [-0.0039, -0.0025] p=3.1e-10 n=30 -> upper bound <= +0.02
+   vsplit15 8 s   fsanyfq-fsany -0.0177 [-0.0233, -0.0122] p=3.59e-07 n=30 -> upper bound <= +0.02
+   vsplit15 30 s  fsanyfq-fsany -0.0047 [-0.0062, -0.0033] p=1.98e-07 n=30 -> upper bound <= +0.02
+   wdist 8 s      fsanyfq-fsany -0.0060 [-0.0098, -0.0022] p=0.00286 n=30 -> upper bound <= +0.02
+   woog40 8 s     fsanyfq-fsany -0.0091 [-0.0121, -0.0061] p=8.74e-07 n=30 -> upper bound <= +0.02
+   wood7 8 s      fsanyfq-fsany +0.0085 [+0.0065, +0.0105] p=1.52e-09 n=30 -> upper bound <= +0.02
+   wdists 8 s     fsanyfq-fsany -0.5457 [-0.5533, -0.5382] p=2.7e-43 n=30 -> upper bound <= +0.02
+   woog40s 8 s    fsanyfq-fsany -0.2552 [-0.2602, -0.2502] p=7.41e-39 n=30 -> upper bound <= +0.02
+   wood7s 8 s     fsanyfq-fsany -0.0598 [-0.0631, -0.0565] p=7.22e-26 n=30 -> upper bound <= +0.02
+R14-7 verdict: FQ-HOST BEHIND THE LENGTH RULE COSTS NOTHING (upper bound <= +0.02 in all 22 floods)
+== R14-8 replication of campaign-12 headline contrasts (u, 8 s): fsany in W_s^0.02 at dist, oog40, split15; pablip - fqhost negative and significant at distz
+   udist    fsany in W_s^0.02: yes (best fsanyfq)
+   uoog40   fsany in W_s^0.02: yes (best fsanyfq)
+   usplit15 fsany in W_s^0.02: yes (best fsanyfq)
+   udistz  pablip-fqhost -0.0424 [-0.0494, -0.0354] p=4.23e-13 n=30 -> negative and significant
+   campaign-12 reference values (descriptive, seeds 1901-1930, not used by the criterion):
+      r12a_udist: CDR mean fqhost 0.0637, fsany 0.0007, pablip 0.0147, thrpps 0.8022, b2ip 0.0282, hl1 0.6644
+      r12a_uoog40: CDR mean fqhost 0.0730, fsany 0.0025, pablip 0.3840, thrpps 0.5278, b2ip 0.5278, hl1 0.5088
+      r12a_usplit15: CDR mean fqhost 0.0116, fsany 0.0026, pablip 0.0118, thrpps 0.5362, b2ip 0.5275, hl1 0.1702
+      r12a_udistz: pablip 0.0222, fqhost 0.0650, pablip-fqhost -0.0428 (plan: -0.043)
+R14-8 verdict: REPLICATED (fsany in W_s^0.02 at dist, oog40, split15 and pablip - fqhost negative and significant at distz)
+== Holm family: 265 distinct contrasts; dropped 0 with identical aw_legit on every seed
+== Holm over the round-14 family: 249 of 265 significant after adjustment
+== verdicts with and without Holm (registered criteria decide; Holm column is the robustness check)
+R14-1:u holds after Holm: yes (7 of 7 contrasts survive)
+R14-1:v holds after Holm: no (3 of 7 contrasts survive)
+R14-1 holds after Holm: no (10 of 14 contrasts survive)
+R14-2 holds after Holm: yes (1 of 1 contrasts survive)
+R14-3:u holds after Holm: no (67 of 72 contrasts survive)
+R14-3:v holds after Holm: no (68 of 72 contrasts survive)
+R14-3 holds after Holm: no (135 of 144 contrasts survive)
+R14-4:a holds after Holm: yes (27 of 27 contrasts survive)
+R14-4:b holds after Holm: no (24 of 27 contrasts survive)
+R14-4 holds after Holm: no (51 of 54 contrasts survive)
+R14-5 holds after Holm: yes (18 of 18 contrasts survive)
+R14-5:d0 holds after Holm: yes (6 of 6 contrasts survive)
+R14-5:d5 holds after Holm: yes (6 of 6 contrasts survive)
+R14-5:d10 holds after Holm: yes (6 of 6 contrasts survive)
+R14-6 holds after Holm: yes (4 of 4 contrasts survive)
+R14-7 holds after Holm: no (18 of 22 contrasts survive)
+R14-8 holds after Holm: no (26 of 28 contrasts survive)
+== per-cell: CDR | goodput CDR | outage | onset CDR | steady CDR | legit delay (ms) | attack throughput ratio to None
+   r14l_ubase_L30_none                  cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.61  atk/none    n/a
+   r14l_udist_L30_aggsig_d0             cdr +0.0254  gcdr +0.0246  outage +0.0028  onset +0.1820  steady +0.0141  delay    34.72  atk/none  0.385
+   r14l_udist_L30_aggsig_d10            cdr +0.5350  gcdr +0.5354  outage +0.5806  onset +0.3996  steady +0.5447  delay   373.18  atk/none  0.775
+   r14l_udist_L30_aggsig_d5             cdr +0.1983  gcdr +0.1919  outage +0.2467  onset +0.3996  steady +0.1838  delay   313.71  atk/none  0.562
+   r14l_udist_L30_fqhost                cdr +0.0463  gcdr +0.0476  outage +0.0000  onset +0.0450  steady +0.0464  delay    61.96  atk/none  0.493
+   r14l_udist_L30_fsany_d0              cdr +0.0002  gcdr +0.0002  outage +0.0011  onset +0.0277  steady -0.0018  delay    13.45  atk/none  0.027
+   r14l_udist_L30_fsany_d10             cdr +0.2319  gcdr +0.2284  outage +0.3428  onset +0.3996  steady +0.2198  delay   157.57  atk/none  0.365
+   r14l_udist_L30_fsany_d5              cdr +0.0664  gcdr +0.0634  outage +0.1750  onset +0.3996  steady +0.0424  delay    86.32  atk/none  0.195
+   r14l_udist_L30_fsanyfq_d0            cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0033  steady -0.0002  delay     6.07  atk/none  0.024
+   r14l_udist_L30_fsanyfq_d10           cdr +0.0037  gcdr +0.0035  outage +0.0000  onset +0.0450  steady +0.0007  delay    26.86  atk/none  0.197
+   r14l_udist_L30_fsanyfq_d5            cdr +0.0007  gcdr +0.0006  outage +0.0000  onset +0.0450  steady -0.0025  delay    17.45  atk/none  0.120
+   r14l_udist_L30_none                  cdr +0.9082  gcdr +0.9136  outage +0.9572  onset +0.3996  steady +0.9449  delay   426.60  atk/none  1.000
+   r14l_udist_L30_pablip_d0             cdr +0.0059  gcdr +0.0029  outage +0.0150  onset +0.2880  steady -0.0145  delay    34.36  atk/none  0.062
+   r14l_udist_L30_pablip_d10            cdr +0.2606  gcdr +0.2567  outage +0.3783  onset +0.3996  steady +0.2505  delay   177.08  atk/none  0.408
+   r14l_udist_L30_pablip_d5             cdr +0.0866  gcdr +0.0821  outage +0.2106  onset +0.3996  steady +0.0641  delay   110.45  atk/none  0.237
+   r14l_uoog40_L30_aggsig_d0            cdr +0.7429  gcdr +0.7466  outage +0.8967  onset +0.0163  steady +0.7952  delay   376.10  atk/none  0.964
+   r14l_uoog40_L30_aggsig_d10           cdr +0.7660  gcdr +0.7697  outage +0.8950  onset +0.0163  steady +0.8201  delay   380.10  atk/none  0.981
+   r14l_uoog40_L30_aggsig_d5            cdr +0.7567  gcdr +0.7603  outage +0.8950  onset +0.0163  steady +0.8101  delay   378.56  atk/none  0.974
+   r14l_uoog40_L30_fqhost               cdr +0.0614  gcdr +0.0621  outage +0.0000  onset +0.0114  steady +0.0650  delay    65.57  atk/none  0.535
+   r14l_uoog40_L30_fsany_d0             cdr +0.0008  gcdr +0.0007  outage +0.0000  onset +0.0163  steady -0.0004  delay    18.38  atk/none  0.042
+   r14l_uoog40_L30_fsany_d10            cdr +0.1720  gcdr +0.1683  outage +0.3428  onset +0.0163  steady +0.1833  delay   166.52  atk/none  0.396
+   r14l_uoog40_L30_fsany_d5             cdr +0.0455  gcdr +0.0424  outage +0.1761  onset +0.0163  steady +0.0476  delay    94.08  atk/none  0.216
+   r14l_uoog40_L30_fsanyfq_d0           cdr +0.0001  gcdr +0.0001  outage +0.0000  onset +0.0114  steady -0.0008  delay     7.20  atk/none  0.037
+   r14l_uoog40_L30_fsanyfq_d10          cdr +0.0054  gcdr +0.0051  outage +0.0000  onset +0.0114  steady +0.0049  delay    29.43  atk/none  0.225
+   r14l_uoog40_L30_fsanyfq_d5           cdr +0.0007  gcdr +0.0006  outage +0.0000  onset +0.0114  steady -0.0000  delay    18.00  atk/none  0.131
+   r14l_uoog40_L30_none                 cdr +0.7885  gcdr +0.7916  outage +0.8950  onset +0.0163  steady +0.8441  delay   385.87  atk/none  1.000
+   r14l_uoog40_L30_pablip_d0            cdr +0.4791  gcdr +0.4840  outage +0.5506  onset +0.0163  steady +0.5124  delay   362.49  atk/none  0.795
+   r14l_uoog40_L30_pablip_d10           cdr +0.6380  gcdr +0.6424  outage +0.7778  onset +0.0163  steady +0.6828  delay   373.01  atk/none  0.899
+   r14l_uoog40_L30_pablip_d5            cdr +0.5809  gcdr +0.5862  outage +0.7222  onset +0.0163  steady +0.6215  delay   370.02  atk/none  0.861
+   r14l_usplit15_L30_aggsig_d0          cdr +0.7379  gcdr +0.7415  outage +0.8906  onset +0.0211  steady +0.7895  delay   369.51  atk/none  0.960
+   r14l_usplit15_L30_aggsig_d10         cdr +0.7650  gcdr +0.7683  outage +0.8939  onset +0.0211  steady +0.8186  delay   376.24  atk/none  0.980
+   r14l_usplit15_L30_aggsig_d5          cdr +0.7537  gcdr +0.7570  outage +0.8911  onset +0.0211  steady +0.8064  delay   373.63  atk/none  0.972
+   r14l_usplit15_L30_fqhost             cdr +0.0114  gcdr +0.0112  outage +0.0000  onset +0.0107  steady +0.0114  delay    37.07  atk/none  0.499
+   r14l_usplit15_L30_fsany_d0           cdr +0.0007  gcdr +0.0005  outage +0.0017  onset +0.0211  steady -0.0008  delay    16.04  atk/none  0.038
+   r14l_usplit15_L30_fsany_d10          cdr +0.1689  gcdr +0.1651  outage +0.3406  onset +0.0211  steady +0.1795  delay   165.34  atk/none  0.394
+   r14l_usplit15_L30_fsany_d5           cdr +0.0444  gcdr +0.0414  outage +0.1733  onset +0.0211  steady +0.0461  delay    91.85  atk/none  0.212
+   r14l_usplit15_L30_fsanyfq_d0         cdr +0.0000  gcdr -0.0000  outage +0.0000  onset +0.0107  steady -0.0008  delay     6.63  atk/none  0.037
+   r14l_usplit15_L30_fsanyfq_d10        cdr +0.0022  gcdr +0.0020  outage +0.0000  onset +0.0107  steady +0.0016  delay    18.43  atk/none  0.214
+   r14l_usplit15_L30_fsanyfq_d5         cdr +0.0003  gcdr +0.0001  outage +0.0000  onset +0.0107  steady -0.0005  delay    13.23  atk/none  0.135
+   r14l_usplit15_L30_none               cdr +0.7891  gcdr +0.7921  outage +0.8967  onset +0.0211  steady +0.8444  delay   386.40  atk/none  1.000
+   r14l_usplit15_L30_pablip_d0          cdr +0.0052  gcdr +0.0023  outage +0.0022  onset +0.0211  steady +0.0040  delay    26.17  atk/none  0.147
+   r14l_usplit15_L30_pablip_d10         cdr +0.1845  gcdr +0.1802  outage +0.3544  onset +0.0211  steady +0.1963  delay   190.35  atk/none  0.482
+   r14l_usplit15_L30_pablip_d5          cdr +0.0561  gcdr +0.0518  outage +0.1828  onset +0.0211  steady +0.0586  delay   114.71  atk/none  0.317
+   r14s_wbase_none                      cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.56  atk/none    n/a
+   r14s_wdist_aggsig                    cdr +0.0788  gcdr +0.0795  outage +0.0063  onset +0.1808  steady +0.0449  delay    94.09  atk/none  0.546
+   r14s_wdist_b2ip                      cdr +0.1461  gcdr +0.1461  outage +0.1833  onset +0.3763  steady +0.0696  delay   140.08  atk/none  0.366
+   r14s_wdist_fq                        cdr +0.1227  gcdr +0.1225  outage +0.0000  onset +0.0549  steady +0.1451  delay    74.32  atk/none  0.641
+   r14s_wdist_fqhost                    cdr +0.0908  gcdr +0.0906  outage +0.0000  onset +0.0388  steady +0.1079  delay    67.19  atk/none  0.619
+   r14s_wdist_fsany                     cdr +0.0151  gcdr +0.0152  outage +0.0000  onset +0.0338  steady +0.0086  delay    35.85  atk/none  0.119
+   r14s_wdist_fsanyfq                   cdr +0.0091  gcdr +0.0092  outage +0.0000  onset +0.0082  steady +0.0093  delay     9.96  atk/none  0.107
+   r14s_wdist_hl05                      cdr +0.2009  gcdr +0.2010  outage +0.0000  onset +0.0754  steady +0.2423  delay   274.15  atk/none  0.677
+   r14s_wdist_hl1                       cdr +0.4419  gcdr +0.4419  outage +0.4938  onset +0.2201  steady +0.5153  delay   333.18  atk/none  0.861
+   r14s_wdist_none                      cdr +0.6322  gcdr +0.6322  outage +0.8313  onset +0.3763  steady +0.7169  delay   371.77  atk/none  1.000
+   r14s_wdist_pablip                    cdr +0.1294  gcdr +0.1284  outage +0.0187  onset +0.2786  steady +0.0796  delay   106.55  atk/none  0.276
+   r14s_wdist_thrpps                    cdr +0.6322  gcdr +0.6322  outage +0.8313  onset +0.3763  steady +0.7169  delay   371.77  atk/none  1.000
+   r14s_wdists_aggsig                   cdr +0.1112  gcdr +0.1117  outage +0.0000  onset +0.1741  steady +0.0904  delay    60.57  atk/none  0.548
+   r14s_wdists_b2ip                     cdr +0.4865  gcdr +0.4865  outage +0.5250  onset +0.3940  steady +0.5171  delay   316.37  atk/none  0.885
+   r14s_wdists_fq                       cdr +0.1223  gcdr +0.1220  outage +0.0000  onset +0.0522  steady +0.1454  delay    64.98  atk/none  0.632
+   r14s_wdists_fqhost                   cdr +0.0905  gcdr +0.0904  outage +0.0000  onset +0.0363  steady +0.1084  delay    61.22  atk/none  0.611
+   r14s_wdists_fsany                    cdr +0.6372  gcdr +0.6371  outage +0.8438  onset +0.3852  steady +0.7207  delay   267.01  atk/none  0.990
+   r14s_wdists_fsanyfq                  cdr +0.0915  gcdr +0.0913  outage +0.0000  onset +0.0406  steady +0.1083  delay    58.04  atk/none  0.611
+   r14s_wdists_hl05                     cdr +0.2017  gcdr +0.2018  outage +0.0000  onset +0.0759  steady +0.2433  delay   225.93  atk/none  0.669
+   r14s_wdists_hl1                      cdr +0.4483  gcdr +0.4482  outage +0.5750  onset +0.2239  steady +0.5225  delay   254.63  atk/none  0.854
+   r14s_wdists_none                     cdr +0.6506  gcdr +0.6505  outage +0.8438  onset +0.3940  steady +0.7356  delay   266.40  atk/none  1.000
+   r14s_wdists_pablip                   cdr +0.2091  gcdr +0.2082  outage +0.1604  onset +0.3704  steady +0.1555  delay   150.68  atk/none  0.552
+   r14s_wdists_thrpps                   cdr +0.6065  gcdr +0.6064  outage +0.8438  onset +0.3903  steady +0.6780  delay   314.65  atk/none  0.970
+   r14s_wood7_aggsig                    cdr +0.3844  gcdr +0.3860  outage +0.4813  onset +0.0110  steady +0.5082  delay   262.71  atk/none  1.009
+   r14s_wood7_b2ip                      cdr +0.3666  gcdr +0.3666  outage +0.3917  onset +0.0110  steady +0.4845  delay   272.00  atk/none  1.000
+   r14s_wood7_fq                        cdr +0.4467  gcdr +0.4467  outage +0.6750  onset +0.0120  steady +0.5910  delay   198.60  atk/none  1.080
+   r14s_wood7_fqhost                    cdr +0.3088  gcdr +0.3087  outage +0.0125  onset +0.0106  steady +0.4077  delay   134.32  atk/none  0.946
+   r14s_wood7_fsany                     cdr +0.0234  gcdr +0.0235  outage +0.0042  onset +0.0117  steady +0.0271  delay    48.13  atk/none  0.222
+   r14s_wood7_fsanyfq                   cdr +0.0319  gcdr +0.0321  outage +0.0000  onset +0.0113  steady +0.0385  delay    21.83  atk/none  0.197
+   r14s_wood7_hl05                      cdr +0.3643  gcdr +0.3643  outage +0.3563  onset +0.0110  steady +0.4815  delay   271.67  atk/none  0.998
+   r14s_wood7_hl1                       cdr +0.3666  gcdr +0.3666  outage +0.3917  onset +0.0110  steady +0.4845  delay   272.00  atk/none  1.000
+   r14s_wood7_none                      cdr +0.3666  gcdr +0.3666  outage +0.3917  onset +0.0110  steady +0.4845  delay   272.00  atk/none  1.000
+   r14s_wood7_pablip                    cdr +0.3899  gcdr +0.3895  outage +0.5083  onset +0.0133  steady +0.5148  delay   275.93  atk/none  1.021
+   r14s_wood7_thrpps                    cdr +0.3666  gcdr +0.3666  outage +0.3917  onset +0.0110  steady +0.4845  delay   272.00  atk/none  1.000
+   r14s_wood7s_aggsig                   cdr +0.4293  gcdr +0.4305  outage +0.6083  onset +0.0120  steady +0.5678  delay   191.98  atk/none  1.043
+   r14s_wood7s_b2ip                     cdr +0.3740  gcdr +0.3740  outage +0.4583  onset +0.0120  steady +0.4941  delay   203.25  atk/none  1.000
+   r14s_wood7s_fq                       cdr +0.4480  gcdr +0.4480  outage +0.6792  onset +0.0134  steady +0.5922  delay   194.85  atk/none  1.073
+   r14s_wood7s_fqhost                   cdr +0.3108  gcdr +0.3107  outage +0.0083  onset +0.0113  steady +0.4101  delay   131.03  atk/none  0.941
+   r14s_wood7s_fsany                    cdr +0.3712  gcdr +0.3711  outage +0.3979  onset +0.0127  steady +0.4902  delay   203.49  atk/none  0.996
+   r14s_wood7s_fsanyfq                  cdr +0.3115  gcdr +0.3113  outage +0.0104  onset +0.0120  steady +0.4108  delay   126.34  atk/none  0.941
+   r14s_wood7s_hl05                     cdr +0.3704  gcdr +0.3704  outage +0.4250  onset +0.0120  steady +0.4893  delay   203.71  atk/none  0.996
+   r14s_wood7s_hl1                      cdr +0.3740  gcdr +0.3740  outage +0.4583  onset +0.0120  steady +0.4941  delay   203.25  atk/none  1.000
+   r14s_wood7s_none                     cdr +0.3740  gcdr +0.3740  outage +0.4583  onset +0.0120  steady +0.4941  delay   203.25  atk/none  1.000
+   r14s_wood7s_pablip                   cdr +0.3946  gcdr +0.3941  outage +0.5542  onset +0.0143  steady +0.5207  delay   205.54  atk/none  1.018
+   r14s_wood7s_thrpps                   cdr +0.3740  gcdr +0.3740  outage +0.4583  onset +0.0120  steady +0.4941  delay   203.25  atk/none  1.000
+   r14s_woog40_aggsig                   cdr +0.3825  gcdr +0.3841  outage +0.4562  onset +0.0137  steady +0.5048  delay   261.98  atk/none  1.005
+   r14s_woog40_b2ip                     cdr +0.3685  gcdr +0.3685  outage +0.3833  onset +0.0137  steady +0.4861  delay   272.14  atk/none  1.000
+   r14s_woog40_fq                       cdr +0.2514  gcdr +0.2512  outage +0.0021  onset +0.0119  steady +0.3308  delay   111.08  atk/none  0.882
+   r14s_woog40_fqhost                   cdr +0.1032  gcdr +0.1031  outage +0.0000  onset +0.0100  steady +0.1341  delay    61.31  atk/none  0.740
+   r14s_woog40_fsany                    cdr +0.0205  gcdr +0.0206  outage +0.0021  onset +0.0144  steady +0.0224  delay    42.20  atk/none  0.201
+   r14s_woog40_fsanyfq                  cdr +0.0114  gcdr +0.0115  outage +0.0000  onset +0.0108  steady +0.0115  delay    12.82  atk/none  0.179
+   r14s_woog40_hl05                     cdr +0.2218  gcdr +0.2219  outage +0.0000  onset +0.0044  steady +0.2940  delay   239.53  atk/none  0.847
+   r14s_woog40_hl1                      cdr +0.3465  gcdr +0.3466  outage +0.2375  onset +0.0123  steady +0.4574  delay   267.81  atk/none  0.977
+   r14s_woog40_none                     cdr +0.3685  gcdr +0.3685  outage +0.3833  onset +0.0137  steady +0.4861  delay   272.14  atk/none  1.000
+   r14s_woog40_pablip                   cdr +0.3178  gcdr +0.3173  outage +0.1313  onset +0.0160  steady +0.4178  delay   266.16  atk/none  0.947
+   r14s_woog40_thrpps                   cdr +0.3685  gcdr +0.3685  outage +0.3833  onset +0.0137  steady +0.4861  delay   272.14  atk/none  1.000
+   r14s_woog40s_aggsig                  cdr +0.4254  gcdr +0.4267  outage +0.5875  onset +0.0145  steady +0.5618  delay   193.66  atk/none  1.040
+   r14s_woog40s_b2ip                    cdr +0.3740  gcdr +0.3740  outage +0.4542  onset +0.0145  steady +0.4932  delay   205.57  atk/none  1.000
+   r14s_woog40s_fq                      cdr +0.2631  gcdr +0.2630  outage +0.0021  onset +0.0122  steady +0.3464  delay   113.35  atk/none  0.889
+   r14s_woog40s_fqhost                  cdr +0.1058  gcdr +0.1057  outage +0.0000  onset +0.0096  steady +0.1377  delay    57.95  atk/none  0.738
+   r14s_woog40s_fsany                   cdr +0.3629  gcdr +0.3630  outage +0.3521  onset +0.0152  steady +0.4783  delay   204.85  atk/none  0.988
+   r14s_woog40s_fsanyfq                 cdr +0.1078  gcdr +0.1076  outage +0.0000  onset +0.0103  steady +0.1400  delay    55.25  atk/none  0.739
+   r14s_woog40s_hl05                    cdr +0.2238  gcdr +0.2238  outage +0.0000  onset +0.0045  steady +0.2965  delay   192.79  atk/none  0.844
+   r14s_woog40s_hl1                     cdr +0.3504  gcdr +0.3505  outage +0.2729  onset +0.0130  steady +0.4624  delay   204.82  atk/none  0.976
+   r14s_woog40s_none                    cdr +0.3743  gcdr +0.3743  outage +0.4562  onset +0.0145  steady +0.4936  delay   205.58  atk/none  1.000
+   r14s_woog40s_pablip                  cdr +0.3596  gcdr +0.3591  outage +0.3125  onset +0.0168  steady +0.4732  delay   212.58  atk/none  0.983
+   r14s_woog40s_thrpps                  cdr +0.3684  gcdr +0.3684  outage +0.3979  onset +0.0145  steady +0.4857  delay   209.88  atk/none  0.994
+   r14t_ubase_L30_none                  cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.61  atk/none    n/a
+   r14t_ubase_none                      cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.61  atk/none    n/a
+   r14t_udist_L30_aggsig                cdr +0.0254  gcdr +0.0246  outage +0.0028  onset +0.1820  steady +0.0141  delay    34.72  atk/none  0.385
+   r14t_udist_L30_b2ip                  cdr +0.0073  gcdr +0.0058  outage +0.0717  onset +0.3996  steady -0.0210  delay    42.01  atk/none  0.089
+   r14t_udist_L30_fq                    cdr +0.0636  gcdr +0.0643  outage +0.0000  onset +0.0529  steady +0.0644  delay    63.73  atk/none  0.503
+   r14t_udist_L30_fqhost                cdr +0.0463  gcdr +0.0476  outage +0.0000  onset +0.0450  steady +0.0464  delay    61.96  atk/none  0.493
+   r14t_udist_L30_fsany                 cdr +0.0002  gcdr +0.0002  outage +0.0011  onset +0.0277  steady -0.0018  delay    13.45  atk/none  0.027
+   r14t_udist_L30_fsanyfq               cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0033  steady -0.0002  delay     6.07  atk/none  0.024
+   r14t_udist_L30_hl05                  cdr +0.4468  gcdr +0.4508  outage +0.3794  onset +0.0858  steady +0.4727  delay   379.69  atk/none  0.714
+   r14t_udist_L30_hl1                   cdr +0.8224  gcdr +0.8255  outage +0.9317  onset +0.2325  steady +0.8648  delay   402.71  atk/none  0.941
+   r14t_udist_L30_none                  cdr +0.9082  gcdr +0.9136  outage +0.9572  onset +0.3996  steady +0.9449  delay   426.60  atk/none  1.000
+   r14t_udist_L30_pablip                cdr +0.0059  gcdr +0.0029  outage +0.0150  onset +0.2880  steady -0.0145  delay    34.36  atk/none  0.062
+   r14t_udist_L30_thrpps                cdr +0.9082  gcdr +0.9136  outage +0.9572  onset +0.3996  steady +0.9449  delay   426.60  atk/none  1.000
+   r14t_udist_aggsig                    cdr +0.0236  gcdr +0.0224  outage +0.0104  onset +0.1820  steady -0.0302  delay   110.30  atk/none  0.455
+   r14t_udist_b2ip                      cdr +0.0273  gcdr +0.0219  outage +0.2687  onset +0.3996  steady -0.0986  delay   144.85  atk/none  0.359
+   r14t_udist_fq                        cdr +0.0751  gcdr +0.0786  outage +0.0000  onset +0.0529  steady +0.0824  delay    58.96  atk/none  0.543
+   r14t_udist_fqhost                    cdr +0.0609  gcdr +0.0650  outage +0.0000  onset +0.0450  steady +0.0661  delay    56.32  atk/none  0.534
+   r14t_udist_fsany                     cdr +0.0008  gcdr +0.0008  outage +0.0042  onset +0.0277  steady -0.0085  delay    37.76  atk/none  0.108
+   r14t_udist_fsanyfq                   cdr +0.0000  gcdr +0.0001  outage +0.0000  onset +0.0033  steady -0.0010  delay    10.09  atk/none  0.096
+   r14t_udist_hl05                      cdr +0.3125  gcdr +0.3252  outage +0.1083  onset +0.0858  steady +0.3884  delay   300.15  atk/none  0.673
+   r14t_udist_hl1                       cdr +0.6584  gcdr +0.6771  outage +0.7438  onset +0.2325  steady +0.8015  delay   349.88  atk/none  0.906
+   r14t_udist_none                      cdr +0.7926  gcdr +0.8178  outage +0.8396  onset +0.3996  steady +0.9247  delay   384.34  atk/none  1.000
+   r14t_udist_pablip                    cdr +0.0127  gcdr +0.0099  outage +0.0563  onset +0.2880  steady -0.0805  delay   115.63  atk/none  0.252
+   r14t_udist_thrpps                    cdr +0.7926  gcdr +0.8178  outage +0.8396  onset +0.3996  steady +0.9247  delay   384.34  atk/none  1.000
+   r14t_udistz_L30_aggsig               cdr +0.1137  gcdr +0.1107  outage +0.0028  onset +0.1783  steady +0.1090  delay    16.97  atk/none  0.427
+   r14t_udistz_L30_b2ip                 cdr +0.0097  gcdr +0.0079  outage +0.0683  onset +0.5072  steady -0.0262  delay    19.01  atk/none  0.084
+   r14t_udistz_L30_fq                   cdr +0.0669  gcdr +0.0675  outage +0.0000  onset +0.0464  steady +0.0684  delay    44.75  atk/none  0.500
+   r14t_udistz_L30_fqhost               cdr +0.0495  gcdr +0.0508  outage +0.0000  onset +0.0381  steady +0.0503  delay    43.75  atk/none  0.490
+   r14t_udistz_L30_fsany                cdr +0.1292  gcdr +0.1261  outage +0.0022  onset +0.0885  steady +0.1321  delay     7.60  atk/none  0.022
+   r14t_udistz_L30_fsanyfq              cdr +0.1285  gcdr +0.1255  outage +0.0000  onset +0.0667  steady +0.1329  delay     5.62  atk/none  0.027
+   r14t_udistz_L30_hl05                 cdr +0.3985  gcdr +0.3942  outage +0.1100  onset +0.0878  steady +0.4208  delay   173.69  atk/none  0.682
+   r14t_udistz_L30_hl1                  cdr +0.8226  gcdr +0.8248  outage +0.9478  onset +0.2755  steady +0.8620  delay   149.86  atk/none  0.933
+   r14t_udistz_L30_none                 cdr +0.9233  gcdr +0.9275  outage +0.9689  onset +0.5079  steady +0.9533  delay   147.70  atk/none  1.000
+   r14t_udistz_L30_pablip               cdr +0.0079  gcdr +0.0041  outage +0.0306  onset +0.3869  steady -0.0195  delay    18.33  atk/none  0.066
+   r14t_udistz_L30_thrpps               cdr +0.0068  gcdr +0.0052  outage +0.0622  onset +0.4640  steady -0.0262  delay    19.74  atk/none  0.079
+   r14t_udistz_aggsig                   cdr +0.1045  gcdr +0.1009  outage +0.0104  onset +0.1783  steady +0.0792  delay    43.43  atk/none  0.470
+   r14t_udistz_b2ip                     cdr +0.0362  gcdr +0.0296  outage +0.2562  onset +0.5072  steady -0.1229  delay    58.59  atk/none  0.336
+   r14t_udistz_fq                       cdr +0.0767  gcdr +0.0798  outage +0.0000  onset +0.0464  steady +0.0867  delay    40.73  atk/none  0.530
+   r14t_udistz_fqhost                   cdr +0.0623  gcdr +0.0662  outage +0.0000  onset +0.0381  steady +0.0703  delay    39.52  atk/none  0.521
+   r14t_udistz_fsany                    cdr +0.1175  gcdr +0.1144  outage +0.0083  onset +0.0885  steady +0.1273  delay    15.69  atk/none  0.087
+   r14t_udistz_fsanyfq                  cdr +0.1147  gcdr +0.1120  outage +0.0000  onset +0.0667  steady +0.1309  delay     8.25  atk/none  0.106
+   r14t_udistz_hl05                     cdr +0.3151  gcdr +0.3192  outage +0.0542  onset +0.0878  steady +0.3911  delay   148.52  atk/none  0.657
+   r14t_udistz_hl1                      cdr +0.6915  gcdr +0.7020  outage +0.8042  onset +0.2755  steady +0.8312  delay   140.20  atk/none  0.902
+   r14t_udistz_none                     cdr +0.8335  gcdr +0.8490  outage +0.8833  onset +0.5079  steady +0.9429  delay   140.97  atk/none  1.000
+   r14t_udistz_pablip                   cdr +0.0200  gcdr +0.0144  outage +0.1146  onset +0.3869  steady -0.1040  delay    55.64  atk/none  0.261
+   r14t_udistz_thrpps                   cdr +0.0257  gcdr +0.0195  outage +0.2333  onset +0.4640  steady -0.1227  delay    61.34  atk/none  0.316
+   r14t_uoog40_L30_aggsig               cdr +0.7429  gcdr +0.7466  outage +0.8967  onset +0.0163  steady +0.7952  delay   376.10  atk/none  0.964
+   r14t_uoog40_L30_b2ip                 cdr +0.7885  gcdr +0.7916  outage +0.8950  onset +0.0163  steady +0.8441  delay   385.87  atk/none  1.000
+   r14t_uoog40_L30_fq                   cdr +0.1840  gcdr +0.1756  outage +0.0000  onset +0.0140  steady +0.1962  delay    97.23  atk/none  0.617
+   r14t_uoog40_L30_fqhost               cdr +0.0614  gcdr +0.0621  outage +0.0000  onset +0.0114  steady +0.0650  delay    65.57  atk/none  0.535
+   r14t_uoog40_L30_fsany                cdr +0.0008  gcdr +0.0007  outage +0.0000  onset +0.0163  steady -0.0004  delay    18.38  atk/none  0.042
+   r14t_uoog40_L30_fsanyfq              cdr +0.0001  gcdr +0.0001  outage +0.0000  onset +0.0114  steady -0.0008  delay     7.20  atk/none  0.037
+   r14t_uoog40_L30_hl05                 cdr +0.5834  gcdr +0.5892  outage +0.8156  onset +0.0059  steady +0.6249  delay   367.07  atk/none  0.860
+   r14t_uoog40_L30_hl1                  cdr +0.7716  gcdr +0.7746  outage +0.8872  onset +0.0147  steady +0.8261  delay   382.71  atk/none  0.988
+   r14t_uoog40_L30_none                 cdr +0.7885  gcdr +0.7916  outage +0.8950  onset +0.0163  steady +0.8441  delay   385.87  atk/none  1.000
+   r14t_uoog40_L30_pablip               cdr +0.4791  gcdr +0.4840  outage +0.5506  onset +0.0163  steady +0.5124  delay   362.49  atk/none  0.795
+   r14t_uoog40_L30_thrpps               cdr +0.7885  gcdr +0.7916  outage +0.8950  onset +0.0163  steady +0.8441  delay   385.87  atk/none  1.000
+   r14t_uoog40_aggsig                   cdr +0.5134  gcdr +0.5319  outage +0.6125  onset +0.0163  steady +0.6805  delay   277.69  atk/none  0.981
+   r14t_uoog40_b2ip                     cdr +0.5290  gcdr +0.5506  outage +0.6062  onset +0.0163  steady +0.7014  delay   285.96  atk/none  1.000
+   r14t_uoog40_fq                       cdr +0.1782  gcdr +0.1792  outage +0.0000  onset +0.0140  steady +0.2332  delay    74.84  atk/none  0.707
+   r14t_uoog40_fqhost                   cdr +0.0710  gcdr +0.0757  outage +0.0000  onset +0.0114  steady +0.0908  delay    49.71  atk/none  0.613
+   r14t_uoog40_fsany                    cdr +0.0028  gcdr +0.0025  outage +0.0000  onset +0.0163  steady -0.0018  delay    56.26  atk/none  0.209
+   r14t_uoog40_fsanyfq                  cdr +0.0003  gcdr +0.0003  outage +0.0000  onset +0.0114  steady -0.0036  delay    14.31  atk/none  0.181
+   r14t_uoog40_hl05                     cdr +0.3348  gcdr +0.3522  outage +0.3208  onset +0.0059  steady +0.4451  delay   257.62  atk/none  0.826
+   r14t_uoog40_hl1                      cdr +0.5072  gcdr +0.5272  outage +0.5771  onset +0.0147  steady +0.6729  delay   282.03  atk/none  0.980
+   r14t_uoog40_none                     cdr +0.5290  gcdr +0.5506  outage +0.6062  onset +0.0163  steady +0.7014  delay   285.96  atk/none  1.000
+   r14t_uoog40_pablip                   cdr +0.3868  gcdr +0.3990  outage +0.4396  onset +0.0163  steady +0.5110  delay   275.03  atk/none  0.875
+   r14t_uoog40_thrpps                   cdr +0.5290  gcdr +0.5506  outage +0.6062  onset +0.0163  steady +0.7014  delay   285.96  atk/none  1.000
+   r14t_usplit15_L30_aggsig             cdr +0.7379  gcdr +0.7415  outage +0.8906  onset +0.0211  steady +0.7895  delay   369.51  atk/none  0.960
+   r14t_usplit15_L30_b2ip               cdr +0.7779  gcdr +0.7811  outage +0.8967  onset +0.0211  steady +0.8324  delay   384.44  atk/none  0.992
+   r14t_usplit15_L30_fq                 cdr +0.0266  gcdr +0.0266  outage +0.0000  onset +0.0107  steady +0.0277  delay    61.43  atk/none  0.504
+   r14t_usplit15_L30_fqhost             cdr +0.0114  gcdr +0.0112  outage +0.0000  onset +0.0107  steady +0.0114  delay    37.07  atk/none  0.499
+   r14t_usplit15_L30_fsany              cdr +0.0007  gcdr +0.0005  outage +0.0017  onset +0.0211  steady -0.0008  delay    16.04  atk/none  0.038
+   r14t_usplit15_L30_fsanyfq            cdr +0.0000  gcdr -0.0000  outage +0.0000  onset +0.0107  steady -0.0008  delay     6.63  atk/none  0.037
+   r14t_usplit15_L30_hl05               cdr +0.0001  gcdr +0.0001  outage +0.0000  onset +0.0001  steady +0.0001  delay     9.37  atk/none  0.374
+   r14t_usplit15_L30_hl1                cdr +0.3065  gcdr +0.3080  outage +0.0378  onset +0.0023  steady +0.3283  delay   354.61  atk/none  0.680
+   r14t_usplit15_L30_none               cdr +0.7891  gcdr +0.7921  outage +0.8967  onset +0.0211  steady +0.8444  delay   386.40  atk/none  1.000
+   r14t_usplit15_L30_pablip             cdr +0.0052  gcdr +0.0023  outage +0.0022  onset +0.0211  steady +0.0040  delay    26.17  atk/none  0.147
+   r14t_usplit15_L30_thrpps             cdr +0.7891  gcdr +0.7921  outage +0.8967  onset +0.0211  steady +0.8444  delay   386.40  atk/none  1.000
+   r14t_usplit15_aggsig                 cdr +0.5165  gcdr +0.5339  outage +0.6208  onset +0.0211  steady +0.6833  delay   275.09  atk/none  0.981
+   r14t_usplit15_b2ip                   cdr +0.5245  gcdr +0.5451  outage +0.6125  onset +0.0211  steady +0.6938  delay   285.54  atk/none  0.992
+   r14t_usplit15_fq                     cdr +0.0462  gcdr +0.0493  outage +0.0000  onset +0.0107  steady +0.0580  delay    50.38  atk/none  0.583
+   r14t_usplit15_fqhost                 cdr +0.0126  gcdr +0.0130  outage +0.0000  onset +0.0107  steady +0.0133  delay    31.35  atk/none  0.559
+   r14t_usplit15_fsany                  cdr +0.0024  gcdr +0.0021  outage +0.0063  onset +0.0211  steady -0.0039  delay    47.48  atk/none  0.187
+   r14t_usplit15_fsanyfq                cdr +0.0000  gcdr -0.0000  outage +0.0000  onset +0.0107  steady -0.0036  delay    12.18  atk/none  0.182
+   r14t_usplit15_hl05                   cdr +0.0007  gcdr +0.0007  outage +0.0000  onset +0.0001  steady +0.0010  delay     7.26  atk/none  0.399
+   r14t_usplit15_hl1                    cdr +0.1716  gcdr +0.1864  outage +0.0021  onset +0.0023  steady +0.2282  delay   220.41  atk/none  0.673
+   r14t_usplit15_none                   cdr +0.5326  gcdr +0.5538  outage +0.6125  onset +0.0211  steady +0.7045  delay   286.41  atk/none  1.000
+   r14t_usplit15_pablip                 cdr +0.0095  gcdr +0.0071  outage +0.0083  onset +0.0211  steady +0.0054  delay    83.05  atk/none  0.351
+   r14t_usplit15_thrpps                 cdr +0.5326  gcdr +0.5538  outage +0.6125  onset +0.0211  steady +0.7045  delay   286.41  atk/none  1.000
+   r14t_vbase_L30_none                  cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.59  atk/none    n/a
+   r14t_vbase_none                      cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.60  atk/none    n/a
+   r14t_vdist_L30_aggsig                cdr +0.0276  gcdr +0.0264  outage +0.0028  onset +0.1711  steady +0.0172  delay    32.97  atk/none  0.455
+   r14t_vdist_L30_b2ip                  cdr +0.0393  gcdr +0.0393  outage +0.0483  onset +0.3762  steady +0.0150  delay    41.59  atk/none  0.093
+   r14t_vdist_L30_fq                    cdr +0.1300  gcdr +0.1307  outage +0.0000  onset +0.0535  steady +0.1355  delay    68.37  atk/none  0.627
+   r14t_vdist_L30_fqhost                cdr +0.0912  gcdr +0.0924  outage +0.0000  onset +0.0382  steady +0.0949  delay    58.12  atk/none  0.603
+   r14t_vdist_L30_fsany                 cdr +0.0021  gcdr +0.0021  outage +0.0006  onset +0.0363  steady -0.0005  delay    13.73  atk/none  0.032
+   r14t_vdist_L30_fsanyfq               cdr +0.0001  gcdr +0.0001  outage +0.0000  onset +0.0035  steady -0.0001  delay     6.10  atk/none  0.028
+   r14t_vdist_L30_hl05                  cdr +0.2270  gcdr +0.2270  outage +0.0000  onset +0.0745  steady +0.2379  delay   355.06  atk/none  0.685
+   r14t_vdist_L30_hl1                   cdr +0.4962  gcdr +0.4962  outage +0.5806  onset +0.2190  steady +0.5161  delay   390.96  atk/none  0.867
+   r14t_vdist_L30_none                  cdr +0.6954  gcdr +0.6954  outage +0.9550  onset +0.3762  steady +0.7184  delay   417.46  atk/none  1.000
+   r14t_vdist_L30_pablip                cdr +0.0598  gcdr +0.0594  outage +0.0067  onset +0.2700  steady +0.0446  delay    33.35  atk/none  0.069
+   r14t_vdist_L30_thrpps                cdr +0.6954  gcdr +0.6954  outage +0.9550  onset +0.3762  steady +0.7184  delay   417.46  atk/none  1.000
+   r14t_vdist_aggsig                    cdr +0.0312  gcdr +0.0301  outage +0.0104  onset +0.1711  steady -0.0155  delay   105.78  atk/none  0.520
+   r14t_vdist_b2ip                      cdr +0.1455  gcdr +0.1455  outage +0.1812  onset +0.3762  steady +0.0689  delay   143.35  atk/none  0.367
+   r14t_vdist_fq                        cdr +0.1167  gcdr +0.1172  outage +0.0000  onset +0.0535  steady +0.1375  delay    67.27  atk/none  0.638
+   r14t_vdist_fqhost                    cdr +0.0850  gcdr +0.0861  outage +0.0000  onset +0.0382  steady +0.1004  delay    54.58  atk/none  0.616
+   r14t_vdist_fsany                     cdr +0.0077  gcdr +0.0077  outage +0.0021  onset +0.0363  steady -0.0022  delay    38.89  atk/none  0.125
+   r14t_vdist_fsanyfq                   cdr +0.0005  gcdr +0.0005  outage +0.0000  onset +0.0035  steady -0.0005  delay    10.28  atk/none  0.112
+   r14t_vdist_hl05                      cdr +0.2016  gcdr +0.2016  outage +0.0000  onset +0.0745  steady +0.2435  delay   281.74  atk/none  0.678
+   r14t_vdist_hl1                       cdr +0.4438  gcdr +0.4438  outage +0.4688  onset +0.2190  steady +0.5181  delay   340.30  atk/none  0.862
+   r14t_vdist_none                      cdr +0.6336  gcdr +0.6336  outage +0.8313  onset +0.3762  steady +0.7188  delay   377.15  atk/none  1.000
+   r14t_vdist_pablip                    cdr +0.0850  gcdr +0.0846  outage +0.0250  onset +0.2700  steady +0.0234  delay   112.47  atk/none  0.275
+   r14t_vdist_thrpps                    cdr +0.6336  gcdr +0.6336  outage +0.8313  onset +0.3762  steady +0.7188  delay   377.15  atk/none  1.000
+   r14t_vdistz_L30_aggsig               cdr +0.1206  gcdr +0.1152  outage +0.0011  onset +0.1596  steady +0.1178  delay    14.04  atk/none  0.501
+   r14t_vdistz_L30_b2ip                 cdr +0.0456  gcdr +0.0456  outage +0.0578  onset +0.4247  steady +0.0182  delay    18.74  atk/none  0.086
+   r14t_vdistz_L30_fq                   cdr +0.1300  gcdr +0.1308  outage +0.0000  onset +0.0476  steady +0.1359  delay    48.39  atk/none  0.619
+   r14t_vdistz_L30_fqhost               cdr +0.0917  gcdr +0.0930  outage +0.0000  onset +0.0309  steady +0.0961  delay    42.52  atk/none  0.595
+   r14t_vdistz_L30_fsany                cdr +0.1373  gcdr +0.1311  outage +0.0011  onset +0.1392  steady +0.1371  delay     7.77  atk/none  0.024
+   r14t_vdistz_L30_fsanyfq              cdr +0.1323  gcdr +0.1261  outage +0.0000  onset +0.0682  steady +0.1370  delay     5.59  atk/none  0.030
+   r14t_vdistz_L30_hl05                 cdr +0.2290  gcdr +0.2290  outage +0.0000  onset +0.0762  steady +0.2400  delay   179.21  atk/none  0.677
+   r14t_vdistz_L30_hl1                  cdr +0.5020  gcdr +0.5020  outage +0.6572  onset +0.2326  steady +0.5213  delay   167.16  atk/none  0.859
+   r14t_vdistz_L30_none                 cdr +0.7149  gcdr +0.7148  outage +0.9650  onset +0.4255  steady +0.7358  delay   158.32  atk/none  1.000
+   r14t_vdistz_L30_pablip               cdr +0.0691  gcdr +0.0687  outage +0.0100  onset +0.3184  steady +0.0511  delay    18.34  atk/none  0.070
+   r14t_vdistz_L30_thrpps               cdr +0.0366  gcdr +0.0366  outage +0.0300  onset +0.3764  steady +0.0120  delay    19.39  atk/none  0.081
+   r14t_vdistz_aggsig                   cdr +0.1207  gcdr +0.1160  outage +0.0042  onset +0.1596  steady +0.1079  delay    34.57  atk/none  0.541
+   r14t_vdistz_b2ip                     cdr +0.1689  gcdr +0.1689  outage +0.2167  onset +0.4247  steady +0.0839  delay    57.69  atk/none  0.339
+   r14t_vdistz_fq                       cdr +0.1159  gcdr +0.1165  outage +0.0000  onset +0.0476  steady +0.1385  delay    44.13  atk/none  0.625
+   r14t_vdistz_fqhost                   cdr +0.0841  gcdr +0.0852  outage +0.0000  onset +0.0309  steady +0.1016  delay    39.02  atk/none  0.603
+   r14t_vdistz_fsany                    cdr +0.1354  gcdr +0.1299  outage +0.0042  onset +0.1392  steady +0.1340  delay    16.41  atk/none  0.096
+   r14t_vdistz_fsanyfq                  cdr +0.1172  gcdr +0.1117  outage +0.0000  onset +0.0682  steady +0.1334  delay     8.24  atk/none  0.119
+   r14t_vdistz_hl05                     cdr +0.2041  gcdr +0.2041  outage +0.0000  onset +0.0762  steady +0.2465  delay   151.07  atk/none  0.666
+   r14t_vdistz_hl1                      cdr +0.4514  gcdr +0.4514  outage +0.5583  onset +0.2326  steady +0.5238  delay   152.78  atk/none  0.851
+   r14t_vdistz_none                     cdr +0.6610  gcdr +0.6610  outage +0.8688  onset +0.4255  steady +0.7392  delay   149.63  atk/none  1.000
+   r14t_vdistz_pablip                   cdr +0.1194  gcdr +0.1190  outage +0.0375  onset +0.3184  steady +0.0533  delay    56.20  atk/none  0.276
+   r14t_vdistz_thrpps                   cdr +0.1355  gcdr +0.1355  outage +0.1125  onset +0.3764  steady +0.0553  delay    60.11  atk/none  0.317
+   r14t_voog40_L30_aggsig               cdr +0.5464  gcdr +0.5505  outage +0.7239  onset +0.0134  steady +0.5848  delay   352.92  atk/none  1.041
+   r14t_voog40_L30_b2ip                 cdr +0.4797  gcdr +0.4796  outage +0.5711  onset +0.0134  steady +0.5132  delay   374.72  atk/none  1.000
+   r14t_voog40_L30_fq                   cdr +0.3197  gcdr +0.3224  outage +0.0006  onset +0.0116  steady +0.3419  delay    96.99  atk/none  0.870
+   r14t_voog40_L30_fqhost               cdr +0.1213  gcdr +0.1231  outage +0.0000  onset +0.0096  steady +0.1293  delay    57.78  atk/none  0.717
+   r14t_voog40_L30_fsany                cdr +0.0047  gcdr +0.0047  outage +0.0011  onset +0.0134  steady +0.0041  delay    17.76  atk/none  0.053
+   r14t_voog40_L30_fsanyfq              cdr +0.0015  gcdr +0.0015  outage +0.0000  onset +0.0096  steady +0.0009  delay     6.96  atk/none  0.046
+   r14t_voog40_L30_hl05                 cdr +0.2873  gcdr +0.2873  outage +0.0000  onset +0.0044  steady +0.3077  delay   350.64  atk/none  0.845
+   r14t_voog40_L30_hl1                  cdr +0.4521  gcdr +0.4521  outage +0.3856  onset +0.0121  steady +0.4838  delay   371.31  atk/none  0.978
+   r14t_voog40_L30_none                 cdr +0.4795  gcdr +0.4795  outage +0.5689  onset +0.0134  steady +0.5131  delay   374.71  atk/none  1.000
+   r14t_voog40_L30_pablip               cdr +0.3599  gcdr +0.3596  outage +0.0561  onset +0.0134  steady +0.3849  delay   364.09  atk/none  0.903
+   r14t_voog40_L30_thrpps               cdr +0.4795  gcdr +0.4795  outage +0.5689  onset +0.0134  steady +0.5131  delay   374.71  atk/none  1.000
+   r14t_voog40_aggsig                   cdr +0.4214  gcdr +0.4244  outage +0.5292  onset +0.0134  steady +0.5567  delay   262.16  atk/none  1.041
+   r14t_voog40_b2ip                     cdr +0.3694  gcdr +0.3694  outage +0.4000  onset +0.0134  steady +0.4874  delay   277.61  atk/none  1.000
+   r14t_voog40_fq                       cdr +0.2499  gcdr +0.2519  outage +0.0021  onset +0.0116  steady +0.3289  delay    78.22  atk/none  0.880
+   r14t_voog40_fqhost                   cdr +0.0983  gcdr +0.0997  outage +0.0000  onset +0.0096  steady +0.1277  delay    46.92  atk/none  0.736
+   r14t_voog40_fsany                    cdr +0.0174  gcdr +0.0174  outage +0.0042  onset +0.0134  steady +0.0187  delay    54.01  atk/none  0.241
+   r14t_voog40_fsanyfq                  cdr +0.0055  gcdr +0.0056  outage +0.0000  onset +0.0096  steady +0.0042  delay    13.51  atk/none  0.212
+   r14t_voog40_hl05                     cdr +0.2227  gcdr +0.2227  outage +0.0000  onset +0.0044  steady +0.2951  delay   245.72  atk/none  0.847
+   r14t_voog40_hl1                      cdr +0.3476  gcdr +0.3477  outage +0.2646  onset +0.0121  steady +0.4589  delay   273.45  atk/none  0.978
+   r14t_voog40_none                     cdr +0.3694  gcdr +0.3694  outage +0.4000  onset +0.0134  steady +0.4874  delay   277.61  atk/none  1.000
+   r14t_voog40_pablip                   cdr +0.3004  gcdr +0.3002  outage +0.0625  onset +0.0134  steady +0.3955  delay   271.80  atk/none  0.931
+   r14t_voog40_thrpps                   cdr +0.3694  gcdr +0.3694  outage +0.4000  onset +0.0134  steady +0.4874  delay   277.61  atk/none  1.000
+   r14t_vsplit15_L30_aggsig             cdr +0.5226  gcdr +0.5260  outage +0.6389  onset +0.0166  steady +0.5591  delay   354.90  atk/none  1.021
+   r14t_vsplit15_L30_b2ip               cdr +0.4465  gcdr +0.4465  outage +0.3928  onset +0.0166  steady +0.4775  delay   371.27  atk/none  0.971
+   r14t_vsplit15_L30_fq                 cdr +0.0877  gcdr +0.0882  outage +0.0000  onset +0.0092  steady +0.0934  delay    62.17  atk/none  0.681
+   r14t_vsplit15_L30_fqhost             cdr +0.0107  gcdr +0.0107  outage +0.0000  onset +0.0089  steady +0.0108  delay    38.64  atk/none  0.630
+   r14t_vsplit15_L30_fsany              cdr +0.0048  gcdr +0.0048  outage +0.0011  onset +0.0166  steady +0.0040  delay    17.22  atk/none  0.051
+   r14t_vsplit15_L30_fsanyfq            cdr +0.0001  gcdr +0.0001  outage +0.0000  onset +0.0089  steady -0.0005  delay     6.80  atk/none  0.050
+   r14t_vsplit15_L30_hl05               cdr +0.0001  gcdr +0.0001  outage +0.0000  onset +0.0001  steady +0.0001  delay     7.42  atk/none  0.456
+   r14t_vsplit15_L30_hl1                cdr +0.1665  gcdr +0.1665  outage +0.0000  onset +0.0013  steady +0.1784  delay   331.37  atk/none  0.743
+   r14t_vsplit15_L30_none               cdr +0.4831  gcdr +0.4831  outage +0.5800  onset +0.0166  steady +0.5168  delay   375.13  atk/none  1.000
+   r14t_vsplit15_L30_pablip             cdr +0.0517  gcdr +0.0513  outage +0.0017  onset +0.0166  steady +0.0543  delay    25.12  atk/none  0.180
+   r14t_vsplit15_L30_thrpps             cdr +0.4831  gcdr +0.4831  outage +0.5800  onset +0.0166  steady +0.5168  delay   375.13  atk/none  1.000
+   r14t_vsplit15_aggsig                 cdr +0.4125  gcdr +0.4152  outage +0.4896  onset +0.0166  steady +0.5440  delay   262.83  atk/none  1.030
+   r14t_vsplit15_b2ip                   cdr +0.3585  gcdr +0.3586  outage +0.3333  onset +0.0166  steady +0.4718  delay   276.75  atk/none  0.986
+   r14t_vsplit15_fq                     cdr +0.0874  gcdr +0.0879  outage +0.0000  onset +0.0092  steady +0.1134  delay    54.34  atk/none  0.715
+   r14t_vsplit15_fqhost                 cdr +0.0129  gcdr +0.0129  outage +0.0000  onset +0.0089  steady +0.0142  delay    32.86  atk/none  0.651
+   r14t_vsplit15_fsany                  cdr +0.0181  gcdr +0.0181  outage +0.0042  onset +0.0166  steady +0.0185  delay    51.99  atk/none  0.234
+   r14t_vsplit15_fsanyfq                cdr +0.0003  gcdr +0.0003  outage +0.0000  onset +0.0089  steady -0.0025  delay    12.91  atk/none  0.230
+   r14t_vsplit15_hl05                   cdr +0.0011  gcdr +0.0011  outage +0.0000  onset +0.0001  steady +0.0014  delay     7.20  atk/none  0.456
+   r14t_vsplit15_hl1                    cdr +0.1276  gcdr +0.1276  outage +0.0000  onset +0.0013  steady +0.1694  delay   207.83  atk/none  0.734
+   r14t_vsplit15_none                   cdr +0.3731  gcdr +0.3731  outage +0.4000  onset +0.0166  steady +0.4912  delay   278.25  atk/none  1.000
+   r14t_vsplit15_pablip                 cdr +0.0553  gcdr +0.0550  outage +0.0063  onset +0.0166  steady +0.0681  delay    81.01  atk/none  0.404
+   r14t_vsplit15_thrpps                 cdr +0.3731  gcdr +0.3731  outage +0.4000  onset +0.0166  steady +0.4912  delay   278.25  atk/none  1.000

@@ -1,0 +1,31 @@
+# POST HOC (not pre-registered): TOST equivalence of round 7 vs round 6 on the R7-5 comparisons
+# R7-5 compared round-7 cells (seeds 1401-1430) with the same design on round 6 (seeds 1301-1330) using Welch tests on two columns, across DIFFERENT seed blocks (unpaired); this TOST is therefore Welch-based too.
+# Margin: +-0.02 on CDR (attack-window legit throughput relative to the attacker-free reference of the SAME block: r7_base_none / r7_flash_none, r6_base / r6_flash_none). Two one-sided Welch t-tests, alpha 0.05;
+# equivalent iff both one-sided p < alpha (equivalently the 90% Welch CI of the CDR difference lies inside the margin).
+# Only the legit-throughput comparison is expressed in CDR; the aw_attack_mbps comparison of R7-5 has no CDR margin and is not tested.
+# Zero-variance pairs (attacker-free flash x none vs its own reference) are omitted as in R7-5.
+# cell7 vs cell6 | CDR7 (n) | CDR6 (n) | diff | 90% CI | p_lower | p_upper | p_TOST | equivalent
+r7_evade_none vs r6_evade_none | 0.3314 (30) | 0.3288 (30) | +0.0026 | [-0.0293, +0.0344] | 0.12 | 0.182 | 0.182 | no
+r7_evade_fq vs r6_evade_fq | 0.0054 (30) | 0.0053 (30) | +0.0001 | [-0.0012, +0.0015] | 1.53e-32 | 3.08e-32 | 3.08e-32 | yes
+r7_evade_aggrl vs r6_evade_aggrl | 0.2748 (30) | 0.2578 (30) | +0.0169 | [-0.0206, +0.0544] | 0.0526 | 0.446 | 0.446 | no
+r7_evade_b2ip vs r6_evade_mladv_ip_l1 | 0.0164 (30) | 0.0131 (30) | +0.0033 | [-0.0056, +0.0122] | 2.84e-05 | 0.00141 | 0.00141 | yes
+r7_evade_pablip vs r6_evade_twolevel_ip_l1 | 0.0122 (30) | 0.0111 (30) | +0.0011 | [-0.0054, +0.0076] | 5.73e-07 | 4.4e-06 | 4.4e-06 | yes
+r7_evade_pablport vs r6_evade_twolevel_l1 | 0.0437 (30) | 0.0295 (30) | +0.0143 | [-0.0019, +0.0304] | 0.000433 | 0.276 | 0.276 | no
+r7_split15_none vs r6_split15_none | 0.3169 (30) | 0.3188 (30) | -0.0019 | [-0.0283, +0.0245] | 0.128 | 0.0856 | 0.128 | no
+r7_split15_fq vs r6_split15_fq | 0.1699 (30) | 0.1387 (30) | +0.0312 | [-0.0095, +0.0719] | 0.02 | 0.676 | 0.676 | no
+r7_split15_aggrl vs r6_split15_aggrl | 0.2652 (30) | 0.2482 (30) | +0.0170 | [-0.0185, +0.0524] | 0.0432 | 0.443 | 0.443 | no
+r7_split15_b2ip vs r6_split15_mladv_ip_l1 | 0.2967 (30) | 0.2970 (30) | -0.0003 | [-0.0269, +0.0263] | 0.11 | 0.103 | 0.11 | no
+r7_split15_pablip vs r6_split15_twolevel_ip_l1 | 0.0158 (30) | 0.0209 (30) | -0.0051 | [-0.0162, +0.0060] | 0.0146 | 0.000193 | 0.0146 | yes
+r7_split15_pablport vs r6_split15_twolevel_l1 | 0.0158 (30) | 0.0209 (30) | -0.0051 | [-0.0162, +0.0060] | 0.0146 | 0.000193 | 0.0146 | yes
+r7_flash_fq vs r6_flash_fq | 0.0216 (30) | 0.0191 (30) | +0.0025 | [-0.0029, +0.0080] | 2.06e-09 | 7.42e-07 | 7.42e-07 | yes
+r7_flash_aggrl vs r6_flash_aggrl | 0.0979 (30) | 0.0926 (30) | +0.0053 | [-0.0059, +0.0164] | 0.000192 | 0.0157 | 0.0157 | yes
+r7_flash_pablport vs r6_flash_twolevel_l1 | 0.0000 (30) | -0.0000 (30) | +0.0000 | [-0.0000, +0.0000] | 2.18e-69 | 2.29e-69 | 2.29e-69 | yes
+r7_finplain_none vs r6_finplain_none | 0.4377 (30) | 0.4399 (30) | -0.0023 | [-0.0154, +0.0109] | 0.0141 | 0.00321 | 0.0141 | yes
+r7_finplain_fq vs r6_finplain_fq | 0.2313 (30) | 0.2329 (30) | -0.0017 | [-0.0094, +0.0060] | 0.000104 | 8.77e-06 | 0.000104 | yes
+r7_finplain_aggrl vs r6_finplain_aggrl | 0.4175 (30) | 0.4145 (30) | +0.0029 | [-0.0102, +0.0161] | 0.00258 | 0.0173 | 0.0173 | yes
+r7_finplain_pablport vs r6_finplain_twolevel_l1 | 0.3312 (30) | 0.3353 (30) | -0.0041 | [-0.0374, +0.0293] | 0.214 | 0.116 | 0.214 | no
+r7_finevade_none vs r6_finevade_none | 0.4692 (30) | 0.4737 (30) | -0.0046 | [-0.0210, +0.0119] | 0.0607 | 0.00768 | 0.0607 | no
+r7_finevade_fq vs r6_finevade_fq | 0.4397 (30) | 0.4428 (30) | -0.0031 | [-0.0141, +0.0078] | 0.00628 | 0.000418 | 0.00628 | yes
+r7_finevade_aggrl vs r6_finevade_aggrl | 0.4524 (30) | 0.4525 (30) | -0.0001 | [-0.0143, +0.0141] | 0.0112 | 0.0108 | 0.0112 | yes
+r7_finevade_pablport vs r6_finevade_twolevel_l1 | 0.2680 (30) | 0.2790 (30) | -0.0110 | [-0.0452, +0.0232] | 0.33 | 0.0676 | 0.33 | no
+# tested 23 (omitted 1 zero-variance); equivalent within +-0.02: 13/23

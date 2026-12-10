@@ -1,0 +1,473 @@
+== round 15: 210 cells present, 210 of 210 complete (30 seeds)
+   Holm p-values: one-sided as registered (ni: H0 delta >= +0.02; sup: H0 delta >= -0.02; gt0: H0 delta <= 0; gt02: H0 delta <= +0.02); classifications in any direction use the two-sided p of delta = 0 (mode two)
+== W_s^0.02: best = lowest-mean CDR over the group's designs minus none; member iff upper 95% CI bound of (D - best) <= +0.02
+   udistz 8 s     fqhost-best(pablip) +0.0461 [+0.0408, +0.0515] p[ni]=1 n=30 -> beaten
+   udistz 8 s     thrpps-best(pablip) +0.0037 [+0.0005, +0.0068] p[ni]=6.25e-12 n=30 -> equal
+   udistz 8 s     b2ip-best(pablip) +0.0153 [+0.0119, +0.0186] p[ni]=0.00366 n=30 -> equal
+   udistz 8 s     fsanyfq-best(pablip) +0.0916 [+0.0876, +0.0956] p[ni]=1 n=30 -> beaten
+W_s^0.02 [udistz 8 s] best = pablip; W_s^0.02 = {pablip (0.0217), thrpps (0.0254), b2ip (0.0370)}
+   udistz 30 s    fqhost-best(thrpps) +0.0466 [+0.0419, +0.0513] p[ni]=1 n=30 -> beaten
+   udistz 30 s    pablip-best(thrpps) +0.0015 [+0.0007, +0.0022] p[ni]=2.87e-30 n=30 -> equal
+   udistz 30 s    b2ip-best(thrpps) +0.0031 [+0.0025, +0.0038] p[ni]=7.91e-31 n=30 -> equal
+   udistz 30 s    fsanyfq-best(thrpps) +0.1179 [+0.1146, +0.1213] p[ni]=1 n=30 -> beaten
+W_s^0.02 [udistz 30 s] best = thrpps; W_s^0.02 = {thrpps (0.0069), pablip (0.0083), b2ip (0.0100)}
+   udistz 120 s   fqhost-best(thrpps) +0.0494 [+0.0446, +0.0543] p[ni]=1 n=30 -> beaten
+   udistz 120 s   pablip-best(thrpps) +0.0028 [+0.0026, +0.0030] p[ni]=4.93e-44 n=30 -> equal
+   udistz 120 s   b2ip-best(thrpps) +0.0008 [+0.0006, +0.0009] p[ni]=3.38e-50 n=30 -> equal
+   udistz 120 s   fsanyfq-best(thrpps) +0.1272 [+0.1241, +0.1303] p[ni]=1 n=30 -> beaten
+W_s^0.02 [udistz 120 s] best = thrpps; W_s^0.02 = {thrpps (0.0017), b2ip (0.0025), pablip (0.0045)}
+   vdistz 8 s     pablip-best(fqhost) +0.0369 [+0.0290, +0.0447] p[ni]=1 n=30 -> beaten
+   vdistz 8 s     thrpps-best(fqhost) +0.0556 [+0.0480, +0.0633] p[ni]=1 n=30 -> beaten
+   vdistz 8 s     b2ip-best(fqhost) +0.0928 [+0.0859, +0.0998] p[ni]=1 n=30 -> beaten
+   vdistz 8 s     fsanyfq-best(fqhost) +0.0341 [+0.0262, +0.0421] p[ni]=0.999 n=30 -> beaten
+W_s^0.02 [vdistz 8 s] best = fqhost; W_s^0.02 = {fqhost (0.0833)}
+   vdistz 30 s    fqhost-best(thrpps) +0.0601 [+0.0556, +0.0646] p[ni]=1 n=30 -> beaten
+   vdistz 30 s    pablip-best(thrpps) +0.0308 [+0.0272, +0.0344] p[ni]=1 n=30 -> beaten
+   vdistz 30 s    b2ip-best(thrpps) +0.0100 [+0.0086, +0.0114] p[ni]=4.88e-15 n=30 -> equal
+   vdistz 30 s    fsanyfq-best(thrpps) +0.0907 [+0.0871, +0.0943] p[ni]=1 n=30 -> beaten
+W_s^0.02 [vdistz 30 s] best = thrpps; W_s^0.02 = {thrpps (0.0374), b2ip (0.0474)}
+   vdistz 120 s   fqhost-best(thrpps) +0.0921 [+0.0874, +0.0968] p[ni]=1 n=30 -> beaten
+   vdistz 120 s   pablip-best(thrpps) +0.0476 [+0.0458, +0.0493] p[ni]=1 n=30 -> beaten
+   vdistz 120 s   b2ip-best(thrpps) +0.0025 [+0.0021, +0.0029] p[ni]=1.21e-38 n=30 -> equal
+   vdistz 120 s   fsanyfq-best(thrpps) +0.1229 [+0.1196, +0.1262] p[ni]=1 n=30 -> beaten
+W_s^0.02 [vdistz 120 s] best = thrpps; W_s^0.02 = {thrpps (0.0093), b2ip (0.0118)}
+   uood7 8 s      fqhost-best(fsanyfq) +0.2606 [+0.2529, +0.2683] p[ni]=1 n=30 -> beaten
+   uood7 8 s      hl05-best(fsanyfq) +0.5329 [+0.5256, +0.5401] p[ni]=1 n=30 -> beaten
+   uood7 8 s      fsany-best(fsanyfq) +0.0019 [+0.0015, +0.0024] p[ni]=3.46e-35 n=30 -> equal
+   uood7 8 s      pablip-best(fsanyfq) +0.5334 [+0.5256, +0.5412] p[ni]=1 n=30 -> beaten
+   uood7 8 s      portacl-best(fsanyfq) +0.0576 [+0.0486, +0.0665] p[ni]=1 n=30 -> beaten
+   uood7 8 s      portaclfq-best(fsanyfq) +0.0753 [+0.0647, +0.0859] p[ni]=1 n=30 -> beaten
+W_s^0.02 [uood7 8 s] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0011), fsany (0.0030)}
+   ub500 8 s      fqhost-best(fsany) +0.5680 [+0.5616, +0.5745] p[ni]=1 n=30 -> beaten
+   ub500 8 s      hl05-best(fsany) +0.5180 [+0.5112, +0.5248] p[ni]=1 n=30 -> beaten
+   ub500 8 s      fsanyfq-best(fsany) +0.0015 [+0.0010, +0.0019] p[ni]=5.32e-37 n=30 -> equal
+   ub500 8 s      pablip-best(fsany) +0.5158 [+0.5089, +0.5227] p[ni]=1 n=30 -> beaten
+   ub500 8 s      portacl-best(fsany) +0.0488 [+0.0408, +0.0567] p[ni]=1 n=30 -> beaten
+   ub500 8 s      portaclfq-best(fsany) +0.0800 [+0.0686, +0.0915] p[ni]=1 n=30 -> beaten
+W_s^0.02 [ub500 8 s] best = fsany; W_s^0.02 = {fsany (0.0018), fsanyfq (0.0033)}
+   ub1000 8 s     fqhost-best(fsany) +0.6099 [+0.6038, +0.6161] p[ni]=1 n=30 -> beaten
+   ub1000 8 s     hl05-best(fsany) +0.5006 [+0.4938, +0.5074] p[ni]=1 n=30 -> beaten
+   ub1000 8 s     fsanyfq-best(fsany) +0.0016 [+0.0012, +0.0019] p[ni]=1.91e-40 n=30 -> equal
+   ub1000 8 s     pablip-best(fsany) +0.5019 [+0.4950, +0.5088] p[ni]=1 n=30 -> beaten
+   ub1000 8 s     portacl-best(fsany) +0.0428 [+0.0357, +0.0498] p[ni]=1 n=30 -> beaten
+   ub1000 8 s     portaclfq-best(fsany) +0.0709 [+0.0600, +0.0818] p[ni]=1 n=30 -> beaten
+W_s^0.02 [ub1000 8 s] best = fsany; W_s^0.02 = {fsany (0.0007), fsanyfq (0.0023)}
+   uo2 8 s        fqhost-best(fsanyfq) +0.0663 [+0.0611, +0.0714] p[ni]=1 n=30 -> beaten
+   uo2 8 s        hl05-best(fsanyfq) +0.3250 [+0.3152, +0.3348] p[ni]=1 n=30 -> beaten
+   uo2 8 s        fsany-best(fsanyfq) +0.0048 [+0.0041, +0.0056] p[ni]=3.88e-28 n=30 -> equal
+   uo2 8 s        pablip-best(fsanyfq) +0.0273 [+0.0239, +0.0307] p[ni]=1 n=30 -> beaten
+   uo2 8 s        portacl-best(fsanyfq) +0.8748 [+0.8705, +0.8791] p[ni]=1 n=30 -> beaten
+   uo2 8 s        portaclfq-best(fsanyfq) +0.0663 [+0.0611, +0.0714] p[ni]=1 n=30 -> beaten
+W_s^0.02 [uo2 8 s] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0000), fsany (0.0049)}
+   uo2m 8 s       fqhost-best(fsanyfq) +0.1560 [+0.1485, +0.1634] p[ni]=1 n=30 -> beaten
+   uo2m 8 s       hl05-best(fsanyfq) +0.5203 [+0.5123, +0.5283] p[ni]=1 n=30 -> beaten
+   uo2m 8 s       fsany-best(fsanyfq) +0.0026 [+0.0011, +0.0041] p[ni]=7.91e-21 n=30 -> equal
+   uo2m 8 s       pablip-best(fsanyfq) +0.5794 [+0.5718, +0.5870] p[ni]=1 n=30 -> beaten
+   uo2m 8 s       portacl-best(fsanyfq) +0.3944 [+0.3838, +0.4051] p[ni]=1 n=30 -> beaten
+   uo2m 8 s       portaclfq-best(fsanyfq) +0.0580 [+0.0533, +0.0626] p[ni]=1 n=30 -> beaten
+W_s^0.02 [uo2m 8 s] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0001), fsany (0.0027)}
+   udist 8 s      fqhost-best(fsanyfq) +0.0660 [+0.0610, +0.0710] p[ni]=1 n=30 -> beaten
+   udist 8 s      portacl-best(fsanyfq) +0.7999 [+0.7931, +0.8067] p[ni]=1 n=30 -> beaten
+   udist 8 s      portaclfq-best(fsanyfq) +0.0660 [+0.0610, +0.0710] p[ni]=1 n=30 -> beaten
+W_s^0.02 [udist 8 s] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0000)}
+   udistz 8 s     fsanyfq-best(fqhost) +0.0455 [+0.0391, +0.0518] p[ni]=1 n=30 -> beaten
+   udistz 8 s     portacl-best(fqhost) +0.7673 [+0.7598, +0.7748] p[ni]=1 n=30 -> beaten
+   udistz 8 s     portaclfq-best(fqhost) +0.0000 [+0.0000, +0.0000] p[ni]=0 n=30 -> equal
+W_s^0.02 [udistz 8 s] best = fqhost; W_s^0.02 = {fqhost (0.0679), portaclfq (0.0679)}
+   uoog40 8 s     fqhost-best(fsanyfq) +0.0743 [+0.0684, +0.0801] p[ni]=1 n=30 -> beaten
+   uoog40 8 s     portacl-best(fsanyfq) +0.0568 [+0.0462, +0.0673] p[ni]=1 n=30 -> beaten
+   uoog40 8 s     portaclfq-best(fsanyfq) +0.0107 [+0.0081, +0.0132] p[ni]=1.64e-08 n=30 -> equal
+W_s^0.02 [uoog40 8 s] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0003), portaclfq (0.0110)}
+   usplit15 8 s   fqhost-best(fsanyfq) +0.0122 [+0.0103, +0.0140] p[ni]=1e-09 n=30 -> equal
+   usplit15 8 s   portacl-best(fsanyfq) +0.0637 [+0.0465, +0.0808] p[ni]=1 n=30 -> beaten
+   usplit15 8 s   portaclfq-best(fsanyfq) +0.0041 [+0.0031, +0.0051] p[ni]=6.09e-25 n=30 -> equal
+W_s^0.02 [usplit15 8 s] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0000), portaclfq (0.0041), fqhost (0.0122)}
+   uevade 8 s     fqhost-best(fsanyfq) +0.0105 [+0.0088, +0.0123] p[ni]=3.41e-12 n=30 -> equal
+   uevade 8 s     portacl-best(fsanyfq) +0.0701 [+0.0459, +0.0943] p[ni]=1 n=30 -> beaten
+   uevade 8 s     portaclfq-best(fsanyfq) +0.0040 [+0.0033, +0.0047] p[ni]=1.83e-28 n=30 -> equal
+W_s^0.02 [uevade 8 s] best = fsanyfq; W_s^0.02 = {fsanyfq (0.0000), portaclfq (0.0040), fqhost (0.0105)}
+== R15-1 duration (distz): pablip-fqhost and thrpps-fqhost classified (two-sided), W_s^0.02 over {fqhost, pablip, thrpps, b2ip, fsanyfq}; outage/onset/steady reported
+   u distz 8 s   pablip-fqhost -0.0461 [-0.0515, -0.0408] p[two]=4.83e-17 n=30 -> beats
+   u distz 8 s   thrpps-fqhost -0.0425 [-0.0481, -0.0369] p[two]=1.34e-15 n=30 -> beats
+   u distz 8 s   fqhost  outage 0.0000  onset CDR +0.0369  steady CDR +0.0779  CDR +0.0679
+   u distz 8 s   pablip  outage 0.1000  onset CDR +0.3796  steady CDR -0.0961  CDR +0.0217
+   u distz 8 s   thrpps  outage 0.2167  onset CDR +0.4622  steady CDR -0.1186  CDR +0.0254
+   u distz 8 s   outage pablip-fqhost +0.1000 [+0.0800, +0.1200] p[two]=3.76e-11 n=30
+   u distz 30 s  pablip-fqhost -0.0451 [-0.0498, -0.0404] p[two]=2.71e-18 n=30 -> beats
+   u distz 30 s  thrpps-fqhost -0.0466 [-0.0513, -0.0419] p[two]=9.58e-19 n=30 -> beats
+   u distz 30 s  fqhost  outage 0.0000  onset CDR +0.0369  steady CDR +0.0546  CDR +0.0535
+   u distz 30 s  pablip  outage 0.0267  onset CDR +0.3796  steady CDR -0.0183  CDR +0.0083
+   u distz 30 s  thrpps  outage 0.0578  onset CDR +0.4622  steady CDR -0.0258  CDR +0.0069
+   u distz 30 s  outage pablip-fqhost +0.0267 [+0.0213, +0.0320] p[two]=3.76e-11 n=30
+   u distz 120 s pablip-fqhost -0.0467 [-0.0516, -0.0417] p[two]=3.57e-18 n=30 -> beats
+   u distz 120 s thrpps-fqhost -0.0494 [-0.0543, -0.0446] p[two]=6.11e-19 n=30 -> beats
+   u distz 120 s fqhost  outage 0.0000  onset CDR +0.0369  steady CDR +0.0514  CDR +0.0512
+   u distz 120 s pablip  outage 0.0067  onset CDR +0.3796  steady CDR -0.0019  CDR +0.0045
+   u distz 120 s thrpps  outage 0.0144  onset CDR +0.4622  steady CDR -0.0061  CDR +0.0017
+   u distz 120 s outage pablip-fqhost +0.0067 [+0.0053, +0.0080] p[two]=3.76e-11 n=30
+   v distz 8 s   pablip-fqhost +0.0369 [+0.0290, +0.0447] p[two]=1.52e-10 n=30 -> beaten
+   v distz 8 s   thrpps-fqhost +0.0556 [+0.0480, +0.0633] p[two]=4.3e-15 n=30 -> beaten
+   v distz 8 s   fqhost  outage 0.0000  onset CDR +0.0362  steady CDR +0.0990  CDR +0.0833
+   v distz 8 s   pablip  outage 0.0500  onset CDR +0.3309  steady CDR +0.0491  CDR +0.1201
+   v distz 8 s   thrpps  outage 0.1333  onset CDR +0.3955  steady CDR +0.0522  CDR +0.1389
+   v distz 8 s   outage pablip-fqhost +0.0500 [+0.0371, +0.0629] p[two]=8.99e-09 n=30
+   v distz 30 s  pablip-fqhost -0.0294 [-0.0347, -0.0240] p[two]=4.93e-12 n=30 -> beats
+   v distz 30 s  thrpps-fqhost -0.0601 [-0.0646, -0.0556] p[two]=3e-22 n=30 -> beats
+   v distz 30 s  fqhost  outage 0.0000  onset CDR +0.0362  steady CDR +0.1020  CDR +0.0975
+   v distz 30 s  pablip  outage 0.0133  onset CDR +0.3309  steady CDR +0.0490  CDR +0.0682
+   v distz 30 s  thrpps  outage 0.0356  onset CDR +0.3955  steady CDR +0.0113  CDR +0.0374
+   v distz 30 s  outage pablip-fqhost +0.0133 [+0.0099, +0.0168] p[two]=8.99e-09 n=30
+   v distz 120 s pablip-fqhost -0.0445 [-0.0498, -0.0392] p[two]=8.36e-17 n=30 -> beats
+   v distz 120 s thrpps-fqhost -0.0921 [-0.0968, -0.0874] p[two]=5.99e-27 n=30 -> beats
+   v distz 120 s fqhost  outage 0.0000  onset CDR +0.0362  steady CDR +0.1025  CDR +0.1014
+   v distz 120 s pablip  outage 0.0033  onset CDR +0.3309  steady CDR +0.0522  CDR +0.0569
+   v distz 120 s thrpps  outage 0.0089  onset CDR +0.3955  steady CDR +0.0027  CDR +0.0093
+   v distz 120 s outage pablip-fqhost +0.0033 [+0.0025, +0.0042] p[two]=8.99e-09 n=30
+   u: pablip in W_s^0.02 at 8/30/120 s: True/True/True  (best: pablip/thrpps/thrpps)
+   v: fqhost in W_s^0.02 at 8/30/120 s: True/False/False  (best: fqhost/thrpps/thrpps)
+R15-1 verdict: u (pablip): winner depends on attack duration = no; pablip wins without a duration condition = yes; v (fqhost): winner depends on attack duration = yes; fqhost wins without a duration condition = no
+== R15-2 crowds: (a) upper CI bound of the flash-cell CDR <= 0.02 for fsany and fsanyfq; (b) fsanyfq-fqhost non-inferior in all six attack-in-crowd cells; (c) legit packets dropped by mitigation reported
+   (a) c20u flash fsany    CDR +0.3935 [+0.3599, +0.4272] p[ni]=1 n=30 -> upper bound <= +0.02: no
+   (a) c20u flash fsanyfq  CDR +0.3970 [+0.3639, +0.4300] p[ni]=1 n=30 -> upper bound <= +0.02: no
+   (a) c20t flash fsany    CDR +0.0000 [+0.0000, +0.0000] p[ni]=0 n=30 -> upper bound <= +0.02: yes
+   (a) c20t flash fsanyfq  CDR +0.0048 [+0.0022, +0.0074] p[ni]=4.11e-13 n=30 -> upper bound <= +0.02: yes
+   (a) c80u flash fsany    CDR +0.4830 [+0.4698, +0.4962] p[ni]=1 n=30 -> upper bound <= +0.02: no
+   (a) c80u flash fsanyfq  CDR +0.4832 [+0.4701, +0.4963] p[ni]=1 n=30 -> upper bound <= +0.02: no
+   (b) c20u finplain fsanyfq-fqhost -0.0365 [-0.0613, -0.0118] p[ni]=3.09e-05 n=30 -> better; non-inferior: yes
+   (b) c20u finevade fsanyfq-fqhost -0.0308 [-0.0580, -0.0037] p[ni]=0.000319 n=30 -> better; non-inferior: yes
+   (b) c20t finplain fsanyfq-fqhost -0.0980 [-0.1128, -0.0832] p[ni]=1.91e-16 n=30 -> beats; non-inferior: yes
+   (b) c20t finevade fsanyfq-fqhost -0.1411 [-0.1536, -0.1287] p[ni]=3.62e-22 n=30 -> beats; non-inferior: yes
+   (b) c80u finplain fsanyfq-fqhost +0.0649 [+0.0470, +0.0828] p[ni]=1 n=30 -> beaten; non-inferior: no
+   (b) c80u finevade fsanyfq-fqhost +0.1061 [+0.0907, +0.1214] p[ni]=1 n=30 -> beaten; non-inferior: no
+   (c) c20u flash    legit packets dropped by the rule/mitigation per run (mean): fsany 42828.1, fsanyfq 42828.1, pablip 127.6
+   (c) c20u finplain legit packets dropped by the rule/mitigation per run (mean): fsany 33832.2, fsanyfq 33832.2, pablip 11785.5
+   (c) c20u finevade legit packets dropped by the rule/mitigation per run (mean): fsany 35403.4, fsanyfq 35403.4, pablip 9036.5
+   (c) c20t flash    legit packets dropped by the rule/mitigation per run (mean): fsany 55.7, fsanyfq 0.0, pablip 1354.3
+   (c) c20t finplain legit packets dropped by the rule/mitigation per run (mean): fsany 0.0, fsanyfq 0.0, pablip 3792.5
+   (c) c20t finevade legit packets dropped by the rule/mitigation per run (mean): fsany 0.0, fsanyfq 0.0, pablip 2585.5
+   (c) c80u flash    legit packets dropped by the rule/mitigation per run (mean): fsany 39963.8, fsanyfq 39963.8, pablip 0.0
+   (c) c80u finplain legit packets dropped by the rule/mitigation per run (mean): fsany 31624.0, fsanyfq 31624.0, pablip 0.0
+   (c) c80u finevade legit packets dropped by the rule/mitigation per run (mean): fsany 33085.4, fsanyfq 33085.4, pablip 0.0
+   (a) 2 of 6 flash cells with upper bound <= +0.02 (6 registered); (b) 4 of 6 non-inferior (6 registered)
+R15-2 verdict: (a) FLASH CROWDS ARE NOT SPARED IN ALL CASES (2/6 cells with upper bound <= +0.02); (b) THE STACK IS NOT SHOWN TO COST NOTHING OVER FQ-HOST IN CROWDS (4/6 non-inferior)
+== R15-3 trigger firing on users (1000 pps trigger, no attack): upper CI bound of fsany1k's CDR <= 0.02 in v base; fsanyfq1k, pablip1k and the u base control reported
+   v base fsany1k   CDR +0.5277 [+0.5171, +0.5383] p[ni]=1 n=30 -> upper bound <= +0.02: no   legit dropped by mitigation per run 20788.4
+   v base fsanyfq1k CDR +0.5277 [+0.5171, +0.5383] p[ni]=1 n=30 -> upper bound <= +0.02: no   legit dropped by mitigation per run 20788.4
+   v base pablip1k  CDR +0.0474 [+0.0437, +0.0511] p[ni]=1 n=30 -> upper bound <= +0.02: no   legit dropped by mitigation per run 3840.4
+   u base fsany1k   CDR +0.0000 [+0.0000, +0.0000] p[ni]=0 n=30 -> upper bound <= +0.02: yes   legit dropped by mitigation per run 0.0
+   u base fsanyfq1k CDR +0.0000 [+0.0000, +0.0000] p[ni]=0 n=30 -> upper bound <= +0.02: yes   legit dropped by mitigation per run 0.0
+   u base pablip1k  CDR +0.0062 [+0.0033, +0.0092] p[ni]=9.39e-11 n=30 -> upper bound <= +0.02: yes   legit dropped by mitigation per run 1506.5
+R15-3 verdict: A TRIGGER FIRING ON ALL-UDP USERS IS NOT SHOWN TO BE FREE (upper bound > +0.02)
+== R15-4 TCP settings (u distz 8 s): pablip-fqhost CDR classified (two-sided) per condition; outage(pablip) - outage(fqhost)
+   default      pablip-fqhost CDR -0.0461 [-0.0515, -0.0408] p[two]=4.83e-17 n=30 -> beats
+   default      outage pablip-fqhost +0.1000 [+0.0800, +0.1200] p[two]=3.76e-11 n=30
+   default      pablip  outage 0.1000  CDR +0.0217
+   default      fqhost  outage 0.0000  CDR +0.0679
+   rto02        pablip-fqhost CDR -0.0104 [-0.0233, +0.0026] p[two]=0.112 n=30 -> inconclusive
+   rto02        outage pablip-fqhost +0.0896 [+0.0715, +0.1076] p[gt0]=2.38e-11 n=30 -> CI above 0: yes
+   rto02        pablip  outage 0.0896  CDR +0.0496
+   rto02        fqhost  outage 0.0000  CDR +0.0600
+   buf250       pablip-fqhost CDR -0.0449 [-0.0503, -0.0394] p[two]=1.35e-16 n=30 -> beats
+   buf250       outage pablip-fqhost +0.1437 [+0.1233, +0.1642] p[two]=1.02e-14 n=30
+   buf250       pablip  outage 0.1437  CDR +0.0248
+   buf250       fqhost  outage 0.0000  CDR +0.0697
+   rto02buf250  pablip-fqhost CDR +0.0758 [+0.0643, +0.0874] p[two]=5.95e-14 n=30 -> beaten
+   rto02buf250  outage pablip-fqhost +0.0979 [+0.0847, +0.1112] p[two]=2.84e-15 n=30
+   rto02buf250  pablip  outage 0.0979  CDR +0.1128
+   rto02buf250  fqhost  outage 0.0000  CDR +0.0370
+R15-4 verdict: THE CLASSIFICATION CHANGES WITH THE CONDITION (default: beats, rto02: inconclusive, buf250: beats, rto02buf250: beaten); THE ONSET OUTAGE IS NOT AN ARTEFACT OF THE 1 s RTO (rto02 outage CI above 0)
+== R15-5 FQ buffer confound (distz 8 s): fqhost-pablip classified (two-sided) under default and fq1000; fqhost(fq1000) - fqhost(default) reported
+   u default  fqhost-pablip +0.0461 [+0.0408, +0.0515] p[two]=4.83e-17 n=30 -> beaten
+   u fq1000   fqhost-pablip +0.0461 [+0.0409, +0.0513] p[two]=2.43e-17 n=30 -> beaten
+   u fqhost(fq1000)-fqhost(default) CDR -0.0001 [-0.0005, +0.0004] p[two]=0.806 n=30
+   v default  fqhost-pablip -0.0369 [-0.0447, -0.0290] p[two]=1.52e-10 n=30 -> beats
+   v fq1000   fqhost-pablip -0.0368 [-0.0447, -0.0289] p[two]=1.91e-10 n=30 -> beats
+   v fqhost(fq1000)-fqhost(default) CDR +0.0001 [-0.0001, +0.0003] p[two]=0.382 n=30
+R15-5 verdict: FQ-HOST'S RESULTS DO NOT DEPEND ON ITS LARGER DEFAULT BUFFER (same classification under both, u and v)
+== R15-6 scale (group S): (a) fsanyfq in W_s^0.02 on >= 4 of 5 floods; (b) fqhost CDR at b1000 - at ood7 has a CI above +0.02 (b500 reported); (c) W_s^0.02 per flood
+   (a) uood7  fsanyfq in W_s^0.02: yes; (c) W_s^0.02 = {fsanyfq, fsany} (best fsanyfq)
+   (a) ub500  fsanyfq in W_s^0.02: yes; (c) W_s^0.02 = {fsany, fsanyfq} (best fsany)
+   (a) ub1000 fsanyfq in W_s^0.02: yes; (c) W_s^0.02 = {fsany, fsanyfq} (best fsany)
+   (a) uo2    fsanyfq in W_s^0.02: yes; (c) W_s^0.02 = {fsanyfq, fsany} (best fsanyfq)
+   (a) uo2m   fsanyfq in W_s^0.02: yes; (c) W_s^0.02 = {fsanyfq, fsany} (best fsanyfq)
+   (a) fsanyfq in W_s^0.02 on 5 of 5 floods (5 registered)
+   (b) fqhost CDR b500-ood7 +0.3081 [+0.3036, +0.3127] p[two]=1.79e-42 n=30 (reported)
+   (b) fqhost CDR b1000-ood7 +0.3489 [+0.3439, +0.3539] p[gt02]=2.16e-42 n=30 -> CI above +0.02: yes
+R15-6 verdict: (a) THE LAYERED STACK HOLDS AS THE BOT COUNT GROWS (5/5); (b) FQ-HOST'S PROTECTION FALLS WITH THE BOT-TO-USER RATIO
+== R15-7 port allow-list (P u S, 10 floods): portaclfq-fsanyfq non-inferior in >= 8; fsanyfq-portaclfq beats in >= 5; portacl alone reported with W_s^0.02
+   p:udist  portaclfq-fsanyfq +0.0660 [+0.0610, +0.0710] p[ni]=1 n=30 -> non-inferior no; fsanyfq-portaclfq -0.0660 [-0.0710, -0.0610] p[sup]=4.03e-18 n=30 -> beats
+   p:udistz portaclfq-fsanyfq -0.0455 [-0.0518, -0.0391] p[ni]=1.97e-19 n=30 -> non-inferior yes; fsanyfq-portaclfq +0.0455 [+0.0391, +0.0518] p[sup]=1 n=30 -> beaten
+   p:uoog40 portaclfq-fsanyfq +0.0107 [+0.0081, +0.0132] p[ni]=1.64e-08 n=30 -> non-inferior yes; fsanyfq-portaclfq -0.0107 [-0.0132, -0.0081] p[sup]=1 n=30 -> equal
+   p:usplit15 portaclfq-fsanyfq +0.0041 [+0.0031, +0.0051] p[ni]=6.09e-25 n=30 -> non-inferior yes; fsanyfq-portaclfq -0.0041 [-0.0051, -0.0031] p[sup]=1 n=30 -> equal
+   p:uevade portaclfq-fsanyfq +0.0040 [+0.0033, +0.0047] p[ni]=1.83e-28 n=30 -> non-inferior yes; fsanyfq-portaclfq -0.0040 [-0.0047, -0.0033] p[sup]=1 n=30 -> equal
+   s:uood7  portaclfq-fsanyfq +0.0753 [+0.0647, +0.0859] p[ni]=1 n=30 -> non-inferior no; fsanyfq-portaclfq -0.0753 [-0.0859, -0.0647] p[sup]=7.57e-12 n=30 -> beats
+   s:ub500  portaclfq-fsanyfq +0.0786 [+0.0671, +0.0900] p[ni]=1 n=30 -> non-inferior no; fsanyfq-portaclfq -0.0786 [-0.0900, -0.0671] p[sup]=1.26e-11 n=30 -> beats
+   s:ub1000 portaclfq-fsanyfq +0.0694 [+0.0584, +0.0803] p[ni]=1 n=30 -> non-inferior no; fsanyfq-portaclfq -0.0694 [-0.0803, -0.0584] p[sup]=2.03e-10 n=30 -> beats
+   s:uo2    portaclfq-fsanyfq +0.0663 [+0.0611, +0.0714] p[ni]=1 n=30 -> non-inferior no; fsanyfq-portaclfq -0.0663 [-0.0714, -0.0611] p[sup]=7.95e-18 n=30 -> beats
+   s:uo2m   portaclfq-fsanyfq +0.0580 [+0.0533, +0.0626] p[ni]=1 n=30 -> non-inferior no; fsanyfq-portaclfq -0.0580 [-0.0626, -0.0533] p[sup]=8.61e-17 n=30 -> beats
+   p:udist  portacl alone: CDR +0.7999; in W_s^0.02: no (best fsanyfq); legit dropped by mitigation per run 0.0
+   p:udistz portacl alone: CDR +0.8351; in W_s^0.02: no (best fqhost); legit dropped by mitigation per run 0.0
+   p:uoog40 portacl alone: CDR +0.0571; in W_s^0.02: no (best fsanyfq); legit dropped by mitigation per run 0.0
+   p:usplit15 portacl alone: CDR +0.0637; in W_s^0.02: no (best fsanyfq); legit dropped by mitigation per run 0.0
+   p:uevade portacl alone: CDR +0.0702; in W_s^0.02: no (best fsanyfq); legit dropped by mitigation per run 0.0
+   s:uood7  portacl alone: CDR +0.0587; in W_s^0.02: no (best fsanyfq); legit dropped by mitigation per run 0.0
+   s:ub500  portacl alone: CDR +0.0506; in W_s^0.02: no (best fsany); legit dropped by mitigation per run 0.0
+   s:ub1000 portacl alone: CDR +0.0435; in W_s^0.02: no (best fsany); legit dropped by mitigation per run 0.0
+   s:uo2    portacl alone: CDR +0.8748; in W_s^0.02: no (best fsanyfq); legit dropped by mitigation per run 0.0
+   s:uo2m   portacl alone: CDR +0.3946; in W_s^0.02: no (best fsanyfq); legit dropped by mitigation per run 0.0
+   portaclfq non-inferior to fsanyfq in 4 of 10 floods (10 registered); fsanyfq beats portaclfq in 6 of 10
+R15-7 verdict: A STATIC PORT ALLOW-LIST IN FRONT OF FQ-HOST IS NOT SHOWN TO BE AS GOOD AS THE LAYERED STACK (4/10 non-inferior); THE LAYERED STACK BEATS THE ALLOW-LIST (6/10 beats)
+== R15-8 replication (group D, 8 s distz): pablip-fqhost beats in u and is beaten or worse in v
+   u distz pablip-fqhost -0.0461 [-0.0515, -0.0408] p[sup]=3.39e-11 n=30 -> beats
+   v distz pablip-fqhost +0.0369 [+0.0290, +0.0447] p[gt0]=7.59e-11 n=30 -> beaten
+R15-8 verdict: REPLICATED (u: beats; v: beaten)
+== identity checks (same seeds and arguments; summary columns except scenario, and aw values)
+   r15d_udistz_none vs r15k_udistz_none: identical on 30 of 30 seeds
+   r15d_udistz_fqhost vs r15k_udistz_fqhost: identical on 30 of 30 seeds
+   r15d_udistz_pablip vs r15k_udistz_pablip: identical on 30 of 30 seeds
+   r15d_udistz_thrpps vs r15k_udistz_thrpps: identical on 30 of 30 seeds
+   r15d_udistz_b2ip vs r15k_udistz_b2ip: SKIPPED (incomplete)
+   r15d_udistz_fsanyfq vs r15k_udistz_fsanyfq: identical on 30 of 30 seeds
+   r15d_vdistz_none vs r15k_vdistz_none: identical on 30 of 30 seeds
+   r15d_vdistz_fqhost vs r15k_vdistz_fqhost: identical on 30 of 30 seeds
+   r15d_vdistz_pablip vs r15k_vdistz_pablip: identical on 30 of 30 seeds
+   r15d_vdistz_thrpps vs r15k_vdistz_thrpps: identical on 30 of 30 seeds
+   r15d_vdistz_b2ip vs r15k_vdistz_b2ip: SKIPPED (incomplete)
+   r15d_vdistz_fsanyfq vs r15k_vdistz_fsanyfq: identical on 30 of 30 seeds
+   r15p_udistz_none vs r15k_udistz_none: identical on 30 of 30 seeds
+   r15p_udistz_fqhost vs r15k_udistz_fqhost: identical on 30 of 30 seeds
+   r15p_udistz_fsanyfq vs r15k_udistz_fsanyfq: identical on 30 of 30 seeds
+   r15d_ubase_none vs r15c_ubase_none: identical on 30 of 30 seeds
+   r15d_ubase_none vs r15k_ubase_none: identical on 30 of 30 seeds
+   r15d_ubase_none vs r15p_ubase_none: identical on 30 of 30 seeds
+   r15d_ubase_none vs r15s_ubase_none: identical on 30 of 30 seeds
+   r15d_vbase_none vs r15c_vbase_none: identical on 30 of 30 seeds
+   r15d_vbase_none vs r15k_vbase_none: identical on 30 of 30 seeds
+== Holm family: 82 distinct contrasts; dropped 0 with identical aw_legit on every seed
+== Holm over the round-15 family: 47 of 82 significant after adjustment
+== verdicts with and without Holm (registered criteria decide; Holm column is the robustness check)
+R15-1:u holds after Holm: no (11 of 18 contrasts survive)
+R15-1:v holds after Holm: no (8 of 18 contrasts survive)
+R15-1 holds after Holm: no (19 of 36 contrasts survive)
+R15-2:a holds after Holm: no (2 of 6 contrasts survive)
+R15-2:b holds after Holm: no (4 of 6 contrasts survive)
+R15-2 holds after Holm: no (6 of 12 contrasts survive)
+R15-3 holds after Holm: no (0 of 1 contrasts survive)
+R15-4 holds after Holm: no (4 of 5 contrasts survive)
+R15-5 holds after Holm: yes (4 of 4 contrasts survive)
+R15-6a holds after Holm: yes (2 of 2 contrasts survive; count rule: 5 floods satisfied after Holm, 4 needed)
+R15-6b holds after Holm: yes (1 of 1 contrasts survive)
+R15-7ni holds after Holm: no (4 of 10 contrasts survive; count rule: 4 floods satisfied after Holm, 8 needed)
+R15-7sup holds after Holm: yes (6 of 10 contrasts survive; count rule: 6 floods satisfied after Holm, 5 needed)
+R15-8 holds after Holm: yes (2 of 2 contrasts survive)
+== per-cell: CDR | goodput CDR | outage | onset CDR | steady CDR | legit delay (ms) | attack throughput ratio to None | legit dropped by mitigation per run
+   r15d_ubase_none                          cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.61  atk/none    n/a  drops 0.0
+   r15d_udistz_none                         cdr +0.8351  gcdr +0.8502  outage +0.8708  onset +0.4955  steady +0.9468  delay   141.15  atk/none  1.000  drops 0.0
+   r15d_udistz_fqhost                       cdr +0.0679  gcdr +0.0715  outage +0.0000  onset +0.0369  steady +0.0779  delay    40.08  atk/none  0.516  drops 0.0
+   r15d_udistz_pablip                       cdr +0.0217  gcdr +0.0164  outage +0.1000  onset +0.3796  steady -0.0961  delay    54.89  atk/none  0.255  drops 179.8
+   r15d_udistz_thrpps                       cdr +0.0254  gcdr +0.0194  outage +0.2167  onset +0.4622  steady -0.1186  delay    62.48  atk/none  0.314  drops 0.0
+   r15d_udistz_b2ip                         cdr +0.0370  gcdr +0.0304  outage +0.2458  onset +0.4942  steady -0.1137  delay    59.10  atk/none  0.336  drops 0.0
+   r15d_udistz_fsanyfq                      cdr +0.1134  gcdr +0.1107  outage +0.0000  onset +0.0677  steady +0.1285  delay     8.27  atk/none  0.106  drops 4283.1
+   r15d_ubase_L30_none                      cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.62  atk/none    n/a  drops 0.0
+   r15d_udistz_L30_none                     cdr +0.9273  gcdr +0.9315  outage +0.9656  onset +0.4955  steady +0.9582  delay   147.69  atk/none  1.000  drops 0.0
+   r15d_udistz_L30_fqhost                   cdr +0.0535  gcdr +0.0547  outage +0.0000  onset +0.0369  steady +0.0546  delay    44.21  atk/none  0.489  drops 0.0
+   r15d_udistz_L30_pablip                   cdr +0.0083  gcdr +0.0046  outage +0.0267  onset +0.3796  steady -0.0183  delay    18.16  atk/none  0.064  drops 893.4
+   r15d_udistz_L30_thrpps                   cdr +0.0069  gcdr +0.0052  outage +0.0578  onset +0.4622  steady -0.0258  delay    20.05  atk/none  0.079  drops 0.0
+   r15d_udistz_L30_b2ip                     cdr +0.0100  gcdr +0.0082  outage +0.0656  onset +0.4942  steady -0.0248  delay    19.14  atk/none  0.084  drops 0.0
+   r15d_udistz_L30_fsanyfq                  cdr +0.1248  gcdr +0.1219  outage +0.0000  onset +0.0677  steady +0.1289  delay     5.63  atk/none  0.027  drops 15843.2
+   r15d_ubase_L120_none                     cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.61  atk/none    n/a  drops 0.0
+   r15d_udistz_L120_none                    cdr +0.9542  gcdr +0.9557  outage +0.9914  onset +0.4955  steady +0.9619  delay   149.35  atk/none  1.000  drops 0.0
+   r15d_udistz_L120_fqhost                  cdr +0.0512  gcdr +0.0518  outage +0.0000  onset +0.0369  steady +0.0514  delay    45.25  atk/none  0.480  drops 0.0
+   r15d_udistz_L120_pablip                  cdr +0.0045  gcdr +0.0011  outage +0.0067  onset +0.3796  steady -0.0019  delay     8.15  atk/none  0.016  drops 3762.0
+   r15d_udistz_L120_thrpps                  cdr +0.0017  gcdr +0.0013  outage +0.0144  onset +0.4622  steady -0.0061  delay     8.47  atk/none  0.019  drops 0.0
+   r15d_udistz_L120_b2ip                    cdr +0.0025  gcdr +0.0020  outage +0.0164  onset +0.4942  steady -0.0059  delay     8.25  atk/none  0.021  drops 0.0
+   r15d_udistz_L120_fsanyfq                 cdr +0.1289  gcdr +0.1259  outage +0.0000  onset +0.0677  steady +0.1299  delay     4.90  atk/none  0.007  drops 63972.3
+   r15d_vbase_none                          cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.60  atk/none    n/a  drops 0.0
+   r15d_vdistz_none                         cdr +0.6727  gcdr +0.6728  outage +0.8667  onset +0.4317  steady +0.7543  delay   149.02  atk/none  1.000  drops 0.0
+   r15d_vdistz_fqhost                       cdr +0.0833  gcdr +0.0844  outage +0.0000  onset +0.0362  steady +0.0990  delay    39.34  atk/none  0.597  drops 0.0
+   r15d_vdistz_pablip                       cdr +0.1201  gcdr +0.1198  outage +0.0500  onset +0.3309  steady +0.0491  delay    54.06  atk/none  0.270  drops 896.5
+   r15d_vdistz_thrpps                       cdr +0.1389  gcdr +0.1390  outage +0.1333  onset +0.3955  steady +0.0522  delay    59.73  atk/none  0.315  drops 0.0
+   r15d_vdistz_b2ip                         cdr +0.1761  gcdr +0.1762  outage +0.2313  onset +0.4303  steady +0.0900  delay    57.21  atk/none  0.339  drops 0.0
+   r15d_vdistz_fsanyfq                      cdr +0.1174  gcdr +0.1119  outage +0.0000  onset +0.0697  steady +0.1336  delay     8.44  atk/none  0.117  drops 4283.1
+   r15d_vbase_L30_none                      cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.59  atk/none    n/a  drops 0.0
+   r15d_vdistz_L30_none                     cdr +0.7336  gcdr +0.7336  outage +0.9644  onset +0.4317  steady +0.7556  delay   157.55  atk/none  1.000  drops 0.0
+   r15d_vdistz_L30_fqhost                   cdr +0.0975  gcdr +0.0988  outage +0.0000  onset +0.0362  steady +0.1020  delay    43.33  atk/none  0.588  drops 0.0
+   r15d_vdistz_L30_pablip                   cdr +0.0682  gcdr +0.0677  outage +0.0133  onset +0.3309  steady +0.0490  delay    17.78  atk/none  0.068  drops 3417.2
+   r15d_vdistz_L30_thrpps                   cdr +0.0374  gcdr +0.0374  outage +0.0356  onset +0.3955  steady +0.0113  delay    19.30  atk/none  0.080  drops 0.0
+   r15d_vdistz_L30_b2ip                     cdr +0.0474  gcdr +0.0474  outage +0.0617  onset +0.4303  steady +0.0194  delay    18.63  atk/none  0.086  drops 0.0
+   r15d_vdistz_L30_fsanyfq                  cdr +0.1281  gcdr +0.1221  outage +0.0000  onset +0.0697  steady +0.1324  delay     5.65  atk/none  0.030  drops 15843.2
+   r15d_vbase_L120_none                     cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.59  atk/none    n/a  drops 0.0
+   r15d_vdistz_L120_none                    cdr +0.7502  gcdr +0.7502  outage +0.9911  onset +0.4317  steady +0.7556  delay   159.85  atk/none  1.000  drops 0.0
+   r15d_vdistz_L120_fqhost                  cdr +0.1014  gcdr +0.1028  outage +0.0000  onset +0.0362  steady +0.1025  delay    44.26  atk/none  0.584  drops 0.0
+   r15d_vdistz_L120_pablip                  cdr +0.0569  gcdr +0.0564  outage +0.0033  onset +0.3309  steady +0.0522  delay     7.88  atk/none  0.017  drops 14539.7
+   r15d_vdistz_L120_thrpps                  cdr +0.0093  gcdr +0.0093  outage +0.0089  onset +0.3955  steady +0.0027  delay     8.27  atk/none  0.020  drops 0.0
+   r15d_vdistz_L120_b2ip                    cdr +0.0118  gcdr +0.0118  outage +0.0154  onset +0.4303  steady +0.0046  delay     8.10  atk/none  0.021  drops 0.0
+   r15d_vdistz_L120_fsanyfq                 cdr +0.1322  gcdr +0.1260  outage +0.0000  onset +0.0697  steady +0.1333  delay     4.89  atk/none  0.007  drops 63972.3
+   r15c_c20uflash_none                      cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay   233.15  atk/none    n/a  drops 0.0
+   r15c_c20uflash_fqhost                    cdr +0.0225  gcdr +0.0245  outage +0.0000  onset +0.0181  steady +0.0243  delay    81.10  atk/none    n/a  drops 0.0
+   r15c_c20uflash_fsany                     cdr +0.3935  gcdr +0.4000  outage +0.3542  onset +0.3624  steady +0.4033  delay    14.78  atk/none    n/a  drops 42828.1
+   r15c_c20uflash_fsanyfq                   cdr +0.3970  gcdr +0.4034  outage +0.3583  onset +0.3682  steady +0.4059  delay    10.62  atk/none    n/a  drops 42828.1
+   r15c_c20uflash_pablip                    cdr +0.0000  gcdr +0.0000  outage +0.0000  onset -0.0000  steady +0.0000  delay   233.23  atk/none    n/a  drops 127.6
+   r15c_c20ufinplain_none                   cdr +0.5207  gcdr +0.5207  outage +0.7375  onset +0.2983  steady +0.5955  delay   367.16  atk/none  1.000  drops 0.0
+   r15c_c20ufinplain_fqhost                 cdr +0.2077  gcdr +0.2113  outage +0.0000  onset +0.1446  steady +0.2290  delay   178.41  atk/none  0.400  drops 0.0
+   r15c_c20ufinplain_fsany                  cdr +0.1577  gcdr +0.1590  outage +0.1938  onset +0.4802  steady +0.0486  delay   231.59  atk/none  0.255  drops 33832.2
+   r15c_c20ufinplain_fsanyfq                cdr +0.1712  gcdr +0.1748  outage +0.0875  onset +0.3780  steady +0.1011  delay   132.36  atk/none  0.260  drops 33832.2
+   r15c_c20ufinplain_pablip                 cdr +0.3166  gcdr +0.3167  outage +0.2354  onset +0.2138  steady +0.3510  delay   124.58  atk/none  0.156  drops 11785.5
+   r15c_c20ufinevade_none                   cdr +0.4080  gcdr +0.4080  outage +0.5333  onset +0.0354  steady +0.5336  delay   341.61  atk/none  1.000  drops 0.0
+   r15c_c20ufinevade_fqhost                 cdr +0.2576  gcdr +0.2614  outage +0.0000  onset +0.0532  steady +0.3267  delay   232.01  atk/none  0.614  drops 0.0
+   r15c_c20ufinevade_fsany                  cdr +0.2136  gcdr +0.2161  outage +0.2417  onset +0.3794  steady +0.1573  delay   187.41  atk/none  0.324  drops 35403.4
+   r15c_c20ufinevade_fsanyfq                cdr +0.2268  gcdr +0.2311  outage +0.1333  onset +0.3770  steady +0.1757  delay   125.79  atk/none  0.337  drops 35403.4
+   r15c_c20ufinevade_pablip                 cdr +0.2578  gcdr +0.2580  outage +0.1542  onset +0.0355  steady +0.3323  delay   177.68  atk/none  0.346  drops 9036.5
+   r15c_c20tflash_none                      cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay   199.03  atk/none    n/a  drops 0.0
+   r15c_c20tflash_fqhost                    cdr +0.0048  gcdr +0.0011  outage +0.0000  onset +0.0033  steady +0.0053  delay    37.43  atk/none    n/a  drops 0.0
+   r15c_c20tflash_fsany                     cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay   199.03  atk/none    n/a  drops 55.7
+   r15c_c20tflash_fsanyfq                   cdr +0.0048  gcdr +0.0011  outage +0.0000  onset +0.0033  steady +0.0053  delay    37.43  atk/none    n/a  drops 0.0
+   r15c_c20tflash_pablip                    cdr +0.0195  gcdr +0.0201  outage +0.0042  onset +0.0209  steady +0.0189  delay   124.55  atk/none    n/a  drops 1354.3
+   r15c_c20tfinplain_none                   cdr +0.7703  gcdr +0.7916  outage +0.8458  onset +0.3722  steady +0.9027  delay   377.90  atk/none  1.000  drops 0.0
+   r15c_c20tfinplain_fqhost                 cdr +0.1907  gcdr +0.1844  outage +0.0000  onset +0.1282  steady +0.2112  delay    48.52  atk/none  0.265  drops 0.0
+   r15c_c20tfinplain_fsany                  cdr +0.1073  gcdr +0.1062  outage +0.1208  onset +0.2865  steady +0.0474  delay   187.77  atk/none  0.142  drops 0.0
+   r15c_c20tfinplain_fsanyfq                cdr +0.0927  gcdr +0.0869  outage +0.0000  onset +0.1208  steady +0.0833  delay    43.17  atk/none  0.128  drops 0.0
+   r15c_c20tfinplain_pablip                 cdr +0.1881  gcdr +0.1864  outage +0.1313  onset +0.3081  steady +0.1479  delay   122.22  atk/none  0.144  drops 3792.5
+   r15c_c20tfinevade_none                   cdr +0.6088  gcdr +0.6284  outage +0.6687  onset +0.0410  steady +0.7979  delay   339.96  atk/none  1.000  drops 0.0
+   r15c_c20tfinevade_fqhost                 cdr +0.2408  gcdr +0.2362  outage +0.0000  onset +0.0357  steady +0.3090  delay    49.02  atk/none  0.408  drops 0.0
+   r15c_c20tfinevade_fsany                  cdr +0.1076  gcdr +0.1084  outage +0.0979  onset +0.0410  steady +0.1299  delay   196.69  atk/none  0.181  drops 0.0
+   r15c_c20tfinevade_fsanyfq                cdr +0.0997  gcdr +0.0943  outage +0.0000  onset +0.0357  steady +0.1210  delay    43.31  atk/none  0.172  drops 0.0
+   r15c_c20tfinevade_pablip                 cdr +0.1934  gcdr +0.1920  outage +0.1042  onset +0.0677  steady +0.2353  delay   155.12  atk/none  0.264  drops 2585.5
+   r15c_c80uflash_none                      cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay   260.26  atk/none    n/a  drops 0.0
+   r15c_c80uflash_fqhost                    cdr +0.0108  gcdr +0.0124  outage +0.0000  onset +0.0089  steady +0.0114  delay    41.09  atk/none    n/a  drops 0.0
+   r15c_c80uflash_fsany                     cdr +0.4830  gcdr +0.4930  outage +0.4250  onset +0.4744  steady +0.4859  delay     4.53  atk/none    n/a  drops 39963.8
+   r15c_c80uflash_fsanyfq                   cdr +0.4832  gcdr +0.4933  outage +0.4250  onset +0.4754  steady +0.4859  delay     4.42  atk/none    n/a  drops 39963.8
+   r15c_c80uflash_pablip                    cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay   260.26  atk/none    n/a  drops 0.0
+   r15c_c80ufinplain_none                   cdr +0.5385  gcdr +0.5385  outage +0.8063  onset +0.3005  steady +0.6178  delay   368.45  atk/none  1.000  drops 0.0
+   r15c_c80ufinplain_fqhost                 cdr +0.0855  gcdr +0.0882  outage +0.0000  onset +0.0569  steady +0.0950  delay    53.30  atk/none  0.151  drops 0.0
+   r15c_c80ufinplain_fsany                  cdr +0.1689  gcdr +0.1709  outage +0.2208  onset +0.5368  steady +0.0460  delay   248.09  atk/none  0.256  drops 31624.0
+   r15c_c80ufinplain_fsanyfq                cdr +0.1504  gcdr +0.1544  outage +0.0917  onset +0.4269  steady +0.0581  delay    43.18  atk/none  0.211  drops 31624.0
+   r15c_c80ufinplain_pablip                 cdr +0.0823  gcdr +0.0823  outage +0.0146  onset +0.2185  steady +0.0367  delay   292.95  atk/none  0.153  drops 0.0
+   r15c_c80ufinevade_none                   cdr +0.4241  gcdr +0.4241  outage +0.5792  onset +0.0333  steady +0.5546  delay   345.87  atk/none  1.000  drops 0.0
+   r15c_c80ufinevade_fqhost                 cdr +0.1185  gcdr +0.1214  outage +0.0000  onset +0.0220  steady +0.1508  delay    58.41  atk/none  0.264  drops 0.0
+   r15c_c80ufinevade_fsany                  cdr +0.2374  gcdr +0.2411  outage +0.2646  onset +0.4821  steady +0.1557  delay   199.46  atk/none  0.315  drops 33085.4
+   r15c_c80ufinevade_fsanyfq                cdr +0.2246  gcdr +0.2298  outage +0.1750  onset +0.4786  steady +0.1397  delay    38.40  atk/none  0.270  drops 33085.4
+   r15c_c80ufinevade_pablip                 cdr +0.1244  gcdr +0.1244  outage +0.0063  onset +0.0333  steady +0.1548  delay   302.71  atk/none  0.295  drops 0.0
+   r15c_ubase_none                          cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.61  atk/none    n/a  drops 0.0
+   r15c_ubase_fsany1k                       cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.61  atk/none    n/a  drops 0.0
+   r15c_ubase_fsanyfq1k                     cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.61  atk/none    n/a  drops 0.0
+   r15c_ubase_pablip1k                      cdr +0.0062  gcdr +0.0028  outage +0.0000  onset +0.0067  steady +0.0061  delay     4.91  atk/none    n/a  drops 1506.5
+   r15c_vbase_none                          cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.60  atk/none    n/a  drops 0.0
+   r15c_vbase_fsany1k                       cdr +0.5277  gcdr +0.5370  outage +0.7000  onset +0.5239  steady +0.5289  delay     4.30  atk/none    n/a  drops 20788.4
+   r15c_vbase_fsanyfq1k                     cdr +0.5277  gcdr +0.5370  outage +0.7000  onset +0.5239  steady +0.5289  delay     4.30  atk/none    n/a  drops 20788.4
+   r15c_vbase_pablip1k                      cdr +0.0474  gcdr +0.0469  outage +0.0000  onset +0.0451  steady +0.0481  delay     4.59  atk/none    n/a  drops 3840.4
+   r15k_ubase_none                          cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.61  atk/none    n/a  drops 0.0
+   r15k_udistz_none                         cdr +0.8351  gcdr +0.8502  outage +0.8708  onset +0.4955  steady +0.9468  delay   141.15  atk/none  1.000  drops 0.0
+   r15k_udistz_fqhost                       cdr +0.0679  gcdr +0.0715  outage +0.0000  onset +0.0369  steady +0.0779  delay    40.08  atk/none  0.516  drops 0.0
+   r15k_udistz_pablip                       cdr +0.0217  gcdr +0.0164  outage +0.1000  onset +0.3796  steady -0.0961  delay    54.89  atk/none  0.255  drops 179.8
+   r15k_udistz_thrpps                       cdr +0.0254  gcdr +0.0194  outage +0.2167  onset +0.4622  steady -0.1186  delay    62.48  atk/none  0.314  drops 0.0
+   r15k_udistz_fsanyfq                      cdr +0.1134  gcdr +0.1107  outage +0.0000  onset +0.0677  steady +0.1285  delay     8.27  atk/none  0.106  drops 4283.1
+   r15k_ubase_rto02_none                    cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.49  atk/none    n/a  drops 0.0
+   r15k_udistz_rto02_none                   cdr +0.8138  gcdr +0.8120  outage +0.8688  onset +0.4796  steady +0.9311  delay   139.50  atk/none  1.000  drops 0.0
+   r15k_udistz_rto02_fqhost                 cdr +0.0600  gcdr +0.0679  outage +0.0000  onset +0.0269  steady +0.0716  delay    27.00  atk/none  0.619  drops 0.0
+   r15k_udistz_rto02_pablip                 cdr +0.0496  gcdr +0.0380  outage +0.0896  onset +0.3658  steady -0.0615  delay    43.01  atk/none  0.264  drops 128.8
+   r15k_udistz_rto02_thrpps                 cdr +0.0730  gcdr +0.0612  outage +0.2167  onset +0.4486  steady -0.0589  delay    53.02  atk/none  0.323  drops 0.0
+   r15k_udistz_rto02_fsanyfq                cdr +0.1438  gcdr +0.1553  outage +0.0000  onset +0.0828  steady +0.1653  delay     7.29  atk/none  0.108  drops 4283.1
+   r15k_ubase_buf250_none                   cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.61  atk/none    n/a  drops 0.0
+   r15k_udistz_buf250_none                  cdr +0.8560  gcdr +0.8667  outage +0.9000  onset +0.5688  steady +0.9503  delay    48.80  atk/none  1.000  drops 0.0
+   r15k_udistz_buf250_fqhost                cdr +0.0697  gcdr +0.0740  outage +0.0000  onset +0.0387  steady +0.0797  delay    30.00  atk/none  0.510  drops 0.0
+   r15k_udistz_buf250_pablip                cdr +0.0248  gcdr +0.0184  outage +0.1437  onset +0.4651  steady -0.1202  delay    21.05  atk/none  0.250  drops 163.2
+   r15k_udistz_buf250_thrpps                cdr +0.0285  gcdr +0.0217  outage +0.2542  onset +0.5408  steady -0.1403  delay    27.96  atk/none  0.308  drops 0.0
+   r15k_udistz_buf250_fsanyfq               cdr +0.1134  gcdr +0.1107  outage +0.0000  onset +0.0654  steady +0.1293  delay     6.43  atk/none  0.057  drops 4283.1
+   r15k_ubase_rto02buf250_none              cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.49  atk/none    n/a  drops 0.0
+   r15k_udistz_rto02buf250_none             cdr +0.8266  gcdr +0.8217  outage +0.8917  onset +0.5262  steady +0.9320  delay    48.40  atk/none  1.000  drops 0.0
+   r15k_udistz_rto02buf250_fqhost           cdr +0.0370  gcdr +0.0336  outage +0.0000  onset +0.0276  steady +0.0402  delay    25.09  atk/none  0.604  drops 0.0
+   r15k_udistz_rto02buf250_pablip           cdr +0.1128  gcdr +0.1387  outage +0.0979  onset +0.3881  steady +0.0163  delay    17.92  atk/none  0.251  drops 85.7
+   r15k_udistz_rto02buf250_thrpps           cdr +0.1517  gcdr +0.1784  outage +0.2292  onset +0.4922  steady +0.0323  delay    20.81  atk/none  0.309  drops 0.0
+   r15k_udistz_rto02buf250_fsanyfq          cdr +0.1430  gcdr +0.1547  outage +0.0000  onset +0.0804  steady +0.1650  delay     6.02  atk/none  0.065  drops 4283.1
+   r15k_ubase_fq1000_none                   cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.61  atk/none    n/a  drops 0.0
+   r15k_udistz_fq1000_none                  cdr +0.8351  gcdr +0.8502  outage +0.8708  onset +0.4955  steady +0.9468  delay   141.15  atk/none  1.000  drops 0.0
+   r15k_udistz_fq1000_fqhost                cdr +0.0678  gcdr +0.0714  outage +0.0000  onset +0.0373  steady +0.0777  delay    39.95  atk/none  0.516  drops 0.0
+   r15k_udistz_fq1000_pablip                cdr +0.0217  gcdr +0.0164  outage +0.1000  onset +0.3796  steady -0.0961  delay    54.89  atk/none  0.255  drops 179.8
+   r15k_udistz_fq1000_thrpps                cdr +0.0254  gcdr +0.0194  outage +0.2167  onset +0.4622  steady -0.1186  delay    62.48  atk/none  0.314  drops 0.0
+   r15k_udistz_fq1000_fsanyfq               cdr +0.1134  gcdr +0.1107  outage +0.0000  onset +0.0654  steady +0.1293  delay     6.84  atk/none  0.070  drops 4283.1
+   r15k_vbase_none                          cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.60  atk/none    n/a  drops 0.0
+   r15k_vdistz_none                         cdr +0.6727  gcdr +0.6728  outage +0.8667  onset +0.4317  steady +0.7543  delay   149.02  atk/none  1.000  drops 0.0
+   r15k_vdistz_fqhost                       cdr +0.0833  gcdr +0.0844  outage +0.0000  onset +0.0362  steady +0.0990  delay    39.34  atk/none  0.597  drops 0.0
+   r15k_vdistz_pablip                       cdr +0.1201  gcdr +0.1198  outage +0.0500  onset +0.3309  steady +0.0491  delay    54.06  atk/none  0.270  drops 896.5
+   r15k_vdistz_thrpps                       cdr +0.1389  gcdr +0.1390  outage +0.1333  onset +0.3955  steady +0.0522  delay    59.73  atk/none  0.315  drops 0.0
+   r15k_vdistz_fsanyfq                      cdr +0.1174  gcdr +0.1119  outage +0.0000  onset +0.0697  steady +0.1336  delay     8.44  atk/none  0.117  drops 4283.1
+   r15k_vbase_buf250_none                   cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.60  atk/none    n/a  drops 0.0
+   r15k_vdistz_buf250_none                  cdr +0.6791  gcdr +0.6792  outage +0.8792  onset +0.4579  steady +0.7539  delay    51.69  atk/none  1.000  drops 0.0
+   r15k_vdistz_buf250_fqhost                cdr +0.0983  gcdr +0.0997  outage +0.0000  onset +0.0376  steady +0.1186  delay    30.18  atk/none  0.604  drops 0.0
+   r15k_vdistz_buf250_pablip                cdr +0.1309  gcdr +0.1305  outage +0.0688  onset +0.3500  steady +0.0570  delay    19.74  atk/none  0.257  drops 896.5
+   r15k_vdistz_buf250_thrpps                cdr +0.1500  gcdr +0.1500  outage +0.1208  onset +0.4176  steady +0.0595  delay    22.27  atk/none  0.303  drops 0.0
+   r15k_vdistz_buf250_fsanyfq               cdr +0.1173  gcdr +0.1118  outage +0.0000  onset +0.0671  steady +0.1344  delay     6.42  atk/none  0.064  drops 4283.1
+   r15k_vbase_fq1000_none                   cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.60  atk/none    n/a  drops 0.0
+   r15k_vdistz_fq1000_none                  cdr +0.6727  gcdr +0.6728  outage +0.8667  onset +0.4317  steady +0.7543  delay   149.02  atk/none  1.000  drops 0.0
+   r15k_vdistz_fq1000_fqhost                cdr +0.0834  gcdr +0.0845  outage +0.0000  onset +0.0362  steady +0.0991  delay    38.34  atk/none  0.597  drops 0.0
+   r15k_vdistz_fq1000_pablip                cdr +0.1201  gcdr +0.1198  outage +0.0500  onset +0.3309  steady +0.0491  delay    54.06  atk/none  0.270  drops 896.5
+   r15k_vdistz_fq1000_thrpps                cdr +0.1389  gcdr +0.1390  outage +0.1333  onset +0.3955  steady +0.0522  delay    59.73  atk/none  0.315  drops 0.0
+   r15k_vdistz_fq1000_fsanyfq               cdr +0.1173  gcdr +0.1118  outage +0.0000  onset +0.0670  steady +0.1344  delay     6.85  atk/none  0.078  drops 4283.1
+   r15s_ubase_none                          cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.61  atk/none    n/a  drops 0.0
+   r15s_uood7_none                          cdr +0.5362  gcdr +0.5578  outage +0.6042  onset +0.0120  steady +0.7086  delay   284.70  atk/none  1.000  drops 0.0
+   r15s_uood7_fqhost                        cdr +0.2617  gcdr +0.2641  outage +0.0021  onset +0.0116  steady +0.3437  delay    82.43  atk/none  0.771  drops 0.0
+   r15s_uood7_hl05                          cdr +0.5340  gcdr +0.5549  outage +0.6042  onset +0.0120  steady +0.7055  delay   284.56  atk/none  0.998  drops 2117.1
+   r15s_uood7_fsany                         cdr +0.0030  gcdr +0.0025  outage +0.0000  onset +0.0120  steady +0.0000  delay    61.26  atk/none  0.217  drops 0.0
+   r15s_uood7_fsanyfq                       cdr +0.0011  gcdr +0.0008  outage +0.0000  onset +0.0116  steady -0.0024  delay    21.15  atk/none  0.191  drops 0.0
+   r15s_uood7_pablip                        cdr +0.5345  gcdr +0.5548  outage +0.6083  onset +0.0120  steady +0.7062  delay   284.66  atk/none  0.998  drops 34.5
+   r15s_uood7_portacl                       cdr +0.0587  gcdr +0.0646  outage +0.0000  onset +0.0003  steady +0.0776  delay   145.38  atk/none  0.544  drops 0.0
+   r15s_uood7_portaclfq                     cdr +0.0764  gcdr +0.0803  outage +0.0000  onset +0.0003  steady +0.1011  delay    47.90  atk/none  0.563  drops 0.0
+   r15s_ub500_none                          cdr +0.5198  gcdr +0.5400  outage +0.5813  onset +0.0062  steady +0.6886  delay   280.04  atk/none  1.000  drops 0.0
+   r15s_ub500_fqhost                        cdr +0.5698  gcdr +0.5822  outage +0.6896  onset +0.0064  steady +0.7551  delay   208.05  atk/none  1.056  drops 0.0
+   r15s_ub500_hl05                          cdr +0.5198  gcdr +0.5400  outage +0.5813  onset +0.0062  steady +0.6886  delay   280.04  atk/none  1.000  drops 1835.5
+   r15s_ub500_fsany                         cdr +0.0018  gcdr +0.0017  outage +0.0000  onset +0.0062  steady +0.0003  delay    57.41  atk/none  0.209  drops 0.0
+   r15s_ub500_fsanyfq                       cdr +0.0033  gcdr +0.0017  outage +0.0646  onset +0.0064  steady +0.0022  delay    32.52  atk/none  0.220  drops 0.0
+   r15s_ub500_pablip                        cdr +0.5176  gcdr +0.5383  outage +0.5833  onset +0.0062  steady +0.6857  delay   279.68  atk/none  0.997  drops 40.9
+   r15s_ub500_portacl                       cdr +0.0506  gcdr +0.0535  outage +0.0000  onset +0.0001  steady +0.0669  delay   129.39  atk/none  0.541  drops 0.0
+   r15s_ub500_portaclfq                     cdr +0.0818  gcdr +0.0863  outage +0.0000  onset +0.0001  steady +0.1083  delay    48.07  atk/none  0.570  drops 0.0
+   r15s_ub1000_none                         cdr +0.5013  gcdr +0.5232  outage +0.5667  onset +0.0020  steady +0.6654  delay   273.00  atk/none  1.000  drops 0.0
+   r15s_ub1000_fqhost                       cdr +0.6106  gcdr +0.6234  outage +0.6875  onset +0.0020  steady +0.8108  delay   289.89  atk/none  1.113  drops 0.0
+   r15s_ub1000_hl05                         cdr +0.5013  gcdr +0.5232  outage +0.5667  onset +0.0020  steady +0.6654  delay   273.00  atk/none  1.000  drops 1957.3
+   r15s_ub1000_fsany                        cdr +0.0007  gcdr +0.0007  outage +0.0000  onset +0.0020  steady +0.0003  delay    50.78  atk/none  0.195  drops 0.0
+   r15s_ub1000_fsanyfq                      cdr +0.0023  gcdr +0.0012  outage +0.0625  onset +0.0020  steady +0.0023  delay    28.42  atk/none  0.201  drops 0.0
+   r15s_ub1000_pablip                       cdr +0.5026  gcdr +0.5222  outage +0.5667  onset +0.0020  steady +0.6671  delay   273.33  atk/none  1.001  drops 55.0
+   r15s_ub1000_portacl                      cdr +0.0435  gcdr +0.0478  outage +0.0000  onset +0.0001  steady +0.0575  delay   109.61  atk/none  0.538  drops 0.0
+   r15s_ub1000_portaclfq                    cdr +0.0716  gcdr +0.0763  outage +0.0000  onset +0.0001  steady +0.0947  delay    44.71  atk/none  0.565  drops 0.0
+   r15s_uo2_none                            cdr +0.8748  gcdr +0.8928  outage +0.9208  onset +0.5788  steady +0.9722  delay   410.36  atk/none  1.000  drops 0.0
+   r15s_uo2_fqhost                          cdr +0.0663  gcdr +0.0702  outage +0.0000  onset +0.0444  steady +0.0734  delay    57.14  atk/none  0.503  drops 0.0
+   r15s_uo2_hl05                            cdr +0.3250  gcdr +0.3369  outage +0.1333  onset +0.0875  steady +0.4029  delay   301.24  atk/none  0.636  drops 1100.6
+   r15s_uo2_fsany                           cdr +0.0049  gcdr +0.0038  outage +0.0667  onset +0.1052  steady -0.0286  delay    54.50  atk/none  0.128  drops 0.0
+   r15s_uo2_fsanyfq                         cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0207  steady -0.0068  delay    14.31  atk/none  0.143  drops 0.0
+   r15s_uo2_pablip                          cdr +0.0273  gcdr +0.0221  outage +0.2687  onset +0.5162  steady -0.1338  delay   147.23  atk/none  0.317  drops 163.5
+   r15s_uo2_portacl                         cdr +0.8748  gcdr +0.8928  outage +0.9208  onset +0.5788  steady +0.9722  delay   410.36  atk/none  1.000  drops 0.0
+   r15s_uo2_portaclfq                       cdr +0.0663  gcdr +0.0702  outage +0.0000  onset +0.0444  steady +0.0734  delay    57.14  atk/none  0.503  drops 0.0
+   r15s_uo2m_none                           cdr +0.6607  gcdr +0.6845  outage +0.7083  onset +0.0578  steady +0.8589  delay   318.35  atk/none  1.000  drops 0.0
+   r15s_uo2m_fqhost                         cdr +0.1561  gcdr +0.1579  outage +0.0000  onset +0.0218  steady +0.2000  delay    67.01  atk/none  0.614  drops 0.0
+   r15s_uo2m_hl05                           cdr +0.5204  gcdr +0.5398  outage +0.5917  onset +0.0257  steady +0.6828  delay   287.36  atk/none  0.882  drops 1667.8
+   r15s_uo2m_fsany                          cdr +0.0027  gcdr +0.0021  outage +0.0375  onset +0.0578  steady -0.0156  delay    37.22  atk/none  0.138  drops 0.0
+   r15s_uo2m_fsanyfq                        cdr +0.0001  gcdr +0.0002  outage +0.0000  onset +0.0218  steady -0.0070  delay    13.06  atk/none  0.128  drops 0.0
+   r15s_uo2m_pablip                         cdr +0.5795  gcdr +0.5978  outage +0.6813  onset +0.0578  steady +0.7509  delay   304.16  atk/none  0.931  drops 38.7
+   r15s_uo2m_portacl                        cdr +0.3946  gcdr +0.4113  outage +0.4521  onset +0.0044  steady +0.5230  delay   263.54  atk/none  0.765  drops 0.0
+   r15s_uo2m_portaclfq                      cdr +0.0581  gcdr +0.0621  outage +0.0000  onset +0.0041  steady +0.0757  delay    47.48  atk/none  0.511  drops 0.0
+   r15p_ubase_none                          cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0000  steady +0.0000  delay     4.61  atk/none    n/a  drops 0.0
+   r15p_udist_none                          cdr +0.7999  gcdr +0.8247  outage +0.8500  onset +0.3960  steady +0.9327  delay   385.04  atk/none  1.000  drops 0.0
+   r15p_udist_fqhost                        cdr +0.0660  gcdr +0.0700  outage +0.0000  onset +0.0437  steady +0.0732  delay    56.72  atk/none  0.526  drops 0.0
+   r15p_udist_fsanyfq                       cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0015  steady -0.0005  delay    10.14  atk/none  0.096  drops 0.0
+   r15p_udist_portacl                       cdr +0.7999  gcdr +0.8247  outage +0.8500  onset +0.3960  steady +0.9327  delay   385.04  atk/none  1.000  drops 0.0
+   r15p_udist_portaclfq                     cdr +0.0660  gcdr +0.0700  outage +0.0000  onset +0.0437  steady +0.0732  delay    56.72  atk/none  0.526  drops 0.0
+   r15p_udistz_none                         cdr +0.8351  gcdr +0.8502  outage +0.8708  onset +0.4955  steady +0.9468  delay   141.15  atk/none  1.000  drops 0.0
+   r15p_udistz_fqhost                       cdr +0.0679  gcdr +0.0715  outage +0.0000  onset +0.0369  steady +0.0779  delay    40.08  atk/none  0.516  drops 0.0
+   r15p_udistz_fsanyfq                      cdr +0.1134  gcdr +0.1107  outage +0.0000  onset +0.0677  steady +0.1285  delay     8.27  atk/none  0.106  drops 4283.1
+   r15p_udistz_portacl                      cdr +0.8351  gcdr +0.8502  outage +0.8708  onset +0.4955  steady +0.9468  delay   141.15  atk/none  1.000  drops 0.0
+   r15p_udistz_portaclfq                    cdr +0.0679  gcdr +0.0715  outage +0.0000  onset +0.0369  steady +0.0779  delay    40.08  atk/none  0.516  drops 0.0
+   r15p_uoog40_none                         cdr +0.5342  gcdr +0.5554  outage +0.6021  onset +0.0138  steady +0.7053  delay   285.40  atk/none  1.000  drops 0.0
+   r15p_uoog40_fqhost                       cdr +0.0746  gcdr +0.0791  outage +0.0000  onset +0.0108  steady +0.0954  delay    50.59  atk/none  0.605  drops 0.0
+   r15p_uoog40_fsanyfq                      cdr +0.0003  gcdr +0.0004  outage +0.0000  onset +0.0108  steady -0.0031  delay    15.47  atk/none  0.190  drops 0.0
+   r15p_uoog40_portacl                      cdr +0.0571  gcdr +0.0621  outage +0.0000  onset +0.0003  steady +0.0756  delay   144.62  atk/none  0.545  drops 0.0
+   r15p_uoog40_portaclfq                    cdr +0.0110  gcdr +0.0125  outage +0.0000  onset +0.0003  steady +0.0145  delay    30.77  atk/none  0.505  drops 0.0
+   r15p_usplit15_none                       cdr +0.5433  gcdr +0.5647  outage +0.6104  onset +0.0157  steady +0.7165  delay   285.67  atk/none  1.000  drops 0.0
+   r15p_usplit15_fqhost                     cdr +0.0122  gcdr +0.0126  outage +0.0000  onset +0.0099  steady +0.0129  delay    31.16  atk/none  0.542  drops 0.0
+   r15p_usplit15_fsanyfq                    cdr +0.0000  gcdr +0.0000  outage +0.0000  onset +0.0099  steady -0.0033  delay    13.19  atk/none  0.196  drops 0.0
+   r15p_usplit15_portacl                    cdr +0.0637  gcdr +0.0695  outage +0.0000  onset +0.0008  steady +0.0842  delay   143.35  atk/none  0.537  drops 0.0
+   r15p_usplit15_portaclfq                  cdr +0.0041  gcdr +0.0041  outage +0.0000  onset +0.0008  steady +0.0052  delay    21.92  atk/none  0.475  drops 0.0
+   r15p_uevade_none                         cdr +0.5286  gcdr +0.5497  outage +0.6000  onset +0.0185  steady +0.6959  delay   280.13  atk/none  1.000  drops 0.0
+   r15p_uevade_fqhost                       cdr +0.0105  gcdr +0.0109  outage +0.0000  onset +0.0078  steady +0.0114  delay    30.26  atk/none  0.537  drops 0.0
+   r15p_uevade_fsanyfq                      cdr +0.0000  gcdr -0.0000  outage +0.0000  onset +0.0078  steady -0.0026  delay    13.39  atk/none  0.202  drops 0.0
+   r15p_uevade_portacl                      cdr +0.0702  gcdr +0.0743  outage +0.0083  onset +0.0010  steady +0.0929  delay   130.89  atk/none  0.515  drops 0.0
+   r15p_uevade_portaclfq                    cdr +0.0040  gcdr +0.0041  outage +0.0000  onset +0.0008  steady +0.0050  delay    21.80  atk/none  0.448  drops 0.0

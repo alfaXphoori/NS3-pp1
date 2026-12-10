@@ -1,0 +1,104 @@
+== round 12: 12 cells present, 2 of 384 complete (30 seeds)
+   PARTIAL run (--allow-partial); incomplete: 382 cells
+== R12-1 forest vs packet-rate attribution: (a) pablip - X wins for all X in B; (b) pablip - thrpps
+   SKIPPED R12-1 distz: incomplete cells (or reference): r12a_distz_aggsig, r12a_distz_b2ip, r12a_distz_flowspec, r12a_distz_fq, r12a_distz_fqhost, r12a_distz_fsany, r12a_distz_hl1, r12a_distz_pablip, r12a_distz_thrpps
+   SKIPPED R12-1 distzs: incomplete cells (or reference): r12a_distzs_aggsig, r12a_distzs_b2ip, r12a_distzs_flowspec, r12a_distzs_fq, r12a_distzs_fqhost, r12a_distzs_fsany, r12a_distzs_hl1, r12a_distzs_pablip, r12a_distzs_thrpps
+   SKIPPED R12-1 distz40: incomplete cells (or reference): r12a_distz40_aggsig, r12a_distz40_b2ip, r12a_distz40_flowspec, r12a_distz40_fq, r12a_distz40_fqhost, r12a_distz40_fsany, r12a_distz40_hl1, r12a_distz40_pablip, r12a_distz40_thrpps
+   SKIPPED R12-1 udistz: incomplete cells (or reference): r12a_udistz_aggsig, r12a_udistz_b2ip, r12a_udistz_flowspec, r12a_udistz_fq, r12a_udistz_fqhost, r12a_udistz_fsany, r12a_udistz_hl1, r12a_udistz_pablip, r12a_udistz_thrpps
+   SKIPPED R12-1 udistzs: incomplete cells (or reference): r12a_udistzs_aggsig, r12a_udistzs_b2ip, r12a_udistzs_flowspec, r12a_udistzs_fq, r12a_udistzs_fqhost, r12a_udistzs_fsany, r12a_udistzs_hl1, r12a_udistzs_pablip, r12a_udistzs_thrpps
+   SKIPPED R12-1 udistz40: incomplete cells (or reference): r12a_udistz40_aggsig, r12a_udistz40_b2ip, r12a_udistz40_flowspec, r12a_udistz40_fq, r12a_udistz40_fqhost, r12a_udistz40_fsany, r12a_udistz40_hl1, r12a_udistz40_pablip, r12a_udistz40_thrpps
+R12-1 restated claim: NO CASE (counts: {}); cases with (a): 0 of 6; PARTIAL: 0 of 6 cases complete
+== R12-1x thrpps - X (X in B) at the 14 attribution scenarios; pablip - thrpps at 8 scenarios
+   SKIPPED R12-1x distz thrpps-X: incomplete cells (or reference): r12a_distz_aggsig, r12a_distz_b2ip, r12a_distz_flowspec, r12a_distz_fq, r12a_distz_fqhost, r12a_distz_fsany, r12a_distz_hl1, r12a_distz_thrpps
+   SKIPPED R12-1x distzs thrpps-X: incomplete cells (or reference): r12a_distzs_aggsig, r12a_distzs_b2ip, r12a_distzs_flowspec, r12a_distzs_fq, r12a_distzs_fqhost, r12a_distzs_fsany, r12a_distzs_hl1, r12a_distzs_thrpps
+   SKIPPED R12-1x distz40 thrpps-X: incomplete cells (or reference): r12a_distz40_aggsig, r12a_distz40_b2ip, r12a_distz40_flowspec, r12a_distz40_fq, r12a_distz40_fqhost, r12a_distz40_fsany, r12a_distz40_hl1, r12a_distz40_thrpps
+   SKIPPED R12-1x dist thrpps-X: incomplete cells (or reference): r12a_dist_aggsig, r12a_dist_b2ip, r12a_dist_flowspec, r12a_dist_fq, r12a_dist_fqhost, r12a_dist_fsany, r12a_dist_hl1, r12a_dist_thrpps
+   SKIPPED R12-1x oog40 thrpps-X: incomplete cells (or reference): r12a_oog40_aggsig, r12a_oog40_b2ip, r12a_oog40_flowspec, r12a_oog40_fq, r12a_oog40_fqhost, r12a_oog40_fsany, r12a_oog40_hl1, r12a_oog40_thrpps
+   SKIPPED R12-1x split15 thrpps-X: incomplete cells (or reference): r12a_split15_aggsig, r12a_split15_b2ip, r12a_split15_flowspec, r12a_split15_fq, r12a_split15_fqhost, r12a_split15_fsany, r12a_split15_hl1, r12a_split15_thrpps
+   SKIPPED R12-1x evade thrpps-X: incomplete cells (or reference): r12a_evade_aggsig, r12a_evade_b2ip, r12a_evade_flowspec, r12a_evade_fq, r12a_evade_fqhost, r12a_evade_fsany, r12a_evade_hl1, r12a_evade_thrpps
+   SKIPPED R12-1x udistz thrpps-X: incomplete cells (or reference): r12a_udistz_aggsig, r12a_udistz_b2ip, r12a_udistz_flowspec, r12a_udistz_fq, r12a_udistz_fqhost, r12a_udistz_fsany, r12a_udistz_hl1, r12a_udistz_thrpps
+   SKIPPED R12-1x udistzs thrpps-X: incomplete cells (or reference): r12a_udistzs_aggsig, r12a_udistzs_b2ip, r12a_udistzs_flowspec, r12a_udistzs_fq, r12a_udistzs_fqhost, r12a_udistzs_fsany, r12a_udistzs_hl1, r12a_udistzs_thrpps
+   SKIPPED R12-1x udistz40 thrpps-X: incomplete cells (or reference): r12a_udistz40_aggsig, r12a_udistz40_b2ip, r12a_udistz40_flowspec, r12a_udistz40_fq, r12a_udistz40_fqhost, r12a_udistz40_fsany, r12a_udistz40_hl1, r12a_udistz40_thrpps
+   SKIPPED R12-1x udist thrpps-X: incomplete cells (or reference): r12a_udist_aggsig, r12a_udist_b2ip, r12a_udist_flowspec, r12a_udist_fq, r12a_udist_fqhost, r12a_udist_fsany, r12a_udist_hl1, r12a_udist_thrpps
+   SKIPPED R12-1x uoog40 thrpps-X: incomplete cells (or reference): r12a_uoog40_aggsig, r12a_uoog40_b2ip, r12a_uoog40_flowspec, r12a_uoog40_fq, r12a_uoog40_fqhost, r12a_uoog40_fsany, r12a_uoog40_hl1, r12a_uoog40_thrpps
+   SKIPPED R12-1x usplit15 thrpps-X: incomplete cells (or reference): r12a_usplit15_aggsig, r12a_usplit15_b2ip, r12a_usplit15_flowspec, r12a_usplit15_fq, r12a_usplit15_fqhost, r12a_usplit15_fsany, r12a_usplit15_hl1, r12a_usplit15_thrpps
+   SKIPPED R12-1x uevade thrpps-X: incomplete cells (or reference): r12a_uevade_aggsig, r12a_uevade_b2ip, r12a_uevade_flowspec, r12a_uevade_fq, r12a_uevade_fqhost, r12a_uevade_fsany, r12a_uevade_hl1, r12a_uevade_thrpps
+   SKIPPED R12-1x dist pablip-thrpps: incomplete cells (or reference): r12a_dist_pablip, r12a_dist_thrpps
+   SKIPPED R12-1x oog40 pablip-thrpps: incomplete cells (or reference): r12a_oog40_pablip, r12a_oog40_thrpps
+   SKIPPED R12-1x split15 pablip-thrpps: incomplete cells (or reference): r12a_split15_pablip, r12a_split15_thrpps
+   SKIPPED R12-1x evade pablip-thrpps: incomplete cells (or reference): r12a_evade_pablip, r12a_evade_thrpps
+   SKIPPED R12-1x udist pablip-thrpps: incomplete cells (or reference): r12a_udist_pablip, r12a_udist_thrpps
+   SKIPPED R12-1x uoog40 pablip-thrpps: incomplete cells (or reference): r12a_uoog40_pablip, r12a_uoog40_thrpps
+   SKIPPED R12-1x usplit15 pablip-thrpps: incomplete cells (or reference): r12a_usplit15_pablip, r12a_usplit15_thrpps
+   SKIPPED R12-1x uevade pablip-thrpps: incomplete cells (or reference): r12a_uevade_pablip, r12a_uevade_thrpps
+== R12-2 size+shape and untrained rate: rs_k - B_s (k=2..11)
+   SKIPPED R12-2 udistzs: incomplete cells (or reference): r12a_udistzs_aggsig, r12a_udistzs_b2ip, r12a_udistzs_flowspec, r12a_udistzs_fq, r12a_udistzs_fqhost, r12a_udistzs_fsany, r12a_udistzs_hl1
+   SKIPPED R12-2 udistz40: incomplete cells (or reference): r12a_udistz40_aggsig, r12a_udistz40_b2ip, r12a_udistz40_flowspec, r12a_udistz40_fq, r12a_udistz40_fqhost, r12a_udistz40_fsany, r12a_udistz40_hl1
+== R12-3 loaded users: W_S = best design and every design not significantly worse than it
+   SKIPPED R12-3 uood1: incomplete cells (or reference): r12l_uood1_aggsig, r12l_uood1_b2ip, r12l_uood1_flowspec, r12l_uood1_fq, r12l_uood1_fqhost, r12l_uood1_fsany, r12l_uood1_hl1, r12l_uood1_pablip, r12l_uood1_thrpps
+   SKIPPED R12-3 uood2: incomplete cells (or reference): r12l_uood2_aggsig, r12l_uood2_b2ip, r12l_uood2_flowspec, r12l_uood2_fq, r12l_uood2_fqhost, r12l_uood2_fsany, r12l_uood2_hl1, r12l_uood2_pablip, r12l_uood2_thrpps
+   SKIPPED R12-3 uood3: incomplete cells (or reference): r12l_uood3_aggsig, r12l_uood3_b2ip, r12l_uood3_flowspec, r12l_uood3_fq, r12l_uood3_fqhost, r12l_uood3_fsany, r12l_uood3_hl1, r12l_uood3_pablip, r12l_uood3_thrpps
+   SKIPPED R12-3 uood4: incomplete cells (or reference): r12l_uood4_aggsig, r12l_uood4_b2ip, r12l_uood4_flowspec, r12l_uood4_fq, r12l_uood4_fqhost, r12l_uood4_fsany, r12l_uood4_hl1, r12l_uood4_pablip, r12l_uood4_thrpps
+   SKIPPED R12-3 uood5: incomplete cells (or reference): r12l_uood5_aggsig, r12l_uood5_b2ip, r12l_uood5_flowspec, r12l_uood5_fq, r12l_uood5_fqhost, r12l_uood5_fsany, r12l_uood5_hl1, r12l_uood5_pablip, r12l_uood5_thrpps
+   SKIPPED R12-3 uood6: incomplete cells (or reference): r12l_uood6_aggsig, r12l_uood6_b2ip, r12l_uood6_flowspec, r12l_uood6_fq, r12l_uood6_fqhost, r12l_uood6_fsany, r12l_uood6_hl1, r12l_uood6_pablip, r12l_uood6_thrpps
+   SKIPPED R12-3 uood7: incomplete cells (or reference): r12l_uood7_aggsig, r12l_uood7_b2ip, r12l_uood7_flowspec, r12l_uood7_fq, r12l_uood7_fqhost, r12l_uood7_fsany, r12l_uood7_hl1, r12l_uood7_pablip, r12l_uood7_thrpps
+   SKIPPED R12-3 uood8: incomplete cells (or reference): r12l_uood8_aggsig, r12l_uood8_b2ip, r12l_uood8_flowspec, r12l_uood8_fq, r12l_uood8_fqhost, r12l_uood8_fsany, r12l_uood8_hl1, r12l_uood8_pablip, r12l_uood8_thrpps
+   SKIPPED R12-3 uood9: incomplete cells (or reference): r12l_uood9_aggsig, r12l_uood9_b2ip, r12l_uood9_flowspec, r12l_uood9_fq, r12l_uood9_fqhost, r12l_uood9_fsany, r12l_uood9_hl1, r12l_uood9_pablip, r12l_uood9_thrpps
+   SKIPPED R12-3 uood10: incomplete cells (or reference): r12l_uood10_aggsig, r12l_uood10_b2ip, r12l_uood10_flowspec, r12l_uood10_fq, r12l_uood10_fqhost, r12l_uood10_fsany, r12l_uood10_hl1, r12l_uood10_pablip, r12l_uood10_thrpps
+   SKIPPED R12-3 uevade: incomplete cells (or reference): r12a_uevade_aggsig, r12a_uevade_b2ip, r12a_uevade_flowspec, r12a_uevade_fq, r12a_uevade_fqhost, r12a_uevade_fsany, r12a_uevade_hl1, r12a_uevade_pablip, r12a_uevade_thrpps
+   SKIPPED R12-3 usplit15: incomplete cells (or reference): r12a_usplit15_aggsig, r12a_usplit15_b2ip, r12a_usplit15_flowspec, r12a_usplit15_fq, r12a_usplit15_fqhost, r12a_usplit15_fsany, r12a_usplit15_hl1, r12a_usplit15_pablip, r12a_usplit15_thrpps
+   SKIPPED R12-3 hevade: incomplete cells (or reference): r12v_hevade_b2ip, r12v_hevade_fq, r12v_hevade_fqhost, r12v_hevade_fqhost_sfqhost, r12v_hevade_fsany, r12v_hevade_pablip, r12v_hevade_thrpps
+   SKIPPED R12-3 hsplit15: incomplete cells (or reference): r12v_hsplit15_b2ip, r12v_hsplit15_fq, r12v_hsplit15_fqhost, r12v_hsplit15_fqhost_sfqhost, r12v_hsplit15_fsany, r12v_hsplit15_pablip, r12v_hsplit15_thrpps
+R12-3 [Hundreds of keys at low rate] verdict: PENDING (0/2 scenarios complete)
+R12-3 [Few keys, link saturated] verdict: PENDING (0/6 scenarios complete)
+R12-3 [Victim link saturated] verdict: PENDING (0/2 scenarios complete)
+== R12-4 start ramp vs trigger level: Delta_R = R@1k - R@3k, Delta_T = pablip1k - pablip (CDR; delay descriptive)
+   SKIPPED R12-4 j001w05 dist: incomplete cells (or reference): r12pj001w05_dist_flowspec, r12pj001w05_dist_fs1k, r12pj001w05_dist_pablip, r12pj001w05_dist_pablip1k
+   SKIPPED R12-4 j001w05 oog40: incomplete cells (or reference): r12pj001w05_oog40_fsany, r12pj001w05_oog40_fsany1k, r12pj001w05_oog40_pablip, r12pj001w05_oog40_pablip1k
+   SKIPPED R12-4 j001w1 dist: incomplete cells (or reference): r12pj001w1_dist_flowspec, r12pj001w1_dist_fs1k, r12pj001w1_dist_pablip, r12pj001w1_dist_pablip1k
+   SKIPPED R12-4 j001w1 oog40: incomplete cells (or reference): r12pj001w1_oog40_fsany, r12pj001w1_oog40_fsany1k, r12pj001w1_oog40_pablip, r12pj001w1_oog40_pablip1k
+   SKIPPED R12-4 j05w05 dist: incomplete cells (or reference): r12pj05w05_dist_flowspec, r12pj05w05_dist_fs1k, r12pj05w05_dist_pablip, r12pj05w05_dist_pablip1k
+   SKIPPED R12-4 j05w05 oog40: incomplete cells (or reference): r12pj05w05_oog40_fsany, r12pj05w05_oog40_fsany1k, r12pj05w05_oog40_pablip, r12pj05w05_oog40_pablip1k
+   SKIPPED R12-4 j05w1 dist: incomplete cells (or reference): r12pj05w1_dist_flowspec, r12pj05w1_dist_fs1k, r12pj05w1_dist_pablip, r12pj05w1_dist_pablip1k
+   SKIPPED R12-4 j05w1 oog40: incomplete cells (or reference): r12pj05w1_oog40_fsany, r12pj05w1_oog40_fsany1k, r12pj05w1_oog40_pablip, r12pj05w1_oog40_pablip1k
+   SKIPPED R12-4 j2w05 dist: incomplete cells (or reference): r12pj2w05_dist_flowspec, r12pj2w05_dist_fs1k, r12pj2w05_dist_pablip, r12pj2w05_dist_pablip1k
+   SKIPPED R12-4 j2w05 oog40: incomplete cells (or reference): r12pj2w05_oog40_fsany, r12pj2w05_oog40_fsany1k, r12pj2w05_oog40_pablip, r12pj2w05_oog40_pablip1k
+   SKIPPED R12-4 j2w1 dist: incomplete cells (or reference): r12pj2w1_dist_flowspec, r12pj2w1_dist_fs1k, r12pj2w1_dist_pablip, r12pj2w1_dist_pablip1k
+   SKIPPED R12-4 j2w1 oog40: incomplete cells (or reference): r12pj2w1_oog40_fsany, r12pj2w1_oog40_fsany1k, r12pj2w1_oog40_pablip, r12pj2w1_oog40_pablip1k
+   wins: J=0.01 0/0; J=0.5 0/0; J=2 0/0
+R12-4 verdict: PENDING (J=0.01 0/8 and J=2 0/8 contrasts available)
+== R12-5 1000 pps trigger with 80 users
+   SKIPPED R12-5 ubase fs1k: incomplete cells (or reference): r12t_ubase_fs1k
+   SKIPPED R12-5 ubase fsany1k: incomplete cells (or reference): r12t_ubase_fsany1k
+   SKIPPED R12-5 ubase pablip1k: incomplete cells (or reference): r12t_ubase_pablip1k
+   SKIPPED R12-5 udist fs1k-flowspec: incomplete cells (or reference): r12a_udist_flowspec, r12t_udist_fs1k
+   SKIPPED R12-5 udist fsany1k-fsany: incomplete cells (or reference): r12a_udist_fsany, r12t_udist_fsany1k
+   SKIPPED R12-5 udist pablip1k-pablip: incomplete cells (or reference): r12a_udist_pablip, r12t_udist_pablip1k
+   SKIPPED R12-5 uoog40 fs1k-flowspec: incomplete cells (or reference): r12a_uoog40_flowspec, r12t_uoog40_fs1k
+   SKIPPED R12-5 uoog40 fsany1k-fsany: incomplete cells (or reference): r12a_uoog40_fsany, r12t_uoog40_fsany1k
+   SKIPPED R12-5 uoog40 pablip1k-pablip: incomplete cells (or reference): r12a_uoog40_pablip, r12t_uoog40_pablip1k
+R12-5 verdict: PENDING (0/9 checks available)
+== R12-6 FlowSpec install latency: fsanyd2 - fsany, pablip - fsanyd2
+   SKIPPED R12-6 dist: incomplete cells (or reference): r12a_dist_fsany, r12a_dist_pablip, r12d_dist_fsanyd2
+   SKIPPED R12-6 oog40: incomplete cells (or reference): r12a_oog40_fsany, r12a_oog40_pablip, r12d_oog40_fsanyd2
+   SKIPPED R12-6 split15: incomplete cells (or reference): r12a_split15_fsany, r12a_split15_pablip, r12d_split15_fsanyd2
+   SKIPPED R12-6 udist: incomplete cells (or reference): r12a_udist_fsany, r12a_udist_pablip, r12d_udist_fsanyd2
+   SKIPPED R12-6 uoog40: incomplete cells (or reference): r12a_uoog40_fsany, r12a_uoog40_pablip, r12d_uoog40_fsanyd2
+   SKIPPED R12-6 usplit15: incomplete cells (or reference): r12a_usplit15_fsany, r12a_usplit15_pablip, r12d_usplit15_fsanyd2
+   pablip - fsanyd2 wins in 0 of 0 available cases (6 registered)
+R12-6 verdict: PENDING (0/6 cases complete; 0 wins so far)
+== Holm family: 0 distinct contrasts; dropped 0 with identical aw_legit on every seed
+== Holm over the round-12 family: 0 of 0 significant after adjustment
+== onset (descriptive): first common sample t >= 10.5 s (None >= 1 Mb/s) with mean attack throughput < 0.5 x None's; seed-bootstrap 95% CI (2000 resamples, seed 0)
+   SKIPPED onset j001w05 dist: incomplete cells (or reference): r12pj001w05_dist_none
+   SKIPPED onset j001w05 oog40: incomplete cells (or reference): r12pj001w05_oog40_none
+   SKIPPED onset j001w1 dist: incomplete cells (or reference): r12pj001w1_dist_none
+   SKIPPED onset j001w1 oog40: incomplete cells (or reference): r12pj001w1_oog40_none
+   SKIPPED onset j05w05 dist: incomplete cells (or reference): r12pj05w05_dist_none
+   SKIPPED onset j05w05 oog40: incomplete cells (or reference): r12pj05w05_oog40_none
+   SKIPPED onset j05w1 dist: incomplete cells (or reference): r12pj05w1_dist_none
+   SKIPPED onset j05w1 oog40: incomplete cells (or reference): r12pj05w1_oog40_none
+   SKIPPED onset j2w05 dist: incomplete cells (or reference): r12pj2w05_dist_none
+   SKIPPED onset j2w05 oog40: incomplete cells (or reference): r12pj2w05_oog40_none
+   SKIPPED onset j2w1 dist: incomplete cells (or reference): r12pj2w1_dist_none
+   SKIPPED onset j2w1 oog40: incomplete cells (or reference): r12pj2w1_oog40_none
